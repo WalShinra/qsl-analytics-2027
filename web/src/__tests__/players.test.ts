@@ -155,4 +155,54 @@ describe("players selectors", () => {
     ).toEqual(["p2"]);
     expect(selectSuperSubs([], 5)).toEqual([]);
   });
+
+  it("sorts by rating, keyPasses90, and tackles90 pushing null values last", () => {
+    const enriched = [
+      {
+        ...FIXTURE_PLAYERS[0],
+        avg_rating: 7.4,
+        key_passes_per_90: 1.5,
+        tackles_per_90: null,
+      },
+      {
+        ...FIXTURE_PLAYERS[1],
+        avg_rating: null,
+        key_passes_per_90: 2.8,
+        tackles_per_90: 3.1,
+      },
+      {
+        ...FIXTURE_PLAYERS[2],
+        avg_rating: 8.1,
+        key_passes_per_90: null,
+        tackles_per_90: 1.2,
+      },
+    ];
+
+    expect(
+      filterAndSortPlayers(enriched, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "rating",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3", "p1", "p2"]);
+
+    expect(
+      filterAndSortPlayers(enriched, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "keyPasses90",
+      }).map((p) => p.player_id),
+    ).toEqual(["p2", "p1", "p3"]);
+
+    expect(
+      filterAndSortPlayers(enriched, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "tackles90",
+      }).map((p) => p.player_id),
+    ).toEqual(["p2", "p3", "p1"]);
+  });
 });

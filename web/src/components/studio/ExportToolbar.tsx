@@ -12,6 +12,7 @@ export function ExportToolbar({
   formatGroupLabel,
   socialLabel,
   broadcastLabel,
+  lineupLabel,
   exportLabel,
   exportingLabel,
 }: {
@@ -22,12 +23,14 @@ export function ExportToolbar({
   formatGroupLabel: string;
   socialLabel: string;
   broadcastLabel: string;
+  lineupLabel?: string;
   exportLabel: string;
   exportingLabel: string;
 }) {
   const options: Array<{ id: ExportPresetId; label: string }> = [
     { id: "social", label: socialLabel },
     { id: "broadcast", label: broadcastLabel },
+    ...(lineupLabel ? [{ id: "lineup" as const, label: lineupLabel }] : []),
   ];
 
   return (

@@ -3,9 +3,9 @@ import { PlayersClient } from "@/components/PlayersClient";
 import { loadClubs, loadPlayers } from "@/lib/load-data";
 
 export const metadata: Metadata = {
-  title: "Players Radar — QSL Analytics Hub 2026-2027",
+  title: "Players · QSL Analytics",
   description:
-    "Local QAT, Talented U21, Foreign players and Super-Sub impact across the Qatar Stars League 2026-2027.",
+    "Player ratings, key passes, tackles, and bench impact across the Qatar Stars League 2026-2027.",
 };
 
 export default function PlayersPage() {

@@ -9,7 +9,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { loadClubs, loadMatches, loadStandings } from "@/lib/load-data";
+import { loadClubs, loadMatches } from "@/lib/load-data";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -40,9 +40,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "QSL Analytics Hub 2026-2027",
+  title: "QSL Analytics · 2026-2027",
   description:
-    "Static tactical & statistical hub for the Qatar Stars League (Doha Bank Stars League) 2026-2027. Trilingual AR/EN/FR.",
+    "Qatar Stars League 2026-2027 standings, lineups, and player statistics in Arabic, English, and French.",
 };
 
 // Runs before first paint so persisted RTL/LTR choice never flashes wrong direction.
@@ -67,7 +67,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const clubsData = loadClubs();
-  const standingsData = loadStandings();
   const matchesData = loadMatches();
   const navClubs = clubsData.clubs.map((c) => ({
     club_id: c.club_id,
@@ -91,7 +90,7 @@ export default function RootLayout({
           <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
             {children}
           </main>
-          <SiteFooter generatedAt={standingsData.generated_at} />
+          <SiteFooter />
         </LanguageProvider>
       </body>
     </html>

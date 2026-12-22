@@ -877,6 +877,12 @@ export const MatchStudioCanvas = forwardRef<
   const sotAway = match.stats?.shots_on_target_away ?? null;
   const possHome = match.stats?.possession_home ?? null;
   const possAway = match.stats?.possession_away ?? null;
+  const bigChancesHome = match.stats?.big_chances_home ?? null;
+  const bigChancesAway = match.stats?.big_chances_away ?? null;
+  const insideBoxHome = match.stats?.shots_inside_box_home ?? null;
+  const insideBoxAway = match.stats?.shots_inside_box_away ?? null;
+  const finalThirdHome = match.stats?.passes_final_third_home ?? null;
+  const finalThirdAway = match.stats?.passes_final_third_away ?? null;
 
   const scoreHomeStr =
     match.score.home !== null ? String(match.score.home) : naLabel;
@@ -884,7 +890,7 @@ export const MatchStudioCanvas = forwardRef<
     match.score.away !== null ? String(match.score.away) : naLabel;
 
   const comparisonBars = (compact: boolean) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: compact ? "16px" : "20px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: compact ? "10px" : "12px" }}>
       <MirrorBar
         label={c.xg}
         valueA={xgHome}
@@ -893,6 +899,7 @@ export const MatchStudioCanvas = forwardRef<
         displayB={xgAway !== null ? formatDecimal(xgAway, 2) : naLabel}
         isArabic={isArabic}
         compact={compact}
+        dense
       />
       <MirrorBar
         label={c.shots}
@@ -902,6 +909,7 @@ export const MatchStudioCanvas = forwardRef<
         displayB={shotsAway !== null ? String(shotsAway) : naLabel}
         isArabic={isArabic}
         compact={compact}
+        dense
       />
       <MirrorBar
         label={c.shotsOnTarget}
@@ -911,6 +919,37 @@ export const MatchStudioCanvas = forwardRef<
         displayB={sotAway !== null ? String(sotAway) : naLabel}
         isArabic={isArabic}
         compact={compact}
+        dense
+      />
+      <MirrorBar
+        label={c.bigChances}
+        valueA={bigChancesHome}
+        valueB={bigChancesAway}
+        displayA={bigChancesHome !== null ? String(bigChancesHome) : naLabel}
+        displayB={bigChancesAway !== null ? String(bigChancesAway) : naLabel}
+        isArabic={isArabic}
+        compact={compact}
+        dense
+      />
+      <MirrorBar
+        label={c.shotsInsideBox}
+        valueA={insideBoxHome}
+        valueB={insideBoxAway}
+        displayA={insideBoxHome !== null ? String(insideBoxHome) : naLabel}
+        displayB={insideBoxAway !== null ? String(insideBoxAway) : naLabel}
+        isArabic={isArabic}
+        compact={compact}
+        dense
+      />
+      <MirrorBar
+        label={c.passesFinalThird}
+        valueA={finalThirdHome}
+        valueB={finalThirdAway}
+        displayA={finalThirdHome !== null ? String(finalThirdHome) : naLabel}
+        displayB={finalThirdAway !== null ? String(finalThirdAway) : naLabel}
+        isArabic={isArabic}
+        compact={compact}
+        dense
       />
       <MirrorBar
         label={c.possession}
@@ -920,12 +959,13 @@ export const MatchStudioCanvas = forwardRef<
         displayB={possAway !== null ? formatPercent(possAway, 1) : naLabel}
         isArabic={isArabic}
         compact={compact}
+        dense
       />
     </div>
   );
 
   // ------------------------------------------------------------------
-  // BROADCAST TV (1920x1080) — Asymmetric 7 / 5 Editorial Grid
+  // BROADCAST TV (1920x1080) : Asymmetric 7 / 5 Editorial Grid
   // ------------------------------------------------------------------
   if (format === "broadcast") {
     return (
@@ -1136,7 +1176,7 @@ export const MatchStudioCanvas = forwardRef<
   }
 
   // ------------------------------------------------------------------
-  // SOCIAL (1080x1350) — Portrait Editorial Match Sheet
+  // SOCIAL (1080x1350) : Portrait Editorial Match Sheet
   // ------------------------------------------------------------------
   return (
     <div
@@ -1145,17 +1185,17 @@ export const MatchStudioCanvas = forwardRef<
       lang={locale}
       style={{
         ...baseRootStyle,
-        padding: "48px 60px",
-        gap: "18px",
+        padding: "36px 56px",
+        gap: "12px",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
         <CanvasHeader
           eyebrow={roundEyebrow}
           endLabel={statusLabel}
           isArabic={isArabic}
-          fontSize={20}
-          paddingBottom={12}
+          fontSize={19}
+          paddingBottom={10}
         />
 
         <div
@@ -1163,7 +1203,7 @@ export const MatchStudioCanvas = forwardRef<
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            fontSize: "19px",
+            fontSize: "17px",
             color: STUDIO_COLORS.muted,
             fontWeight: 500,
           }}
@@ -1181,8 +1221,8 @@ export const MatchStudioCanvas = forwardRef<
           display: "grid",
           gridTemplateColumns: "1fr auto 1fr",
           alignItems: "center",
-          gap: "20px",
-          padding: "22px 0",
+          gap: "18px",
+          padding: "14px 0",
           borderTop: `1px solid ${STUDIO_COLORS.border}`,
           borderBottom: `1px solid ${STUDIO_COLORS.border}`,
         }}
@@ -1192,20 +1232,20 @@ export const MatchStudioCanvas = forwardRef<
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: "12px",
+            gap: "8px",
             minWidth: 0,
           }}
         >
           <ClubCrest
             club={match.home_team}
             locale={locale}
-            size={72}
+            size={60}
             fallbackSide="home"
           />
           <div
             style={{
               fontFamily: displayFont,
-              fontSize: "38px",
+              fontSize: "32px",
               fontWeight: isArabic ? 700 : 600,
               color: STUDIO_COLORS.ink,
               textAlign: "center",
@@ -1220,12 +1260,12 @@ export const MatchStudioCanvas = forwardRef<
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "14px",
+            gap: "12px",
           }}
         >
           <IsoNum
             style={{
-              fontSize: match.score.home !== null ? "136px" : isArabic ? "38px" : "64px",
+              fontSize: match.score.home !== null ? "108px" : isArabic ? "36px" : "58px",
               fontWeight: 700,
               fontFamily:
                 match.score.home === null && isArabic
@@ -1239,7 +1279,7 @@ export const MatchStudioCanvas = forwardRef<
           </IsoNum>
           <IsoNum
             style={{
-              fontSize: "76px",
+              fontSize: "64px",
               fontWeight: 400,
               color: STUDIO_COLORS.muted,
               lineHeight: 1,
@@ -1249,7 +1289,7 @@ export const MatchStudioCanvas = forwardRef<
           </IsoNum>
           <IsoNum
             style={{
-              fontSize: match.score.away !== null ? "136px" : isArabic ? "38px" : "64px",
+              fontSize: match.score.away !== null ? "108px" : isArabic ? "36px" : "58px",
               fontWeight: 700,
               fontFamily:
                 match.score.away === null && isArabic
@@ -1268,20 +1308,20 @@ export const MatchStudioCanvas = forwardRef<
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: "12px",
+            gap: "8px",
             minWidth: 0,
           }}
         >
           <ClubCrest
             club={match.away_team}
             locale={locale}
-            size={72}
+            size={60}
             fallbackSide="away"
           />
           <div
             style={{
               fontFamily: displayFont,
-              fontSize: "38px",
+              fontSize: "32px",
               fontWeight: isArabic ? 700 : 600,
               color: STUDIO_COLORS.ink,
               textAlign: "center",
@@ -1293,7 +1333,7 @@ export const MatchStudioCanvas = forwardRef<
         </div>
       </div>
 
-      {/* 4 Mirror Comparison Bars */}
+      {/* 7 Mirror Comparison Bars */}
       {comparisonBars(true)}
 
       {/* Goal Timeline */}

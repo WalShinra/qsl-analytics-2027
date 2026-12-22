@@ -5,9 +5,9 @@ import { loadMatches } from "@/lib/load-data";
 export const dynamicParams = false;
 
 export const metadata: Metadata = {
-  title: "Match Card Studio — QSL Analytics Hub 2026-2027",
+  title: "Match Card · QSL Analytics",
   description:
-    "Editorial match card preview and PNG export for Qatar Stars League 2026-2027 fixtures.",
+    "Match stats, tactical lineups, and PNG cards for the Qatar Stars League 2026-2027.",
 };
 
 export function generateStaticParams(): Array<{ id: string }> {

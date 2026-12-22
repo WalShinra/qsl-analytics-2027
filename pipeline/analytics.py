@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from typing import Literal, Optional
 
 from pipeline.schemas import (
+    AggregateXgSource,
     ClubBenchImpact,
     ClubGameState,
     ClubProfile,
@@ -22,11 +23,15 @@ from pipeline.schemas import (
     MatchesOutput,
     MatchExpectedOutcome,
     MatchInput,
+    MatchLineupPlayer,
+    MatchLineups,
     MatchQuotaBlock,
     MatchScore,
     MatchStatus,
+    MatchTeamLineup,
     MatchTeamQuotaSummary,
     MatchTeamStats,
+    MatchXgSource,
     MatchXgStats,
     PlayerAppearance,
     PlayerCategory,
@@ -53,6 +58,80 @@ TIME_INTERVALS: tuple[IntervalLabel, ...] = (
 
 QFA_MAX_FOREIGN = 5
 QFA_MAX_TALENTED = 2
+
+# Calibrated shot-based xG fallback weights (used only when provider xG is absent)
+XG_WEIGHT_PENALTY = 0.76
+XG_WEIGHT_BIG_CHANCE = 0.36
+XG_WEIGHT_INSIDE_BOX_OTHER = 0.09
+XG_WEIGHT_OUTSIDE_BOX = 0.03
+XG_WEIGHT_INSIDE_BOX_FALLBACK = 0.13
+
+
+def estimate_team_xg(
+    *,
+    shots_inside_box: Optional[int],
+    shots_outside_box: Optional[int],
+    big_chances: Optional[int],
+    penalties: int = 0,
+) -> Optional[float]:
+    """Estimate team xG from real shot-quality counts when provider xG is unavailable."""
+    if shots_inside_box is None or shots_outside_box is None:
+        return None
+    if big_chances is not None:
+        non_pen_big = max(0, big_chances - penalties)
+        other_inside = max(0, shots_inside_box - big_chances)
+        return round(
+            penalties * XG_WEIGHT_PENALTY
+            + non_pen_big * XG_WEIGHT_BIG_CHANCE
+            + other_inside * XG_WEIGHT_INSIDE_BOX_OTHER
+            + shots_outside_box * XG_WEIGHT_OUTSIDE_BOX,
+            2,
+        )
+    return round(
+        shots_inside_box * XG_WEIGHT_INSIDE_BOX_FALLBACK
+        + shots_outside_box * XG_WEIGHT_OUTSIDE_BOX,
+        2,
+    )
+
+
+def resolve_match_xg(
+    match: MatchInput,
+) -> tuple[Optional[float], Optional[float], Optional[MatchXgSource]]:
+    """Return ``(xg_home, xg_away, xg_source)`` preferring provider xG over the calibrated model."""
+    if match.xg_home is not None and match.xg_away is not None:
+        return match.xg_home, match.xg_away, "provider"
+    if match.status != MatchStatus.FINISHED:
+        return None, None, None
+
+    penalties_home = sum(
+        1 for g in match.goals if g.is_penalty and g.team_id == match.home_team.id
+    )
+    penalties_away = sum(
+        1 for g in match.goals if g.is_penalty and g.team_id == match.away_team.id
+    )
+    est_home = estimate_team_xg(
+        shots_inside_box=match.shots_inside_box_home,
+        shots_outside_box=match.shots_outside_box_home,
+        big_chances=match.big_chances_home,
+        penalties=penalties_home,
+    )
+    est_away = estimate_team_xg(
+        shots_inside_box=match.shots_inside_box_away,
+        shots_outside_box=match.shots_outside_box_away,
+        big_chances=match.big_chances_away,
+        penalties=penalties_away,
+    )
+    if est_home is not None and est_away is not None:
+        return est_home, est_away, "model"
+    return None, None, None
+
+
+def _aggregate_xg_source(sources: set[MatchXgSource]) -> Optional[AggregateXgSource]:
+    if not sources:
+        return None
+    if len(sources) == 1:
+        return next(iter(sources))
+    return "mixed"
 
 
 @dataclass(frozen=True)
@@ -199,6 +278,7 @@ class _StandingAcc:
     goals_for_xg_matches: int = 0
     goals_against_xg_matches: int = 0
     points_xg_matches: int = 0
+    xg_sources: set[MatchXgSource] = field(default_factory=set)
     form: list[Literal["W", "D", "L"]] = field(default_factory=list)
 
 
@@ -213,6 +293,7 @@ def build_standings(
     clubs: dict[str, _StandingAcc] = {}
     matches_finished = 0
     matches_with_xg = 0
+    all_xg_sources: set[MatchXgSource] = set()
 
     for match in matches:
         if match.home_team.id not in clubs:
@@ -260,22 +341,26 @@ def build_standings(
         home.points += home_pts
         away.points += away_pts
 
-        poisson = compute_poisson_match_probabilities(match.xg_home, match.xg_away)
+        xg_home, xg_away, xg_source = resolve_match_xg(match)
+        poisson = compute_poisson_match_probabilities(xg_home, xg_away)
         if poisson is not None:
-            assert match.xg_home is not None and match.xg_away is not None
+            assert xg_home is not None and xg_away is not None and xg_source is not None
             matches_with_xg += 1
+            all_xg_sources.add(xg_source)
 
             home.xg_matches_played += 1
-            home.xg_for += match.xg_home
-            home.xg_against += match.xg_away
+            home.xg_sources.add(xg_source)
+            home.xg_for += xg_home
+            home.xg_against += xg_away
             home.xpts += poisson.xpts_home
             home.goals_for_xg_matches += hg
             home.goals_against_xg_matches += ag
             home.points_xg_matches += home_pts
 
             away.xg_matches_played += 1
-            away.xg_for += match.xg_away
-            away.xg_against += match.xg_home
+            away.xg_sources.add(xg_source)
+            away.xg_for += xg_away
+            away.xg_against += xg_home
             away.xpts += poisson.xpts_away
             away.goals_for_xg_matches += ag
             away.goals_against_xg_matches += hg
@@ -342,6 +427,7 @@ def build_standings(
                 points=acc.points,
                 xg_matches_played=acc.xg_matches_played,
                 xg_coverage_complete=(acc.played > 0 and acc.xg_matches_played == acc.played),
+                xg_source=_aggregate_xg_source(acc.xg_sources),
                 xg_for=xg_for,
                 xg_against=xg_against,
                 xg_diff=xg_diff,
@@ -361,6 +447,7 @@ def build_standings(
         clubs_count=len(standings_rows),
         matches_finished=matches_finished,
         matches_with_xg=matches_with_xg,
+        xg_source=_aggregate_xg_source(all_xg_sources),
         standings=standings_rows,
     )
 
@@ -569,6 +656,7 @@ def build_clubs(
                     goals_against=row.goals_against,
                     xg_for=row.xg_for,
                     xg_against=row.xg_against,
+                    xg_source=row.xg_source,
                     attack_goals_minus_xg=row.attack_goals_minus_xg,
                     defense_goals_minus_xg=row.defense_goals_minus_xg,
                 ),
@@ -620,6 +708,7 @@ def build_clubs(
             label=f"{QFA_MAX_FOREIGN} foreign + {QFA_MAX_TALENTED} talented",
         ),
         clubs_count=len(clubs_list),
+        xg_source=standings.xg_source,
         clubs=clubs_list,
     )
 
@@ -652,6 +741,7 @@ def build_matches(
     matches = _ordered_matches(rounds)
 
     cards: list[MatchCard] = []
+    all_xg_sources: set[MatchXgSource] = set()
     for match in matches:
         winner: Optional[Literal["home", "away", "draw"]] = None
         if match.status == MatchStatus.FINISHED:
@@ -663,21 +753,24 @@ def build_matches(
             else:
                 winner = "draw"
 
-        poisson = compute_poisson_match_probabilities(match.xg_home, match.xg_away)
+        xg_home, xg_away, xg_source = resolve_match_xg(match)
+        poisson = compute_poisson_match_probabilities(xg_home, xg_away)
         if poisson is not None:
-            assert match.xg_home is not None and match.xg_away is not None
+            assert xg_home is not None and xg_away is not None and xg_source is not None
+            all_xg_sources.add(xg_source)
             xg_block = MatchXgStats(
                 available=True,
-                home=_round2(match.xg_home),
-                away=_round2(match.xg_away),
-                diff_home=_round2(match.xg_home - match.xg_away),
+                xg_source=xg_source,
+                home=_round2(xg_home),
+                away=_round2(xg_away),
+                diff_home=_round2(xg_home - xg_away),
                 goals_minus_xg_home=(
-                    _round2(match.home_goals - match.xg_home)
+                    _round2(match.home_goals - xg_home)
                     if match.status == MatchStatus.FINISHED and match.home_goals is not None
                     else None
                 ),
                 goals_minus_xg_away=(
-                    _round2(match.away_goals - match.xg_away)
+                    _round2(match.away_goals - xg_away)
                     if match.status == MatchStatus.FINISHED and match.away_goals is not None
                     else None
                 ),
@@ -692,6 +785,7 @@ def build_matches(
         else:
             xg_block = MatchXgStats(
                 available=False,
+                xg_source=None,
                 home=None,
                 away=None,
                 diff_home=None,
@@ -746,6 +840,8 @@ def build_matches(
                 ),
                 xg=xg_block,
                 expected_outcome=expected_outcome,
+                formation_home=match.formation_home,
+                formation_away=match.formation_away,
                 stats=MatchTeamStats(
                     shots_home=match.shots_home,
                     shots_away=match.shots_away,
@@ -761,9 +857,22 @@ def build_matches(
                         if match.possession_away is not None
                         else None
                     ),
+                    big_chances_home=match.big_chances_home,
+                    big_chances_away=match.big_chances_away,
+                    big_chances_missed_home=match.big_chances_missed_home,
+                    big_chances_missed_away=match.big_chances_missed_away,
+                    shots_inside_box_home=match.shots_inside_box_home,
+                    shots_inside_box_away=match.shots_inside_box_away,
+                    shots_outside_box_home=match.shots_outside_box_home,
+                    shots_outside_box_away=match.shots_outside_box_away,
+                    passes_final_third_home=match.passes_final_third_home,
+                    passes_final_third_away=match.passes_final_third_away,
+                    key_passes_home=match.key_passes_home,
+                    key_passes_away=match.key_passes_away,
                 ),
                 goals=enriched_goals,
                 qfa_quota_match=quota_block,
+                lineups=build_match_lineups(match),
             )
         )
 
@@ -772,7 +881,74 @@ def build_matches(
         league=league,
         generated_at=timestamp,
         matches_count=len(cards),
+        xg_source=_aggregate_xg_source(all_xg_sources),
         matches=cards,
+    )
+
+
+def _lineup_sort_key(p: PlayerAppearance) -> tuple[int, int, int, str]:
+    return (
+        p.position_line if p.position_line is not None else 99,
+        p.field_side if p.field_side is not None else 50,
+        p.field_position if p.field_position is not None else 99,
+        p.player_id,
+    )
+
+
+def _to_lineup_player(p: PlayerAppearance) -> MatchLineupPlayer:
+    return MatchLineupPlayer(
+        player_id=p.player_id,
+        name=p.name,
+        category=p.category,
+        jersey_number=p.jersey_number,
+        position_line=p.position_line,
+        field_side=p.field_side,
+        rating=round(p.rating, 1) if p.rating is not None else None,
+        goals=p.goals,
+        assists=p.assists,
+        minutes_played=p.minutes_played,
+    )
+
+
+def build_match_lineups(match: MatchInput) -> MatchLineups:
+    """Extract starting XIs sorted by tactical line/side and compute best-rated starter(s)."""
+    home_starters = sorted(
+        (p for p in match.players if p.started and p.team_id == match.home_team.id),
+        key=_lineup_sort_key,
+    )
+    away_starters = sorted(
+        (p for p in match.players if p.started and p.team_id == match.away_team.id),
+        key=_lineup_sort_key,
+    )
+    if not home_starters and not away_starters:
+        return MatchLineups(
+            available=False,
+            home=None,
+            away=None,
+            best_rating_player_ids=[],
+        )
+
+    rated = [p for p in (*home_starters, *away_starters) if p.rating is not None]
+    best_ids: list[str] = []
+    if rated:
+        best_score = max((p.rating, p.goals + p.assists) for p in rated if p.rating is not None)
+        best_ids = [
+            p.player_id
+            for p in rated
+            if p.rating is not None and (p.rating, p.goals + p.assists) == best_score
+        ]
+
+    return MatchLineups(
+        available=True,
+        home=MatchTeamLineup(
+            formation=match.formation_home,
+            starters=[_to_lineup_player(p) for p in home_starters],
+        ),
+        away=MatchTeamLineup(
+            formation=match.formation_away,
+            starters=[_to_lineup_player(p) for p in away_starters],
+        ),
+        best_rating_player_ids=best_ids,
     )
 
 
@@ -791,6 +967,14 @@ class _PlayerSeasonAcc:
     assists: int = 0
     sub_goals: int = 0
     sub_assists: int = 0
+    rating_sum: float = 0.0
+    rating_count: int = 0
+    key_passes: int = 0
+    key_passes_minutes: int = 0
+    has_key_passes: bool = False
+    tackles: int = 0
+    tackles_minutes: int = 0
+    has_tackles: bool = False
 
 
 def build_players(
@@ -835,6 +1019,17 @@ def build_players(
             acc.minutes_played += player.minutes_played
             acc.goals += player.goals
             acc.assists += player.assists
+            if player.rating is not None:
+                acc.rating_sum += player.rating
+                acc.rating_count += 1
+            if player.key_passes is not None:
+                acc.key_passes += player.key_passes
+                acc.key_passes_minutes += player.minutes_played
+                acc.has_key_passes = True
+            if player.tackles is not None:
+                acc.tackles += player.tackles
+                acc.tackles_minutes += player.minutes_played
+                acc.has_tackles = True
             if player.started:
                 acc.starts += 1
             else:
@@ -846,14 +1041,29 @@ def build_players(
     for acc in acc_map.values():
         gi = acc.goals + acc.assists
         sub_gi = acc.sub_goals + acc.sub_assists
+        avg_rating = (
+            round(acc.rating_sum / acc.rating_count, 2) if acc.rating_count > 0 else None
+        )
         if acc.minutes_played >= 90:
             goals_per_90 = round(acc.goals * 90.0 / acc.minutes_played, 2)
             assists_per_90 = round(acc.assists * 90.0 / acc.minutes_played, 2)
             gi_per_90 = round(gi * 90.0 / acc.minutes_played, 2)
+            key_passes_per_90 = (
+                round(acc.key_passes * 90.0 / acc.key_passes_minutes, 2)
+                if acc.has_key_passes and acc.key_passes_minutes >= 90
+                else None
+            )
+            tackles_per_90 = (
+                round(acc.tackles * 90.0 / acc.tackles_minutes, 2)
+                if acc.has_tackles and acc.tackles_minutes >= 90
+                else None
+            )
         else:
             goals_per_90 = None
             assists_per_90 = None
             gi_per_90 = None
+            key_passes_per_90 = None
+            tackles_per_90 = None
 
         players_list.append(
             PlayerSeasonStats(
@@ -875,6 +1085,9 @@ def build_players(
                 sub_goals=acc.sub_goals,
                 sub_assists=acc.sub_assists,
                 sub_goal_involvements=sub_gi,
+                avg_rating=avg_rating,
+                key_passes_per_90=key_passes_per_90,
+                tackles_per_90=tackles_per_90,
             )
         )
 

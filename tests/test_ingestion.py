@@ -38,7 +38,12 @@ from pipeline.schemas import (
     RoundFile,
     StandingsOutput,
 )
-from pipeline.sync_season import main as sync_main, preserve_existing_xg, sync_with_source
+from pipeline.sync_season import (
+    _build_default_factories,
+    main as sync_main,
+    preserve_existing_xg,
+    sync_with_source,
+)
 
 
 class FakeHttpClient:
@@ -674,6 +679,98 @@ class TestScores365Collector:
         res = collector.fetch_round(season, 12)
         cats = {p.name: p.category for p in res.matches[0].players}
         assert cats["Young Pro"] == PlayerCategory.LOCAL
+
+    def test_auto_source_prefers_365scores_then_sofascore(self) -> None:
+        factories = _build_default_factories("auto", None)
+        assert [name for name, _ in factories] == ["365scores", "sofascore"]
+
+    def test_extracts_advanced_team_stats_formations_and_player_enrichment(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        game = routes[f"{base}/game/?gameId=4894478"]["game"]
+        game["members"][0]["jerseyNumber"] = 19
+        game["members"][1]["jerseyNumber"] = 7
+        game["homeCompetitor"]["lineups"]["formation"] = "4-2-3-1"
+        game["awayCompetitor"]["lineups"]["formation"] = "4-3-3"
+
+        # Home starter: valid rating, full yardFormation, key passes, tackles, ground+aerial duels
+        home_member = game["homeCompetitor"]["lineups"]["members"][0]
+        home_member["ranking"] = 7.8
+        home_member["jerseyNumber"] = None  # must fall back to top-level members[0].jerseyNumber
+        home_member["yardFormation"] = {"line": 4, "fieldPosition": 9, "fieldLine": 75, "fieldSide": 20}
+        home_member["stats"].extend(
+            [
+                {"type": 46, "name": "Key Passes", "value": "3"},
+                {"type": 39, "name": "Tackles Won", "value": "1/1 (100%)"},
+                {"type": 55, "name": "Ground Duels Won", "value": "0/1 (0%)"},
+                {"type": 56, "name": "Aerial Duels Won", "value": "5/6 (83%)"},
+            ]
+        )
+
+        # Away player: -1.0 sentinel rating (must become None), sub yardFormation without fieldSide, direct duels won
+        away_member = game["awayCompetitor"]["lineups"]["members"][0]
+        away_member["ranking"] = -1.0
+        away_member["yardFormation"] = {"line": 5, "fieldPosition": 13}
+        away_member["stats"].extend(
+            [
+                {"type": 150, "name": "Duels Won", "value": "6"},
+                {"type": 55, "name": "Ground Duels Won", "value": "2/4 (50%)"},
+            ]
+        )
+
+        # Add all 6 advanced team stats pairs
+        routes[f"{base}/game/stats/?games=4894478"]["statistics"].extend(
+            [
+                {"id": 24, "name": "Big Chances Created", "competitorId": 57190, "value": "2"},
+                {"id": 24, "name": "Big Chances Created", "competitorId": 7077, "value": "4"},
+                {"id": 36, "name": "Big Chances Missed", "competitorId": 57190, "value": "1"},
+                {"id": 36, "name": "Big Chances Missed", "competitorId": 7077, "value": "2"},
+                {"id": 146, "name": "Shots Inside The Box", "competitorId": 57190, "value": "3"},
+                {"id": 146, "name": "Shots Inside The Box", "competitorId": 7077, "value": "10"},
+                {"id": 147, "name": "Shots Outside The Box", "competitorId": 57190, "value": "3"},
+                {"id": 147, "name": "Shots Outside The Box", "competitorId": 7077, "value": "4"},
+                {"id": 80, "name": "Passes Into Final Third", "competitorId": 57190, "value": "74"},
+                {"id": 80, "name": "Passes Into Final Third", "competitorId": 7077, "value": "52"},
+                {"id": 46, "name": "Key Passes", "competitorId": 57190, "value": "5"},
+                {"id": 46, "name": "Key Passes", "competitorId": 7077, "value": "11"},
+            ]
+        )
+
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        m = res.matches[0]
+
+        assert m.formation_home == "4-2-3-1"
+        assert m.formation_away == "4-3-3"
+        assert m.big_chances_home == 2 and m.big_chances_away == 4
+        assert m.big_chances_missed_home == 1 and m.big_chances_missed_away == 2
+        assert m.shots_inside_box_home == 3 and m.shots_inside_box_away == 10
+        assert m.shots_outside_box_home == 3 and m.shots_outside_box_away == 4
+        assert m.passes_final_third_home == 74 and m.passes_final_third_away == 52
+        assert m.key_passes_home == 5 and m.key_passes_away == 11
+
+        by_name = {p.name: p for p in m.players}
+        rodrigo = by_name["Rodrigo Moreno"]
+        assert rodrigo.rating == 7.8
+        assert rodrigo.jersey_number == 19
+        assert rodrigo.position_line == 4
+        assert rodrigo.field_position == 9
+        assert rodrigo.field_side == 20
+        assert rodrigo.key_passes == 3
+        assert rodrigo.tackles == 1
+        assert rodrigo.duels_won == 5
+
+        young = by_name["Young Pro"]
+        assert young.rating is None
+        assert young.jersey_number == 7
+        assert young.position_line == 5
+        assert young.field_position == 13
+        assert young.field_side is None
+        assert young.key_passes is None
+        assert young.tackles is None
+        assert young.duels_won == 6
 
 
 # ---------------------------------------------------------------------------

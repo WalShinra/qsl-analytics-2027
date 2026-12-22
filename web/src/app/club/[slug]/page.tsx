@@ -1,5 +1,5 @@
 import { ClubProfileClient } from "@/components/ClubProfileClient";
-import { loadClubs, loadMatches } from "@/lib/load-data";
+import { loadClubs, loadMatches, loadPlayers } from "@/lib/load-data";
 
 export function generateStaticParams(): Array<{ slug: string }> {
   const clubsData = loadClubs();
@@ -17,6 +17,7 @@ export default async function ClubPage({
   const { slug } = await params;
   const clubsData = loadClubs();
   const matchesData = loadMatches();
+  const playersData = loadPlayers();
 
   const club = clubsData.clubs.find((c) => c.club_id === slug) ?? null;
   const allClubs = clubsData.clubs.map((c) => ({
@@ -28,6 +29,9 @@ export default async function ClubPage({
         (m) => m.home_team.id === club.club_id || m.away_team.id === club.club_id,
       )
     : [];
+  const clubPlayers = club
+    ? playersData.players.filter((p) => p.club_id === club.club_id)
+    : [];
 
   return (
     <ClubProfileClient
@@ -35,6 +39,7 @@ export default async function ClubPage({
       allClubs={allClubs}
       qfaRule={clubsData.qfa_quota_rule}
       clubMatches={clubMatches}
+      clubPlayers={clubPlayers}
     />
   );
 }

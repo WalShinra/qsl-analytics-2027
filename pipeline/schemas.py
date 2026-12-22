@@ -8,6 +8,9 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+MatchXgSource = Literal["provider", "model"]
+AggregateXgSource = Literal["provider", "model", "mixed"]
+
 
 # ---------------------------------------------------------------------------
 # Input schemas (data/raw/round_*.json)
@@ -65,6 +68,14 @@ class PlayerAppearance(BaseModel):
     started: bool = False
     goals: int = Field(default=0, ge=0)
     assists: int = Field(default=0, ge=0)
+    rating: Optional[float] = Field(default=None, ge=0.0, le=10.0)
+    jersey_number: Optional[int] = Field(default=None, ge=0, le=999)
+    position_line: Optional[int] = Field(default=None, ge=0)
+    field_position: Optional[int] = Field(default=None, ge=0)
+    field_side: Optional[int] = Field(default=None, ge=0, le=100)
+    key_passes: Optional[int] = Field(default=None, ge=0)
+    tackles: Optional[int] = Field(default=None, ge=0)
+    duels_won: Optional[int] = Field(default=None, ge=0)
 
 
 class MatchStatus(str, Enum):
@@ -93,6 +104,20 @@ class MatchInput(BaseModel):
     shots_on_target_away: Optional[int] = Field(default=None, ge=0)
     possession_home: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     possession_away: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    big_chances_home: Optional[int] = Field(default=None, ge=0)
+    big_chances_away: Optional[int] = Field(default=None, ge=0)
+    big_chances_missed_home: Optional[int] = Field(default=None, ge=0)
+    big_chances_missed_away: Optional[int] = Field(default=None, ge=0)
+    shots_inside_box_home: Optional[int] = Field(default=None, ge=0)
+    shots_inside_box_away: Optional[int] = Field(default=None, ge=0)
+    shots_outside_box_home: Optional[int] = Field(default=None, ge=0)
+    shots_outside_box_away: Optional[int] = Field(default=None, ge=0)
+    passes_final_third_home: Optional[int] = Field(default=None, ge=0)
+    passes_final_third_away: Optional[int] = Field(default=None, ge=0)
+    key_passes_home: Optional[int] = Field(default=None, ge=0)
+    key_passes_away: Optional[int] = Field(default=None, ge=0)
+    formation_home: Optional[str] = None
+    formation_away: Optional[str] = None
     goals: list[GoalEvent] = Field(default_factory=list)
     players: list[PlayerAppearance] = Field(default_factory=list)
 
@@ -230,6 +255,7 @@ class ClubStanding(BaseModel):
     points: int
     xg_matches_played: int
     xg_coverage_complete: bool
+    xg_source: Optional[AggregateXgSource] = None
     xg_for: Optional[float] = None
     xg_against: Optional[float] = None
     xg_diff: Optional[float] = None
@@ -248,6 +274,7 @@ class StandingsOutput(BaseModel):
     clubs_count: int
     matches_finished: int
     matches_with_xg: int
+    xg_source: Optional[AggregateXgSource] = None
     standings: list[ClubStanding] = Field(default_factory=list)
 
 
@@ -268,6 +295,7 @@ class ClubSummary(BaseModel):
     goals_against: int
     xg_for: Optional[float] = None
     xg_against: Optional[float] = None
+    xg_source: Optional[AggregateXgSource] = None
     attack_goals_minus_xg: Optional[float] = None
     defense_goals_minus_xg: Optional[float] = None
 
@@ -343,6 +371,7 @@ class ClubsOutput(BaseModel):
     generated_at: datetime
     qfa_quota_rule: QfaQuotaRule
     clubs_count: int
+    xg_source: Optional[AggregateXgSource] = None
     clubs: list[ClubProfile] = Field(default_factory=list)
 
 
@@ -354,6 +383,7 @@ class MatchScore(BaseModel):
 
 class MatchXgStats(BaseModel):
     available: bool
+    xg_source: Optional[MatchXgSource] = None
     home: Optional[float] = None
     away: Optional[float] = None
     diff_home: Optional[float] = None
@@ -406,6 +436,43 @@ class MatchTeamStats(BaseModel):
     shots_on_target_away: Optional[int] = None
     possession_home: Optional[float] = None
     possession_away: Optional[float] = None
+    big_chances_home: Optional[int] = None
+    big_chances_away: Optional[int] = None
+    big_chances_missed_home: Optional[int] = None
+    big_chances_missed_away: Optional[int] = None
+    shots_inside_box_home: Optional[int] = None
+    shots_inside_box_away: Optional[int] = None
+    shots_outside_box_home: Optional[int] = None
+    shots_outside_box_away: Optional[int] = None
+    passes_final_third_home: Optional[int] = None
+    passes_final_third_away: Optional[int] = None
+    key_passes_home: Optional[int] = None
+    key_passes_away: Optional[int] = None
+
+
+class MatchLineupPlayer(BaseModel):
+    player_id: str
+    name: str
+    category: PlayerCategory
+    jersey_number: Optional[int] = None
+    position_line: Optional[int] = None
+    field_side: Optional[int] = None
+    rating: Optional[float] = None
+    goals: int = 0
+    assists: int = 0
+    minutes_played: int
+
+
+class MatchTeamLineup(BaseModel):
+    formation: Optional[str] = None
+    starters: list[MatchLineupPlayer] = Field(default_factory=list)
+
+
+class MatchLineups(BaseModel):
+    available: bool
+    home: Optional[MatchTeamLineup] = None
+    away: Optional[MatchTeamLineup] = None
+    best_rating_player_ids: list[str] = Field(default_factory=list)
 
 
 class MatchCard(BaseModel):
@@ -419,9 +486,12 @@ class MatchCard(BaseModel):
     score: MatchScore
     xg: MatchXgStats
     expected_outcome: Optional[MatchExpectedOutcome] = None
+    formation_home: Optional[str] = None
+    formation_away: Optional[str] = None
     stats: MatchTeamStats = Field(default_factory=MatchTeamStats)
     goals: list[EnrichedGoalEvent] = Field(default_factory=list)
     qfa_quota_match: MatchQuotaBlock
+    lineups: Optional[MatchLineups] = None
 
 
 class MatchesOutput(BaseModel):
@@ -429,6 +499,7 @@ class MatchesOutput(BaseModel):
     league: str
     generated_at: datetime
     matches_count: int
+    xg_source: Optional[AggregateXgSource] = None
     matches: list[MatchCard] = Field(default_factory=list)
 
 
@@ -451,6 +522,9 @@ class PlayerSeasonStats(BaseModel):
     sub_goals: int
     sub_assists: int
     sub_goal_involvements: int
+    avg_rating: Optional[float] = None
+    key_passes_per_90: Optional[float] = None
+    tackles_per_90: Optional[float] = None
 
 
 class PlayersOutput(BaseModel):

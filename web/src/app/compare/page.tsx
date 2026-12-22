@@ -5,9 +5,9 @@ import { buildCompareDataset } from "@/lib/compare";
 import { loadClubs, loadPlayers, loadStandings } from "@/lib/load-data";
 
 export const metadata: Metadata = {
-  title: "Pre-Match Comparator — QSL Analytics Hub 2026-2027",
+  title: "Compare · QSL Analytics",
   description:
-    "Side-by-side pre-match comparison of Qatar Stars League 2026-2027 clubs with exportable PNG match sheets.",
+    "Side-by-side comparison of Qatar Stars League 2026-2027 clubs.",
 };
 
 export default function ComparePage() {

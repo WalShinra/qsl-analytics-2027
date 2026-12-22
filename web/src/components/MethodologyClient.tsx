@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
+import { formatDateTime } from "@/lib/format";
 import type { QfaQuotaRule } from "@/lib/types";
 
 export function MethodologyClient({
@@ -11,18 +12,20 @@ export function MethodologyClient({
   qfaRule,
   matchesFinished,
   matchesWithXg,
+  generatedAt = null,
 }: {
   season: string;
   league: string;
   qfaRule: QfaQuotaRule;
   matchesFinished: number;
   matchesWithXg: number;
+  generatedAt?: string | null;
 }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
     <article className="mx-auto max-w-2xl space-y-10">
-      {/* Article Front Matter */}
+      {/* Header */}
       <header className="space-y-4">
         <Link
           href="/"
@@ -49,7 +52,6 @@ export function MethodologyClient({
           {t.methodology.description}
         </p>
 
-        {/* Academic metadata strip */}
         <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-[var(--border-subtle)] py-4 text-xs sm:grid-cols-4">
           <div>
             <dt className="font-medium text-[var(--text-secondary)]">
@@ -87,14 +89,33 @@ export function MethodologyClient({
               </BidiNum>
             </dd>
           </div>
+          {generatedAt ? (
+            <div className="col-span-2 sm:col-span-4">
+              <dt className="inline font-medium text-[var(--text-secondary)]">
+                {t.methodology.dataUpdatedLabel}:{" "}
+              </dt>
+              <dd className="inline font-semibold text-[var(--text-primary)]">
+                <BidiNum>{formatDateTime(generatedAt, locale)}</BidiNum>
+              </dd>
+            </div>
+          ) : null}
         </dl>
       </header>
 
-      {/* Section 1: xPTS from raw xG */}
+      {/* Section 1: xG & xPTS */}
       <section className="space-y-4">
         <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
           {t.methodology.sections.xpts.title}
         </h2>
+
+        <aside className="rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] p-4">
+          <h3 className="text-xs font-semibold tracking-wide text-[var(--text-primary)] uppercase">
+            {t.methodology.sections.xpts.xgSummaryTitle}
+          </h3>
+          <p className="font-editorial mt-1.5 text-base leading-relaxed text-[var(--text-primary)]">
+            {t.methodology.sections.xpts.xgSummaryBody}
+          </p>
+        </aside>
 
         <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
           {t.methodology.sections.xpts.p1}
@@ -103,7 +124,6 @@ export function MethodologyClient({
           {t.methodology.sections.xpts.p2}
         </p>
 
-        {/* Mathematical formulation block (LTR isolated formulas, localized note) */}
         <div className="space-y-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-4 py-4">
           <div
             dir="ltr"
@@ -202,7 +222,7 @@ export function MethodologyClient({
         </p>
       </section>
 
-      {/* Section 3: QFA 5+2 Quota Rules */}
+      {/* Section 3: QFA 5+2 Quota */}
       <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
         <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
           {t.methodology.sections.quota.title}
@@ -242,31 +262,6 @@ export function MethodologyClient({
         <p className="font-editorial text-sm leading-relaxed text-[var(--text-secondary)]">
           {t.methodology.sections.quota.metricsNote}
         </p>
-      </section>
-
-      {/* Section 4: Static pipeline */}
-      <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
-        <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
-          {t.methodology.sections.pipeline.title}
-        </h2>
-
-        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
-          {t.methodology.sections.pipeline.p1}
-        </p>
-
-        <ol className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          {t.methodology.sections.pipeline.steps.map((step, idx) => (
-            <li
-              key={idx}
-              className="flex items-baseline gap-4 px-4 py-3 text-sm text-[var(--text-primary)]"
-            >
-              <BidiNum className="shrink-0 text-xs font-semibold text-[var(--accent-maroon)]">
-                {`0${idx + 1}`}
-              </BidiNum>
-              <span className="font-editorial">{step}</span>
-            </li>
-          ))}
-        </ol>
       </section>
     </article>
   );

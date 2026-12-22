@@ -17,6 +17,8 @@ export interface ClubRef {
 
 export type MatchResultCode = "W" | "D" | "L";
 export type MatchStatus = "finished" | "scheduled" | "postponed";
+export type XgSource = "provider" | "model";
+export type AggregateXgSource = "provider" | "model" | "mixed";
 export type IntervalLabel =
   | "0-15"
   | "16-30"
@@ -42,6 +44,7 @@ export interface ClubStanding {
   points: number;
   xg_matches_played: number;
   xg_coverage_complete: boolean;
+  xg_source?: AggregateXgSource | null;
   xg_for: number | null;
   xg_against: number | null;
   xg_diff: number | null;
@@ -60,6 +63,7 @@ export interface StandingsOutput {
   clubs_count: number;
   matches_finished: number;
   matches_with_xg: number;
+  xg_source?: AggregateXgSource | null;
   standings: ClubStanding[];
 }
 
@@ -80,6 +84,7 @@ export interface ClubSummary {
   goals_against: number;
   xg_for: number | null;
   xg_against: number | null;
+  xg_source?: AggregateXgSource | null;
   attack_goals_minus_xg: number | null;
   defense_goals_minus_xg: number | null;
 }
@@ -162,6 +167,9 @@ export interface PlayerStat {
   sub_goals: number;
   sub_assists: number;
   sub_goal_involvements: number;
+  avg_rating?: number | null;
+  key_passes_per_90?: number | null;
+  tackles_per_90?: number | null;
 }
 
 export interface PlayersOutput {
@@ -190,6 +198,7 @@ export interface ClubsOutput {
   generated_at: string | null;
   qfa_quota_rule: QfaQuotaRule;
   clubs_count: number;
+  xg_source?: AggregateXgSource | null;
   clubs: ClubProfile[];
 }
 
@@ -201,6 +210,7 @@ export interface MatchScore {
 
 export interface MatchXgStats {
   available: boolean;
+  xg_source?: XgSource | null;
   home: number | null;
   away: number | null;
   diff_home: number | null;
@@ -253,6 +263,43 @@ export interface MatchTeamStats {
   shots_on_target_away: number | null;
   possession_home: number | null;
   possession_away: number | null;
+  big_chances_home?: number | null;
+  big_chances_away?: number | null;
+  big_chances_missed_home?: number | null;
+  big_chances_missed_away?: number | null;
+  shots_inside_box_home?: number | null;
+  shots_inside_box_away?: number | null;
+  shots_outside_box_home?: number | null;
+  shots_outside_box_away?: number | null;
+  passes_final_third_home?: number | null;
+  passes_final_third_away?: number | null;
+  key_passes_home?: number | null;
+  key_passes_away?: number | null;
+}
+
+export interface MatchLineupPlayer {
+  player_id: string;
+  name: string;
+  category: PlayerCategory;
+  jersey_number: number | null;
+  position_line: number | null;
+  field_side: number | null;
+  rating: number | null;
+  goals: number;
+  assists: number;
+  minutes_played: number;
+}
+
+export interface MatchTeamLineup {
+  formation: string | null;
+  starters: MatchLineupPlayer[];
+}
+
+export interface MatchLineups {
+  available: boolean;
+  home: MatchTeamLineup | null;
+  away: MatchTeamLineup | null;
+  best_rating_player_ids: string[];
 }
 
 export interface MatchCard {
@@ -266,9 +313,12 @@ export interface MatchCard {
   score: MatchScore;
   xg: MatchXgStats;
   expected_outcome: MatchExpectedOutcome | null;
+  formation_home?: string | null;
+  formation_away?: string | null;
   stats?: MatchTeamStats;
   goals: EnrichedGoalEvent[];
   qfa_quota_match: MatchQuotaBlock;
+  lineups?: MatchLineups | null;
 }
 
 export interface MatchesOutput {
@@ -276,5 +326,6 @@ export interface MatchesOutput {
   league: string;
   generated_at: string | null;
   matches_count: number;
+  xg_source?: AggregateXgSource | null;
   matches: MatchCard[];
 }

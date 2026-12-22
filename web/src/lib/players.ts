@@ -1,7 +1,14 @@
 import type { PlayerCategory, PlayerStat } from "@/lib/types";
 
 export type CategoryFilter = "all" | PlayerCategory;
-export type SortKey = "impact90" | "goals" | "assists" | "bench";
+export type SortKey =
+  | "impact90"
+  | "goals"
+  | "assists"
+  | "bench"
+  | "rating"
+  | "keyPasses90"
+  | "tackles90";
 
 export interface PlayersQuery {
   category: CategoryFilter;
@@ -23,6 +30,16 @@ function compareNameAsc(a: PlayerStat, b: PlayerStat): number {
   return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 }
 
+function compareNullableDesc(
+  a: number | null | undefined,
+  b: number | null | undefined,
+): number {
+  if (a == null && b == null) return 0;
+  if (a == null) return 1;
+  if (b == null) return -1;
+  return b - a;
+}
+
 export function comparePlayersBySort(
   a: PlayerStat,
   b: PlayerStat,
@@ -31,7 +48,7 @@ export function comparePlayersBySort(
   switch (sort) {
     case "impact90":
       return (
-        b.gi_per_90 - a.gi_per_90 ||
+        compareNullableDesc(a.gi_per_90, b.gi_per_90) ||
         b.goal_involvements - a.goal_involvements ||
         b.minutes_played - a.minutes_played ||
         compareNameAsc(a, b)
@@ -39,14 +56,14 @@ export function comparePlayersBySort(
     case "goals":
       return (
         b.goals - a.goals ||
-        b.gi_per_90 - a.gi_per_90 ||
+        compareNullableDesc(a.gi_per_90, b.gi_per_90) ||
         b.minutes_played - a.minutes_played ||
         compareNameAsc(a, b)
       );
     case "assists":
       return (
         b.assists - a.assists ||
-        b.gi_per_90 - a.gi_per_90 ||
+        compareNullableDesc(a.gi_per_90, b.gi_per_90) ||
         b.minutes_played - a.minutes_played ||
         compareNameAsc(a, b)
       );
@@ -55,6 +72,24 @@ export function comparePlayersBySort(
         b.sub_goal_involvements - a.sub_goal_involvements ||
         b.sub_goals - a.sub_goals ||
         b.sub_appearances - a.sub_appearances ||
+        compareNameAsc(a, b)
+      );
+    case "rating":
+      return (
+        compareNullableDesc(a.avg_rating, b.avg_rating) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "keyPasses90":
+      return (
+        compareNullableDesc(a.key_passes_per_90, b.key_passes_per_90) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "tackles90":
+      return (
+        compareNullableDesc(a.tackles_per_90, b.tackles_per_90) ||
+        b.minutes_played - a.minutes_played ||
         compareNameAsc(a, b)
       );
   }

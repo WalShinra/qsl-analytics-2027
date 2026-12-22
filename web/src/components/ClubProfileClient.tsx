@@ -13,6 +13,7 @@ import type {
   ClubProfile,
   LocalizedText,
   MatchCard,
+  PlayerStat,
   QfaQuotaRule,
 } from "@/lib/types";
 
@@ -26,11 +27,13 @@ export function ClubProfileClient({
   allClubs,
   qfaRule,
   clubMatches,
+  clubPlayers = [],
 }: {
   club: ClubProfile | null;
   allClubs: ClubNavOption[];
   qfaRule: QfaQuotaRule;
   clubMatches: MatchCard[];
+  clubPlayers?: PlayerStat[];
 }) {
   const { locale, t } = useLanguage();
   const router = useRouter();
@@ -455,6 +458,131 @@ export function ClubProfileClient({
           )}
         </section>
       </div>
+
+      {/* Club Squad Top 10 by Rating */}
+      {(() => {
+        const eligible = clubPlayers.filter((p) => p.minutes_played >= 180);
+        const pool = eligible.length > 0 ? eligible : clubPlayers;
+        const squadRows = [...pool]
+          .sort((a, b) => {
+            const ar = a.avg_rating;
+            const br = b.avg_rating;
+            if (ar == null && br == null) return b.minutes_played - a.minutes_played;
+            if (ar == null) return 1;
+            if (br == null) return -1;
+            return br - ar || b.minutes_played - a.minutes_played;
+          })
+          .slice(0, 10);
+
+        return (
+          <section
+            className="space-y-4 border-t border-[var(--border-subtle)] pt-8"
+            aria-labelledby="club-squad-heading"
+          >
+            <div>
+              <h2
+                id="club-squad-heading"
+                className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+              >
+                {t.club.squad.heading}
+              </h2>
+              <p className="mt-0.5 max-w-[68ch] text-xs text-[var(--text-secondary)]">
+                {t.club.squad.subheading}
+              </p>
+            </div>
+
+            {squadRows.length === 0 ? (
+              <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-6 text-center text-xs text-[var(--text-secondary)]">
+                {t.club.squad.empty}
+              </div>
+            ) : (
+              <div className="standings-wrapper border-y border-[var(--border-subtle)]">
+                <table className="w-full min-w-[34rem] border-collapse bg-[var(--bg-surface)] text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)]">
+                      <th scope="col" className="px-3 py-2.5 text-start font-semibold">
+                        {t.club.squad.colPlayer}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-end font-semibold whitespace-nowrap">
+                        {t.club.squad.colMinutes}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-end font-semibold whitespace-nowrap">
+                        {t.club.squad.colRating}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-end font-semibold whitespace-nowrap">
+                        {t.club.squad.colKeyPasses90}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-end font-semibold whitespace-nowrap">
+                        {t.club.squad.colTackles90}
+                      </th>
+                      <th scope="col" className="px-3 py-2.5 text-end font-semibold whitespace-nowrap">
+                        {t.club.squad.colGi}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {squadRows.map((p) => (
+                      <tr key={p.player_id}>
+                        <th scope="row" className="px-3 py-2.5 text-start font-normal">
+                          <div className="flex items-center gap-2">
+                            <bdi className="text-sm font-semibold text-[var(--text-primary)]">
+                              {p.name}
+                            </bdi>
+                            {p.category === "local" ? (
+                              <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#8A1538] px-1.5 py-px font-mono text-[0.6875rem] leading-4 font-semibold text-[#8A1538]">
+                                {t.players.badge.qat}
+                              </span>
+                            ) : p.category === "talented" ? (
+                              <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#B8935A] bg-[#FAF8F5] px-1.5 py-px font-mono text-[0.6875rem] leading-4 font-semibold text-[#181414]">
+                                {t.players.badge.u21}
+                              </span>
+                            ) : null}
+                          </div>
+                        </th>
+                        <td className="px-3 py-2.5 text-end text-[0.8125rem] text-[var(--text-secondary)]">
+                          <BidiNum>{p.minutes_played}</BidiNum>
+                        </td>
+                        <td className="px-3 py-2.5 text-end text-[0.8125rem]">
+                          {p.avg_rating !== null && p.avg_rating !== undefined ? (
+                            <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                              {formatDecimal(p.avg_rating, 2)}
+                            </BidiNum>
+                          ) : (
+                            <span className="text-xs text-[var(--text-secondary)]">
+                              {t.common.na}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                          {p.key_passes_per_90 !== null && p.key_passes_per_90 !== undefined ? (
+                            <BidiNum>{formatDecimal(p.key_passes_per_90, 2)}</BidiNum>
+                          ) : (
+                            <span className="text-xs text-[var(--text-secondary)]">
+                              {t.common.na}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                          {p.tackles_per_90 !== null && p.tackles_per_90 !== undefined ? (
+                            <BidiNum>{formatDecimal(p.tackles_per_90, 2)}</BidiNum>
+                          ) : (
+                            <span className="text-xs text-[var(--text-secondary)]">
+                              {t.common.na}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                          <BidiNum>{p.goal_involvements}</BidiNum>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        );
+      })()}
 
       {/* Club Match Log */}
       <section

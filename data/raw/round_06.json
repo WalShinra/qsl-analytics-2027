@@ -55,6 +55,20 @@
       "shots_on_target_away": 8,
       "possession_home": 59.0,
       "possession_away": 41.0,
+      "big_chances_home": 0,
+      "big_chances_away": 2,
+      "big_chances_missed_home": null,
+      "big_chances_missed_away": null,
+      "shots_inside_box_home": 6,
+      "shots_inside_box_away": 6,
+      "shots_outside_box_home": 14,
+      "shots_outside_box_away": 9,
+      "passes_final_third_home": 156,
+      "passes_final_third_away": 67,
+      "key_passes_home": 15,
+      "key_passes_away": 9,
+      "formation_home": "4-1-4-1",
+      "formation_away": "4-2-3-1",
       "goals": [
         {
           "minute": 18,
@@ -102,7 +116,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 13,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "67771755",
@@ -112,7 +134,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 88,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 4
         },
         {
           "player_id": "49569405",
@@ -122,7 +152,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 16,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "66391279",
@@ -132,7 +170,15 @@
           "minutes_played": 59,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.2,
+          "jersey_number": 8,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "67874330",
@@ -142,7 +188,15 @@
           "minutes_played": 82,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.1,
+          "jersey_number": 41,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 4
         },
         {
           "player_id": "6235435",
@@ -152,7 +206,15 @@
           "minutes_played": 76,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 33,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": 3,
+          "duels_won": 6
         },
         {
           "player_id": "906857",
@@ -162,7 +224,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.2,
+          "jersey_number": 23,
+          "position_line": 4,
+          "field_position": 7,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 4
         },
         {
           "player_id": "169621",
@@ -172,7 +242,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 7,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 33,
+          "key_passes": 4,
+          "tackles": null,
+          "duels_won": 4
         },
         {
           "player_id": "372827",
@@ -182,7 +260,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 27,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "223921",
@@ -192,7 +278,15 @@
           "minutes_played": 82,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.0,
+          "jersey_number": 77,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "3219504",
@@ -202,7 +296,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 10,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 3,
+          "tackles": null,
+          "duels_won": 5
         },
         {
           "player_id": "76789209",
@@ -212,7 +314,15 @@
           "minutes_played": 8,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 70,
+          "position_line": 5,
+          "field_position": 18,
+          "field_side": null,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "66527857",
@@ -222,7 +332,15 @@
           "minutes_played": 8,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 18,
+          "position_line": 5,
+          "field_position": 16,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "76799040",
@@ -232,7 +350,15 @@
           "minutes_played": 31,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.9,
+          "jersey_number": 12,
+          "position_line": 5,
+          "field_position": 19,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 4
         },
         {
           "player_id": "415833",
@@ -242,7 +368,15 @@
           "minutes_played": 14,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 6,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 0
         },
         {
           "player_id": "66650547",
@@ -252,7 +386,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 8.5,
+          "jersey_number": 99,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "6452640",
@@ -262,7 +404,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 1
+          "assists": 1,
+          "rating": 8.2,
+          "jersey_number": 12,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 3,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "416177",
@@ -272,7 +422,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 2,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 6
         },
         {
           "player_id": "67895619",
@@ -282,7 +440,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.5,
+          "jersey_number": 3,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "66405899",
@@ -292,7 +458,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 16,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 3
         },
         {
           "player_id": "70867636",
@@ -302,7 +476,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.5,
+          "jersey_number": 6,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 0,
+          "tackles": 3,
+          "duels_won": 6
         },
         {
           "player_id": "3055840",
@@ -312,7 +494,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.5,
+          "jersey_number": 93,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 8
         },
         {
           "player_id": "855152",
@@ -322,7 +512,15 @@
           "minutes_played": 64,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 10,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 6
         },
         {
           "player_id": "138546",
@@ -332,7 +530,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.4,
+          "jersey_number": 18,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "51439302",
@@ -342,7 +548,15 @@
           "minutes_played": 78,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 7,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": 4
         },
         {
           "player_id": "66641438",
@@ -352,7 +566,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 3,
-          "assists": 0
+          "assists": 0,
+          "rating": 10.0,
+          "jersey_number": 75,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 5
         },
         {
           "player_id": "426536",
@@ -362,7 +584,15 @@
           "minutes_played": 12,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 15,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "75401109",
@@ -372,7 +602,15 @@
           "minutes_played": 26,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 66,
+          "position_line": 5,
+          "field_position": 23,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "829574",
@@ -382,7 +620,15 @@
           "minutes_played": 1,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 19,
+          "position_line": 5,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 1
         },
         {
           "player_id": "66391549",
@@ -392,7 +638,15 @@
           "minutes_played": 1,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 14,
+          "position_line": 5,
+          "field_position": 17,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         }
       ]
     },
@@ -448,6 +702,20 @@
       "shots_on_target_away": 12,
       "possession_home": 42.0,
       "possession_away": 58.0,
+      "big_chances_home": 2,
+      "big_chances_away": 5,
+      "big_chances_missed_home": 2,
+      "big_chances_missed_away": 3,
+      "shots_inside_box_home": 8,
+      "shots_inside_box_away": 17,
+      "shots_outside_box_home": 5,
+      "shots_outside_box_away": 7,
+      "passes_final_third_home": 67,
+      "passes_final_third_away": 85,
+      "key_passes_home": 11,
+      "key_passes_away": 17,
+      "formation_home": "4-2-3-1",
+      "formation_away": "4-2-3-1",
       "goals": [
         {
           "minute": 40,
@@ -531,7 +799,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 4.9,
+          "jersey_number": 99,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "355140",
@@ -541,7 +817,15 @@
           "minutes_played": 62,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.6,
+          "jersey_number": 32,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "328913",
@@ -551,7 +835,15 @@
           "minutes_played": 18,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.3,
+          "jersey_number": 5,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "343397",
@@ -561,7 +853,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.1,
+          "jersey_number": 22,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "66398963",
@@ -571,7 +871,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 4.9,
+          "jersey_number": 19,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "324775",
@@ -581,7 +889,15 @@
           "minutes_played": 13,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 27,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "62289546",
@@ -591,7 +907,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 6,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 3,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "70840862",
@@ -601,7 +925,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 9,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "67776560",
@@ -611,7 +943,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 11,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 2,
+          "tackles": 2,
+          "duels_won": null
         },
         {
           "player_id": "62986601",
@@ -621,7 +961,15 @@
           "minutes_played": 62,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 21,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "59364649",
@@ -631,7 +979,15 @@
           "minutes_played": 62,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 81,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 10
         },
         {
           "player_id": "6438695",
@@ -641,7 +997,15 @@
           "minutes_played": 28,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.6,
+          "jersey_number": 3,
+          "position_line": 5,
+          "field_position": 15,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "77149865",
@@ -651,7 +1015,15 @@
           "minutes_played": 28,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.8,
+          "jersey_number": 8,
+          "position_line": 5,
+          "field_position": 24,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "56480104",
@@ -661,7 +1033,15 @@
           "minutes_played": 28,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.9,
+          "jersey_number": 88,
+          "position_line": 5,
+          "field_position": 18,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "3235996",
@@ -671,7 +1051,15 @@
           "minutes_played": 77,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 4.1,
+          "jersey_number": 4,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "3509038",
@@ -681,7 +1069,15 @@
           "minutes_played": 72,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 4.2,
+          "jersey_number": 31,
+          "position_line": 5,
+          "field_position": 13,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "66398966",
@@ -691,7 +1087,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.6,
+          "jersey_number": 31,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "70959684",
@@ -701,7 +1105,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 2,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "481827",
@@ -711,7 +1123,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 25,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 5
         },
         {
           "player_id": "66222999",
@@ -721,7 +1141,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.2,
+          "jersey_number": 5,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "66499958",
@@ -731,7 +1159,15 @@
           "minutes_played": 80,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.4,
+          "jersey_number": 22,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "333316",
@@ -741,7 +1177,15 @@
           "minutes_played": 77,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.9,
+          "jersey_number": 17,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "354181",
@@ -751,7 +1195,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 8,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": null
         },
         {
           "player_id": "29828294",
@@ -761,7 +1213,15 @@
           "minutes_played": 70,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 80,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "280286",
@@ -771,7 +1231,15 @@
           "minutes_played": 77,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 9.1,
+          "jersey_number": 6,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 4,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "95490",
@@ -781,7 +1249,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 3,
-          "assists": 0
+          "assists": 0,
+          "rating": 10.0,
+          "jersey_number": 7,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 3,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "1383831",
@@ -791,7 +1267,15 @@
           "minutes_played": 70,
           "started": true,
           "goals": 0,
-          "assists": 2
+          "assists": 2,
+          "rating": 8.0,
+          "jersey_number": 14,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "67874355",
@@ -801,7 +1285,15 @@
           "minutes_played": 20,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 9,
+          "position_line": 5,
+          "field_position": 16,
+          "field_side": null,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "66405862",
@@ -811,7 +1303,15 @@
           "minutes_played": 20,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 11,
+          "position_line": 5,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "70918990",
@@ -821,7 +1321,15 @@
           "minutes_played": 13,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 20,
+          "position_line": 5,
+          "field_position": 18,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "681218",
@@ -831,7 +1339,15 @@
           "minutes_played": 10,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 30,
+          "position_line": 5,
+          "field_position": 13,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "67757772",
@@ -841,7 +1357,15 @@
           "minutes_played": 13,
           "started": false,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.6,
+          "jersey_number": 90,
+          "position_line": 5,
+          "field_position": 15,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         }
       ]
     },
@@ -897,6 +1421,20 @@
       "shots_on_target_away": 6,
       "possession_home": 47.0,
       "possession_away": 53.0,
+      "big_chances_home": 1,
+      "big_chances_away": 1,
+      "big_chances_missed_home": 0,
+      "big_chances_missed_away": 1,
+      "shots_inside_box_home": 12,
+      "shots_inside_box_away": 8,
+      "shots_outside_box_home": 3,
+      "shots_outside_box_away": 8,
+      "passes_final_third_home": 37,
+      "passes_final_third_away": 52,
+      "key_passes_home": 10,
+      "key_passes_away": 9,
+      "formation_home": "4-2-3-1",
+      "formation_away": "4-2-3-1",
       "goals": [
         {
           "minute": 34,
@@ -956,7 +1494,15 @@
           "minutes_played": 70,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 9,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "75401106",
@@ -966,7 +1512,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 1,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "66399149",
@@ -976,7 +1530,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.1,
+          "jersey_number": 2,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "2557783",
@@ -986,7 +1548,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.7,
+          "jersey_number": 15,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "350173",
@@ -996,7 +1566,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 4,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 4
         },
         {
           "player_id": "77377780",
@@ -1006,7 +1584,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.4,
+          "jersey_number": 99,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 9
         },
         {
           "player_id": "690840",
@@ -1016,7 +1602,15 @@
           "minutes_played": 55,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 8,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "71166654",
@@ -1026,7 +1620,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 5,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "526756",
@@ -1036,7 +1638,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 21,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 6
         },
         {
           "player_id": "500031",
@@ -1046,7 +1656,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 8.6,
+          "jersey_number": 20,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 6,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "169681",
@@ -1056,7 +1674,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.7,
+          "jersey_number": 13,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "606516",
@@ -1066,7 +1692,15 @@
           "minutes_played": 20,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 71,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "44727777",
@@ -1076,7 +1710,15 @@
           "minutes_played": 35,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 10,
+          "position_line": 5,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "72047541",
@@ -1086,7 +1728,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 17,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "10347029",
@@ -1096,7 +1746,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.0,
+          "jersey_number": 20,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": null
         },
         {
           "player_id": "67739799",
@@ -1106,7 +1764,15 @@
           "minutes_played": 63,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 4,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "77150627",
@@ -1116,7 +1782,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 40,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 4
         },
         {
           "player_id": "50461096",
@@ -1126,7 +1800,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.2,
+          "jersey_number": 21,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 4
         },
         {
           "player_id": "2579143",
@@ -1136,7 +1818,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.9,
+          "jersey_number": 24,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": null
         },
         {
           "player_id": "76842",
@@ -1146,7 +1836,15 @@
           "minutes_played": 24,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 5,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "895212",
@@ -1156,7 +1854,15 @@
           "minutes_played": 84,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.2,
+          "jersey_number": 11,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 4
         },
         {
           "player_id": "68057117",
@@ -1166,7 +1872,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 6,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "75400764",
@@ -1176,7 +1890,15 @@
           "minutes_played": 84,
           "started": true,
           "goals": 0,
-          "assists": 1
+          "assists": 1,
+          "rating": 8.1,
+          "jersey_number": 14,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 5,
+          "tackles": 2,
+          "duels_won": null
         },
         {
           "player_id": "3800395",
@@ -1186,7 +1908,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 8.3,
+          "jersey_number": 9,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 6
         },
         {
           "player_id": "6304389",
@@ -1196,7 +1926,15 @@
           "minutes_played": 66,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.1,
+          "jersey_number": 12,
+          "position_line": 5,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 3,
+          "duels_won": null
         },
         {
           "player_id": "66405900",
@@ -1206,7 +1944,15 @@
           "minutes_played": 6,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 42,
+          "position_line": 5,
+          "field_position": 17,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "78936956",
@@ -1216,7 +1962,15 @@
           "minutes_played": 27,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.8,
+          "jersey_number": 18,
+          "position_line": 5,
+          "field_position": 21,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "349174",
@@ -1226,7 +1980,15 @@
           "minutes_played": 6,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 23,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         }
       ]
     },
@@ -1282,6 +2044,20 @@
       "shots_on_target_away": 2,
       "possession_home": 38.0,
       "possession_away": 62.0,
+      "big_chances_home": 1,
+      "big_chances_away": 1,
+      "big_chances_missed_home": 1,
+      "big_chances_missed_away": 1,
+      "shots_inside_box_home": 5,
+      "shots_inside_box_away": 6,
+      "shots_outside_box_home": 5,
+      "shots_outside_box_away": 3,
+      "passes_final_third_home": 49,
+      "passes_final_third_away": 84,
+      "key_passes_home": 7,
+      "key_passes_away": 8,
+      "formation_home": "4-1-4-1",
+      "formation_away": "4-2-3-1",
       "goals": [],
       "players": [
         {
@@ -1292,7 +2068,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.2,
+          "jersey_number": 1,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "41063742",
@@ -1302,7 +2086,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 66,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 7
         },
         {
           "player_id": "47750680",
@@ -1312,7 +2104,15 @@
           "minutes_played": 74,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 27,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "8050353",
@@ -1322,7 +2122,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.2,
+          "jersey_number": 4,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": 3,
+          "duels_won": 3
         },
         {
           "player_id": "78275553",
@@ -1332,7 +2140,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 2,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": 3,
+          "duels_won": 5
         },
         {
           "player_id": "480874",
@@ -1342,7 +2158,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 6,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 5
         },
         {
           "player_id": "78275557",
@@ -1352,7 +2176,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 11,
+          "position_line": 4,
+          "field_position": 7,
+          "field_side": 0,
+          "key_passes": 3,
+          "tackles": 1,
+          "duels_won": 6
         },
         {
           "player_id": "12515163",
@@ -1362,7 +2194,15 @@
           "minutes_played": 81,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 8,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 33,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 0
         },
         {
           "player_id": "51879478",
@@ -1372,7 +2212,15 @@
           "minutes_played": 56,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 20,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "78275558",
@@ -1382,7 +2230,15 @@
           "minutes_played": 81,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 7,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 9
         },
         {
           "player_id": "72994",
@@ -1392,7 +2248,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 19,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 8
         },
         {
           "player_id": "66261500",
@@ -1402,7 +2266,15 @@
           "minutes_played": 9,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 22,
+          "position_line": 5,
+          "field_position": 17,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "60228866",
@@ -1412,7 +2284,15 @@
           "minutes_played": 9,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 70,
+          "position_line": 5,
+          "field_position": 16,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "8433795",
@@ -1422,7 +2302,15 @@
           "minutes_played": 16,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 3,
+          "position_line": 5,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "50926064",
@@ -1432,7 +2320,15 @@
           "minutes_played": 34,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 14,
+          "position_line": 5,
+          "field_position": 15,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 1
         },
         {
           "player_id": "66406069",
@@ -1442,7 +2338,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.5,
+          "jersey_number": 95,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "6525780",
@@ -1452,7 +2356,15 @@
           "minutes_played": 63,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 2,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 1
         },
         {
           "player_id": "349020",
@@ -1462,7 +2374,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.4,
+          "jersey_number": 4,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 4
         },
         {
           "player_id": "6441779",
@@ -1472,7 +2392,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.4,
+          "jersey_number": 37,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 6
         },
         {
           "player_id": "472865",
@@ -1482,7 +2410,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 6,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 3,
+          "duels_won": 5
         },
         {
           "player_id": "70868419",
@@ -1492,7 +2428,15 @@
           "minutes_played": 84,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 28,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 0
         },
         {
           "player_id": "273282",
@@ -1502,7 +2446,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 70,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "430067",
@@ -1512,7 +2464,15 @@
           "minutes_played": 64,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 8,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "7630360",
@@ -1522,7 +2482,15 @@
           "minutes_played": 64,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 5,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 4
         },
         {
           "player_id": "3161651",
@@ -1532,7 +2500,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 10,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 2
         },
         {
           "player_id": "376789",
@@ -1542,7 +2518,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 22,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 0
         },
         {
           "player_id": "681251",
@@ -1552,7 +2536,15 @@
           "minutes_played": 6,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 17,
+          "position_line": 5,
+          "field_position": 15,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 1
         },
         {
           "player_id": "66406085",
@@ -1562,7 +2554,15 @@
           "minutes_played": 26,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 47,
+          "position_line": 5,
+          "field_position": 22,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "353680",
@@ -1572,7 +2572,15 @@
           "minutes_played": 27,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 3,
+          "position_line": 5,
+          "field_position": 13,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 0
         },
         {
           "player_id": "331904",
@@ -1582,7 +2590,15 @@
           "minutes_played": 26,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 26,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         }
       ]
     },
@@ -1638,6 +2654,20 @@
       "shots_on_target_away": 12,
       "possession_home": 52.0,
       "possession_away": 48.0,
+      "big_chances_home": 4,
+      "big_chances_away": 5,
+      "big_chances_missed_home": 3,
+      "big_chances_missed_away": 2,
+      "shots_inside_box_home": 11,
+      "shots_inside_box_away": 16,
+      "shots_outside_box_home": 3,
+      "shots_outside_box_away": 6,
+      "passes_final_third_home": 58,
+      "passes_final_third_away": 80,
+      "key_passes_home": 14,
+      "key_passes_away": 16,
+      "formation_home": "4-2-3-1",
+      "formation_away": "4-4-2",
       "goals": [
         {
           "minute": 9,
@@ -1709,7 +2739,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.1,
+          "jersey_number": 22,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "2346710",
@@ -1719,7 +2757,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.0,
+          "jersey_number": 6,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 6,
+          "duels_won": 10
         },
         {
           "player_id": "329832",
@@ -1729,7 +2775,15 @@
           "minutes_played": 87,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 26,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "218677",
@@ -1739,7 +2793,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.1,
+          "jersey_number": 16,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 6
         },
         {
           "player_id": "3227437",
@@ -1749,7 +2811,15 @@
           "minutes_played": 79,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 2,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "404218",
@@ -1759,7 +2829,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.7,
+          "jersey_number": 33,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 4,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "15496954",
@@ -1769,7 +2847,15 @@
           "minutes_played": 62,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 4,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "613844",
@@ -1779,7 +2865,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.4,
+          "jersey_number": 30,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 4,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "120007",
@@ -1789,7 +2883,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 2
+          "assists": 2,
+          "rating": 8.0,
+          "jersey_number": 9,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 3,
+          "tackles": 2,
+          "duels_won": 6
         },
         {
           "player_id": "8433790",
@@ -1799,7 +2901,15 @@
           "minutes_played": 62,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 12,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "56162394",
@@ -1809,7 +2919,15 @@
           "minutes_played": 62,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.6,
+          "jersey_number": 11,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 6
         },
         {
           "player_id": "13803655",
@@ -1819,7 +2937,15 @@
           "minutes_played": 28,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.2,
+          "jersey_number": 23,
+          "position_line": 5,
+          "field_position": 17,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 2
         },
         {
           "player_id": "66682362",
@@ -1829,7 +2955,15 @@
           "minutes_played": 11,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 3,
+          "position_line": 5,
+          "field_position": 23,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "66391261",
@@ -1839,7 +2973,15 @@
           "minutes_played": 28,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.9,
+          "jersey_number": 17,
+          "position_line": 5,
+          "field_position": 21,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 2
         },
         {
           "player_id": "681242",
@@ -1849,7 +2991,15 @@
           "minutes_played": 3,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 5,
+          "position_line": 5,
+          "field_position": 13,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "71346953",
@@ -1859,7 +3009,15 @@
           "minutes_played": 28,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 80,
+          "position_line": 5,
+          "field_position": 24,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 2
         },
         {
           "player_id": "10347027",
@@ -1869,7 +3027,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 1,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "681245",
@@ -1879,7 +3045,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 8.3,
+          "jersey_number": 18,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "539531",
@@ -1889,7 +3063,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 8.1,
+          "jersey_number": 21,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 7
         },
         {
           "player_id": "690852",
@@ -1899,7 +3081,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 1
+          "assists": 1,
+          "rating": 7.9,
+          "jersey_number": 5,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 4,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "51234002",
@@ -1909,7 +3099,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.9,
+          "jersey_number": 3,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "63129054",
@@ -1919,7 +3117,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 7,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 0,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "378938",
@@ -1929,7 +3135,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 24,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 7
         },
         {
           "player_id": "3267923",
@@ -1939,7 +3153,15 @@
           "minutes_played": 59,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 23,
+          "position_line": 3,
+          "field_position": 8,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 6
         },
         {
           "player_id": "287032",
@@ -1949,7 +3171,15 @@
           "minutes_played": 81,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 6,
+          "position_line": 3,
+          "field_position": 9,
+          "field_side": 100,
+          "key_passes": 2,
+          "tackles": 2,
+          "duels_won": 6
         },
         {
           "player_id": "892128",
@@ -1959,7 +3189,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 1
+          "assists": 1,
+          "rating": 7.7,
+          "jersey_number": 9,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 25,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": 10
         },
         {
           "player_id": "681229",
@@ -1969,7 +3207,15 @@
           "minutes_played": 50,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 19,
+          "position_line": 4,
+          "field_position": 11,
+          "field_side": 75,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "71327986",
@@ -1979,7 +3225,15 @@
           "minutes_played": 9,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": null,
+          "jersey_number": 30,
+          "position_line": 4,
+          "field_position": 15,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "64055964",
@@ -1989,7 +3243,15 @@
           "minutes_played": 31,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.9,
+          "jersey_number": 8,
+          "position_line": 4,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "71886406",
@@ -1999,7 +3261,15 @@
           "minutes_played": 40,
           "started": false,
           "goals": 1,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.8,
+          "jersey_number": 11,
+          "position_line": 4,
+          "field_position": 16,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 3
         }
       ]
     },
@@ -2055,6 +3325,20 @@
       "shots_on_target_away": 4,
       "possession_home": 42.0,
       "possession_away": 58.0,
+      "big_chances_home": 0,
+      "big_chances_away": 5,
+      "big_chances_missed_home": 0,
+      "big_chances_missed_away": 5,
+      "shots_inside_box_home": 3,
+      "shots_inside_box_away": 10,
+      "shots_outside_box_home": 3,
+      "shots_outside_box_away": 5,
+      "passes_final_third_home": 52,
+      "passes_final_third_away": 60,
+      "key_passes_home": 3,
+      "key_passes_away": 12,
+      "formation_home": "4-2-3-1",
+      "formation_away": "4-1-4-1",
       "goals": [],
       "players": [
         {
@@ -2065,7 +3349,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.6,
+          "jersey_number": 1,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "62966733",
@@ -2075,7 +3367,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 23,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 6
         },
         {
           "player_id": "1765553",
@@ -2085,7 +3385,15 @@
           "minutes_played": 71,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 6,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 1
         },
         {
           "player_id": "67752387",
@@ -2095,7 +3403,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 4,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 5
         },
         {
           "player_id": "66528866",
@@ -2105,7 +3421,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 18,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 3
         },
         {
           "player_id": "445415",
@@ -2115,7 +3439,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.3,
+          "jersey_number": 13,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 20,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "46866788",
@@ -2125,7 +3457,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 29,
+          "position_line": 3,
+          "field_position": 7,
+          "field_side": 80,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 4
         },
         {
           "player_id": "97262",
@@ -2135,7 +3475,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 8,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 0,
+          "key_passes": 2,
+          "tackles": null,
+          "duels_won": 8
         },
         {
           "player_id": "2576359",
@@ -2145,7 +3493,15 @@
           "minutes_played": 68,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.0,
+          "jersey_number": 10,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 50,
+          "key_passes": 1,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "982966",
@@ -2155,7 +3511,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 96,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 8
         },
         {
           "player_id": "64870140",
@@ -2165,7 +3529,15 @@
           "minutes_played": 45,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 9,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "3217507",
@@ -2175,7 +3547,15 @@
           "minutes_played": 19,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 2,
+          "position_line": 5,
+          "field_position": 14,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "70880219",
@@ -2185,7 +3565,15 @@
           "minutes_played": 45,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 90,
+          "position_line": 5,
+          "field_position": 20,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "6152292",
@@ -2195,7 +3583,15 @@
           "minutes_played": 22,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 11,
+          "position_line": 5,
+          "field_position": 15,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 3
         },
         {
           "player_id": "50461093",
@@ -2205,7 +3601,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.8,
+          "jersey_number": 57,
+          "position_line": 1,
+          "field_position": 1,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "8433792",
@@ -2215,7 +3619,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 12,
+          "position_line": 2,
+          "field_position": 2,
+          "field_side": 0,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": 6
         },
         {
           "player_id": "2713882",
@@ -2225,7 +3637,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.2,
+          "jersey_number": 5,
+          "position_line": 2,
+          "field_position": 3,
+          "field_side": 33,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 5
         },
         {
           "player_id": "54342292",
@@ -2235,7 +3655,15 @@
           "minutes_played": 84,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.3,
+          "jersey_number": 13,
+          "position_line": 2,
+          "field_position": 4,
+          "field_side": 66,
+          "key_passes": 0,
+          "tackles": 1,
+          "duels_won": 11
         },
         {
           "player_id": "71037298",
@@ -2245,7 +3673,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 31,
+          "position_line": 2,
+          "field_position": 5,
+          "field_side": 100,
+          "key_passes": 0,
+          "tackles": 2,
+          "duels_won": 5
         },
         {
           "player_id": "408653",
@@ -2255,7 +3691,15 @@
           "minutes_played": 73,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 4,
+          "position_line": 3,
+          "field_position": 6,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "612126",
@@ -2265,7 +3709,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.8,
+          "jersey_number": 10,
+          "position_line": 4,
+          "field_position": 7,
+          "field_side": 0,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "506158",
@@ -2275,7 +3727,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.9,
+          "jersey_number": 25,
+          "position_line": 4,
+          "field_position": 8,
+          "field_side": 33,
+          "key_passes": 5,
+          "tackles": null,
+          "duels_won": 5
         },
         {
           "player_id": "3097248",
@@ -2285,7 +3745,15 @@
           "minutes_played": 90,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.7,
+          "jersey_number": 40,
+          "position_line": 4,
+          "field_position": 9,
+          "field_side": 66,
+          "key_passes": 1,
+          "tackles": 2,
+          "duels_won": 7
         },
         {
           "player_id": "64932188",
@@ -2295,7 +3763,15 @@
           "minutes_played": 73,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.1,
+          "jersey_number": 22,
+          "position_line": 4,
+          "field_position": 10,
+          "field_side": 100,
+          "key_passes": 1,
+          "tackles": 1,
+          "duels_won": 3
         },
         {
           "player_id": "444665",
@@ -2305,7 +3781,15 @@
           "minutes_played": 85,
           "started": true,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 5.8,
+          "jersey_number": 30,
+          "position_line": 5,
+          "field_position": 11,
+          "field_side": 50,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 2
         },
         {
           "player_id": "63029050",
@@ -2315,7 +3799,15 @@
           "minutes_played": 5,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.6,
+          "jersey_number": 17,
+          "position_line": 5,
+          "field_position": 19,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": null
         },
         {
           "player_id": "317938",
@@ -2325,7 +3817,15 @@
           "minutes_played": 6,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.5,
+          "jersey_number": 9,
+          "position_line": 5,
+          "field_position": 12,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 1
         },
         {
           "player_id": "454341",
@@ -2335,7 +3835,15 @@
           "minutes_played": 17,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 6.4,
+          "jersey_number": 6,
+          "position_line": 5,
+          "field_position": 13,
+          "field_side": null,
+          "key_passes": 0,
+          "tackles": null,
+          "duels_won": 0
         },
         {
           "player_id": "50554203",
@@ -2345,7 +3853,15 @@
           "minutes_played": 17,
           "started": false,
           "goals": 0,
-          "assists": 0
+          "assists": 0,
+          "rating": 7.2,
+          "jersey_number": 11,
+          "position_line": 5,
+          "field_position": 18,
+          "field_side": null,
+          "key_passes": 2,
+          "tackles": 1,
+          "duels_won": 3
         }
       ]
     }

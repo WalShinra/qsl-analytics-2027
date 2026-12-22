@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-22T12:29:09.899743Z",
+  "generated_at": "2026-12-22T20:16:10.812222Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -9,6 +9,7 @@
     "label": "5 foreign + 2 talented"
   },
   "clubs_count": 12,
+  "xg_source": "model",
   "clubs": [
     {
       "club_id": "al-rayyan",
@@ -24,16 +25,17 @@
       },
       "summary": {
         "rank": 1,
-        "expected_rank": null,
+        "expected_rank": 2,
         "played": 12,
         "points": 28,
-        "xpts": null,
+        "xpts": 22.54,
         "goals_for": 29,
         "goals_against": 12,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 25.25,
+        "xg_against": 14.15,
+        "xg_source": "model",
+        "attack_goals_minus_xg": 3.75,
+        "defense_goals_minus_xg": -2.15
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -76,14 +78,14 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11908,
+        "total_minutes": 11884,
         "total_goal_involvements": 48,
         "by_category": {
           "foreign": {
-            "unique_players": 19,
+            "unique_players": 11,
             "appearances": 100,
-            "minutes_played": 7273,
-            "minutes_share_pct": 61.08,
+            "minutes_played": 7265,
+            "minutes_share_pct": 61.13,
             "goals": 20,
             "assists": 15,
             "goal_involvements": 35,
@@ -100,10 +102,10 @@
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 19,
+            "unique_players": 12,
             "appearances": 87,
-            "minutes_played": 4635,
-            "minutes_share_pct": 38.92,
+            "minutes_played": 4619,
+            "minutes_share_pct": 38.87,
             "goals": 8,
             "assists": 5,
             "goal_involvements": 13,
@@ -112,20 +114,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 19,
+            "unique_players": 11,
             "appearances": 100,
-            "minutes_played": 7273,
-            "minutes_share_pct": 61.08,
+            "minutes_played": 7265,
+            "minutes_share_pct": 61.13,
             "goals": 20,
             "assists": 15,
             "goal_involvements": 35,
             "goal_involvements_share_pct": 72.92
           },
           "local": {
-            "unique_players": 19,
+            "unique_players": 12,
             "appearances": 87,
-            "minutes_played": 4635,
-            "minutes_share_pct": 38.92,
+            "minutes_played": 4619,
+            "minutes_share_pct": 38.87,
             "goals": 8,
             "assists": 5,
             "goal_involvements": 13,
@@ -166,16 +168,17 @@
       },
       "summary": {
         "rank": 2,
-        "expected_rank": null,
+        "expected_rank": 1,
         "played": 12,
         "points": 27,
-        "xpts": null,
+        "xpts": 23.86,
         "goals_for": 25,
         "goals_against": 12,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 24.69,
+        "xg_against": 11.34,
+        "xg_source": "model",
+        "attack_goals_minus_xg": 0.31,
+        "defense_goals_minus_xg": 0.66
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -218,21 +221,21 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11889,
+        "total_minutes": 11884,
         "total_goal_involvements": 41,
         "by_category": {
           "foreign": {
-            "unique_players": 13,
+            "unique_players": 7,
             "appearances": 70,
-            "minutes_played": 5649,
-            "minutes_share_pct": 47.51,
+            "minutes_played": 5650,
+            "minutes_share_pct": 47.54,
             "goals": 13,
             "assists": 11,
             "goal_involvements": 24,
             "goal_involvements_share_pct": 58.54
           },
           "talented": {
-            "unique_players": 2,
+            "unique_players": 1,
             "appearances": 11,
             "minutes_played": 402,
             "minutes_share_pct": 3.38,
@@ -242,10 +245,10 @@
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 21,
+            "unique_players": 14,
             "appearances": 92,
-            "minutes_played": 5838,
-            "minutes_share_pct": 49.1,
+            "minutes_played": 5832,
+            "minutes_share_pct": 49.07,
             "goals": 10,
             "assists": 7,
             "goal_involvements": 17,
@@ -254,20 +257,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 15,
+            "unique_players": 8,
             "appearances": 81,
-            "minutes_played": 6051,
-            "minutes_share_pct": 50.9,
+            "minutes_played": 6052,
+            "minutes_share_pct": 50.93,
             "goals": 13,
             "assists": 11,
             "goal_involvements": 24,
             "goal_involvements_share_pct": 58.54
           },
           "local": {
-            "unique_players": 21,
+            "unique_players": 14,
             "appearances": 92,
-            "minutes_played": 5838,
-            "minutes_share_pct": 49.1,
+            "minutes_played": 5832,
+            "minutes_share_pct": 49.07,
             "goals": 10,
             "assists": 7,
             "goal_involvements": 17,
@@ -308,16 +311,17 @@
       },
       "summary": {
         "rank": 3,
-        "expected_rank": null,
+        "expected_rank": 3,
         "played": 12,
         "points": 22,
-        "xpts": null,
+        "xpts": 21.85,
         "goals_for": 39,
         "goals_against": 23,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 31.25,
+        "xg_against": 21.48,
+        "xg_source": "model",
+        "attack_goals_minus_xg": 7.75,
+        "defense_goals_minus_xg": 1.52
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -360,13 +364,13 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11882,
+        "total_minutes": 11880,
         "total_goal_involvements": 72,
         "by_category": {
           "foreign": {
-            "unique_players": 17,
+            "unique_players": 11,
             "appearances": 73,
-            "minutes_played": 4932,
+            "minutes_played": 4931,
             "minutes_share_pct": 41.51,
             "goals": 20,
             "assists": 14,
@@ -384,9 +388,9 @@
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 24,
+            "unique_players": 15,
             "appearances": 117,
-            "minutes_played": 6950,
+            "minutes_played": 6949,
             "minutes_share_pct": 58.49,
             "goals": 19,
             "assists": 19,
@@ -396,9 +400,9 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 17,
+            "unique_players": 11,
             "appearances": 73,
-            "minutes_played": 4932,
+            "minutes_played": 4931,
             "minutes_share_pct": 41.51,
             "goals": 20,
             "assists": 14,
@@ -406,9 +410,9 @@
             "goal_involvements_share_pct": 47.22
           },
           "local": {
-            "unique_players": 24,
+            "unique_players": 15,
             "appearances": 117,
-            "minutes_played": 6950,
+            "minutes_played": 6949,
             "minutes_share_pct": 58.49,
             "goals": 19,
             "assists": 19,
@@ -450,16 +454,17 @@
       },
       "summary": {
         "rank": 4,
-        "expected_rank": null,
+        "expected_rank": 5,
         "played": 12,
         "points": 17,
-        "xpts": null,
+        "xpts": 18.36,
         "goals_for": 22,
         "goals_against": 20,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 23.87,
+        "xg_against": 20.39,
+        "xg_source": "model",
+        "attack_goals_minus_xg": -1.87,
+        "defense_goals_minus_xg": -0.39
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -502,34 +507,34 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11847,
+        "total_minutes": 11835,
         "total_goal_involvements": 33,
         "by_category": {
           "foreign": {
-            "unique_players": 24,
-            "appearances": 112,
-            "minutes_played": 7574,
-            "minutes_share_pct": 63.93,
+            "unique_players": 16,
+            "appearances": 113,
+            "minutes_played": 7595,
+            "minutes_share_pct": 64.17,
             "goals": 16,
             "assists": 11,
             "goal_involvements": 27,
             "goal_involvements_share_pct": 81.82
           },
           "talented": {
-            "unique_players": 2,
+            "unique_players": 1,
             "appearances": 4,
-            "minutes_played": 99,
-            "minutes_share_pct": 0.84,
+            "minutes_played": 98,
+            "minutes_share_pct": 0.83,
             "goals": 0,
             "assists": 0,
             "goal_involvements": 0,
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 15,
-            "appearances": 72,
-            "minutes_played": 4174,
-            "minutes_share_pct": 35.23,
+            "unique_players": 9,
+            "appearances": 71,
+            "minutes_played": 4142,
+            "minutes_share_pct": 35.0,
             "goals": 5,
             "assists": 1,
             "goal_involvements": 6,
@@ -538,20 +543,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 26,
-            "appearances": 116,
-            "minutes_played": 7673,
-            "minutes_share_pct": 64.77,
+            "unique_players": 17,
+            "appearances": 117,
+            "minutes_played": 7693,
+            "minutes_share_pct": 65.0,
             "goals": 16,
             "assists": 11,
             "goal_involvements": 27,
             "goal_involvements_share_pct": 81.82
           },
           "local": {
-            "unique_players": 15,
-            "appearances": 72,
-            "minutes_played": 4174,
-            "minutes_share_pct": 35.23,
+            "unique_players": 9,
+            "appearances": 71,
+            "minutes_played": 4142,
+            "minutes_share_pct": 35.0,
             "goals": 5,
             "assists": 1,
             "goal_involvements": 6,
@@ -592,16 +597,17 @@
       },
       "summary": {
         "rank": 5,
-        "expected_rank": null,
+        "expected_rank": 9,
         "played": 12,
         "points": 15,
-        "xpts": null,
+        "xpts": 13.95,
         "goals_for": 18,
         "goals_against": 16,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 16.65,
+        "xg_against": 21.23,
+        "xg_source": "model",
+        "attack_goals_minus_xg": 1.35,
+        "defense_goals_minus_xg": -5.23
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -644,34 +650,34 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11799,
+        "total_minutes": 11785,
         "total_goal_involvements": 30,
         "by_category": {
           "foreign": {
-            "unique_players": 18,
-            "appearances": 84,
-            "minutes_played": 6064,
-            "minutes_share_pct": 51.39,
+            "unique_players": 11,
+            "appearances": 83,
+            "minutes_played": 5976,
+            "minutes_share_pct": 50.71,
             "goals": 12,
             "assists": 4,
             "goal_involvements": 16,
             "goal_involvements_share_pct": 53.33
           },
           "talented": {
-            "unique_players": 3,
+            "unique_players": 2,
             "appearances": 23,
             "minutes_played": 1924,
-            "minutes_share_pct": 16.31,
+            "minutes_share_pct": 16.33,
             "goals": 2,
             "assists": 4,
             "goal_involvements": 6,
             "goal_involvements_share_pct": 20.0
           },
           "local": {
-            "unique_players": 15,
-            "appearances": 78,
-            "minutes_played": 3811,
-            "minutes_share_pct": 32.3,
+            "unique_players": 9,
+            "appearances": 79,
+            "minutes_played": 3885,
+            "minutes_share_pct": 32.97,
             "goals": 4,
             "assists": 4,
             "goal_involvements": 8,
@@ -680,20 +686,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 21,
-            "appearances": 107,
-            "minutes_played": 7988,
-            "minutes_share_pct": 67.7,
+            "unique_players": 13,
+            "appearances": 106,
+            "minutes_played": 7900,
+            "minutes_share_pct": 67.03,
             "goals": 14,
             "assists": 8,
             "goal_involvements": 22,
             "goal_involvements_share_pct": 73.33
           },
           "local": {
-            "unique_players": 15,
-            "appearances": 78,
-            "minutes_played": 3811,
-            "minutes_share_pct": 32.3,
+            "unique_players": 9,
+            "appearances": 79,
+            "minutes_played": 3885,
+            "minutes_share_pct": 32.97,
             "goals": 4,
             "assists": 4,
             "goal_involvements": 8,
@@ -734,16 +740,17 @@
       },
       "summary": {
         "rank": 6,
-        "expected_rank": null,
+        "expected_rank": 7,
         "played": 12,
         "points": 15,
-        "xpts": null,
+        "xpts": 15.61,
         "goals_for": 18,
         "goals_against": 20,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 21.92,
+        "xg_against": 24.37,
+        "xg_source": "model",
+        "attack_goals_minus_xg": -3.92,
+        "defense_goals_minus_xg": -4.37
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -786,14 +793,14 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11887,
+        "total_minutes": 11888,
         "total_goal_involvements": 33,
         "by_category": {
           "foreign": {
-            "unique_players": 18,
+            "unique_players": 11,
             "appearances": 97,
-            "minutes_played": 7030,
-            "minutes_share_pct": 59.14,
+            "minutes_played": 7032,
+            "minutes_share_pct": 59.15,
             "goals": 18,
             "assists": 10,
             "goal_involvements": 28,
@@ -810,10 +817,10 @@
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 17,
+            "unique_players": 9,
             "appearances": 70,
-            "minutes_played": 4857,
-            "minutes_share_pct": 40.86,
+            "minutes_played": 4856,
+            "minutes_share_pct": 40.85,
             "goals": 0,
             "assists": 5,
             "goal_involvements": 5,
@@ -822,20 +829,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 18,
+            "unique_players": 11,
             "appearances": 97,
-            "minutes_played": 7030,
-            "minutes_share_pct": 59.14,
+            "minutes_played": 7032,
+            "minutes_share_pct": 59.15,
             "goals": 18,
             "assists": 10,
             "goal_involvements": 28,
             "goal_involvements_share_pct": 84.85
           },
           "local": {
-            "unique_players": 17,
+            "unique_players": 9,
             "appearances": 70,
-            "minutes_played": 4857,
-            "minutes_share_pct": 40.86,
+            "minutes_played": 4856,
+            "minutes_share_pct": 40.85,
             "goals": 0,
             "assists": 5,
             "goal_involvements": 5,
@@ -876,16 +883,17 @@
       },
       "summary": {
         "rank": 7,
-        "expected_rank": null,
+        "expected_rank": 6,
         "played": 12,
         "points": 15,
-        "xpts": null,
+        "xpts": 17.55,
         "goals_for": 17,
         "goals_against": 22,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 21.89,
+        "xg_against": 20.66,
+        "xg_source": "model",
+        "attack_goals_minus_xg": -4.89,
+        "defense_goals_minus_xg": 1.34
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -932,7 +940,7 @@
         "total_goal_involvements": 24,
         "by_category": {
           "foreign": {
-            "unique_players": 18,
+            "unique_players": 10,
             "appearances": 94,
             "minutes_played": 6501,
             "minutes_share_pct": 54.69,
@@ -952,7 +960,7 @@
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 15,
+            "unique_players": 10,
             "appearances": 71,
             "minutes_played": 4750,
             "minutes_share_pct": 39.96,
@@ -964,7 +972,7 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 19,
+            "unique_players": 11,
             "appearances": 103,
             "minutes_played": 7137,
             "minutes_share_pct": 60.04,
@@ -974,7 +982,7 @@
             "goal_involvements_share_pct": 83.33
           },
           "local": {
-            "unique_players": 15,
+            "unique_players": 10,
             "appearances": 71,
             "minutes_played": 4750,
             "minutes_share_pct": 39.96,
@@ -1018,16 +1026,17 @@
       },
       "summary": {
         "rank": 8,
-        "expected_rank": null,
+        "expected_rank": 4,
         "played": 12,
         "points": 14,
-        "xpts": null,
+        "xpts": 18.53,
         "goals_for": 20,
         "goals_against": 16,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 21.01,
+        "xg_against": 18.22,
+        "xg_source": "model",
+        "attack_goals_minus_xg": -1.01,
+        "defense_goals_minus_xg": -2.22
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -1070,34 +1079,34 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11911,
+        "total_minutes": 11886,
         "total_goal_involvements": 31,
         "by_category": {
           "foreign": {
-            "unique_players": 18,
-            "appearances": 96,
-            "minutes_played": 6168,
-            "minutes_share_pct": 51.78,
+            "unique_players": 9,
+            "appearances": 95,
+            "minutes_played": 6073,
+            "minutes_share_pct": 51.09,
             "goals": 17,
             "assists": 11,
             "goal_involvements": 28,
             "goal_involvements_share_pct": 90.32
           },
           "talented": {
-            "unique_players": 2,
+            "unique_players": 1,
             "appearances": 8,
             "minutes_played": 644,
-            "minutes_share_pct": 5.41,
+            "minutes_share_pct": 5.42,
             "goals": 0,
             "assists": 0,
             "goal_involvements": 0,
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 16,
-            "appearances": 81,
-            "minutes_played": 5099,
-            "minutes_share_pct": 42.81,
+            "unique_players": 10,
+            "appearances": 82,
+            "minutes_played": 5169,
+            "minutes_share_pct": 43.49,
             "goals": 2,
             "assists": 1,
             "goal_involvements": 3,
@@ -1106,20 +1115,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 20,
-            "appearances": 104,
-            "minutes_played": 6812,
-            "minutes_share_pct": 57.19,
+            "unique_players": 10,
+            "appearances": 103,
+            "minutes_played": 6717,
+            "minutes_share_pct": 56.51,
             "goals": 17,
             "assists": 11,
             "goal_involvements": 28,
             "goal_involvements_share_pct": 90.32
           },
           "local": {
-            "unique_players": 16,
-            "appearances": 81,
-            "minutes_played": 5099,
-            "minutes_share_pct": 42.81,
+            "unique_players": 10,
+            "appearances": 82,
+            "minutes_played": 5169,
+            "minutes_share_pct": 43.49,
             "goals": 2,
             "assists": 1,
             "goal_involvements": 3,
@@ -1160,16 +1169,17 @@
       },
       "summary": {
         "rank": 9,
-        "expected_rank": null,
+        "expected_rank": 8,
         "played": 12,
         "points": 14,
-        "xpts": null,
+        "xpts": 15.24,
         "goals_for": 20,
         "goals_against": 22,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 23.47,
+        "xg_against": 26.67,
+        "xg_source": "model",
+        "attack_goals_minus_xg": -3.47,
+        "defense_goals_minus_xg": -4.67
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -1212,18 +1222,18 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11893,
+        "total_minutes": 11883,
         "total_goal_involvements": 29,
         "by_category": {
           "foreign": {
-            "unique_players": 17,
-            "appearances": 88,
-            "minutes_played": 6771,
-            "minutes_share_pct": 56.93,
-            "goals": 14,
-            "assists": 7,
-            "goal_involvements": 21,
-            "goal_involvements_share_pct": 72.41
+            "unique_players": 10,
+            "appearances": 87,
+            "minutes_played": 6680,
+            "minutes_share_pct": 56.21,
+            "goals": 13,
+            "assists": 6,
+            "goal_involvements": 19,
+            "goal_involvements_share_pct": 65.52
           },
           "talented": {
             "unique_players": 0,
@@ -1236,36 +1246,36 @@
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 19,
-            "appearances": 91,
-            "minutes_played": 5122,
-            "minutes_share_pct": 43.07,
-            "goals": 5,
-            "assists": 3,
-            "goal_involvements": 8,
-            "goal_involvements_share_pct": 27.59
+            "unique_players": 13,
+            "appearances": 92,
+            "minutes_played": 5203,
+            "minutes_share_pct": 43.79,
+            "goals": 6,
+            "assists": 4,
+            "goal_involvements": 10,
+            "goal_involvements_share_pct": 34.48
           }
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 17,
-            "appearances": 88,
-            "minutes_played": 6771,
-            "minutes_share_pct": 56.93,
-            "goals": 14,
-            "assists": 7,
-            "goal_involvements": 21,
-            "goal_involvements_share_pct": 72.41
+            "unique_players": 10,
+            "appearances": 87,
+            "minutes_played": 6680,
+            "minutes_share_pct": 56.21,
+            "goals": 13,
+            "assists": 6,
+            "goal_involvements": 19,
+            "goal_involvements_share_pct": 65.52
           },
           "local": {
-            "unique_players": 19,
-            "appearances": 91,
-            "minutes_played": 5122,
-            "minutes_share_pct": 43.07,
-            "goals": 5,
-            "assists": 3,
-            "goal_involvements": 8,
-            "goal_involvements_share_pct": 27.59
+            "unique_players": 13,
+            "appearances": 92,
+            "minutes_played": 5203,
+            "minutes_share_pct": 43.79,
+            "goals": 6,
+            "assists": 4,
+            "goal_involvements": 10,
+            "goal_involvements_share_pct": 34.48
           }
         },
         "quota_usage": {
@@ -1302,16 +1312,17 @@
       },
       "summary": {
         "rank": 10,
-        "expected_rank": null,
+        "expected_rank": 10,
         "played": 12,
         "points": 14,
-        "xpts": null,
+        "xpts": 13.16,
         "goals_for": 20,
         "goals_against": 30,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 19.91,
+        "xg_against": 26.72,
+        "xg_source": "model",
+        "attack_goals_minus_xg": 0.09,
+        "defense_goals_minus_xg": 3.28
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -1354,14 +1365,14 @@
       ],
       "qfa_quota": {
         "matches_with_lineups": 12,
-        "total_minutes": 11865,
+        "total_minutes": 11858,
         "total_goal_involvements": 28,
         "by_category": {
           "foreign": {
-            "unique_players": 19,
-            "appearances": 94,
-            "minutes_played": 7098,
-            "minutes_share_pct": 59.82,
+            "unique_players": 10,
+            "appearances": 93,
+            "minutes_played": 7009,
+            "minutes_share_pct": 59.11,
             "goals": 16,
             "assists": 7,
             "goal_involvements": 23,
@@ -1378,10 +1389,10 @@
             "goal_involvements_share_pct": 3.57
           },
           "local": {
-            "unique_players": 19,
-            "appearances": 81,
-            "minutes_played": 4722,
-            "minutes_share_pct": 39.8,
+            "unique_players": 13,
+            "appearances": 82,
+            "minutes_played": 4804,
+            "minutes_share_pct": 40.51,
             "goals": 3,
             "assists": 1,
             "goal_involvements": 4,
@@ -1390,20 +1401,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 20,
-            "appearances": 98,
-            "minutes_played": 7143,
-            "minutes_share_pct": 60.2,
+            "unique_players": 11,
+            "appearances": 97,
+            "minutes_played": 7054,
+            "minutes_share_pct": 59.49,
             "goals": 16,
             "assists": 8,
             "goal_involvements": 24,
             "goal_involvements_share_pct": 85.71
           },
           "local": {
-            "unique_players": 19,
-            "appearances": 81,
-            "minutes_played": 4722,
-            "minutes_share_pct": 39.8,
+            "unique_players": 13,
+            "appearances": 82,
+            "minutes_played": 4804,
+            "minutes_share_pct": 40.51,
             "goals": 3,
             "assists": 1,
             "goal_involvements": 4,
@@ -1444,16 +1455,17 @@
       },
       "summary": {
         "rank": 11,
-        "expected_rank": null,
+        "expected_rank": 11,
         "played": 12,
         "points": 11,
-        "xpts": null,
+        "xpts": 12.4,
         "goals_for": 15,
         "goals_against": 24,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 19.7,
+        "xg_against": 28.48,
+        "xg_source": "model",
+        "attack_goals_minus_xg": -4.7,
+        "defense_goals_minus_xg": -4.48
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -1500,7 +1512,7 @@
         "total_goal_involvements": 22,
         "by_category": {
           "foreign": {
-            "unique_players": 14,
+            "unique_players": 9,
             "appearances": 60,
             "minutes_played": 4002,
             "minutes_share_pct": 34.02,
@@ -1510,7 +1522,7 @@
             "goal_involvements_share_pct": 72.73
           },
           "talented": {
-            "unique_players": 4,
+            "unique_players": 2,
             "appearances": 23,
             "minutes_played": 2059,
             "minutes_share_pct": 17.5,
@@ -1520,7 +1532,7 @@
             "goal_involvements_share_pct": 13.64
           },
           "local": {
-            "unique_players": 21,
+            "unique_players": 14,
             "appearances": 92,
             "minutes_played": 5703,
             "minutes_share_pct": 48.48,
@@ -1532,7 +1544,7 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 18,
+            "unique_players": 11,
             "appearances": 83,
             "minutes_played": 6061,
             "minutes_share_pct": 51.52,
@@ -1542,7 +1554,7 @@
             "goal_involvements_share_pct": 86.36
           },
           "local": {
-            "unique_players": 21,
+            "unique_players": 14,
             "appearances": 92,
             "minutes_played": 5703,
             "minutes_share_pct": 48.48,
@@ -1586,16 +1598,17 @@
       },
       "summary": {
         "rank": 12,
-        "expected_rank": null,
+        "expected_rank": 12,
         "played": 12,
         "points": 4,
-        "xpts": null,
+        "xpts": 8.86,
         "goals_for": 13,
         "goals_against": 39,
-        "xg_for": null,
-        "xg_against": null,
-        "attack_goals_minus_xg": null,
-        "defense_goals_minus_xg": null
+        "xg_for": 12.27,
+        "xg_against": 28.17,
+        "xg_source": "model",
+        "attack_goals_minus_xg": 0.73,
+        "defense_goals_minus_xg": 10.83
       },
       "goal_events_matches_available": 12,
       "goal_intervals": [
@@ -1642,10 +1655,10 @@
         "total_goal_involvements": 20,
         "by_category": {
           "foreign": {
-            "unique_players": 24,
+            "unique_players": 13,
             "appearances": 111,
-            "minutes_played": 7527,
-            "minutes_share_pct": 63.68,
+            "minutes_played": 7586,
+            "minutes_share_pct": 64.18,
             "goals": 10,
             "assists": 6,
             "goal_involvements": 16,
@@ -1653,19 +1666,19 @@
           },
           "talented": {
             "unique_players": 1,
-            "appearances": 2,
-            "minutes_played": 46,
-            "minutes_share_pct": 0.39,
+            "appearances": 3,
+            "minutes_played": 91,
+            "minutes_share_pct": 0.77,
             "goals": 0,
             "assists": 0,
             "goal_involvements": 0,
             "goal_involvements_share_pct": 0.0
           },
           "local": {
-            "unique_players": 17,
-            "appearances": 73,
-            "minutes_played": 4247,
-            "minutes_share_pct": 35.93,
+            "unique_players": 12,
+            "appearances": 72,
+            "minutes_played": 4143,
+            "minutes_share_pct": 35.05,
             "goals": 3,
             "assists": 1,
             "goal_involvements": 4,
@@ -1674,20 +1687,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 25,
-            "appearances": 113,
-            "minutes_played": 7573,
-            "minutes_share_pct": 64.07,
+            "unique_players": 14,
+            "appearances": 114,
+            "minutes_played": 7677,
+            "minutes_share_pct": 64.95,
             "goals": 10,
             "assists": 6,
             "goal_involvements": 16,
             "goal_involvements_share_pct": 80.0
           },
           "local": {
-            "unique_players": 17,
-            "appearances": 73,
-            "minutes_played": 4247,
-            "minutes_share_pct": 35.93,
+            "unique_players": 12,
+            "appearances": 72,
+            "minutes_played": 4143,
+            "minutes_share_pct": 35.05,
             "goals": 3,
             "assists": 1,
             "goal_involvements": 4,

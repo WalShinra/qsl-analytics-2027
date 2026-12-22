@@ -12,6 +12,7 @@ export default function MethodologyPage() {
       qfaRule={clubs.qfa_quota_rule}
       matchesFinished={standings.matches_finished}
       matchesWithXg={standings.matches_with_xg}
+      generatedAt={standings.generated_at}
     />
   );
 }

@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/types";
 export const EXPORT_PRESETS = {
   social: { width: 1080, height: 1350 },
   broadcast: { width: 1920, height: 1080 },
+  lineup: { width: 1080, height: 1350 },
 } as const;
 
 export type ExportPresetId = keyof typeof EXPORT_PRESETS;

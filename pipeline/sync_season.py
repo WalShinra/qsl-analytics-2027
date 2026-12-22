@@ -24,6 +24,7 @@ from typing import Callable, Optional, Sequence
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline.analytics import resolve_match_xg  # noqa: E402
 from pipeline.build_analytics import DEFAULT_OUTPUT_DIR, DEFAULT_RAW_DIR, build_all  # noqa: E402
 from pipeline.ingestion.base import (  # noqa: E402
     IngestionError,
@@ -51,7 +52,11 @@ class SyncReport:
     fetched_matches: int = 0
     cached_matches: int = 0
     matches_with_xg: int = 0
+    matches_with_provider_xg: int = 0
+    matches_with_modeled_xg: int = 0
     matches_with_lineups: int = 0
+    matches_with_formations: int = 0
+    matches_with_ratings: int = 0
     xg_preserved_count: int = 0
     warnings: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
@@ -213,10 +218,19 @@ def sync_with_source(
         for m in round_file.matches:
             if m.status == MatchStatus.FINISHED:
                 report.finished_matches += 1
-            if m.xg_home is not None and m.xg_away is not None:
+            xg_h, xg_a, xg_src = resolve_match_xg(m)
+            if xg_h is not None and xg_a is not None:
                 report.matches_with_xg += 1
+                if xg_src == "provider":
+                    report.matches_with_provider_xg += 1
+                elif xg_src == "model":
+                    report.matches_with_modeled_xg += 1
             if m.players:
                 report.matches_with_lineups += 1
+            if m.formation_home and m.formation_away:
+                report.matches_with_formations += 1
+            if any(p.rating is not None for p in m.players):
+                report.matches_with_ratings += 1
 
     if run_build:
         report.analytics_outputs = build_all(raw_dir=raw_dir, output_dir=output_dir)
@@ -238,7 +252,7 @@ def _build_default_factories(
         return [("sofascore", sofascore_factory)]
     if source_choice == "365scores":
         return [("365scores", scores365_factory)]
-    return [("sofascore", sofascore_factory), ("365scores", scores365_factory)]
+    return [("365scores", scores365_factory), ("sofascore", sofascore_factory)]
 
 
 def _print_summary(report: SyncReport) -> None:
@@ -250,8 +264,13 @@ def _print_summary(report: SyncReport) -> None:
         f"Matches processed    : {report.total_matches} "
         f"(finished={report.finished_matches}, fetched={report.fetched_matches}, cached={report.cached_matches})"
     )
-    print(f"Matches with xG      : {report.matches_with_xg}")
-    print(f"Matches with QFA     : {report.matches_with_lineups}")
+    print(
+        f"Matches with xG      : {report.matches_with_xg}/{report.finished_matches} "
+        f"(provider={report.matches_with_provider_xg}, model={report.matches_with_modeled_xg})"
+    )
+    print(f"Matches with QFA     : {report.matches_with_lineups}/{report.finished_matches}")
+    print(f"Matches w/ formations: {report.matches_with_formations}/{report.finished_matches}")
+    print(f"Matches w/ ratings   : {report.matches_with_ratings}/{report.finished_matches}")
     if report.xg_preserved_count:
         print(f"Existing xG preserved: {report.xg_preserved_count}")
     if report.analytics_outputs:
@@ -305,7 +324,7 @@ def main(
         "--source",
         choices=("auto", "sofascore", "365scores"),
         default="auto",
-        help="Data provider selection (default: auto = Sofascore with 365Scores fallback).",
+        help="Data provider selection (default: auto = 365Scores primary with Sofascore fallback).",
     )
     parser.add_argument(
         "--season",

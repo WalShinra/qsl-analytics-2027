@@ -130,7 +130,7 @@ export function GoalIntervalsChart({
 
                 return (
                   <g key={bucket.interval}>
-                    {/* Goals For — Al Adaam */}
+                    {/* Goals For (Al Adaam) */}
                     <rect
                       x={centerX - barWidth - 1.5}
                       y={yFor}
@@ -153,7 +153,7 @@ export function GoalIntervalsChart({
                       </text>
                     ) : null}
 
-                    {/* Goals Against — Sand */}
+                    {/* Goals Against (Sand) */}
                     <rect
                       x={centerX + 1.5}
                       y={yAgainst}

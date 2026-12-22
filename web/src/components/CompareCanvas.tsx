@@ -870,7 +870,7 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
     );
 
     // ------------------------------------------------------------------
-    // BROADCAST TV (1920x1080) — Asymmetric 7 / 5 Grid
+    // BROADCAST TV (1920x1080) : Asymmetric 7 / 5 Grid
     // ------------------------------------------------------------------
     if (preset === "broadcast") {
       return (
@@ -1094,7 +1094,7 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
     }
 
     // ------------------------------------------------------------------
-    // SOCIAL (1080x1350) — Portrait Mirrored Pre-Match Sheet
+    // SOCIAL (1080x1350) : Portrait Mirrored Pre-Match Sheet
     // ------------------------------------------------------------------
     return (
       <div

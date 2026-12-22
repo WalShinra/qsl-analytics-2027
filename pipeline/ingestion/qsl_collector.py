@@ -1,4 +1,4 @@
-"""Concrete QSL 2026-2027 collectors (Sofascore primary, 365Scores fallback) and QFA classifier."""
+"""Concrete QSL 2026-2027 collectors (365Scores primary, Sofascore fallback) and QFA classifier."""
 
 from __future__ import annotations
 
@@ -491,6 +491,13 @@ def _parse_int(value: Any) -> Optional[int]:
         if match:
             return int(match.group(1))
     return None
+
+
+def _parse_nonneg_int(value: Any) -> Optional[int]:
+    val = _parse_int(value)
+    if val is None or val < 0:
+        return None
+    return val
 
 
 def _sanitize_shots(
@@ -1369,6 +1376,17 @@ class Scores365QSLCollector(LeagueDataSource):
             )
 
             # Parse lineups & QFA classification
+            home_lu = (detail_game.get("homeCompetitor") or {}).get("lineups") or {}
+            away_lu = (detail_game.get("awayCompetitor") or {}).get("lineups") or {}
+            raw_form_h = home_lu.get("formation")
+            raw_form_a = away_lu.get("formation")
+            formation_home = (
+                raw_form_h.strip() if isinstance(raw_form_h, str) and raw_form_h.strip() else None
+            )
+            formation_away = (
+                raw_form_a.strip() if isinstance(raw_form_a, str) and raw_form_a.strip() else None
+            )
+
             players = self._parse_lineups(
                 detail_game,
                 members_by_id,
@@ -1397,6 +1415,20 @@ class Scores365QSLCollector(LeagueDataSource):
                     shots_on_target_away=sot_a,
                     possession_home=poss_h,
                     possession_away=poss_a,
+                    big_chances_home=stats_map["big_chances_home"],
+                    big_chances_away=stats_map["big_chances_away"],
+                    big_chances_missed_home=stats_map["big_chances_missed_home"],
+                    big_chances_missed_away=stats_map["big_chances_missed_away"],
+                    shots_inside_box_home=stats_map["shots_inside_box_home"],
+                    shots_inside_box_away=stats_map["shots_inside_box_away"],
+                    shots_outside_box_home=stats_map["shots_outside_box_home"],
+                    shots_outside_box_away=stats_map["shots_outside_box_away"],
+                    passes_final_third_home=stats_map["passes_final_third_home"],
+                    passes_final_third_away=stats_map["passes_final_third_away"],
+                    key_passes_home=stats_map["key_passes_home"],
+                    key_passes_away=stats_map["key_passes_away"],
+                    formation_home=formation_home,
+                    formation_away=formation_away,
                     goals=goals,
                     players=players,
                 )
@@ -1428,6 +1460,18 @@ class Scores365QSLCollector(LeagueDataSource):
             "shots_on_target_away": None,
             "possession_home": None,
             "possession_away": None,
+            "big_chances_home": None,
+            "big_chances_away": None,
+            "big_chances_missed_home": None,
+            "big_chances_missed_away": None,
+            "shots_inside_box_home": None,
+            "shots_inside_box_away": None,
+            "shots_outside_box_home": None,
+            "shots_outside_box_away": None,
+            "passes_final_third_home": None,
+            "passes_final_third_away": None,
+            "key_passes_home": None,
+            "key_passes_away": None,
         }
         try:
             payload = self.http.get_json(
@@ -1445,8 +1489,9 @@ class Scores365QSLCollector(LeagueDataSource):
                 continue
             side = "home" if cid == home_comp_id else "away"
             val = stat.get("value")
+            name = str(stat.get("name") or "").strip().lower()
 
-            if sid == 76 or str(stat.get("name") or "").strip().lower() == "expected goals":
+            if sid == 76 or name == "expected goals":
                 result[f"xg_{side}"] = _parse_float(val)
             elif sid == 3:
                 result[f"shots_{side}"] = _parse_int(val)
@@ -1454,6 +1499,18 @@ class Scores365QSLCollector(LeagueDataSource):
                 result[f"shots_on_target_{side}"] = _parse_int(val)
             elif sid == 10:
                 result[f"possession_{side}"] = _parse_float(val)
+            elif sid == 24 or name in {"big chances created", "big chances"}:
+                result[f"big_chances_{side}"] = _parse_nonneg_int(val)
+            elif sid == 36 or name == "big chances missed":
+                result[f"big_chances_missed_{side}"] = _parse_nonneg_int(val)
+            elif sid == 146 or name == "shots inside the box":
+                result[f"shots_inside_box_{side}"] = _parse_nonneg_int(val)
+            elif sid == 147 or name == "shots outside the box":
+                result[f"shots_outside_box_{side}"] = _parse_nonneg_int(val)
+            elif sid == 80 or name == "passes into final third":
+                result[f"passes_final_third_{side}"] = _parse_nonneg_int(val)
+            elif sid == 46 or name == "key passes":
+                result[f"key_passes_{side}"] = _parse_nonneg_int(val)
 
         return result
 
@@ -1564,19 +1621,49 @@ class Scores365QSLCollector(LeagueDataSource):
                 stat_minutes = 0
                 stat_goals = 0
                 stat_assists = 0
+                stat_key_passes: Optional[int] = None
+                stat_tackles: Optional[int] = None
+                stat_duels_direct: Optional[int] = None
+                stat_ground_duels: Optional[int] = None
+                stat_aerial_duels: Optional[int] = None
                 for st in lu_member.get("stats") or []:
                     st_type = _parse_int(st.get("type"))
+                    st_name = str(st.get("name") or "").strip().lower()
                     if st_type == 30:
                         stat_minutes = _parse_int(st.get("value")) or 0
                     elif st_type == 27:
                         stat_goals = max(_parse_int(st.get("value")) or 0, 0)
                     elif st_type == 26:
                         stat_assists = max(_parse_int(st.get("value")) or 0, 0)
+                    elif st_type == 46 or st_name == "key passes":
+                        stat_key_passes = _parse_nonneg_int(st.get("value"))
+                    elif st_type in (39, 51) or st_name in {"tackles won", "tackles"}:
+                        stat_tackles = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 150 or st_name == "duels won":
+                        stat_duels_direct = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 55 or st_name == "ground duels won":
+                        stat_ground_duels = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 56 or st_name == "aerial duels won":
+                        stat_aerial_duels = _parse_nonneg_int(st.get("value"))
+
+                if stat_duels_direct is not None:
+                    stat_duels_won: Optional[int] = stat_duels_direct
+                elif stat_ground_duels is not None or stat_aerial_duels is not None:
+                    stat_duels_won = (stat_ground_duels or 0) + (stat_aerial_duels or 0)
+                else:
+                    stat_duels_won = None
 
                 started = int(lu_member.get("status") or 0) == 1
                 if stat_minutes <= 0 and not started:
                     continue
                 minutes = min(max(stat_minutes, 0), 130)
+
+                raw_rating = _parse_float(lu_member.get("ranking"))
+                rating: Optional[float] = (
+                    round(raw_rating, 2)
+                    if raw_rating is not None and 0.0 < raw_rating <= 10.0
+                    else None
+                )
 
                 athlete_id = _parse_int(top_member.get("athleteId"))
                 squad_ath = self._lookup_squad_athlete(
@@ -1584,6 +1671,26 @@ class Scores365QSLCollector(LeagueDataSource):
                     athlete_id=athlete_id,
                     player_name=name,
                 )
+
+                jersey_raw = top_member.get("jerseyNumber")
+                if jersey_raw is None:
+                    jersey_raw = lu_member.get("jerseyNumber")
+                if jersey_raw is None and squad_ath is not None:
+                    jersey_raw = squad_ath.get("jerseyNumber")
+                jersey_parsed = _parse_int(jersey_raw)
+                jersey_number: Optional[int] = (
+                    jersey_parsed if jersey_parsed is not None and 0 <= jersey_parsed <= 999 else None
+                )
+
+                yf = lu_member.get("yardFormation")
+                position_line: Optional[int] = None
+                field_position: Optional[int] = None
+                field_side: Optional[int] = None
+                if isinstance(yf, dict):
+                    position_line = _parse_nonneg_int(yf.get("line"))
+                    field_position = _parse_nonneg_int(yf.get("fieldPosition"))
+                    raw_side = _parse_int(yf.get("fieldSide"))
+                    field_side = raw_side if raw_side is not None and 0 <= raw_side <= 100 else None
 
                 nat_id = _parse_int(lu_member.get("nationalId"))
                 if nat_id is None and squad_ath is not None:
@@ -1610,6 +1717,14 @@ class Scores365QSLCollector(LeagueDataSource):
                         started=started,
                         goals=stat_goals,
                         assists=stat_assists,
+                        rating=rating,
+                        jersey_number=jersey_number,
+                        position_line=position_line,
+                        field_position=field_position,
+                        field_side=field_side,
+                        key_passes=stat_key_passes,
+                        tackles=stat_tackles,
+                        duels_won=stat_duels_won,
                     )
                 )
 

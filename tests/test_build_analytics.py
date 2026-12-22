@@ -17,8 +17,10 @@ from pipeline.analytics import (
     build_players,
     build_standings,
     compute_poisson_match_probabilities,
+    estimate_team_xg,
     format_display_minute,
     get_time_interval,
+    resolve_match_xg,
 )
 from pipeline.build_analytics import build_all, load_rounds, main
 from pipeline.schemas import (
@@ -1116,3 +1118,432 @@ class TestEndToEnd:
         assert matches.matches == []
         assert players.players_count == 0
         assert players.players == []
+
+
+# ---------------------------------------------------------------------------
+# 8. Calibrated xG model & enriched player metrics
+# ---------------------------------------------------------------------------
+
+
+class TestCalibratedXgModelAndEnrichedPlayers:
+    def test_estimate_team_xg_full_fallback_and_clamping(self) -> None:
+        # 1 penalty (0.76) + 2 non-pen big chances (0.72) + 5 other inside (0.45) + 4 outside (0.12) = 2.05
+        assert (
+            estimate_team_xg(
+                shots_inside_box=8,
+                shots_outside_box=4,
+                big_chances=3,
+                penalties=1,
+            )
+            == 2.05
+        )
+        # Clamping when penalties > big_chances and big_chances > shots_inside_box
+        # 2 penalties (1.52) + 0 non-pen big + 0 other inside + 2 outside (0.06) = 1.58
+        assert (
+            estimate_team_xg(
+                shots_inside_box=1,
+                shots_outside_box=2,
+                big_chances=1,
+                penalties=2,
+            )
+            == 1.58
+        )
+        # Fallback without big_chances: 10 * 0.13 + 5 * 0.03 = 1.45
+        assert (
+            estimate_team_xg(
+                shots_inside_box=10,
+                shots_outside_box=5,
+                big_chances=None,
+                penalties=1,
+            )
+            == 1.45
+        )
+        # Missing shot location counts -> None
+        assert (
+            estimate_team_xg(
+                shots_inside_box=10,
+                shots_outside_box=None,
+                big_chances=2,
+            )
+            is None
+        )
+
+    def test_resolve_match_xg_prefers_provider_and_propagates_model_source(self) -> None:
+        c1, c2, c3 = TWELVE_CLUBS[0], TWELVE_CLUBS[1], TWELVE_CLUBS[2]
+        m_model = MatchInput(
+            match_id="m_model",
+            round_number=1,
+            kickoff_utc=FIXED_TS,
+            status=MatchStatus.FINISHED,
+            home_team=c1,
+            away_team=c2,
+            home_goals=2,
+            away_goals=1,
+            xg_home=None,
+            xg_away=None,
+            big_chances_home=3,
+            big_chances_away=1,
+            big_chances_missed_home=1,
+            big_chances_missed_away=0,
+            shots_inside_box_home=8,
+            shots_inside_box_away=5,
+            shots_outside_box_home=4,
+            shots_outside_box_away=3,
+            passes_final_third_home=62,
+            passes_final_third_away=41,
+            key_passes_home=10,
+            key_passes_away=6,
+            formation_home="4-2-3-1",
+            formation_away="4-3-3",
+            goals=[
+                GoalEvent(minute=12, team_id=c1.id, is_penalty=True),
+                GoalEvent(minute=55, team_id=c1.id),
+                GoalEvent(minute=70, team_id=c2.id),
+            ],
+        )
+        m_provider = MatchInput(
+            match_id="m_prov",
+            round_number=2,
+            kickoff_utc=FIXED_TS,
+            status=MatchStatus.FINISHED,
+            home_team=c1,
+            away_team=c3,
+            home_goals=1,
+            away_goals=0,
+            xg_home=1.75,
+            xg_away=0.65,
+            big_chances_home=4,
+            big_chances_away=1,
+            shots_inside_box_home=9,
+            shots_inside_box_away=3,
+            shots_outside_box_home=2,
+            shots_outside_box_away=4,
+        )
+
+        xh, xa, src = resolve_match_xg(m_model)
+        assert (xh, xa, src) == (2.05, 0.81, "model")
+
+        pxh, pxa, psrc = resolve_match_xg(m_provider)
+        assert (pxh, pxa, psrc) == (1.75, 0.65, "provider")
+
+        # Pure model round -> xg_source == "model" everywhere
+        r_model = RoundFile(round_number=1, matches=[m_model])
+        st_m = build_standings([r_model], generated_at=FIXED_TS)
+        cl_m = build_clubs([r_model], standings=st_m, generated_at=FIXED_TS)
+        mt_m = build_matches([r_model], generated_at=FIXED_TS)
+
+        assert st_m.matches_with_xg == 1
+        assert st_m.xg_source == "model"
+        assert cl_m.xg_source == "model"
+        assert mt_m.xg_source == "model"
+        by_id = {r.club_id: r for r in st_m.standings}
+        assert by_id[c1.id].xg_source == "model"
+        assert by_id[c1.id].xg_for == 2.05
+        assert by_id[c1.id].expected_rank == 1
+        assert by_id[c1.id].xpts is not None
+        assert by_id[c1.id].points_minus_xpts is not None
+        assert by_id[c1.id].attack_goals_minus_xg == -0.05
+
+        card = mt_m.matches[0]
+        assert card.xg.available is True
+        assert card.xg.xg_source == "model"
+        assert card.xg.home == 2.05 and card.xg.away == 0.81
+        assert card.formation_home == "4-2-3-1"
+        assert card.formation_away == "4-3-3"
+        assert card.stats.big_chances_home == 3
+        assert card.stats.big_chances_missed_home == 1
+        assert card.stats.shots_inside_box_home == 8
+        assert card.stats.shots_outside_box_away == 3
+        assert card.stats.passes_final_third_home == 62
+        assert card.stats.key_passes_away == 6
+
+        # Combined provider + model -> "mixed" at league level and for c1, pure for c2/c3
+        r_prov = RoundFile(round_number=2, matches=[m_provider])
+        st_mix = build_standings([r_model, r_prov], generated_at=FIXED_TS)
+        assert st_mix.xg_source == "mixed"
+        mix_by_id = {r.club_id: r for r in st_mix.standings}
+        assert mix_by_id[c1.id].xg_source == "mixed"
+        assert mix_by_id[c2.id].xg_source == "model"
+        assert mix_by_id[c3.id].xg_source == "provider"
+
+    def test_players_avg_rating_and_per_90_metrics(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        r1 = RoundFile(
+            round_number=1,
+            matches=[
+                _base_match(
+                    "m1",
+                    1,
+                    c1,
+                    c2,
+                    players=[
+                        PlayerAppearance(
+                            player_id="p_reg",
+                            name="Regular Mid",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=90,
+                            started=True,
+                            rating=7.2,
+                            key_passes=3,
+                            tackles=2,
+                        ),
+                        PlayerAppearance(
+                            player_id="p_short",
+                            name="Short Cameo",
+                            team_id=c1.id,
+                            category=PlayerCategory.TALENTED,
+                            minutes_played=60,
+                            started=False,
+                            rating=6.8,
+                            key_passes=2,
+                            tackles=1,
+                        ),
+                        PlayerAppearance(
+                            player_id="p_nostats",
+                            name="Legacy Entry",
+                            team_id=c2.id,
+                            category=PlayerCategory.FOREIGN,
+                            minutes_played=90,
+                            started=True,
+                        ),
+                    ],
+                )
+            ],
+        )
+        r2 = RoundFile(
+            round_number=2,
+            matches=[
+                _base_match(
+                    "m2",
+                    2,
+                    c2,
+                    c1,
+                    players=[
+                        PlayerAppearance(
+                            player_id="p_reg",
+                            name="Regular Mid",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=90,
+                            started=True,
+                            rating=8.0,
+                            key_passes=1,
+                            tackles=4,
+                        ),
+                    ],
+                )
+            ],
+        )
+        out = build_players([r1, r2], generated_at=FIXED_TS)
+        by_id = {p.player_id: p for p in out.players}
+
+        reg = by_id["p_reg"]
+        assert reg.avg_rating == 7.6
+        assert reg.key_passes_per_90 == 2.0
+        assert reg.tackles_per_90 == 3.0
+
+        short = by_id["p_short"]
+        assert short.avg_rating == 6.8
+        assert short.key_passes_per_90 is None
+        assert short.tackles_per_90 is None
+
+        legacy = by_id["p_nostats"]
+        assert legacy.avg_rating is None
+        assert legacy.key_passes_per_90 is None
+        assert legacy.tackles_per_90 is None
+
+    def test_per_90_key_passes_and_tackles_use_covered_minutes_only(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        r1 = RoundFile(
+            round_number=1,
+            matches=[
+                _base_match(
+                    "m1",
+                    1,
+                    c1,
+                    c2,
+                    players=[
+                        PlayerAppearance(
+                            player_id="p_partial",
+                            name="Partial Coverage",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=90,
+                            started=True,
+                            key_passes=3,
+                            tackles=2,
+                        ),
+                        PlayerAppearance(
+                            player_id="p_under90_cov",
+                            name="Under 90 Covered",
+                            team_id=c2.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=60,
+                            started=False,
+                            tackles=2,
+                        ),
+                    ],
+                )
+            ],
+        )
+        r2 = RoundFile(
+            round_number=2,
+            matches=[
+                _base_match(
+                    "m2",
+                    2,
+                    c2,
+                    c1,
+                    players=[
+                        PlayerAppearance(
+                            player_id="p_partial",
+                            name="Partial Coverage",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=90,
+                            started=True,
+                            key_passes=1,
+                            tackles=None,
+                        ),
+                        PlayerAppearance(
+                            player_id="p_under90_cov",
+                            name="Under 90 Covered",
+                            team_id=c2.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=60,
+                            started=False,
+                            tackles=None,
+                        ),
+                    ],
+                )
+            ],
+        )
+        out = build_players([r1, r2], generated_at=FIXED_TS)
+        by_id = {p.player_id: p for p in out.players}
+
+        partial = by_id["p_partial"]
+        # key_passes covered in 180 min: (3+1)*90/180 = 2.0
+        # tackles covered in 90 min only: 2*90/90 = 2.0 (not 1.0)
+        assert partial.key_passes_per_90 == 2.0
+        assert partial.tackles_per_90 == 2.0
+
+        under = by_id["p_under90_cov"]
+        assert under.minutes_played == 120
+        assert under.tackles_per_90 is None
+
+
+class TestMatchLineups:
+    def test_lineups_sorted_best_rating_ties_and_jersey_zero(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        players = [
+            PlayerAppearance(
+                player_id="h_fwd",
+                name="Home Striker",
+                team_id=c1.id,
+                category=PlayerCategory.FOREIGN,
+                minutes_played=90,
+                started=True,
+                jersey_number=9,
+                position_line=4,
+                field_side=50,
+                rating=8.4,
+                goals=1,
+                assists=0,
+            ),
+            PlayerAppearance(
+                player_id="h_gk",
+                name="Home Keeper",
+                team_id=c1.id,
+                category=PlayerCategory.LOCAL,
+                minutes_played=90,
+                started=True,
+                jersey_number=0,
+                position_line=1,
+                field_side=50,
+                rating=6.5,
+            ),
+            PlayerAppearance(
+                player_id="h_sub",
+                name="Unused Sub",
+                team_id=c1.id,
+                category=PlayerCategory.LOCAL,
+                minutes_played=15,
+                started=False,
+                jersey_number=21,
+                rating=9.9,
+            ),
+            PlayerAppearance(
+                player_id="a_mid_r",
+                name="Away Right",
+                team_id=c2.id,
+                category=PlayerCategory.TALENTED,
+                minutes_played=90,
+                started=True,
+                jersey_number=8,
+                position_line=3,
+                field_side=80,
+                rating=8.4,
+                goals=0,
+                assists=1,
+            ),
+            PlayerAppearance(
+                player_id="a_mid_l",
+                name="Away Left",
+                team_id=c2.id,
+                category=PlayerCategory.LOCAL,
+                minutes_played=90,
+                started=True,
+                jersey_number=7,
+                position_line=3,
+                field_side=20,
+                rating=8.4,
+                goals=0,
+                assists=0,
+            ),
+        ]
+        m = _base_match("m_lu", 1, c1, c2, players=players)
+        m.formation_home = "4-2-3-1"
+        m.formation_away = "4-4-2"
+        out = build_matches([RoundFile(round_number=1, matches=[m])], generated_at=FIXED_TS)
+        lu = out.matches[0].lineups
+        assert lu is not None
+        assert lu.available is True
+        assert lu.home is not None and lu.away is not None
+        assert lu.home.formation == "4-2-3-1"
+        assert [p.player_id for p in lu.home.starters] == ["h_gk", "h_fwd"]
+        assert lu.home.starters[0].jersey_number == 0
+        assert [p.player_id for p in lu.away.starters] == ["a_mid_l", "a_mid_r"]
+        # Both h_fwd (8.4, 1G) and a_mid_r (8.4, 1A) tie on (8.4, 1); a_mid_l has 0 G+A; h_sub is not a starter.
+        assert set(lu.best_rating_player_ids) == {"h_fwd", "a_mid_r"}
+
+    def test_lineups_ten_starters_and_empty_lineups(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        ten_starters = [
+            PlayerAppearance(
+                player_id=f"a_{i}",
+                name=f"Away {i}",
+                team_id=c2.id,
+                category=PlayerCategory.LOCAL,
+                minutes_played=90,
+                started=True,
+                position_line=1 if i == 0 else 2,
+                field_side=i * 10,
+                rating=6.5,
+            )
+            for i in range(10)
+        ]
+        m_ten = _base_match("m_ten", 1, c1, c2, players=ten_starters)
+        m_empty = _base_match("m_empty", 1, c1, c2, players=[])
+        out = build_matches([RoundFile(round_number=1, matches=[m_ten, m_empty])], generated_at=FIXED_TS)
+        by_id = {m.match_id: m for m in out.matches}
+
+        lu_ten = by_id["m_ten"].lineups
+        assert lu_ten is not None and lu_ten.available is True
+        assert lu_ten.home is not None and len(lu_ten.home.starters) == 0
+        assert lu_ten.away is not None and len(lu_ten.away.starters) == 10
+
+        lu_empty = by_id["m_empty"].lineups
+        assert lu_empty is not None and lu_empty.available is False
+        assert lu_empty.home is None and lu_empty.away is None
+        assert lu_empty.best_rating_player_ids == []

@@ -10,6 +10,8 @@ import {
 } from "@/components/LanguageProvider";
 import { MatchStudioClient } from "@/components/MatchStudioClient";
 import { MethodologyClient } from "@/components/MethodologyClient";
+import { SiteFooter } from "@/components/SiteFooter";
+import { TacticalPitch } from "@/components/TacticalPitch";
 import { SiteHeader } from "@/components/SiteHeader";
 import { CompareClient } from "@/components/CompareClient";
 import { PlayersClient } from "@/components/PlayersClient";
@@ -364,7 +366,7 @@ describe("Dashboard edge cases", () => {
       />,
     );
 
-    expect(screen.getByText("No round data ingested yet")).toBeInTheDocument();
+    expect(screen.getByText("No rounds published yet")).toBeInTheDocument();
     expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
   });
@@ -458,8 +460,8 @@ describe("ClubProfileClient edge cases", () => {
       expect(screen.getAllByText(interval).length).toBeGreaterThanOrEqual(1);
     }
 
-    expect(screen.getByText("QFA 5+2 Quota Output")).toBeInTheDocument();
-    expect(screen.getByText("Quota (5+2)")).toBeInTheDocument();
+    expect(screen.getByText("QFA 5+2 Quota")).toBeInTheDocument();
+    expect(screen.getByText("Quota 5+2")).toBeInTheDocument();
     expect(screen.getAllByText("70.0%").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("75.0%").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("2 / 5")).toBeInTheDocument();
@@ -476,7 +478,7 @@ describe("ClubProfileClient edge cases", () => {
       />,
     );
 
-    expect(screen.getByText("Club profile unavailable")).toBeInTheDocument();
+    expect(screen.getByText("Club unavailable")).toBeInTheDocument();
     expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(4);
   });
 
@@ -508,10 +510,10 @@ describe("ClubProfileClient edge cases", () => {
     );
 
     expect(
-      screen.getByText(/No timestamped goal events are available/i),
+      screen.getByText(/No goal timings available for this club/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/No lineup appearance data is available/i),
+      screen.getByText(/No lineup data available for this club/i),
     ).toBeInTheDocument();
   });
 });
@@ -543,7 +545,7 @@ describe("Trilingual switching & persistence", () => {
     expect(document.documentElement.dir).toBe("rtl");
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("ar");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "المنهجية والمعادلات المعتمدة",
+      "المنهجية",
     );
 
     // Switch to French LTR
@@ -730,7 +732,7 @@ describe("MatchStudioClient", () => {
   it("renders honest unavailable slate when match is null", () => {
     renderWithLang(<MatchStudioClient match={null} allMatches={[]} />);
 
-    expect(screen.getAllByText("Match Studio unavailable").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Match unavailable").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(1);
   });
 });
@@ -943,7 +945,7 @@ describe("PlayersClient & CompareClient", () => {
     expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(4);
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Download Pre-Match Sheet PNG" }),
+      screen.getByRole("button", { name: "Download comparison PNG" }),
     );
     await waitFor(() => {
       expect(toPng).toHaveBeenCalledTimes(1);
@@ -984,14 +986,14 @@ describe("Audit fixes verification", () => {
     );
 
     expect(screen.getByRole("note")).toHaveTextContent(
-      /xG data pending synchronization/i,
+      /xG columns appear once match data arrives/i,
     );
     const table = screen.getByRole("table");
     expect(within(table).queryByText("xRk")).not.toBeInTheDocument();
     expect(within(table).queryByText("xPTS")).not.toBeInTheDocument();
-    expect(within(table).queryByText("Pts - xPTS")).not.toBeInTheDocument();
-    expect(within(table).queryByText("G - xG")).not.toBeInTheDocument();
-    expect(within(table).queryByText("GA - xGA")).not.toBeInTheDocument();
+    expect(within(table).queryByText("Pts − xPTS")).not.toBeInTheDocument();
+    expect(within(table).queryByText("G − xG")).not.toBeInTheDocument();
+    expect(within(table).queryByText("GA − xGA")).not.toBeInTheDocument();
     expect(within(table).getByText("Form")).toBeInTheDocument();
   });
 
@@ -1174,12 +1176,170 @@ describe("Audit fixes verification", () => {
     );
 
     const note = screen.getByText(
-      "Conversion en points attendus (3 pts victoire, 1 pt nul) :",
+      "Conversion en points attendus : 3 pour une victoire, 1 pour un nul.",
     );
     const xptsLine = screen.getByText(/xPTS_home = 3/);
     expect(note.compareDocumentPosition(xptsLine)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );
     expect(note.parentElement).toContainElement(xptsLine);
+  });
+
+  it("renders TacticalPitch with 22 players, top-rated highlight, 10-starter edge case, and unavailable state", () => {
+    const mkStarter = (id: string, line: number, side: number, rating: number, cat: "local" | "talented" | "foreign") => ({
+      player_id: id,
+      name: `Player ${id}`,
+      category: cat,
+      jersey_number: Number(id.replace(/\D/g, "")) || 0,
+      position_line: line,
+      field_side: side,
+      rating,
+      goals: 0,
+      assists: 0,
+      minutes_played: 90,
+    });
+    const homeStarters = [
+      mkStarter("h1", 1, 50, 6.5, "local"),
+      mkStarter("h2", 2, 0, 6.8, "local"),
+      mkStarter("h3", 2, 33, 6.7, "foreign"),
+      mkStarter("h4", 2, 66, 6.9, "talented"),
+      mkStarter("h5", 2, 100, 6.6, "local"),
+      mkStarter("h6", 3, 25, 7.1, "foreign"),
+      mkStarter("h7", 3, 75, 7.0, "local"),
+      mkStarter("h8", 4, 0, 7.2, "foreign"),
+      mkStarter("h9", 4, 50, 8.5, "foreign"),
+      mkStarter("h10", 4, 100, 7.3, "talented"),
+      mkStarter("h11", 5, 50, 7.4, "foreign"),
+    ];
+    const awayStarters = homeStarters.slice(0, 10).map((p, i) => ({
+      ...p,
+      player_id: `a${i + 1}`,
+      rating: 6.4,
+    }));
+
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const { rerender } = renderWithLang(
+      <TacticalPitch
+        homeTeam={STUDIO_FULL_MATCH.home_team}
+        awayTeam={STUDIO_FULL_MATCH.away_team}
+        locale="fr"
+        lineups={{
+          available: true,
+          home: { formation: "4-2-3-1", starters: homeStarters },
+          away: { formation: "4-5-1", starters: awayStarters },
+          best_rating_player_ids: ["h9"],
+        }}
+      />,
+    );
+
+    expect(screen.getByTestId("pitch-player-h9").innerHTML).toContain("#8A1538");
+    expect(screen.getByText("Local QAT")).toBeInTheDocument();
+    expect(screen.getByText("Talentueux U21")).toBeInTheDocument();
+    expect(screen.getByText("Étranger")).toBeInTheDocument();
+    expect(screen.getByText("Meilleure note")).toBeInTheDocument();
+    expect(
+      screen.getByText(/10 titulaires renseignés pour/i),
+    ).toBeInTheDocument();
+
+    rerender(
+      <LanguageProvider>
+        <TacticalPitch
+          homeTeam={STUDIO_FULL_MATCH.home_team}
+          awayTeam={STUDIO_FULL_MATCH.away_team}
+          locale="fr"
+          lineups={{
+            available: false,
+            home: null,
+            away: null,
+            best_rating_player_ids: [],
+          }}
+        />
+      </LanguageProvider>,
+    );
+    expect(screen.getByText("Compositions indisponibles.")).toBeInTheDocument();
+  });
+
+  it("renders single-line editorial footer in EN, FR, and AR", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(<SiteFooter />);
+    expect(
+      screen.getByText("QSL Analytics · Saison 2026-2027 · Doha Bank Stars League"),
+    ).toBeInTheDocument();
+  });
+
+  it("supports exporting Lineup preset (1080x1350) and shows enriched match stats", async () => {
+    const richMatch: MatchCard = {
+      ...STUDIO_FULL_MATCH,
+      stats: {
+        ...STUDIO_FULL_MATCH.stats!,
+        big_chances_home: 4,
+        big_chances_away: 1,
+        shots_inside_box_home: 10,
+        shots_inside_box_away: 5,
+        passes_final_third_home: 62,
+        passes_final_third_away: 31,
+      },
+      lineups: {
+        available: true,
+        home: { formation: "4-2-3-1", starters: [] },
+        away: { formation: "4-4-2", starters: [] },
+        best_rating_player_ids: [],
+      },
+    };
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(<MatchStudioClient match={richMatch} allMatches={[]} />);
+
+    expect(screen.getAllByText("Grosses occasions").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Tirs dans la surface").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Passes dernier tiers").length).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(screen.getByRole("radio", { name: /Compo/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Télécharger PNG" }));
+    await waitFor(() => {
+      expect(vi.mocked(toPng)).toHaveBeenCalled();
+    });
+  });
+
+  it("renders club Squad section with rating, key passes, and tackles", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <ClubProfileClient
+        club={TEST_CLUB_PROFILE}
+        allClubs={[{ club_id: "test_alpha", name: TEST_CLUB_PROFILE.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+        clubPlayers={[
+          {
+            player_id: "sq1",
+            name: "Midfielder QAT",
+            club_id: "test_alpha",
+            club_name: TEST_CLUB_PROFILE.name,
+            category: "local",
+            matches_played: 6,
+            starts: 6,
+            sub_appearances: 0,
+            minutes_played: 540,
+            goals: 1,
+            assists: 2,
+            goal_involvements: 3,
+            goals_per_90: 0.17,
+            assists_per_90: 0.33,
+            gi_per_90: 0.5,
+            sub_goals: 0,
+            sub_assists: 0,
+            sub_goal_involvements: 0,
+            avg_rating: 7.45,
+            key_passes_per_90: 2.1,
+            tackles_per_90: 1.8,
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("Effectif")).toBeInTheDocument();
+    expect(screen.getByText("Midfielder QAT")).toBeInTheDocument();
+    expect(screen.getByText("7.45")).toBeInTheDocument();
+    expect(screen.getByText("2.10")).toBeInTheDocument();
+    expect(screen.getByText("1.80")).toBeInTheDocument();
   });
 });

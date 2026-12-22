@@ -39,6 +39,7 @@ export function MirrorBar({
   subB,
   isArabic,
   compact = false,
+  dense = false,
   barHeight = 8,
   maxScale,
   labelWidth,
@@ -52,10 +53,16 @@ export function MirrorBar({
   subB?: string | null;
   isArabic: boolean;
   compact?: boolean;
+  dense?: boolean;
   barHeight?: number;
   maxScale?: number;
   labelWidth?: number;
 }) {
+  const effectiveBarHeight = dense ? Math.min(barHeight, 6) : barHeight;
+  const valFontSize = dense ? 20 : compact ? 24 : 30;
+  const lblFontSize = dense ? 14 : compact ? 17 : 19;
+  const subFontSize = dense ? 13 : compact ? 15 : 17;
+  const innerGap = dense ? 4 : compact ? 6 : 8;
   const available = valueA !== null && valueB !== null;
   const total = available ? valueA + valueB : 0;
   const pctA = available
@@ -78,7 +85,7 @@ export function MirrorBar({
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: compact ? "6px" : "8px",
+        gap: `${innerGap}px`,
       }}
     >
       <div
@@ -101,7 +108,7 @@ export function MirrorBar({
         >
           <IsoNum
             style={{
-              fontSize: compact ? "24px" : "30px",
+              fontSize: `${valFontSize}px`,
               fontWeight: 700,
               color: available ? STUDIO_COLORS.ink : STUDIO_COLORS.muted,
               lineHeight: 1.1,
@@ -112,7 +119,7 @@ export function MirrorBar({
           {subA ? (
             <IsoNum
               style={{
-                fontSize: compact ? "15px" : "17px",
+                fontSize: `${subFontSize}px`,
                 color: STUDIO_COLORS.muted,
                 fontWeight: 500,
               }}
@@ -124,7 +131,7 @@ export function MirrorBar({
 
         <span
           style={{
-            fontSize: compact ? "17px" : "19px",
+            fontSize: `${lblFontSize}px`,
             fontWeight: 600,
             color: STUDIO_COLORS.muted,
             letterSpacing: isArabic ? "0px" : "0.06em",
@@ -147,7 +154,7 @@ export function MirrorBar({
           {subB ? (
             <IsoNum
               style={{
-                fontSize: compact ? "15px" : "17px",
+                fontSize: `${subFontSize}px`,
                 color: STUDIO_COLORS.muted,
                 fontWeight: 500,
               }}
@@ -157,7 +164,7 @@ export function MirrorBar({
           ) : null}
           <IsoNum
             style={{
-              fontSize: compact ? "24px" : "30px",
+              fontSize: `${valFontSize}px`,
               fontWeight: 700,
               color: available ? STUDIO_COLORS.ink : STUDIO_COLORS.muted,
               lineHeight: 1.1,
@@ -173,7 +180,7 @@ export function MirrorBar({
           style={{
             display: "flex",
             width: "100%",
-            height: `${barHeight}px`,
+            height: `${effectiveBarHeight}px`,
             backgroundColor: STUDIO_COLORS.border,
             gap: "2px",
           }}

@@ -365,12 +365,12 @@ export function DashboardClient({
         </aside>
       </section>
 
-      {/* Asymmetric 8/4 Editorial Grid */}
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
-        {/* Main Column (8 cols): Financial-Newspaper Standings Table */}
+      {/* Full-width Standings Table + Latest Round Matches below */}
+      <div className="space-y-10">
+        {/* Standings Table (full 12 cols so all xG columns + Form never truncate) */}
         <section
           aria-labelledby="standings-heading"
-          className="min-w-0 space-y-4 lg:col-span-8 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8"
+          className="min-w-0 space-y-4"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -736,7 +736,7 @@ export function DashboardClient({
                       ) : null}
                       <th
                         scope="col"
-                        className="px-3 py-2 text-center whitespace-nowrap"
+                        className="min-w-[8.75rem] px-3 py-2 text-center whitespace-nowrap"
                       >
                         {t.dashboard.table.colForm}
                       </th>
@@ -893,15 +893,17 @@ export function DashboardClient({
                               </td>
                             </>
                           ) : null}
-                          <td className="px-3 py-3 text-center whitespace-nowrap">
+                          <td className="min-w-[8.75rem] px-3 py-3 text-center whitespace-nowrap">
                             {row.form.length > 0 ? (
-                              <FormPips
-                                form={row.form}
-                                locale={locale}
-                                size={20}
-                                fontSize={11}
-                                gap={3}
-                              />
+                              <div className="inline-flex shrink-0 items-center justify-center whitespace-nowrap">
+                                <FormPips
+                                  form={row.form}
+                                  locale={locale}
+                                  size={20}
+                                  fontSize={11}
+                                  gap={3}
+                                />
+                              </div>
                             ) : (
                               <span className="text-xs text-[var(--text-secondary)]">
                                 {t.common.na}
@@ -925,10 +927,10 @@ export function DashboardClient({
           )}
         </section>
 
-        {/* Sidebar Column (4 cols): Minimalist Latest-Round Matches List */}
+        {/* Latest Round Matches (below table, 3-col editorial hairline grid) */}
         <aside
           aria-labelledby="matches-heading"
-          className="min-w-0 space-y-4 border-t border-[var(--border-subtle)] pt-8 lg:col-span-4 lg:border-t-0 lg:ps-8 lg:pt-0"
+          className="min-w-0 space-y-4 border-t border-[var(--border-subtle)] pt-8"
         >
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -970,7 +972,7 @@ export function DashboardClient({
               {t.dashboard.matches.empty}
             </div>
           ) : (
-            <ul className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <ul className="grid grid-cols-1 gap-px border-y border-[var(--border-subtle)] bg-[var(--border-subtle)] md:grid-cols-2 lg:grid-cols-3">
               {filteredMatches.map((match) => {
                 const statusLabel =
                   match.status === "finished"
@@ -988,7 +990,7 @@ export function DashboardClient({
                     : null;
 
                 return (
-                  <li key={match.match_id} className="px-3.5 py-3.5">
+                  <li key={match.match_id} className="bg-[var(--bg-surface)] px-4 py-3.5">
                     <div className="flex items-center justify-between gap-2 text-[0.6875rem] text-[var(--text-secondary)]">
                       <span>
                         {t.common.round}{" "}

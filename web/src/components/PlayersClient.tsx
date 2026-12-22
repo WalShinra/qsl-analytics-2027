@@ -193,6 +193,9 @@ export function PlayersClient({
               className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
             >
               <option value="impact90">{t.players.sort.impact90}</option>
+              <option value="rating">{t.players.sort.rating}</option>
+              <option value="keyPasses90">{t.players.sort.keyPasses90}</option>
+              <option value="tackles90">{t.players.sort.tackles90}</option>
               <option value="goals">{t.players.sort.goals}</option>
               <option value="assists">{t.players.sort.assists}</option>
               <option value="bench">{t.players.sort.bench}</option>
