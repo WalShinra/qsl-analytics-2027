@@ -1,0 +1,1718 @@
+{
+  "season": "2026-2027",
+  "league": "Qatar Stars League",
+  "generated_at": "2026-12-22T12:29:09.899743Z",
+  "qfa_quota_rule": {
+    "season": "2026-2027",
+    "max_foreign": 5,
+    "max_talented": 2,
+    "label": "5 foreign + 2 talented"
+  },
+  "clubs_count": 12,
+  "clubs": [
+    {
+      "club_id": "al-rayyan",
+      "name": {
+        "ar": "الريان",
+        "en": "Al-Rayyan",
+        "fr": "Al-Rayyan"
+      },
+      "short_name": {
+        "ar": "ريان",
+        "en": "RAY",
+        "fr": "RAY"
+      },
+      "summary": {
+        "rank": 1,
+        "expected_rank": null,
+        "played": 12,
+        "points": 28,
+        "xpts": null,
+        "goals_for": 29,
+        "goals_against": 12,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 6,
+          "goals_against": 0,
+          "net": 6
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 9,
+          "goals_against": 2,
+          "net": 7
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 5,
+          "goals_against": 3,
+          "net": 2
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 4,
+          "goals_against": 1,
+          "net": 3
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 3,
+          "goals_against": 3,
+          "net": 0
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 2,
+          "goals_against": 3,
+          "net": -1
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11908,
+        "total_goal_involvements": 48,
+        "by_category": {
+          "foreign": {
+            "unique_players": 19,
+            "appearances": 100,
+            "minutes_played": 7273,
+            "minutes_share_pct": 61.08,
+            "goals": 20,
+            "assists": 15,
+            "goal_involvements": 35,
+            "goal_involvements_share_pct": 72.92
+          },
+          "talented": {
+            "unique_players": 0,
+            "appearances": 0,
+            "minutes_played": 0,
+            "minutes_share_pct": 0.0,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 19,
+            "appearances": 87,
+            "minutes_played": 4635,
+            "minutes_share_pct": 38.92,
+            "goals": 8,
+            "assists": 5,
+            "goal_involvements": 13,
+            "goal_involvements_share_pct": 27.08
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 19,
+            "appearances": 100,
+            "minutes_played": 7273,
+            "minutes_share_pct": 61.08,
+            "goals": 20,
+            "assists": 15,
+            "goal_involvements": 35,
+            "goal_involvements_share_pct": 72.92
+          },
+          "local": {
+            "unique_players": 19,
+            "appearances": 87,
+            "minutes_played": 4635,
+            "minutes_share_pct": 38.92,
+            "goals": 8,
+            "assists": 5,
+            "goal_involvements": 13,
+            "goal_involvements_share_pct": 27.08
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 0,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 55,
+        "bench_goals": 2,
+        "bench_assists": 3,
+        "bench_goal_involvements": 5
+      },
+      "game_state": {
+        "matches_scored_first": 10,
+        "points_after_scoring_first": 26,
+        "matches_conceded_first": 0,
+        "points_after_conceding_first": 0
+      }
+    },
+    {
+      "club_id": "al-duhail",
+      "name": {
+        "ar": "الدحيل",
+        "en": "Al-Duhail",
+        "fr": "Al-Duhail"
+      },
+      "short_name": {
+        "ar": "دحيل",
+        "en": "DUH",
+        "fr": "DUH"
+      },
+      "summary": {
+        "rank": 2,
+        "expected_rank": null,
+        "played": 12,
+        "points": 27,
+        "xpts": null,
+        "goals_for": 25,
+        "goals_against": 12,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 4,
+          "goals_against": 2,
+          "net": 2
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 1,
+          "goals_against": 2,
+          "net": -1
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 3,
+          "goals_against": 4,
+          "net": -1
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 2,
+          "goals_against": 0,
+          "net": 2
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 7,
+          "goals_against": 2,
+          "net": 5
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 8,
+          "goals_against": 2,
+          "net": 6
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11889,
+        "total_goal_involvements": 41,
+        "by_category": {
+          "foreign": {
+            "unique_players": 13,
+            "appearances": 70,
+            "minutes_played": 5649,
+            "minutes_share_pct": 47.51,
+            "goals": 13,
+            "assists": 11,
+            "goal_involvements": 24,
+            "goal_involvements_share_pct": 58.54
+          },
+          "talented": {
+            "unique_players": 2,
+            "appearances": 11,
+            "minutes_played": 402,
+            "minutes_share_pct": 3.38,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 21,
+            "appearances": 92,
+            "minutes_played": 5838,
+            "minutes_share_pct": 49.1,
+            "goals": 10,
+            "assists": 7,
+            "goal_involvements": 17,
+            "goal_involvements_share_pct": 41.46
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 15,
+            "appearances": 81,
+            "minutes_played": 6051,
+            "minutes_share_pct": 50.9,
+            "goals": 13,
+            "assists": 11,
+            "goal_involvements": 24,
+            "goal_involvements_share_pct": 58.54
+          },
+          "local": {
+            "unique_players": 21,
+            "appearances": 92,
+            "minutes_played": 5838,
+            "minutes_share_pct": 49.1,
+            "goals": 10,
+            "assists": 7,
+            "goal_involvements": 17,
+            "goal_involvements_share_pct": 41.46
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 7,
+          "max_talented_in_match": 1,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 41,
+        "bench_goals": 5,
+        "bench_assists": 2,
+        "bench_goal_involvements": 7
+      },
+      "game_state": {
+        "matches_scored_first": 6,
+        "points_after_scoring_first": 16,
+        "matches_conceded_first": 6,
+        "points_after_conceding_first": 11
+      }
+    },
+    {
+      "club_id": "al-sadd",
+      "name": {
+        "ar": "السد",
+        "en": "Al-Sadd",
+        "fr": "Al-Sadd"
+      },
+      "short_name": {
+        "ar": "السد",
+        "en": "SAD",
+        "fr": "SAD"
+      },
+      "summary": {
+        "rank": 3,
+        "expected_rank": null,
+        "played": 12,
+        "points": 22,
+        "xpts": null,
+        "goals_for": 39,
+        "goals_against": 23,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 6,
+          "goals_against": 6,
+          "net": 0
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 8,
+          "goals_against": 3,
+          "net": 5
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 8,
+          "goals_against": 5,
+          "net": 3
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 4,
+          "goals_against": 3,
+          "net": 1
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 7,
+          "goals_against": 1,
+          "net": 6
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 6,
+          "goals_against": 5,
+          "net": 1
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11882,
+        "total_goal_involvements": 72,
+        "by_category": {
+          "foreign": {
+            "unique_players": 17,
+            "appearances": 73,
+            "minutes_played": 4932,
+            "minutes_share_pct": 41.51,
+            "goals": 20,
+            "assists": 14,
+            "goal_involvements": 34,
+            "goal_involvements_share_pct": 47.22
+          },
+          "talented": {
+            "unique_players": 0,
+            "appearances": 0,
+            "minutes_played": 0,
+            "minutes_share_pct": 0.0,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 24,
+            "appearances": 117,
+            "minutes_played": 6950,
+            "minutes_share_pct": 58.49,
+            "goals": 19,
+            "assists": 19,
+            "goal_involvements": 38,
+            "goal_involvements_share_pct": 52.78
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 17,
+            "appearances": 73,
+            "minutes_played": 4932,
+            "minutes_share_pct": 41.51,
+            "goals": 20,
+            "assists": 14,
+            "goal_involvements": 34,
+            "goal_involvements_share_pct": 47.22
+          },
+          "local": {
+            "unique_players": 24,
+            "appearances": 117,
+            "minutes_played": 6950,
+            "minutes_share_pct": 58.49,
+            "goals": 19,
+            "assists": 19,
+            "goal_involvements": 38,
+            "goal_involvements_share_pct": 52.78
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 0,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 58,
+        "bench_goals": 2,
+        "bench_assists": 4,
+        "bench_goal_involvements": 6
+      },
+      "game_state": {
+        "matches_scored_first": 6,
+        "points_after_scoring_first": 18,
+        "matches_conceded_first": 6,
+        "points_after_conceding_first": 4
+      }
+    },
+    {
+      "club_id": "al-shamal",
+      "name": {
+        "ar": "الشمال",
+        "en": "Al-Shamal",
+        "fr": "Al-Shamal"
+      },
+      "short_name": {
+        "ar": "شمال",
+        "en": "SHM",
+        "fr": "SHM"
+      },
+      "summary": {
+        "rank": 4,
+        "expected_rank": null,
+        "played": 12,
+        "points": 17,
+        "xpts": null,
+        "goals_for": 22,
+        "goals_against": 20,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 0,
+          "goals_against": 3,
+          "net": -3
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 3,
+          "goals_against": 0,
+          "net": 3
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 3,
+          "goals_against": 3,
+          "net": 0
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 2,
+          "goals_against": 5,
+          "net": -3
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 6,
+          "goals_against": 5,
+          "net": 1
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 8,
+          "goals_against": 4,
+          "net": 4
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11847,
+        "total_goal_involvements": 33,
+        "by_category": {
+          "foreign": {
+            "unique_players": 24,
+            "appearances": 112,
+            "minutes_played": 7574,
+            "minutes_share_pct": 63.93,
+            "goals": 16,
+            "assists": 11,
+            "goal_involvements": 27,
+            "goal_involvements_share_pct": 81.82
+          },
+          "talented": {
+            "unique_players": 2,
+            "appearances": 4,
+            "minutes_played": 99,
+            "minutes_share_pct": 0.84,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 15,
+            "appearances": 72,
+            "minutes_played": 4174,
+            "minutes_share_pct": 35.23,
+            "goals": 5,
+            "assists": 1,
+            "goal_involvements": 6,
+            "goal_involvements_share_pct": 18.18
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 26,
+            "appearances": 116,
+            "minutes_played": 7673,
+            "minutes_share_pct": 64.77,
+            "goals": 16,
+            "assists": 11,
+            "goal_involvements": 27,
+            "goal_involvements_share_pct": 81.82
+          },
+          "local": {
+            "unique_players": 15,
+            "appearances": 72,
+            "minutes_played": 4174,
+            "minutes_share_pct": 35.23,
+            "goals": 5,
+            "assists": 1,
+            "goal_involvements": 6,
+            "goal_involvements_share_pct": 18.18
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 11,
+          "max_talented_in_match": 1,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 56,
+        "bench_goals": 3,
+        "bench_assists": 6,
+        "bench_goal_involvements": 9
+      },
+      "game_state": {
+        "matches_scored_first": 4,
+        "points_after_scoring_first": 10,
+        "matches_conceded_first": 7,
+        "points_after_conceding_first": 6
+      }
+    },
+    {
+      "club_id": "lusail",
+      "name": {
+        "ar": "لوسيل",
+        "en": "Lusail SC",
+        "fr": "Lusail SC"
+      },
+      "short_name": {
+        "ar": "لوسيل",
+        "en": "LUS",
+        "fr": "LUS"
+      },
+      "summary": {
+        "rank": 5,
+        "expected_rank": null,
+        "played": 12,
+        "points": 15,
+        "xpts": null,
+        "goals_for": 18,
+        "goals_against": 16,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 3,
+          "goals_against": 3,
+          "net": 0
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 2,
+          "goals_against": 3,
+          "net": -1
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 5,
+          "goals_against": 4,
+          "net": 1
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 2,
+          "goals_against": 3,
+          "net": -1
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 0,
+          "goals_against": 1,
+          "net": -1
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 6,
+          "goals_against": 2,
+          "net": 4
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11799,
+        "total_goal_involvements": 30,
+        "by_category": {
+          "foreign": {
+            "unique_players": 18,
+            "appearances": 84,
+            "minutes_played": 6064,
+            "minutes_share_pct": 51.39,
+            "goals": 12,
+            "assists": 4,
+            "goal_involvements": 16,
+            "goal_involvements_share_pct": 53.33
+          },
+          "talented": {
+            "unique_players": 3,
+            "appearances": 23,
+            "minutes_played": 1924,
+            "minutes_share_pct": 16.31,
+            "goals": 2,
+            "assists": 4,
+            "goal_involvements": 6,
+            "goal_involvements_share_pct": 20.0
+          },
+          "local": {
+            "unique_players": 15,
+            "appearances": 78,
+            "minutes_played": 3811,
+            "minutes_share_pct": 32.3,
+            "goals": 4,
+            "assists": 4,
+            "goal_involvements": 8,
+            "goal_involvements_share_pct": 26.67
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 21,
+            "appearances": 107,
+            "minutes_played": 7988,
+            "minutes_share_pct": 67.7,
+            "goals": 14,
+            "assists": 8,
+            "goal_involvements": 22,
+            "goal_involvements_share_pct": 73.33
+          },
+          "local": {
+            "unique_players": 15,
+            "appearances": 78,
+            "minutes_played": 3811,
+            "minutes_share_pct": 32.3,
+            "goals": 4,
+            "assists": 4,
+            "goal_involvements": 8,
+            "goal_involvements_share_pct": 26.67
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 2,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 54,
+        "bench_goals": 2,
+        "bench_assists": 3,
+        "bench_goal_involvements": 5
+      },
+      "game_state": {
+        "matches_scored_first": 4,
+        "points_after_scoring_first": 9,
+        "matches_conceded_first": 6,
+        "points_after_conceding_first": 4
+      }
+    },
+    {
+      "club_id": "al-gharafa",
+      "name": {
+        "ar": "الغرافة",
+        "en": "Al-Gharafa",
+        "fr": "Al-Gharafa"
+      },
+      "short_name": {
+        "ar": "غرفة",
+        "en": "GHA",
+        "fr": "GHA"
+      },
+      "summary": {
+        "rank": 6,
+        "expected_rank": null,
+        "played": 12,
+        "points": 15,
+        "xpts": null,
+        "goals_for": 18,
+        "goals_against": 20,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 2,
+          "goals_against": 3,
+          "net": -1
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 2,
+          "goals_against": 1,
+          "net": 1
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 3,
+          "goals_against": 4,
+          "net": -1
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 3,
+          "goals_against": 5,
+          "net": -2
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 3,
+          "goals_against": 1,
+          "net": 2
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 5,
+          "goals_against": 6,
+          "net": -1
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11887,
+        "total_goal_involvements": 33,
+        "by_category": {
+          "foreign": {
+            "unique_players": 18,
+            "appearances": 97,
+            "minutes_played": 7030,
+            "minutes_share_pct": 59.14,
+            "goals": 18,
+            "assists": 10,
+            "goal_involvements": 28,
+            "goal_involvements_share_pct": 84.85
+          },
+          "talented": {
+            "unique_players": 0,
+            "appearances": 0,
+            "minutes_played": 0,
+            "minutes_share_pct": 0.0,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 17,
+            "appearances": 70,
+            "minutes_played": 4857,
+            "minutes_share_pct": 40.86,
+            "goals": 0,
+            "assists": 5,
+            "goal_involvements": 5,
+            "goal_involvements_share_pct": 15.15
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 18,
+            "appearances": 97,
+            "minutes_played": 7030,
+            "minutes_share_pct": 59.14,
+            "goals": 18,
+            "assists": 10,
+            "goal_involvements": 28,
+            "goal_involvements_share_pct": 84.85
+          },
+          "local": {
+            "unique_players": 17,
+            "appearances": 70,
+            "minutes_played": 4857,
+            "minutes_share_pct": 40.86,
+            "goals": 0,
+            "assists": 5,
+            "goal_involvements": 5,
+            "goal_involvements_share_pct": 15.15
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 10,
+          "max_talented_in_match": 0,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 35,
+        "bench_goals": 1,
+        "bench_assists": 3,
+        "bench_goal_involvements": 4
+      },
+      "game_state": {
+        "matches_scored_first": 7,
+        "points_after_scoring_first": 10,
+        "matches_conceded_first": 3,
+        "points_after_conceding_first": 3
+      }
+    },
+    {
+      "club_id": "al-wakrah",
+      "name": {
+        "ar": "الوكرة",
+        "en": "Al-Wakrah",
+        "fr": "Al-Wakrah"
+      },
+      "short_name": {
+        "ar": "وكرة",
+        "en": "WAK",
+        "fr": "WAK"
+      },
+      "summary": {
+        "rank": 7,
+        "expected_rank": null,
+        "played": 12,
+        "points": 15,
+        "xpts": null,
+        "goals_for": 17,
+        "goals_against": 22,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 0,
+          "goals_against": 2,
+          "net": -2
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 1,
+          "goals_against": 3,
+          "net": -2
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 5,
+          "goals_against": 6,
+          "net": -1
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 0,
+          "goals_against": 2,
+          "net": -2
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 6,
+          "goals_against": 2,
+          "net": 4
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 5,
+          "goals_against": 7,
+          "net": -2
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11887,
+        "total_goal_involvements": 24,
+        "by_category": {
+          "foreign": {
+            "unique_players": 18,
+            "appearances": 94,
+            "minutes_played": 6501,
+            "minutes_share_pct": 54.69,
+            "goals": 15,
+            "assists": 5,
+            "goal_involvements": 20,
+            "goal_involvements_share_pct": 83.33
+          },
+          "talented": {
+            "unique_players": 1,
+            "appearances": 9,
+            "minutes_played": 636,
+            "minutes_share_pct": 5.35,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 15,
+            "appearances": 71,
+            "minutes_played": 4750,
+            "minutes_share_pct": 39.96,
+            "goals": 1,
+            "assists": 3,
+            "goal_involvements": 4,
+            "goal_involvements_share_pct": 16.67
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 19,
+            "appearances": 103,
+            "minutes_played": 7137,
+            "minutes_share_pct": 60.04,
+            "goals": 15,
+            "assists": 5,
+            "goal_involvements": 20,
+            "goal_involvements_share_pct": 83.33
+          },
+          "local": {
+            "unique_players": 15,
+            "appearances": 71,
+            "minutes_played": 4750,
+            "minutes_share_pct": 39.96,
+            "goals": 1,
+            "assists": 3,
+            "goal_involvements": 4,
+            "goal_involvements_share_pct": 16.67
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 1,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 42,
+        "bench_goals": 3,
+        "bench_assists": 0,
+        "bench_goal_involvements": 3
+      },
+      "game_state": {
+        "matches_scored_first": 3,
+        "points_after_scoring_first": 9,
+        "matches_conceded_first": 8,
+        "points_after_conceding_first": 5
+      }
+    },
+    {
+      "club_id": "al-arabi",
+      "name": {
+        "ar": "العربي",
+        "en": "Al-Arabi",
+        "fr": "Al-Arabi"
+      },
+      "short_name": {
+        "ar": "عربي",
+        "en": "ARA",
+        "fr": "ARA"
+      },
+      "summary": {
+        "rank": 8,
+        "expected_rank": null,
+        "played": 12,
+        "points": 14,
+        "xpts": null,
+        "goals_for": 20,
+        "goals_against": 16,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 3,
+          "goals_against": 1,
+          "net": 2
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 1,
+          "goals_against": 0,
+          "net": 1
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 7,
+          "goals_against": 2,
+          "net": 5
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 3,
+          "goals_against": 2,
+          "net": 1
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 3,
+          "goals_against": 4,
+          "net": -1
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 3,
+          "goals_against": 7,
+          "net": -4
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11911,
+        "total_goal_involvements": 31,
+        "by_category": {
+          "foreign": {
+            "unique_players": 18,
+            "appearances": 96,
+            "minutes_played": 6168,
+            "minutes_share_pct": 51.78,
+            "goals": 17,
+            "assists": 11,
+            "goal_involvements": 28,
+            "goal_involvements_share_pct": 90.32
+          },
+          "talented": {
+            "unique_players": 2,
+            "appearances": 8,
+            "minutes_played": 644,
+            "minutes_share_pct": 5.41,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 16,
+            "appearances": 81,
+            "minutes_played": 5099,
+            "minutes_share_pct": 42.81,
+            "goals": 2,
+            "assists": 1,
+            "goal_involvements": 3,
+            "goal_involvements_share_pct": 9.68
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 20,
+            "appearances": 104,
+            "minutes_played": 6812,
+            "minutes_share_pct": 57.19,
+            "goals": 17,
+            "assists": 11,
+            "goal_involvements": 28,
+            "goal_involvements_share_pct": 90.32
+          },
+          "local": {
+            "unique_players": 16,
+            "appearances": 81,
+            "minutes_played": 5099,
+            "minutes_share_pct": 42.81,
+            "goals": 2,
+            "assists": 1,
+            "goal_involvements": 3,
+            "goal_involvements_share_pct": 9.68
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 1,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 53,
+        "bench_goals": 3,
+        "bench_assists": 1,
+        "bench_goal_involvements": 4
+      },
+      "game_state": {
+        "matches_scored_first": 7,
+        "points_after_scoring_first": 11,
+        "matches_conceded_first": 3,
+        "points_after_conceding_first": 1
+      }
+    },
+    {
+      "club_id": "al-ahli",
+      "name": {
+        "ar": "الأهلي",
+        "en": "Al-Ahli",
+        "fr": "Al-Ahli"
+      },
+      "short_name": {
+        "ar": "أهلي",
+        "en": "AHL",
+        "fr": "AHL"
+      },
+      "summary": {
+        "rank": 9,
+        "expected_rank": null,
+        "played": 12,
+        "points": 14,
+        "xpts": null,
+        "goals_for": 20,
+        "goals_against": 22,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 1,
+          "goals_against": 3,
+          "net": -2
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 1,
+          "goals_against": 2,
+          "net": -1
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 4,
+          "goals_against": 7,
+          "net": -3
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 6,
+          "goals_against": 2,
+          "net": 4
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 3,
+          "goals_against": 2,
+          "net": 1
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 5,
+          "goals_against": 6,
+          "net": -1
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11893,
+        "total_goal_involvements": 29,
+        "by_category": {
+          "foreign": {
+            "unique_players": 17,
+            "appearances": 88,
+            "minutes_played": 6771,
+            "minutes_share_pct": 56.93,
+            "goals": 14,
+            "assists": 7,
+            "goal_involvements": 21,
+            "goal_involvements_share_pct": 72.41
+          },
+          "talented": {
+            "unique_players": 0,
+            "appearances": 0,
+            "minutes_played": 0,
+            "minutes_share_pct": 0.0,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 19,
+            "appearances": 91,
+            "minutes_played": 5122,
+            "minutes_share_pct": 43.07,
+            "goals": 5,
+            "assists": 3,
+            "goal_involvements": 8,
+            "goal_involvements_share_pct": 27.59
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 17,
+            "appearances": 88,
+            "minutes_played": 6771,
+            "minutes_share_pct": 56.93,
+            "goals": 14,
+            "assists": 7,
+            "goal_involvements": 21,
+            "goal_involvements_share_pct": 72.41
+          },
+          "local": {
+            "unique_players": 19,
+            "appearances": 91,
+            "minutes_played": 5122,
+            "minutes_share_pct": 43.07,
+            "goals": 5,
+            "assists": 3,
+            "goal_involvements": 8,
+            "goal_involvements_share_pct": 27.59
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 0,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 47,
+        "bench_goals": 1,
+        "bench_assists": 3,
+        "bench_goal_involvements": 4
+      },
+      "game_state": {
+        "matches_scored_first": 7,
+        "points_after_scoring_first": 12,
+        "matches_conceded_first": 5,
+        "points_after_conceding_first": 2
+      }
+    },
+    {
+      "club_id": "al-shahaniya",
+      "name": {
+        "ar": "الشحانية",
+        "en": "Al-Shahaniya",
+        "fr": "Al-Shahaniya"
+      },
+      "short_name": {
+        "ar": "شحان",
+        "en": "SHH",
+        "fr": "SHH"
+      },
+      "summary": {
+        "rank": 10,
+        "expected_rank": null,
+        "played": 12,
+        "points": 14,
+        "xpts": null,
+        "goals_for": 20,
+        "goals_against": 30,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 1,
+          "goals_against": 2,
+          "net": -1
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 2,
+          "goals_against": 5,
+          "net": -3
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 4,
+          "goals_against": 4,
+          "net": 0
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 5,
+          "goals_against": 5,
+          "net": 0
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 2,
+          "goals_against": 5,
+          "net": -3
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 6,
+          "goals_against": 9,
+          "net": -3
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11865,
+        "total_goal_involvements": 28,
+        "by_category": {
+          "foreign": {
+            "unique_players": 19,
+            "appearances": 94,
+            "minutes_played": 7098,
+            "minutes_share_pct": 59.82,
+            "goals": 16,
+            "assists": 7,
+            "goal_involvements": 23,
+            "goal_involvements_share_pct": 82.14
+          },
+          "talented": {
+            "unique_players": 1,
+            "appearances": 4,
+            "minutes_played": 45,
+            "minutes_share_pct": 0.38,
+            "goals": 0,
+            "assists": 1,
+            "goal_involvements": 1,
+            "goal_involvements_share_pct": 3.57
+          },
+          "local": {
+            "unique_players": 19,
+            "appearances": 81,
+            "minutes_played": 4722,
+            "minutes_share_pct": 39.8,
+            "goals": 3,
+            "assists": 1,
+            "goal_involvements": 4,
+            "goal_involvements_share_pct": 14.29
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 20,
+            "appearances": 98,
+            "minutes_played": 7143,
+            "minutes_share_pct": 60.2,
+            "goals": 16,
+            "assists": 8,
+            "goal_involvements": 24,
+            "goal_involvements_share_pct": 85.71
+          },
+          "local": {
+            "unique_players": 19,
+            "appearances": 81,
+            "minutes_played": 4722,
+            "minutes_share_pct": 39.8,
+            "goals": 3,
+            "assists": 1,
+            "goal_involvements": 4,
+            "goal_involvements_share_pct": 14.29
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 9,
+          "max_talented_in_match": 1,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 47,
+        "bench_goals": 1,
+        "bench_assists": 1,
+        "bench_goal_involvements": 2
+      },
+      "game_state": {
+        "matches_scored_first": 4,
+        "points_after_scoring_first": 10,
+        "matches_conceded_first": 8,
+        "points_after_conceding_first": 4
+      }
+    },
+    {
+      "club_id": "qatar-sc",
+      "name": {
+        "ar": "قطر",
+        "en": "Qatar SC",
+        "fr": "Qatar SC"
+      },
+      "short_name": {
+        "ar": "قطر",
+        "en": "QSC",
+        "fr": "QSC"
+      },
+      "summary": {
+        "rank": 11,
+        "expected_rank": null,
+        "played": 12,
+        "points": 11,
+        "xpts": null,
+        "goals_for": 15,
+        "goals_against": 24,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 0,
+          "goals_against": 1,
+          "net": -1
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 2,
+          "goals_against": 5,
+          "net": -3
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 4,
+          "goals_against": 1,
+          "net": 3
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 3,
+          "goals_against": 2,
+          "net": 1
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 2,
+          "goals_against": 7,
+          "net": -5
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 4,
+          "goals_against": 8,
+          "net": -4
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11764,
+        "total_goal_involvements": 22,
+        "by_category": {
+          "foreign": {
+            "unique_players": 14,
+            "appearances": 60,
+            "minutes_played": 4002,
+            "minutes_share_pct": 34.02,
+            "goals": 11,
+            "assists": 5,
+            "goal_involvements": 16,
+            "goal_involvements_share_pct": 72.73
+          },
+          "talented": {
+            "unique_players": 4,
+            "appearances": 23,
+            "minutes_played": 2059,
+            "minutes_share_pct": 17.5,
+            "goals": 2,
+            "assists": 1,
+            "goal_involvements": 3,
+            "goal_involvements_share_pct": 13.64
+          },
+          "local": {
+            "unique_players": 21,
+            "appearances": 92,
+            "minutes_played": 5703,
+            "minutes_share_pct": 48.48,
+            "goals": 2,
+            "assists": 1,
+            "goal_involvements": 3,
+            "goal_involvements_share_pct": 13.64
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 18,
+            "appearances": 83,
+            "minutes_played": 6061,
+            "minutes_share_pct": 51.52,
+            "goals": 13,
+            "assists": 6,
+            "goal_involvements": 19,
+            "goal_involvements_share_pct": 86.36
+          },
+          "local": {
+            "unique_players": 21,
+            "appearances": 92,
+            "minutes_played": 5703,
+            "minutes_share_pct": 48.48,
+            "goals": 2,
+            "assists": 1,
+            "goal_involvements": 3,
+            "goal_involvements_share_pct": 13.64
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 6,
+          "max_talented_in_match": 2,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 43,
+        "bench_goals": 0,
+        "bench_assists": 0,
+        "bench_goal_involvements": 0
+      },
+      "game_state": {
+        "matches_scored_first": 5,
+        "points_after_scoring_first": 9,
+        "matches_conceded_first": 5,
+        "points_after_conceding_first": 0
+      }
+    },
+    {
+      "club_id": "al-sailiya",
+      "name": {
+        "ar": "السيلية",
+        "en": "Al-Sailiya",
+        "fr": "Al-Sailiya"
+      },
+      "short_name": {
+        "ar": "سيل",
+        "en": "SAI",
+        "fr": "SAI"
+      },
+      "summary": {
+        "rank": 12,
+        "expected_rank": null,
+        "played": 12,
+        "points": 4,
+        "xpts": null,
+        "goals_for": 13,
+        "goals_against": 39,
+        "xg_for": null,
+        "xg_against": null,
+        "attack_goals_minus_xg": null,
+        "defense_goals_minus_xg": null
+      },
+      "goal_events_matches_available": 12,
+      "goal_intervals": [
+        {
+          "interval": "0-15",
+          "goals_for": 2,
+          "goals_against": 2,
+          "net": 0
+        },
+        {
+          "interval": "16-30",
+          "goals_for": 0,
+          "goals_against": 6,
+          "net": -6
+        },
+        {
+          "interval": "31-45+",
+          "goals_for": 1,
+          "goals_against": 9,
+          "net": -8
+        },
+        {
+          "interval": "46-60",
+          "goals_for": 3,
+          "goals_against": 7,
+          "net": -4
+        },
+        {
+          "interval": "61-75",
+          "goals_for": 2,
+          "goals_against": 11,
+          "net": -9
+        },
+        {
+          "interval": "76-90+",
+          "goals_for": 5,
+          "goals_against": 4,
+          "net": 1
+        }
+      ],
+      "qfa_quota": {
+        "matches_with_lineups": 12,
+        "total_minutes": 11820,
+        "total_goal_involvements": 20,
+        "by_category": {
+          "foreign": {
+            "unique_players": 24,
+            "appearances": 111,
+            "minutes_played": 7527,
+            "minutes_share_pct": 63.68,
+            "goals": 10,
+            "assists": 6,
+            "goal_involvements": 16,
+            "goal_involvements_share_pct": 80.0
+          },
+          "talented": {
+            "unique_players": 1,
+            "appearances": 2,
+            "minutes_played": 46,
+            "minutes_share_pct": 0.39,
+            "goals": 0,
+            "assists": 0,
+            "goal_involvements": 0,
+            "goal_involvements_share_pct": 0.0
+          },
+          "local": {
+            "unique_players": 17,
+            "appearances": 73,
+            "minutes_played": 4247,
+            "minutes_share_pct": 35.93,
+            "goals": 3,
+            "assists": 1,
+            "goal_involvements": 4,
+            "goal_involvements_share_pct": 20.0
+          }
+        },
+        "quota_group_vs_local": {
+          "foreign_plus_talented": {
+            "unique_players": 25,
+            "appearances": 113,
+            "minutes_played": 7573,
+            "minutes_share_pct": 64.07,
+            "goals": 10,
+            "assists": 6,
+            "goal_involvements": 16,
+            "goal_involvements_share_pct": 80.0
+          },
+          "local": {
+            "unique_players": 17,
+            "appearances": 73,
+            "minutes_played": 4247,
+            "minutes_share_pct": 35.93,
+            "goals": 3,
+            "assists": 1,
+            "goal_involvements": 4,
+            "goal_involvements_share_pct": 20.0
+          }
+        },
+        "quota_usage": {
+          "max_foreign_in_match": 12,
+          "max_talented_in_match": 1,
+          "foreign_cap": 5,
+          "talented_cap": 2
+        }
+      },
+      "bench_impact": {
+        "bench_appearances": 54,
+        "bench_goals": 1,
+        "bench_assists": 1,
+        "bench_goal_involvements": 2
+      },
+      "game_state": {
+        "matches_scored_first": 3,
+        "points_after_scoring_first": 3,
+        "matches_conceded_first": 9,
+        "points_after_conceding_first": 1
+      }
+    }
+  ]
+}

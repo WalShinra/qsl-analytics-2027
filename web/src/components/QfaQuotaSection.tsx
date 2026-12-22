@@ -1,0 +1,358 @@
+"use client";
+
+import { BidiNum } from "@/components/BidiNum";
+import { useLanguage } from "@/components/LanguageProvider";
+import { formatPercent, NA } from "@/lib/format";
+import type {
+  QfaQuotaBreakdown,
+  QfaQuotaRule,
+  QuotaGroupStats,
+} from "@/lib/types";
+
+function StackedShareRow({
+  title,
+  foreignPct,
+  talentedPct,
+  localPct,
+  foreignLabel,
+  talentedLabel,
+  localLabel,
+}: {
+  title: string;
+  foreignPct: number | null;
+  talentedPct: number | null;
+  localPct: number | null;
+  foreignLabel: string;
+  talentedLabel: string;
+  localLabel: string;
+}) {
+  const hasAny =
+    foreignPct !== null || talentedPct !== null || localPct !== null;
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+        <span className="font-medium text-[var(--text-primary)]">{title}</span>
+        <div className="flex items-center gap-3 text-[0.7rem] text-[var(--text-secondary)]">
+          <span className="inline-flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-[1px] bg-[var(--accent-maroon)]"
+            />
+            {foreignLabel}{" "}
+            <BidiNum className="font-semibold text-[var(--text-primary)]">
+              {formatPercent(foreignPct)}
+            </BidiNum>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-[1px] bg-[var(--accent-sand)]"
+            />
+            {talentedLabel}{" "}
+            <BidiNum className="font-semibold text-[var(--text-primary)]">
+              {formatPercent(talentedPct)}
+            </BidiNum>
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-[1px] bg-[var(--text-secondary)]"
+            />
+            {localLabel}{" "}
+            <BidiNum className="font-semibold text-[var(--text-primary)]">
+              {formatPercent(localPct)}
+            </BidiNum>
+          </span>
+        </div>
+      </div>
+
+      {!hasAny ? (
+        <div className="flex h-2 items-center justify-end text-[0.7rem] text-[var(--text-secondary)]">
+          <BidiNum>{NA}</BidiNum>
+        </div>
+      ) : (
+        <div
+          dir="ltr"
+          className="flex h-1.5 w-full overflow-hidden bg-[var(--border-subtle)]"
+        >
+          {foreignPct !== null && foreignPct > 0 ? (
+            <div
+              className="h-full bg-[var(--accent-maroon)]"
+              style={{ width: `${Math.min(100, Math.max(0, foreignPct))}%` }}
+              title={`${foreignLabel}: ${formatPercent(foreignPct)}`}
+            />
+          ) : null}
+          {talentedPct !== null && talentedPct > 0 ? (
+            <div
+              className="h-full bg-[var(--accent-sand)]"
+              style={{ width: `${Math.min(100, Math.max(0, talentedPct))}%` }}
+              title={`${talentedLabel}: ${formatPercent(talentedPct)}`}
+            />
+          ) : null}
+          {localPct !== null && localPct > 0 ? (
+            <div
+              className="h-full bg-[var(--text-secondary)]"
+              style={{ width: `${Math.min(100, Math.max(0, localPct))}%` }}
+              title={`${localLabel}: ${formatPercent(localPct)}`}
+            />
+          ) : null}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function UsageRow({
+  label,
+  used,
+  cap,
+  barColor,
+}: {
+  label: string;
+  used: number | null;
+  cap: number;
+  barColor: string;
+}) {
+  const pct = used !== null && cap > 0 ? Math.min(100, (used / cap) * 100) : 0;
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-baseline justify-between gap-2 text-xs">
+        <span className="text-[var(--text-secondary)]">{label}</span>
+        <BidiNum className="font-semibold text-[var(--text-primary)]">
+          {used !== null ? `${used} / ${cap}` : NA}
+        </BidiNum>
+      </div>
+      <div dir="ltr" className="h-[3px] w-full bg-[var(--border-subtle)]">
+        <div className={`h-full ${barColor}`} style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+export function QfaQuotaSection({
+  quota,
+  rule,
+}: {
+  quota: QfaQuotaBreakdown;
+  rule: QfaQuotaRule;
+}) {
+  const { t } = useLanguage();
+
+  const rows: Array<{
+    key: string;
+    label: string;
+    swatch: string;
+    stats: QuotaGroupStats;
+    highlight?: boolean;
+  }> = [
+    {
+      key: "foreign",
+      label: t.club.quota.foreign,
+      swatch: "bg-[var(--accent-maroon)]",
+      stats: quota.by_category.foreign,
+    },
+    {
+      key: "talented",
+      label: t.club.quota.talented,
+      swatch: "bg-[var(--accent-sand)]",
+      stats: quota.by_category.talented,
+    },
+    {
+      key: "quota_group",
+      label: t.club.quota.quotaGroup,
+      swatch: "bg-[var(--accent-maroon)]",
+      stats: quota.quota_group_vs_local.foreign_plus_talented,
+      highlight: true,
+    },
+    {
+      key: "local",
+      label: t.club.quota.local,
+      swatch: "bg-[var(--text-secondary)]",
+      stats: quota.quota_group_vs_local.local,
+    },
+  ];
+
+  return (
+    <section aria-labelledby="quota-heading" className="space-y-5">
+      {/* Header + 5+2 rule indicator */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2
+            id="quota-heading"
+            className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+          >
+            {t.club.quota.heading}
+          </h2>
+          <p className="mt-0.5 max-w-[60ch] text-xs text-[var(--text-secondary)]">
+            {t.club.quota.subheading}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 text-xs">
+          <span className="border-s-[3px] border-[var(--accent-maroon)] ps-2 font-semibold text-[var(--text-primary)]">
+            {t.club.quota.ruleLabel}:{" "}
+            <BidiNum className="text-[var(--accent-maroon)]">
+              {rule.max_foreign}+{rule.max_talented}
+            </BidiNum>
+          </span>
+          <span className="text-[var(--text-secondary)]">
+            {t.club.quota.lineupsCoverage}:{" "}
+            <BidiNum className="font-semibold text-[var(--text-primary)]">
+              {quota.matches_with_lineups}
+            </BidiNum>
+          </span>
+        </div>
+      </div>
+
+      {quota.matches_with_lineups === 0 ? (
+        <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
+          {t.club.quota.empty}
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {/* Peak usage + stacked share bars in clean editorial surface */}
+          <div className="space-y-4 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <UsageRow
+                label={t.club.quota.peakForeign}
+                used={quota.quota_usage.max_foreign_in_match}
+                cap={quota.quota_usage.foreign_cap}
+                barColor="bg-[var(--accent-maroon)]"
+              />
+              <UsageRow
+                label={t.club.quota.peakTalented}
+                used={quota.quota_usage.max_talented_in_match}
+                cap={quota.quota_usage.talented_cap}
+                barColor="bg-[var(--accent-sand)]"
+              />
+            </div>
+
+            <div className="space-y-3 border-t border-[var(--border-subtle)] pt-4">
+              <StackedShareRow
+                title={t.club.quota.minutesShareTitle}
+                foreignPct={quota.by_category.foreign.minutes_share_pct}
+                talentedPct={quota.by_category.talented.minutes_share_pct}
+                localPct={quota.by_category.local.minutes_share_pct}
+                foreignLabel={t.club.quota.foreign}
+                talentedLabel={t.club.quota.talented}
+                localLabel={t.club.quota.local}
+              />
+              <StackedShareRow
+                title={t.club.quota.giShareTitle}
+                foreignPct={quota.by_category.foreign.goal_involvements_share_pct}
+                talentedPct={
+                  quota.by_category.talented.goal_involvements_share_pct
+                }
+                localPct={quota.by_category.local.goal_involvements_share_pct}
+                foreignLabel={t.club.quota.foreign}
+                talentedLabel={t.club.quota.talented}
+                localLabel={t.club.quota.local}
+              />
+            </div>
+          </div>
+
+          {/* Clean Financial-Newspaper QFA 5+2 Table */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={t.club.quota.groupVsLocalTitle}
+            className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+          >
+            <table className="w-full min-w-[34rem] border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[0.6875rem] font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
+                  <th scope="col" className="px-3 py-2.5 text-start">
+                    {t.club.quota.colCategory}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.club.quota.colUniquePlayers}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.club.quota.colAppearances}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.club.quota.colMinutes}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.club.quota.colMinutesPct}
+                  </th>
+                  <th scope="col" className="px-2 py-2.5 text-end">
+                    {t.club.quota.colGoals}
+                  </th>
+                  <th scope="col" className="px-2 py-2.5 text-end">
+                    {t.club.quota.colAssists}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.club.quota.colGi}
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-end">
+                    {t.club.quota.colGiPct}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {rows.map((row) => (
+                  <tr
+                    key={row.key}
+                    className={
+                      row.highlight
+                        ? "bg-[var(--bg-canvas)] font-semibold"
+                        : "bg-[var(--bg-surface)]"
+                    }
+                  >
+                    <th
+                      scope="row"
+                      className={`px-3 py-2.5 text-start font-semibold text-[var(--text-primary)] ${
+                        row.highlight
+                          ? "border-s-2 border-[var(--accent-maroon)]"
+                          : ""
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className={`h-2 w-2 rounded-[1px] ${row.swatch}`}
+                        />
+                        {row.label}
+                      </span>
+                    </th>
+                    <td className="px-2.5 py-2.5 text-end text-[var(--text-secondary)]">
+                      <BidiNum>{row.stats.unique_players}</BidiNum>
+                    </td>
+                    <td className="px-2.5 py-2.5 text-end text-[var(--text-secondary)]">
+                      <BidiNum>{row.stats.appearances}</BidiNum>
+                    </td>
+                    <td className="px-2.5 py-2.5 text-end text-[var(--text-primary)]">
+                      <BidiNum>{row.stats.minutes_played}</BidiNum>
+                    </td>
+                    <td className="px-2.5 py-2.5 text-end text-[var(--text-secondary)]">
+                      <BidiNum>
+                        {formatPercent(row.stats.minutes_share_pct)}
+                      </BidiNum>
+                    </td>
+                    <td className="px-2 py-2.5 text-end text-[var(--text-secondary)]">
+                      <BidiNum>{row.stats.goals}</BidiNum>
+                    </td>
+                    <td className="px-2 py-2.5 text-end text-[var(--text-secondary)]">
+                      <BidiNum>{row.stats.assists}</BidiNum>
+                    </td>
+                    <td className="px-2.5 py-2.5 text-end font-semibold text-[var(--text-primary)]">
+                      <BidiNum>{row.stats.goal_involvements}</BidiNum>
+                    </td>
+                    <td className="px-3 py-2.5 text-end font-semibold text-[var(--accent-maroon)]">
+                      <BidiNum>
+                        {formatPercent(row.stats.goal_involvements_share_pct)}
+                      </BidiNum>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Next.js / Node
+web/node_modules/
+node_modules/
+web/.next/
+web/out/
+npm-debug.log*
+.tsbuildinfo
+
+# Environnement & secrets
+.env
+.env.*
+!.env.example
+
+# Outils ou brouillons locaux (si tu en ajoutes plus tard)
+local_tools/
+
+# OS / Éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

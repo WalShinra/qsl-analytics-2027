@@ -1,0 +1,461 @@
+"""Pydantic v2 input and output schemas for the QSL 2026-2027 analytics pipeline."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from enum import Enum
+from typing import Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+# ---------------------------------------------------------------------------
+# Input schemas (data/raw/round_*.json)
+# ---------------------------------------------------------------------------
+
+
+class LocalizedText(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    ar: str = Field(min_length=1)
+    en: str = Field(min_length=1)
+    fr: str = Field(min_length=1)
+
+
+class ClubRef(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(pattern=r"^[a-z0-9_-]+$")
+    name: LocalizedText
+    short_name: Optional[LocalizedText] = None
+    primary_color: Optional[str] = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+    secondary_color: Optional[str] = Field(default=None, pattern=r"^#[0-9A-Fa-f]{6}$")
+    logo_url: Optional[str] = None
+
+
+class GoalEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    minute: int = Field(ge=1, le=120)
+    extra_minute: Optional[int] = Field(default=None, ge=1, le=30)
+    half: Optional[Literal[1, 2]] = None
+    team_id: str = Field(min_length=1)
+    scorer_id: Optional[str] = None
+    scorer_name: Optional[str] = None
+    assist_id: Optional[str] = None
+    assist_name: Optional[str] = None
+    is_own_goal: bool = False
+    is_penalty: bool = False
+
+
+class PlayerCategory(str, Enum):
+    FOREIGN = "foreign"
+    TALENTED = "talented"
+    LOCAL = "local"
+
+
+class PlayerAppearance(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    player_id: str = Field(min_length=1)
+    name: str = Field(min_length=1)
+    team_id: str = Field(min_length=1)
+    category: PlayerCategory
+    minutes_played: int = Field(ge=0, le=130)
+    started: bool = False
+    goals: int = Field(default=0, ge=0)
+    assists: int = Field(default=0, ge=0)
+
+
+class MatchStatus(str, Enum):
+    FINISHED = "finished"
+    SCHEDULED = "scheduled"
+    POSTPONED = "postponed"
+
+
+class MatchInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    match_id: str = Field(min_length=1)
+    round_number: int = Field(ge=1)
+    kickoff_utc: datetime
+    status: MatchStatus = MatchStatus.FINISHED
+    stadium: Optional[LocalizedText] = None
+    home_team: ClubRef
+    away_team: ClubRef
+    home_goals: Optional[int] = Field(default=None, ge=0)
+    away_goals: Optional[int] = Field(default=None, ge=0)
+    xg_home: Optional[float] = Field(default=None, ge=0.0)
+    xg_away: Optional[float] = Field(default=None, ge=0.0)
+    shots_home: Optional[int] = Field(default=None, ge=0)
+    shots_away: Optional[int] = Field(default=None, ge=0)
+    shots_on_target_home: Optional[int] = Field(default=None, ge=0)
+    shots_on_target_away: Optional[int] = Field(default=None, ge=0)
+    possession_home: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    possession_away: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    goals: list[GoalEvent] = Field(default_factory=list)
+    players: list[PlayerAppearance] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_match_consistency(self) -> MatchInput:
+        if self.home_team.id == self.away_team.id:
+            raise ValueError(
+                f"Match '{self.match_id}': home_team and away_team must differ ('{self.home_team.id}')."
+            )
+
+        if self.status == MatchStatus.FINISHED:
+            if self.home_goals is None or self.away_goals is None:
+                raise ValueError(
+                    f"Match '{self.match_id}': finished matches must specify home_goals and away_goals."
+                )
+        else:
+            if self.home_goals is not None or self.away_goals is not None:
+                raise ValueError(
+                    f"Match '{self.match_id}': non-finished match (status='{self.status.value}') "
+                    "must not specify home_goals or away_goals."
+                )
+
+        valid_teams = {self.home_team.id, self.away_team.id}
+
+        home_goal_events = 0
+        away_goal_events = 0
+        for g in self.goals:
+            if g.team_id not in valid_teams:
+                raise ValueError(
+                    f"Match '{self.match_id}': goal event team_id '{g.team_id}' "
+                    f"is not in {sorted(valid_teams)}."
+                )
+            if g.team_id == self.home_team.id:
+                home_goal_events += 1
+            else:
+                away_goal_events += 1
+
+        if self.status == MatchStatus.FINISHED and self.goals:
+            if home_goal_events != self.home_goals or away_goal_events != self.away_goals:
+                raise ValueError(
+                    f"Match '{self.match_id}': goal events count ({home_goal_events}-{away_goal_events}) "
+                    f"does not match score ({self.home_goals}-{self.away_goals})."
+                )
+
+        seen_players: set[tuple[str, str]] = set()
+        for p in self.players:
+            if p.team_id not in valid_teams:
+                raise ValueError(
+                    f"Match '{self.match_id}': player '{p.player_id}' team_id '{p.team_id}' "
+                    f"is not in {sorted(valid_teams)}."
+                )
+            key = (p.team_id, p.player_id)
+            if key in seen_players:
+                raise ValueError(
+                    f"Match '{self.match_id}': duplicate player appearance for "
+                    f"team_id='{p.team_id}', player_id='{p.player_id}'."
+                )
+            seen_players.add(key)
+
+        if (
+            self.shots_home is not None
+            and self.shots_on_target_home is not None
+            and self.shots_on_target_home > self.shots_home
+        ):
+            raise ValueError(
+                f"Match '{self.match_id}': shots_on_target_home ({self.shots_on_target_home}) "
+                f"cannot exceed shots_home ({self.shots_home})."
+            )
+        if (
+            self.shots_away is not None
+            and self.shots_on_target_away is not None
+            and self.shots_on_target_away > self.shots_away
+        ):
+            raise ValueError(
+                f"Match '{self.match_id}': shots_on_target_away ({self.shots_on_target_away}) "
+                f"cannot exceed shots_away ({self.shots_away})."
+            )
+        if (
+            self.possession_home is not None
+            and self.possession_away is not None
+            and abs((self.possession_home + self.possession_away) - 100.0) > 1.5
+        ):
+            raise ValueError(
+                f"Match '{self.match_id}': possession sum "
+                f"({self.possession_home} + {self.possession_away}) must be close to 100%."
+            )
+
+        return self
+
+
+class RoundFile(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    season: str = "2026-2027"
+    league: str = "Qatar Stars League"
+    round_number: int = Field(ge=1)
+    matches: list[MatchInput] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_round_matches(self) -> RoundFile:
+        seen_match_ids: set[str] = set()
+        for match in self.matches:
+            if match.round_number != self.round_number:
+                raise ValueError(
+                    f"Match '{match.match_id}' has round_number={match.round_number}, "
+                    f"expected {self.round_number}."
+                )
+            if match.match_id in seen_match_ids:
+                raise ValueError(
+                    f"Round {self.round_number}: duplicate match_id '{match.match_id}'."
+                )
+            seen_match_ids.add(match.match_id)
+        return self
+
+
+# ---------------------------------------------------------------------------
+# Output schemas (web/public/data/*.json)
+# ---------------------------------------------------------------------------
+
+
+class ClubStanding(BaseModel):
+    rank: int
+    expected_rank: Optional[int] = None
+    rank_diff: Optional[int] = None
+    club_id: str
+    name: LocalizedText
+    short_name: Optional[LocalizedText] = None
+    played: int
+    won: int
+    drawn: int
+    lost: int
+    goals_for: int
+    goals_against: int
+    goal_difference: int
+    points: int
+    xg_matches_played: int
+    xg_coverage_complete: bool
+    xg_for: Optional[float] = None
+    xg_against: Optional[float] = None
+    xg_diff: Optional[float] = None
+    xpts: Optional[float] = None
+    points_minus_xpts: Optional[float] = None
+    attack_goals_minus_xg: Optional[float] = None
+    defense_goals_minus_xg: Optional[float] = None
+    form: list[Literal["W", "D", "L"]] = Field(default_factory=list)
+
+
+class StandingsOutput(BaseModel):
+    season: str
+    league: str
+    generated_at: datetime
+    rounds_processed: int
+    clubs_count: int
+    matches_finished: int
+    matches_with_xg: int
+    standings: list[ClubStanding] = Field(default_factory=list)
+
+
+class QfaQuotaRule(BaseModel):
+    season: str
+    max_foreign: int = 5
+    max_talented: int = 2
+    label: str = "5 foreign + 2 talented"
+
+
+class ClubSummary(BaseModel):
+    rank: int
+    expected_rank: Optional[int] = None
+    played: int
+    points: int
+    xpts: Optional[float] = None
+    goals_for: int
+    goals_against: int
+    xg_for: Optional[float] = None
+    xg_against: Optional[float] = None
+    attack_goals_minus_xg: Optional[float] = None
+    defense_goals_minus_xg: Optional[float] = None
+
+
+class GoalIntervalBucket(BaseModel):
+    interval: Literal["0-15", "16-30", "31-45+", "46-60", "61-75", "76-90+"]
+    goals_for: int
+    goals_against: int
+    net: int
+
+
+class QuotaGroupStats(BaseModel):
+    unique_players: int
+    appearances: int
+    minutes_played: int
+    minutes_share_pct: Optional[float] = None
+    goals: int
+    assists: int
+    goal_involvements: int
+    goal_involvements_share_pct: Optional[float] = None
+
+
+class QuotaGroupVsLocal(BaseModel):
+    foreign_plus_talented: QuotaGroupStats
+    local: QuotaGroupStats
+
+
+class QuotaUsageStats(BaseModel):
+    max_foreign_in_match: Optional[int] = None
+    max_talented_in_match: Optional[int] = None
+    foreign_cap: int = 5
+    talented_cap: int = 2
+
+
+class QfaQuotaBreakdown(BaseModel):
+    matches_with_lineups: int
+    total_minutes: int
+    total_goal_involvements: int
+    by_category: dict[Literal["foreign", "talented", "local"], QuotaGroupStats]
+    quota_group_vs_local: QuotaGroupVsLocal
+    quota_usage: QuotaUsageStats
+
+
+class ClubBenchImpact(BaseModel):
+    bench_appearances: int = 0
+    bench_goals: int = 0
+    bench_assists: int = 0
+    bench_goal_involvements: int = 0
+
+
+class ClubGameState(BaseModel):
+    matches_scored_first: int = 0
+    points_after_scoring_first: int = 0
+    matches_conceded_first: int = 0
+    points_after_conceding_first: int = 0
+
+
+class ClubProfile(BaseModel):
+    club_id: str
+    name: LocalizedText
+    short_name: Optional[LocalizedText] = None
+    summary: ClubSummary
+    goal_events_matches_available: int
+    goal_intervals: list[GoalIntervalBucket]
+    qfa_quota: QfaQuotaBreakdown
+    bench_impact: ClubBenchImpact = Field(default_factory=ClubBenchImpact)
+    game_state: ClubGameState = Field(default_factory=ClubGameState)
+
+
+class ClubsOutput(BaseModel):
+    season: str
+    league: str
+    generated_at: datetime
+    qfa_quota_rule: QfaQuotaRule
+    clubs_count: int
+    clubs: list[ClubProfile] = Field(default_factory=list)
+
+
+class MatchScore(BaseModel):
+    home: Optional[int] = None
+    away: Optional[int] = None
+    winner: Optional[Literal["home", "away", "draw"]] = None
+
+
+class MatchXgStats(BaseModel):
+    available: bool
+    home: Optional[float] = None
+    away: Optional[float] = None
+    diff_home: Optional[float] = None
+    goals_minus_xg_home: Optional[float] = None
+    goals_minus_xg_away: Optional[float] = None
+
+
+class MatchExpectedOutcome(BaseModel):
+    win_prob_home: float
+    draw_prob: float
+    win_prob_away: float
+    xpts_home: float
+    xpts_away: float
+
+
+class EnrichedGoalEvent(BaseModel):
+    minute: int
+    extra_minute: Optional[int] = None
+    display_minute: str
+    interval: Literal["0-15", "16-30", "31-45+", "46-60", "61-75", "76-90+"]
+    half: Optional[Literal[1, 2]] = None
+    team_id: str
+    scorer_id: Optional[str] = None
+    scorer_name: Optional[str] = None
+    assist_id: Optional[str] = None
+    assist_name: Optional[str] = None
+    is_own_goal: bool = False
+    is_penalty: bool = False
+
+
+class MatchTeamQuotaSummary(BaseModel):
+    foreign_players: int
+    foreign_minutes: int
+    talented_players: int
+    talented_minutes: int
+    local_players: int
+    local_minutes: int
+
+
+class MatchQuotaBlock(BaseModel):
+    available: bool
+    home: Optional[MatchTeamQuotaSummary] = None
+    away: Optional[MatchTeamQuotaSummary] = None
+
+
+class MatchTeamStats(BaseModel):
+    shots_home: Optional[int] = None
+    shots_away: Optional[int] = None
+    shots_on_target_home: Optional[int] = None
+    shots_on_target_away: Optional[int] = None
+    possession_home: Optional[float] = None
+    possession_away: Optional[float] = None
+
+
+class MatchCard(BaseModel):
+    match_id: str
+    round_number: int
+    kickoff_utc: datetime
+    status: MatchStatus
+    stadium: Optional[LocalizedText] = None
+    home_team: ClubRef
+    away_team: ClubRef
+    score: MatchScore
+    xg: MatchXgStats
+    expected_outcome: Optional[MatchExpectedOutcome] = None
+    stats: MatchTeamStats = Field(default_factory=MatchTeamStats)
+    goals: list[EnrichedGoalEvent] = Field(default_factory=list)
+    qfa_quota_match: MatchQuotaBlock
+
+
+class MatchesOutput(BaseModel):
+    season: str
+    league: str
+    generated_at: datetime
+    matches_count: int
+    matches: list[MatchCard] = Field(default_factory=list)
+
+
+class PlayerSeasonStats(BaseModel):
+    player_id: str
+    name: str
+    club_id: str
+    club_name: LocalizedText
+    category: PlayerCategory
+    matches_played: int
+    starts: int
+    sub_appearances: int
+    minutes_played: int
+    goals: int
+    assists: int
+    goal_involvements: int
+    goals_per_90: Optional[float] = None
+    assists_per_90: Optional[float] = None
+    gi_per_90: Optional[float] = None
+    sub_goals: int
+    sub_assists: int
+    sub_goal_involvements: int
+
+
+class PlayersOutput(BaseModel):
+    season: str
+    league: str
+    generated_at: datetime
+    players_count: int
+    players: list[PlayerSeasonStats] = Field(default_factory=list)

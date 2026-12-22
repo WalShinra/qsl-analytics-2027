@@ -1,0 +1,951 @@
+import React from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { toPng } from "html-to-image";
+import { ClubProfileClient } from "@/components/ClubProfileClient";
+import { DashboardClient } from "@/components/DashboardClient";
+import {
+  LanguageProvider,
+  LOCALE_STORAGE_KEY,
+} from "@/components/LanguageProvider";
+import { MatchStudioClient } from "@/components/MatchStudioClient";
+import { MethodologyClient } from "@/components/MethodologyClient";
+import { SiteHeader } from "@/components/SiteHeader";
+import { CompareClient } from "@/components/CompareClient";
+import { PlayersClient } from "@/components/PlayersClient";
+import { buildCompareDataset } from "@/lib/compare";
+import type {
+  ClubProfile,
+  ClubsOutput,
+  MatchCard,
+  MatchesOutput,
+  PlayersOutput,
+  QfaQuotaRule,
+  StandingsOutput,
+} from "@/lib/types";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+vi.mock("html-to-image", () => ({
+  toPng: vi.fn().mockResolvedValue(
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+  ),
+  getFontEmbedCSS: vi.fn().mockResolvedValue("/* mock-css */"),
+}));
+
+const RULE_5_2: QfaQuotaRule = {
+  season: "2026-2027",
+  max_foreign: 5,
+  max_talented: 2,
+  label: "5 foreign + 2 talented",
+};
+
+const EMPTY_STANDINGS: StandingsOutput = {
+  season: "2026-2027",
+  league: "Qatar Stars League",
+  generated_at: "2026-12-22T12:00:00Z",
+  rounds_processed: 0,
+  clubs_count: 0,
+  matches_finished: 0,
+  matches_with_xg: 0,
+  standings: [],
+};
+
+const EMPTY_MATCHES: MatchesOutput = {
+  season: "2026-2027",
+  league: "Qatar Stars League",
+  generated_at: "2026-12-22T12:00:00Z",
+  matches_count: 0,
+  matches: [],
+};
+
+// Isolated synthetic fixtures solely for automated edge-case unit tests.
+const PARTIAL_XG_STANDINGS: StandingsOutput = {
+  season: "2026-2027",
+  league: "Qatar Stars League",
+  generated_at: "2026-12-22T12:00:00Z",
+  rounds_processed: 2,
+  clubs_count: 2,
+  matches_finished: 2,
+  matches_with_xg: 1,
+  standings: [
+    {
+      rank: 1,
+      expected_rank: 1,
+      rank_diff: 0,
+      club_id: "test_alpha",
+      name: { ar: "اختبار ألفا", en: "Test Alpha", fr: "Test Alpha" },
+      short_name: null,
+      played: 2,
+      won: 2,
+      drawn: 0,
+      lost: 0,
+      goals_for: 5,
+      goals_against: 1,
+      goal_difference: 4,
+      points: 6,
+      xg_matches_played: 1,
+      xg_coverage_complete: false,
+      xg_for: 1.5,
+      xg_against: 0.8,
+      xg_diff: 0.7,
+      xpts: 1.88,
+      points_minus_xpts: 1.12,
+      attack_goals_minus_xg: 0.5,
+      defense_goals_minus_xg: 0.2,
+      form: ["W", "W"],
+    },
+    {
+      rank: 2,
+      expected_rank: null,
+      rank_diff: null,
+      club_id: "test_beta",
+      name: { ar: "اختبار بيتا", en: "Test Beta", fr: "Test Beta" },
+      short_name: null,
+      played: 1,
+      won: 0,
+      drawn: 0,
+      lost: 1,
+      goals_for: 0,
+      goals_against: 3,
+      goal_difference: -3,
+      points: 0,
+      xg_matches_played: 0,
+      xg_coverage_complete: false,
+      xg_for: null,
+      xg_against: null,
+      xg_diff: null,
+      xpts: null,
+      points_minus_xpts: null,
+      attack_goals_minus_xg: null,
+      defense_goals_minus_xg: null,
+      form: ["L"],
+    },
+  ],
+};
+
+const PARTIAL_ROUND_MATCHES: MatchesOutput = {
+  season: "2026-2027",
+  league: "Qatar Stars League",
+  generated_at: "2026-12-22T12:00:00Z",
+  matches_count: 3,
+  matches: [
+    {
+      match_id: "tm_1",
+      round_number: 1,
+      kickoff_utc: "2026-09-10T17:00:00Z",
+      status: "finished",
+      stadium: { ar: "ملعب اختبار", en: "Test Stadium", fr: "Stade Test" },
+      home_team: {
+        id: "test_alpha",
+        name: { ar: "اختبار ألفا", en: "Test Alpha", fr: "Test Alpha" },
+        short_name: null,
+      },
+      away_team: {
+        id: "test_beta",
+        name: { ar: "اختبار بيتا", en: "Test Beta", fr: "Test Beta" },
+        short_name: null,
+      },
+      score: { home: 2, away: 1, winner: "home" },
+      xg: {
+        available: true,
+        home: 1.5,
+        away: 0.8,
+        diff_home: 0.7,
+        goals_minus_xg_home: 0.5,
+        goals_minus_xg_away: 0.2,
+      },
+      expected_outcome: {
+        win_prob_home: 0.55,
+        draw_prob: 0.23,
+        win_prob_away: 0.22,
+        xpts_home: 1.88,
+        xpts_away: 0.89,
+      },
+      goals: [
+        {
+          minute: 45,
+          extra_minute: 2,
+          display_minute: "45+2'",
+          interval: "31-45+",
+          half: 1,
+          team_id: "test_alpha",
+          scorer_id: "p1",
+          scorer_name: "Player A",
+          assist_id: null,
+          assist_name: null,
+          is_own_goal: false,
+          is_penalty: false,
+        },
+      ],
+      qfa_quota_match: { available: false, home: null, away: null },
+    },
+    {
+      match_id: "tm_2",
+      round_number: 2,
+      kickoff_utc: "2026-09-17T17:00:00Z",
+      status: "finished",
+      stadium: null,
+      home_team: {
+        id: "test_alpha",
+        name: { ar: "اختبار ألفا", en: "Test Alpha", fr: "Test Alpha" },
+        short_name: null,
+      },
+      away_team: {
+        id: "test_beta",
+        name: { ar: "اختبار بيتا", en: "Test Beta", fr: "Test Beta" },
+        short_name: null,
+      },
+      score: { home: 3, away: 0, winner: "home" },
+      xg: {
+        available: false,
+        home: null,
+        away: null,
+        diff_home: null,
+        goals_minus_xg_home: null,
+        goals_minus_xg_away: null,
+      },
+      expected_outcome: null,
+      goals: [],
+      qfa_quota_match: { available: false, home: null, away: null },
+    },
+    {
+      match_id: "tm_3",
+      round_number: 2,
+      kickoff_utc: "2026-09-18T17:00:00Z",
+      status: "scheduled",
+      stadium: null,
+      home_team: {
+        id: "test_beta",
+        name: { ar: "اختبار بيتا", en: "Test Beta", fr: "Test Beta" },
+        short_name: null,
+      },
+      away_team: {
+        id: "test_alpha",
+        name: { ar: "اختبار ألفا", en: "Test Alpha", fr: "Test Alpha" },
+        short_name: null,
+      },
+      score: { home: null, away: null, winner: null },
+      xg: {
+        available: false,
+        home: null,
+        away: null,
+        diff_home: null,
+        goals_minus_xg_home: null,
+        goals_minus_xg_away: null,
+      },
+      expected_outcome: null,
+      goals: [],
+      qfa_quota_match: { available: false, home: null, away: null },
+    },
+  ],
+};
+
+const TEST_CLUB_PROFILE: ClubProfile = {
+  club_id: "test_alpha",
+  name: { ar: "اختبار ألفا", en: "Test Alpha", fr: "Test Alpha" },
+  short_name: null,
+  summary: {
+    rank: 1,
+    expected_rank: 1,
+    played: 2,
+    points: 6,
+    xpts: 1.88,
+    goals_for: 5,
+    goals_against: 1,
+    xg_for: 1.5,
+    xg_against: 0.8,
+    attack_goals_minus_xg: 0.5,
+    defense_goals_minus_xg: 0.2,
+  },
+  goal_events_matches_available: 1,
+  goal_intervals: [
+    { interval: "0-15", goals_for: 1, goals_against: 0, net: 1 },
+    { interval: "16-30", goals_for: 0, goals_against: 1, net: -1 },
+    { interval: "31-45+", goals_for: 1, goals_against: 0, net: 1 },
+    { interval: "46-60", goals_for: 0, goals_against: 0, net: 0 },
+    { interval: "61-75", goals_for: 0, goals_against: 0, net: 0 },
+    { interval: "76-90+", goals_for: 0, goals_against: 0, net: 0 },
+  ],
+  qfa_quota: {
+    matches_with_lineups: 1,
+    total_minutes: 300,
+    total_goal_involvements: 4,
+    by_category: {
+      foreign: {
+        unique_players: 2,
+        appearances: 2,
+        minutes_played: 150,
+        minutes_share_pct: 50,
+        goals: 2,
+        assists: 0,
+        goal_involvements: 2,
+        goal_involvements_share_pct: 50,
+      },
+      talented: {
+        unique_players: 1,
+        appearances: 1,
+        minutes_played: 60,
+        minutes_share_pct: 20,
+        goals: 0,
+        assists: 1,
+        goal_involvements: 1,
+        goal_involvements_share_pct: 25,
+      },
+      local: {
+        unique_players: 1,
+        appearances: 1,
+        minutes_played: 90,
+        minutes_share_pct: 30,
+        goals: 1,
+        assists: 0,
+        goal_involvements: 1,
+        goal_involvements_share_pct: 25,
+      },
+    },
+    quota_group_vs_local: {
+      foreign_plus_talented: {
+        unique_players: 3,
+        appearances: 3,
+        minutes_played: 210,
+        minutes_share_pct: 70,
+        goals: 2,
+        assists: 1,
+        goal_involvements: 3,
+        goal_involvements_share_pct: 75,
+      },
+      local: {
+        unique_players: 1,
+        appearances: 1,
+        minutes_played: 90,
+        minutes_share_pct: 30,
+        goals: 1,
+        assists: 0,
+        goal_involvements: 1,
+        goal_involvements_share_pct: 25,
+      },
+    },
+    quota_usage: {
+      max_foreign_in_match: 2,
+      max_talented_in_match: 1,
+      foreign_cap: 5,
+      talented_cap: 2,
+    },
+  },
+};
+
+function renderWithLang(ui: React.ReactElement) {
+  return render(<LanguageProvider>{ui}</LanguageProvider>);
+}
+
+beforeEach(() => {
+  cleanup();
+  window.localStorage.clear();
+  document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
+  window.history.replaceState({}, "", "/");
+});
+
+describe("Dashboard edge cases", () => {
+  it("renders honest empty state with N/A coverage when no round JSON exists", () => {
+    renderWithLang(
+      <DashboardClient
+        standingsData={EMPTY_STANDINGS}
+        matchesData={EMPTY_MATCHES}
+      />,
+    );
+
+    expect(screen.getByText("No round data ingested yet")).toBeInTheDocument();
+    expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  it("handles null-xG match, partial xG coverage, and scheduled match in a partial round", () => {
+    renderWithLang(
+      <DashboardClient
+        standingsData={PARTIAL_XG_STANDINGS}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+
+    // Partial xG indicator for Test Alpha (1/2 matches covered).
+    expect(screen.getByText("xG 1/2")).toBeInTheDocument();
+
+    // Test Beta has 0 xG matches -> row must display N/A instead of 0.00.
+    const table = screen.getByRole("table");
+    const betaRow = within(table).getByText("Test Beta").closest("tr");
+    expect(betaRow).not.toBeNull();
+    expect(within(betaRow!).getAllByText("N/A").length).toBeGreaterThanOrEqual(4);
+
+    // Sidebar defaults to the latest round (Round 2: 1 Finished + 1 Scheduled).
+    expect(screen.getAllByText("Finished").length).toBe(1);
+    expect(screen.getByText("Scheduled")).toBeInTheDocument();
+
+    // Switching round filter to "all" shows all 3 matches (2 Finished + 1 Scheduled).
+    const select = screen.getByRole("combobox");
+    fireEvent.change(select, { target: { value: "all" } });
+    expect(screen.getAllByText("Finished").length).toBe(2);
+    expect(screen.getByText("Scheduled")).toBeInTheDocument();
+
+    // Switching to Round 1 shows only the finished match.
+    fireEvent.change(select, { target: { value: "1" } });
+    expect(screen.getAllByText("Finished").length).toBe(1);
+    expect(screen.queryByText("Scheduled")).not.toBeInTheDocument();
+  });
+
+  it("renders strictly 4 editorial nav links and AR · EN · FR switcher in header", () => {
+    renderWithLang(<SiteHeader clubs={[]} />);
+
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+    const links = within(nav).getAllByRole("link");
+    expect(links).toHaveLength(4);
+    expect(links[0]).toHaveTextContent("Standings");
+    expect(links[1]).toHaveTextContent("Players");
+    expect(links[2]).toHaveTextContent("Compare");
+    expect(links[3]).toHaveTextContent("Methodology");
+
+    const langGroup = screen.getByRole("group", { name: "Select language" });
+    expect(within(langGroup).getByRole("button", { name: "العربية" })).toHaveTextContent("AR");
+    expect(within(langGroup).getByRole("button", { name: "English" })).toHaveTextContent("EN");
+    expect(within(langGroup).getByRole("button", { name: "Français" })).toHaveTextContent("FR");
+  });
+
+  it("sorts standings table by xPTS and pushes N/A values to the bottom", () => {
+    renderWithLang(
+      <DashboardClient
+        standingsData={PARTIAL_XG_STANDINGS}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+
+    const xptsBtn = screen.getByRole("button", { name: "xPTS", pressed: false });
+    fireEvent.click(xptsBtn);
+
+    const rows = screen.getAllByRole("row").slice(1); // skip header row
+    expect(within(rows[0]).getByText("Test Alpha")).toBeInTheDocument();
+    expect(within(rows[1]).getByText("Test Beta")).toBeInTheDocument();
+  });
+});
+
+describe("ClubProfileClient edge cases", () => {
+  it("renders all 6 intervals and QFA 5+2 breakdown", () => {
+    renderWithLang(
+      <ClubProfileClient
+        club={TEST_CLUB_PROFILE}
+        allClubs={[{ club_id: "test_alpha", name: TEST_CLUB_PROFILE.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={PARTIAL_ROUND_MATCHES.matches as MatchCard[]}
+      />,
+    );
+
+    for (const interval of [
+      "0-15",
+      "16-30",
+      "31-45+",
+      "46-60",
+      "61-75",
+      "76-90+",
+    ]) {
+      expect(screen.getAllByText(interval).length).toBeGreaterThanOrEqual(1);
+    }
+
+    expect(screen.getByText("QFA 5+2 Quota Output")).toBeInTheDocument();
+    expect(screen.getByText("Quota (5+2)")).toBeInTheDocument();
+    expect(screen.getAllByText("70.0%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("75.0%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("2 / 5")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
+  });
+
+  it("renders honest unavailable view when club slug is missing", () => {
+    renderWithLang(
+      <ClubProfileClient
+        club={null}
+        allClubs={[]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+      />,
+    );
+
+    expect(screen.getByText("Club profile unavailable")).toBeInTheDocument();
+    expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("renders N/A empty states when a club lacks goal events and lineups", () => {
+    const bareClub: ClubProfile = {
+      ...TEST_CLUB_PROFILE,
+      goal_events_matches_available: 0,
+      goal_intervals: TEST_CLUB_PROFILE.goal_intervals.map((b) => ({
+        ...b,
+        goals_for: 0,
+        goals_against: 0,
+        net: 0,
+      })),
+      qfa_quota: {
+        ...TEST_CLUB_PROFILE.qfa_quota,
+        matches_with_lineups: 0,
+        total_minutes: 0,
+        total_goal_involvements: 0,
+      },
+    };
+
+    renderWithLang(
+      <ClubProfileClient
+        club={bareClub}
+        allClubs={[{ club_id: "test_alpha", name: bareClub.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+      />,
+    );
+
+    expect(
+      screen.getByText(/No timestamped goal events are available/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/No lineup appearance data is available/i),
+    ).toBeInTheDocument();
+  });
+});
+
+describe("Trilingual switching & persistence", () => {
+  it("switches to Arabic RTL and French LTR and persists choice to localStorage", () => {
+    renderWithLang(
+      <>
+        <SiteHeader clubs={[]} />
+        <MethodologyClient
+          season="2026-2027"
+          league="Qatar Stars League"
+          qfaRule={RULE_5_2}
+          matchesFinished={0}
+          matchesWithXg={0}
+        />
+      </>,
+    );
+
+    // Default EN LTR
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Methodology",
+    );
+
+    // Switch to Arabic RTL
+    fireEvent.click(screen.getByRole("button", { name: "العربية" }));
+    expect(document.documentElement.lang).toBe("ar");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("ar");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "المنهجية والمعادلات المعتمدة",
+    );
+
+    // Switch to French LTR
+    fireEvent.click(screen.getByRole("button", { name: "Français" }));
+    expect(document.documentElement.lang).toBe("fr");
+    expect(document.documentElement.dir).toBe("ltr");
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("fr");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Méthodologie",
+    );
+  });
+});
+
+const STUDIO_FULL_MATCH: MatchCard = {
+  match_id: "tm_studio_1",
+  round_number: 1,
+  kickoff_utc: "2026-09-10T17:00:00Z",
+  status: "finished",
+  stadium: {
+    ar: "ملعب جاسم بن حمد",
+    en: "Jassim Bin Hamad Stadium",
+    fr: "Stade Jassim Bin Hamad",
+  },
+  home_team: {
+    id: "al_sadd",
+    name: { ar: "السد", en: "Al Sadd", fr: "Al-Sadd" },
+    short_name: null,
+  },
+  away_team: {
+    id: "al_duhail",
+    name: { ar: "الدحيل", en: "Al Duhail", fr: "Al-Duhail" },
+    short_name: null,
+  },
+  score: { home: 2, away: 1, winner: "home" },
+  xg: {
+    available: true,
+    home: 1.85,
+    away: 1.12,
+    diff_home: 0.73,
+    goals_minus_xg_home: 0.15,
+    goals_minus_xg_away: -0.12,
+  },
+  expected_outcome: {
+    win_prob_home: 0.56,
+    draw_prob: 0.22,
+    win_prob_away: 0.22,
+    xpts_home: 1.9,
+    xpts_away: 0.88,
+  },
+  stats: {
+    shots_home: 14,
+    shots_away: 9,
+    shots_on_target_home: 6,
+    shots_on_target_away: 3,
+    possession_home: 57.4,
+    possession_away: 42.6,
+  },
+  goals: [
+    {
+      minute: 23,
+      extra_minute: null,
+      display_minute: "23'",
+      interval: "16-30",
+      half: 1,
+      team_id: "al_sadd",
+      scorer_id: "p1",
+      scorer_name: "Akram Afif",
+      assist_id: null,
+      assist_name: null,
+      is_own_goal: false,
+      is_penalty: false,
+    },
+    {
+      minute: 45,
+      extra_minute: 2,
+      display_minute: "45+2'",
+      interval: "31-45+",
+      half: 1,
+      team_id: "al_duhail",
+      scorer_id: "p2",
+      scorer_name: "Almoez Ali",
+      assist_id: null,
+      assist_name: null,
+      is_own_goal: false,
+      is_penalty: true,
+    },
+    {
+      minute: 78,
+      extra_minute: null,
+      display_minute: "78'",
+      interval: "76-90+",
+      half: 2,
+      team_id: "al_sadd",
+      scorer_id: "p3",
+      scorer_name: "Rafa Mujica",
+      assist_id: null,
+      assist_name: null,
+      is_own_goal: false,
+      is_penalty: false,
+    },
+  ],
+  qfa_quota_match: { available: false, home: null, away: null },
+};
+
+describe("MatchStudioClient", () => {
+  beforeEach(() => {
+    vi.mocked(toPng).mockClear();
+  });
+
+  it("renders scores, xG, shots, possession, goal timeline, and Poisson probabilities", () => {
+    renderWithLang(
+      <MatchStudioClient match={STUDIO_FULL_MATCH} allMatches={[]} />,
+    );
+
+    expect(screen.getAllByText("Al Sadd").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("Al Duhail").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("1.85").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("1.12").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("57.4%").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("42.6%").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("56.0%")).toBeInTheDocument();
+    expect(screen.getByText("Akram Afif")).toBeInTheDocument();
+    expect(screen.getByText("Almoez Ali")).toBeInTheDocument();
+    expect(screen.getByText("Rafa Mujica")).toBeInTheDocument();
+    expect(screen.getByText("45+2'")).toBeInTheDocument();
+    expect(screen.getAllByText("1080×1350").length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("switches between Social (1080x1350) and Broadcast TV (1920x1080) and exports PNG in EN, AR, and FR", async () => {
+    renderWithLang(
+      <>
+        <SiteHeader clubs={[]} firstMatchId={STUDIO_FULL_MATCH.match_id} />
+        <MatchStudioClient match={STUDIO_FULL_MATCH} allMatches={[]} />
+      </>,
+    );
+
+    // Export Social in EN
+    fireEvent.click(screen.getByRole("button", { name: "Download PNG" }));
+    await waitFor(() => {
+      expect(toPng).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(toPng).mock.calls[0][1]).toMatchObject({
+      width: 1080,
+      height: 1350,
+      canvasWidth: 1080,
+      canvasHeight: 1350,
+    });
+    expect(screen.getByTestId("export-verification-banner")).toBeInTheDocument();
+
+    // Switch to Broadcast TV and export in AR (RTL)
+    fireEvent.click(screen.getByRole("radio", { name: /Broadcast TV/i }));
+    fireEvent.click(screen.getByRole("button", { name: "العربية" }));
+    expect(document.documentElement.dir).toBe("rtl");
+
+    fireEvent.click(screen.getByRole("button", { name: "تحميل PNG" }));
+    await waitFor(() => {
+      expect(toPng).toHaveBeenCalledTimes(2);
+    });
+    expect(vi.mocked(toPng).mock.calls[1][1]).toMatchObject({
+      width: 1920,
+      height: 1080,
+      canvasWidth: 1920,
+      canvasHeight: 1080,
+    });
+
+    // Switch to FR (LTR) and export
+    fireEvent.click(screen.getByRole("button", { name: "Français" }));
+    expect(document.documentElement.dir).toBe("ltr");
+    fireEvent.click(screen.getByRole("button", { name: "Télécharger PNG" }));
+    await waitFor(() => {
+      expect(toPng).toHaveBeenCalledTimes(3);
+    });
+  });
+
+  it("displays N/A cleanly when xG, shots, and possession are missing", () => {
+    const noXgMatch = PARTIAL_ROUND_MATCHES.matches[1];
+    renderWithLang(
+      <MatchStudioClient match={noXgMatch} allMatches={[]} />,
+    );
+
+    expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("renders honest unavailable slate when match is null", () => {
+    renderWithLang(<MatchStudioClient match={null} allMatches={[]} />);
+
+    expect(screen.getAllByText("Match Studio unavailable").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe("SiteHeader (4 single-line links) & Dashboard match links", () => {
+  it("renders strictly 4 navigation links with no menu burger button", () => {
+    renderWithLang(<SiteHeader clubs={[]} />);
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+    const links = within(nav).getAllByRole("link");
+    const normalize = (href: string | null) =>
+      href && href.length > 1 && href.endsWith("/") ? href.slice(0, -1) : href;
+    expect(links.map((l) => normalize(l.getAttribute("href")))).toEqual([
+      "/",
+      "/players",
+      "/compare",
+      "/methodology",
+    ]);
+    expect(screen.queryByRole("button", { name: /menu/i })).not.toBeInTheDocument();
+  });
+
+  it("keeps every dashboard sidebar match linking to /match/<id>/", () => {
+    renderWithLang(
+      <DashboardClient
+        standingsData={PARTIAL_XG_STANDINGS}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+    const asides = screen.getAllByRole("complementary");
+    const aside = asides[asides.length - 1];
+    const items = within(aside).getAllByRole("listitem");
+    expect(items.length).toBeGreaterThanOrEqual(1);
+    const matchIds = new Set(PARTIAL_ROUND_MATCHES.matches.map((m) => m.match_id));
+    items.forEach((item) => {
+      const links = within(item).getAllByRole("link");
+      expect(
+        links.some((l) => {
+          const href = (l.getAttribute("href") ?? "").replace(/\/$/, "");
+          const id = href.replace(/^\/match\//, "");
+          return href.startsWith("/match/") && matchIds.has(id);
+        }),
+      ).toBe(true);
+    });
+  });
+});
+
+describe("PlayersClient & CompareClient", () => {
+  const samplePlayers: PlayersOutput = {
+    season: "2026-2027",
+    league: "Qatar Stars League",
+    generated_at: "2026-12-22T12:00:00Z",
+    players_count: 2,
+    players: [
+      {
+        player_id: "pl1",
+        name: "Khalid Test",
+        club_id: "test_alpha",
+        club_name: { ar: "ألفا", en: "Test Alpha", fr: "Test Alpha" },
+        category: "local",
+        matches_played: 5,
+        starts: 5,
+        sub_appearances: 0,
+        minutes_played: 450,
+        goals: 3,
+        assists: 2,
+        goal_involvements: 5,
+        goals_per_90: 0.6,
+        assists_per_90: 0.4,
+        gi_per_90: 1.0,
+        sub_goals: 0,
+        sub_assists: 0,
+        sub_goal_involvements: 0,
+      },
+      {
+        player_id: "pl2",
+        name: "Young Sub",
+        club_id: "test_beta",
+        club_name: { ar: "بيتا", en: "Test Beta", fr: "Test Beta" },
+        category: "talented",
+        matches_played: 4,
+        starts: 1,
+        sub_appearances: 3,
+        minutes_played: 200,
+        goals: 2,
+        assists: 1,
+        goal_involvements: 3,
+        goals_per_90: 0.9,
+        assists_per_90: 0.45,
+        gi_per_90: 1.35,
+        sub_goals: 2,
+        sub_assists: 1,
+        sub_goal_involvements: 3,
+      },
+    ],
+  };
+
+  it("renders QAT and U21 badges and filters categories on PlayersClient", () => {
+    renderWithLang(
+      <PlayersClient
+        players={samplePlayers.players}
+        clubs={[
+          { club_id: "test_alpha", name: { ar: "ألفا", en: "Test Alpha", fr: "Test Alpha" } },
+          { club_id: "test_beta", name: { ar: "بيتا", en: "Test Beta", fr: "Test Beta" } },
+        ]}
+      />,
+    );
+
+    expect(screen.getAllByText("QAT").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("U21").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Top Super-Subs")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("radio", { name: "Talented U21" }));
+    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+players$/);
+  });
+
+  it("renders CompareClient with partial-round notice, N/A for missing xPTS, and exports PNG", async () => {
+    vi.mocked(toPng).mockClear();
+    const clubsOutput: ClubsOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-22T12:00:00Z",
+      qfa_quota_rule: RULE_5_2,
+      clubs_count: 2,
+      clubs: [
+        {
+          club_id: "test_alpha",
+          name: { ar: "ألفا", en: "Test Alpha", fr: "Test Alpha" },
+          short_name: null,
+          summary: {
+            rank: 1,
+            expected_rank: null,
+            played: 2,
+            points: 6,
+            xpts: null,
+            goals_for: 5,
+            goals_against: 1,
+            xg_for: null,
+            xg_against: null,
+            attack_goals_minus_xg: null,
+            defense_goals_minus_xg: null,
+          },
+          goal_events_matches_available: 0,
+          goal_intervals: [],
+          qfa_quota: {
+            matches_with_lineups: 0,
+            total_minutes: 0,
+            total_goal_involvements: 0,
+            by_category: {
+              foreign: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+              talented: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+              local: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+            },
+            quota_group_vs_local: {
+              foreign_plus_talented: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+              local: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+            },
+            quota_usage: { max_foreign_in_match: null, max_talented_in_match: null, foreign_cap: 5, talented_cap: 2 },
+          },
+        },
+        {
+          club_id: "test_beta",
+          name: { ar: "بيتا", en: "Test Beta", fr: "Test Beta" },
+          short_name: null,
+          summary: {
+            rank: 2,
+            expected_rank: null,
+            played: 1,
+            points: 3,
+            xpts: null,
+            goals_for: 2,
+            goals_against: 1,
+            xg_for: null,
+            xg_against: null,
+            attack_goals_minus_xg: null,
+            defense_goals_minus_xg: null,
+          },
+          goal_events_matches_available: 0,
+          goal_intervals: [],
+          qfa_quota: {
+            matches_with_lineups: 0,
+            total_minutes: 0,
+            total_goal_involvements: 0,
+            by_category: {
+              foreign: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+              talented: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+              local: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+            },
+            quota_group_vs_local: {
+              foreign_plus_talented: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+              local: { unique_players: 0, appearances: 0, minutes_played: 0, minutes_share_pct: null, goals: 0, assists: 0, goal_involvements: 0, goal_involvements_share_pct: null },
+            },
+            quota_usage: { max_foreign_in_match: null, max_talented_in_match: null, foreign_cap: 5, talented_cap: 2 },
+          },
+        },
+      ],
+    };
+    const partialStandings: StandingsOutput = {
+      ...PARTIAL_XG_STANDINGS,
+      standings: PARTIAL_XG_STANDINGS.standings.map((row, idx) => ({
+        ...row,
+        played: idx === 0 ? 2 : 1,
+        xpts: null,
+        expected_rank: null,
+        points_minus_xpts: null,
+      })),
+    };
+    const dataset = buildCompareDataset(partialStandings, clubsOutput, samplePlayers);
+
+    renderWithLang(<CompareClient dataset={dataset} />);
+    expect(screen.getByRole("note")).toHaveTextContent(/Matches played/i);
+    expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(4);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Download Pre-Match Sheet PNG" }),
+    );
+    await waitFor(() => {
+      expect(toPng).toHaveBeenCalledTimes(1);
+    });
+    expect(vi.mocked(toPng).mock.calls[0][1]).toMatchObject({
+      width: 1080,
+      height: 1350,
+    });
+  });
+});

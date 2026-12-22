@@ -1,0 +1,802 @@
+"""Unit and integration tests for the automated QSL ingestion pipeline (100% mocked, offline)."""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Optional
+
+import pytest
+
+from pipeline.ingestion.base import (
+    LeagueDataSource,
+    RoundSyncResult,
+    SeasonContext,
+    SourceBlockedError,
+)
+from pipeline.ingestion.club_registry import (
+    CANONICAL_CLUBS,
+    make_match_id,
+    resolve_club,
+    resolve_stadium,
+    slugify_club_id,
+)
+from pipeline.ingestion.qsl_collector import (
+    Scores365QSLCollector,
+    SofascoreQSLCollector,
+    classify_qfa_category,
+    load_qfa_overrides,
+)
+from pipeline.schemas import (
+    ClubsOutput,
+    MatchesOutput,
+    MatchInput,
+    MatchStatus,
+    PlayerCategory,
+    RoundFile,
+    StandingsOutput,
+)
+from pipeline.sync_season import main as sync_main, preserve_existing_xg, sync_with_source
+
+
+class FakeHttpClient:
+    """Deterministic route-matching stub HTTP client for unit tests."""
+
+    def __init__(self, routes: dict[str, Any]) -> None:
+        self.routes = routes
+        self.calls: list[tuple[str, Optional[dict[str, Any]]]] = []
+
+    def get_json(self, url: str, params: Optional[dict[str, Any]] = None) -> Any:
+        self.calls.append((url, params))
+        if params and "gameId" in params:
+            key = f"{url}?gameId={params['gameId']}"
+            if key in self.routes:
+                return self.routes[key]
+        if params and "games" in params:
+            key = f"{url}?games={params['games']}"
+            if key in self.routes:
+                return self.routes[key]
+        if params and "competitions" in params:
+            key = f"{url}?competitions={params['competitions']}"
+            if key in self.routes:
+                return self.routes[key]
+        if params and "competitors" in params:
+            key = f"{url}?competitors={params['competitors']}"
+            if key in self.routes:
+                return self.routes[key]
+        if url in self.routes:
+            return self.routes[url]
+        raise AssertionError(f"Unexpected HTTP call: url={url!r} params={params!r}")
+
+    def close(self) -> None:
+        pass
+
+
+# ---------------------------------------------------------------------------
+# 1. Club & stadium registry tests
+# ---------------------------------------------------------------------------
+
+
+class TestClubAndStadiumRegistry:
+    def test_has_all_twelve_canonical_clubs(self) -> None:
+        expected = {
+            "al-rayyan",
+            "al-duhail",
+            "al-sadd",
+            "al-shamal",
+            "lusail",
+            "al-gharafa",
+            "al-wakrah",
+            "al-arabi",
+            "al-ahli",
+            "al-shahaniya",
+            "qatar-sc",
+            "al-sailiya",
+        }
+        assert set(CANONICAL_CLUBS.keys()) == expected
+
+    @pytest.mark.parametrize(
+        ("raw_name", "expected_id"),
+        [
+            ("Al-Duhail SC", "al-duhail"),
+            ("Al Duhail", "al-duhail"),
+            ("الدحيل", "al-duhail"),
+            ("نادي الدحيل", "al-duhail"),
+            ("Al-Sadd Sports Club", "al-sadd"),
+            ("السد", "al-sadd"),
+            ("Al Rayyan SC", "al-rayyan"),
+            ("Lusail Sports Club", "lusail"),
+            ("Shahaniya SC", "al-shahaniya"),
+            ("Al-Shahania", "al-shahaniya"),
+            ("Al-Ahli Doha", "al-ahli"),
+            ("الاهلي", "al-ahli"),
+            ("Al Arabi Doha", "al-arabi"),
+            ("Al-Wakra", "al-wakrah"),
+            ("Qatar Sports Club", "qatar-sc"),
+            ("Al Sailiya", "al-sailiya"),
+            ("Al Shamal SC", "al-shamal"),
+            ("Al Gharafa SC", "al-gharafa"),
+        ],
+    )
+    def test_alias_resolution(self, raw_name: str, expected_id: str) -> None:
+        club = resolve_club(raw_name)
+        assert club.id == expected_id
+        assert club.name.ar and club.name.en and club.name.fr
+        assert club.short_name is not None
+        assert club.primary_color and re.fullmatch(r"#[0-9A-Fa-f]{6}", club.primary_color)
+
+    def test_unknown_club_slug_generation(self) -> None:
+        club = resolve_club("Al-Markhiya Sports Club (2027)!")
+        assert club.id == "al-markhiya-sports-club-2027"
+        assert re.fullmatch(r"^[a-z0-9_-]+$", club.id)
+
+        ar_only_slug = slugify_club_id("نادي جديد")
+        assert re.fullmatch(r"^[a-z0-9_-]+$", ar_only_slug)
+        assert ar_only_slug.startswith("club-")
+
+    def test_stadium_localization(self) -> None:
+        st = resolve_stadium("Khalifa International Stadium")
+        assert st is not None
+        assert st.ar == "استاد خليفة الدولي"
+        assert st.en == "Khalifa International Stadium"
+        assert st.fr == "Stade international Khalifa"
+
+        unknown = resolve_stadium("Doha Training Pitch 1", name_ar="ملعب تدريب 1")
+        assert unknown is not None
+        assert unknown.ar == "ملعب تدريب 1"
+        paren = resolve_stadium("Thani Bin Jassim Stadium (Al-Gharafah Stadium)")
+        assert paren is not None
+        assert paren.ar == "استاد ثاني بن جاسم"
+        assert paren.en == "Thani bin Jassim Stadium"
+        assert resolve_stadium(None) is None
+
+    def test_make_match_id_is_deterministic_and_url_safe(self) -> None:
+        mid = make_match_id(12, "lusail", "al-rayyan", "2026-2027")
+        assert mid == "qsl-2026-27-r12-lusail-al-rayyan"
+
+
+# ---------------------------------------------------------------------------
+# 2. QFA 2026-2027 classification & overrides tests
+# ---------------------------------------------------------------------------
+
+
+class TestQfaClassification:
+    def test_classification_rules(self) -> None:
+        assert classify_qfa_category(nationality="QAT", birth_year=1998) == PlayerCategory.LOCAL
+        assert classify_qfa_category(nationality="qa", birth_year=1990) == PlayerCategory.LOCAL
+        assert classify_qfa_category(nationality="BRA", birth_year=2005) == PlayerCategory.TALENTED
+        assert classify_qfa_category(nationality="MAR", birthdate_iso="2006-04-12T00:00:00+00:00") == PlayerCategory.TALENTED
+        dob_2007 = int(datetime(2007, 1, 15, tzinfo=timezone.utc).timestamp())
+        assert classify_qfa_category(nationality="ESP", dob_timestamp=dob_2007) == PlayerCategory.TALENTED
+        assert classify_qfa_category(nationality="BRA", birth_year=2004) == PlayerCategory.FOREIGN
+        assert classify_qfa_category(nationality="FRA", birth_year=None) == PlayerCategory.FOREIGN
+
+    def test_overrides_file_missing_does_not_fail(self, tmp_path: Path) -> None:
+        assert load_qfa_overrides(tmp_path / "does_not_exist.json") == {}
+
+    def test_overrides_by_id_and_by_name(self, tmp_path: Path) -> None:
+        ovr_path = tmp_path / "qfa_overrides.json"
+        ovr_path.write_text(
+            json.dumps(
+                {
+                    "by_id": {"999": "local"},
+                    "by_name": {"Resident Player": "local"},
+                }
+            ),
+            encoding="utf-8",
+        )
+        overrides = load_qfa_overrides(ovr_path)
+        assert (
+            classify_qfa_category(
+                player_id="999",
+                player_name="Other",
+                nationality="BRA",
+                birth_year=1995,
+                overrides=overrides,
+            )
+            == PlayerCategory.LOCAL
+        )
+        assert (
+            classify_qfa_category(
+                player_id="123",
+                player_name="Resident Player",
+                nationality="ARG",
+                birth_year=1996,
+                overrides=overrides,
+            )
+            == PlayerCategory.LOCAL
+        )
+
+
+# ---------------------------------------------------------------------------
+# 3. Sofascore collector parsing tests (xG, stats, goals, lineups, caching)
+# ---------------------------------------------------------------------------
+
+
+def _sofascore_routes(*, include_xg: bool = True, mismatch_goals: bool = False) -> dict[str, Any]:
+    base = SofascoreQSLCollector.BASE_URL
+    stat_items = [
+        {"key": "ballPossession", "homeValue": 58, "awayValue": 42},
+        {"key": "totalShotsOnGoal", "homeValue": 14, "awayValue": 8},
+        {"key": "shotsOnGoal", "homeValue": 6, "awayValue": 3},
+    ]
+    if include_xg:
+        stat_items.insert(0, {"key": "expectedGoals", "homeValue": "2.15", "awayValue": "0.84"})
+
+    incidents = [
+        {
+            "incidentType": "goal",
+            "incidentClass": "regular",
+            "time": 45,
+            "addedTime": 2,
+            "isHome": True,
+            "player": {"id": 101, "name": "Akram Afif"},
+            "assist1": {"id": 102, "name": "Boualem Khoukhi"},
+        },
+        {
+            "incidentType": "goal",
+            "incidentClass": "ownGoal",
+            "time": 67,
+            "addedTime": 0,
+            "isHome": True,
+            "player": {"id": 201, "name": "Defender X"},
+        },
+        {
+            "incidentType": "goal",
+            "incidentClass": "penalty",
+            "time": 90,
+            "addedTime": 4,
+            "isHome": False,
+            "player": {"id": 202, "name": "Striker Y"},
+        },
+    ]
+    if mismatch_goals:
+        incidents = incidents[:1]
+
+    return {
+        f"{base}/unique-tournament/825/seasons": {
+            "seasons": [{"id": 77001, "year": "26/27", "name": "Stars League 26/27"}]
+        },
+        f"{base}/unique-tournament/825/season/77001/rounds": {
+            "currentRound": {"round": 12},
+            "rounds": [{"round": 11}, {"round": 12}],
+        },
+        f"{base}/unique-tournament/825/season/77001/events/round/12": {
+            "events": [
+                {
+                    "id": 5001,
+                    "startTimestamp": int(datetime(2026, 12, 5, 16, 30, tzinfo=timezone.utc).timestamp()),
+                    "status": {"type": "finished"},
+                    "homeTeam": {"name": "Al Sadd SC"},
+                    "awayTeam": {"name": "Al-Duhail SC"},
+                    "homeScore": {"display": 2, "current": 2},
+                    "awayScore": {"display": 1, "current": 1},
+                    "venue": {"stadium": {"name": "Jassim bin Hamad Stadium"}},
+                },
+                {
+                    "id": 5002,
+                    "startTimestamp": int(datetime(2026, 12, 6, 16, 30, tzinfo=timezone.utc).timestamp()),
+                    "status": {"type": "notstarted"},
+                    "homeTeam": {"name": "Lusail Sports Club"},
+                    "awayTeam": {"name": "Al Rayyan"},
+                },
+            ]
+        },
+        f"{base}/event/5001/statistics": {
+            "statistics": [{"period": "ALL", "groups": [{"statisticsItems": stat_items}]}]
+        },
+        f"{base}/event/5001/incidents": {"incidents": incidents},
+        f"{base}/event/5001/lineups": {
+            "home": {
+                "players": [
+                    {
+                        "player": {
+                            "id": 101,
+                            "name": "Akram Afif",
+                            "country": {"alpha3": "QAT"},
+                            "dateOfBirthTimestamp": int(datetime(1996, 11, 18, tzinfo=timezone.utc).timestamp()),
+                        },
+                        "substitute": False,
+                        "statistics": {"minutesPlayed": 90, "goals": 1, "goalAssist": 0},
+                    },
+                    {
+                        "player": {
+                            "id": 103,
+                            "name": "Young Talent",
+                            "country": {"alpha3": "BRA"},
+                            "dateOfBirthTimestamp": int(datetime(2005, 6, 10, tzinfo=timezone.utc).timestamp()),
+                        },
+                        "substitute": True,
+                        "statistics": {"minutesPlayed": 25, "goals": 0, "goalAssist": 1},
+                    },
+                ]
+            },
+            "away": {
+                "players": [
+                    {
+                        "player": {
+                            "id": 202,
+                            "name": "Striker Y",
+                            "country": {"alpha3": "FRA"},
+                            "dateOfBirthTimestamp": int(datetime(1995, 2, 1, tzinfo=timezone.utc).timestamp()),
+                        },
+                        "substitute": False,
+                        "statistics": {"minutesPlayed": 90, "goals": 1, "goalAssist": 0},
+                    },
+                ]
+            },
+        },
+    }
+
+
+class TestSofascoreCollector:
+    def test_discovers_and_parses_xg_goals_stoppage_and_qfa_lineups(self) -> None:
+        http = FakeHttpClient(_sofascore_routes(include_xg=True))
+        collector = SofascoreQSLCollector(http_client=http, overrides={})
+
+        season = collector.discover_season("2026-2027")
+        assert season.tournament_id == "825"
+        assert season.season_id == "77001"
+        assert season.current_round == 12
+        assert all("/search/unique-tournaments" not in u for u, _ in http.calls)
+        assert any(u.endswith("/unique-tournament/825/seasons") for u, _ in http.calls)
+
+        res = collector.fetch_round(season, 12)
+        assert res.fetched_matches == 2
+        assert res.cached_matches == 0
+        assert res.warnings == []
+
+        by_id = {m.match_id: m for m in res.matches}
+        finished = by_id["qsl-2026-27-r12-al-sadd-al-duhail"]
+        assert finished.status == MatchStatus.FINISHED
+        assert finished.home_goals == 2
+        assert finished.away_goals == 1
+        assert finished.xg_home == 2.15
+        assert finished.xg_away == 0.84
+        assert finished.shots_home == 14
+        assert finished.shots_away == 8
+        assert finished.shots_on_target_home == 6
+        assert finished.shots_on_target_away == 3
+        assert finished.possession_home == 58.0
+        assert finished.possession_away == 42.0
+        assert finished.stadium is not None and finished.stadium.ar == "استاد جاسم بن حمد"
+
+        assert len(finished.goals) == 3
+        g1, g2, g3 = finished.goals
+        assert (g1.minute, g1.extra_minute, g1.half, g1.team_id) == (45, 2, 1, "al-sadd")
+        assert g1.assist_name == "Boualem Khoukhi"
+        assert g2.is_own_goal is True and g2.team_id == "al-sadd"
+        assert (g3.minute, g3.extra_minute, g3.half, g3.is_penalty) == (90, 4, 2, True)
+
+        cats = {p.player_id: p.category for p in finished.players}
+        assert cats == {
+            "101": PlayerCategory.LOCAL,
+            "103": PlayerCategory.TALENTED,
+            "202": PlayerCategory.FOREIGN,
+        }
+
+        scheduled = by_id["qsl-2026-27-r12-lusail-al-rayyan"]
+        assert scheduled.status == MatchStatus.SCHEDULED
+        assert scheduled.home_goals is None and scheduled.away_goals is None
+        assert scheduled.xg_home is None and scheduled.xg_away is None
+
+    def test_missing_xg_stays_none_never_zero(self) -> None:
+        http = FakeHttpClient(_sofascore_routes(include_xg=False))
+        collector = SofascoreQSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        m = next(x for x in res.matches if x.status == MatchStatus.FINISHED)
+        assert m.xg_home is None
+        assert m.xg_away is None
+
+    def test_goal_count_mismatch_drops_goals_with_warning(self) -> None:
+        http = FakeHttpClient(_sofascore_routes(include_xg=True, mismatch_goals=True))
+        collector = SofascoreQSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        m = next(x for x in res.matches if x.status == MatchStatus.FINISHED)
+        assert m.goals == []
+        assert any("goal events" in w for w in res.warnings)
+        # RoundFile must still validate cleanly.
+        RoundFile(round_number=12, matches=res.matches)
+
+    def test_headed_flag_configures_non_headless_playwright(self) -> None:
+        collector = SofascoreQSLCollector(overrides={}, headed=True)
+        try:
+            assert collector.http.headless is False
+            assert collector.BASE_URL == "https://www.sofascore.com/api/v1"
+        finally:
+            collector.close()
+
+    def test_playwright_fetch_typeerror_falls_back_to_goto(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        import sys
+        import types
+        from pipeline.ingestion.qsl_collector import PoliteHttpClient
+
+        launch_kwargs: dict[str, Any] = {}
+        navigated: list[str] = []
+
+        class _FakeResp:
+            def __init__(self, status: int, body: str) -> None:
+                self.status = status
+                self._body = body
+
+            def text(self) -> str:
+                return self._body
+
+        class _FakePage:
+            def __init__(self, is_api: bool = False) -> None:
+                self.is_api = is_api
+
+            def goto(self, url: str, wait_until: str = "domcontentloaded", timeout: int = 20000) -> _FakeResp:
+                navigated.append(url)
+                if self.is_api:
+                    return _FakeResp(200, '{"seasons": [{"id": 98742}]}')
+                return _FakeResp(200, "<html><title>Sofascore</title></html>")
+
+            def content(self) -> str:
+                return "<html><title>Sofascore</title></html>"
+
+            def evaluate(self, script: str, arg: str) -> dict[str, Any]:
+                return {"ok": False, "status": 0, "text": "", "error": "TypeError: Failed to fetch"}
+
+            def close(self) -> None:
+                pass
+
+        class _FakeContext:
+            def __init__(self) -> None:
+                self._count = 0
+
+            def new_page(self) -> _FakePage:
+                self._count += 1
+                return _FakePage(is_api=self._count > 1)
+
+            def close(self) -> None:
+                pass
+
+        class _FakeBrowser:
+            def new_context(self, **kwargs: Any) -> _FakeContext:
+                return _FakeContext()
+
+            def close(self) -> None:
+                pass
+
+        class _FakeChromium:
+            def launch(self, **kwargs: Any) -> _FakeBrowser:
+                launch_kwargs.update(kwargs)
+                return _FakeBrowser()
+
+        class _FakePlaywright:
+            chromium = _FakeChromium()
+
+            def stop(self) -> None:
+                pass
+
+        class _FakeSyncPlaywrightCM:
+            def start(self) -> _FakePlaywright:
+                return _FakePlaywright()
+
+        fake_mod = types.ModuleType("playwright.sync_api")
+        fake_mod.sync_playwright = lambda: _FakeSyncPlaywrightCM()  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "playwright.sync_api", fake_mod)
+
+        client = PoliteHttpClient(
+            min_delay=0.0,
+            max_delay=0.0,
+            headless=False,
+            browser_origin="https://www.sofascore.com",
+        )
+        try:
+            data = client._fetch_via_playwright(
+                "https://www.sofascore.com/api/v1/unique-tournament/825/seasons"
+            )
+            assert data == {"seasons": [{"id": 98742}]}
+            assert launch_kwargs == {"headless": False}
+            assert navigated == [
+                "https://www.sofascore.com",
+                "https://www.sofascore.com/api/v1/unique-tournament/825/seasons",
+            ]
+        finally:
+            client.close()
+
+    def test_cli_accepts_headed_flag(self, tmp_path: Path) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+        factories = [
+            ("sofascore", lambda: SofascoreQSLCollector(http_client=FakeHttpClient(_sofascore_routes()), overrides={})),
+        ]
+        rc = sync_main(
+            ["--round", "12", "--headed", "--raw-dir", str(raw_dir), "--output-dir", str(out_dir)],
+            source_factories=factories,
+        )
+        assert rc == 0
+
+
+# ---------------------------------------------------------------------------
+# 4. 365Scores collector parsing tests
+# ---------------------------------------------------------------------------
+
+
+def _scores365_routes() -> dict[str, Any]:
+    base = Scores365QSLCollector.BASE_URL
+    return {
+        f"{base}/search/": {
+            "countries": [{"id": 115, "code": "qa"}],
+            "competitions": [{"id": 408, "countryId": 115, "name": "Doha Bank Stars League"}],
+        },
+        f"{base}/competitions/?competitions=408": {
+            "competitions": [{"id": 408, "seasons": [{"num": 55, "name": "2026/2027"}]}]
+        },
+        f"{base}/games/results/?competitions=408&langId=1&timezoneName=UTC": {
+            "games": [
+                {
+                    "id": 4894478,
+                    "seasonNum": 55,
+                    "roundNum": 12,
+                    "statusGroup": 4,
+                    "statusText": "Ended",
+                    "startTime": "2026-12-05T15:30:00+00:00",
+                    "homeCompetitor": {"id": 57190, "name": "Lusail Sports Club", "score": 1.0},
+                    "awayCompetitor": {"id": 7077, "name": "Al Rayyan", "score": 1.0},
+                }
+            ],
+            "paging": {},
+        },
+        f"{base}/games/fixtures/": {"games": []},
+        f"{base}/squads/?competitors=7077,57190": {
+            "countries": [{"id": 115, "code": "qa"}, {"id": 2, "code": "ES"}],
+            "squads": [
+                {
+                    "competitorId": 57190,
+                    "athletes": [
+                        {"id": 6794, "name": "Rodrigo Moreno", "nationalityId": 2, "birthdate": "1991-03-06T00:00:00+00:00"}
+                    ],
+                },
+                {
+                    "competitorId": 7077,
+                    "athletes": [
+                        {"id": 9001, "name": "Young Pro", "nationalityId": 2, "birthdate": "2006-05-01T00:00:00+00:00"}
+                    ],
+                },
+            ],
+        },
+        f"{base}/game/?gameId=4894478": {
+            "game": {
+                "venue": {"name": "Khalifa International Stadium"},
+                "members": [
+                    {"id": 72994, "athleteId": 6794, "name": "Rodrigo Moreno"},
+                    {"id": 317938, "athleteId": 9001, "name": "Young Pro"},
+                ],
+                "events": [
+                    {
+                        "competitorId": 57190,
+                        "stageId": 7,
+                        "gameTime": 45.0,
+                        "addedTime": 3,
+                        "playerId": 72994,
+                        "eventType": {"id": 1, "subTypeId": 1, "subTypeName": "Field Goal"},
+                    },
+                    {
+                        "competitorId": 7077,
+                        "stageId": 9,
+                        "gameTime": 88.0,
+                        "addedTime": 0,
+                        "playerId": 317938,
+                        "eventType": {"id": 1, "subTypeId": 3, "subTypeName": "Penalty"},
+                    },
+                ],
+                "homeCompetitor": {
+                    "lineups": {
+                        "members": [
+                            {
+                                "id": 72994,
+                                "status": 1,
+                                "nationalId": 2,
+                                "stats": [
+                                    {"type": 30, "value": "90'"},
+                                    {"type": 27, "value": "1"},
+                                    {"type": 26, "value": "0"},
+                                ],
+                            }
+                        ]
+                    }
+                },
+                "awayCompetitor": {
+                    "lineups": {
+                        "members": [
+                            {
+                                "id": 317938,
+                                "status": 1,
+                                "nationalId": 2,
+                                "stats": [
+                                    {"type": 30, "value": "90'"},
+                                    {"type": 27, "value": "1"},
+                                    {"type": 26, "value": "0"},
+                                ],
+                            }
+                        ]
+                    }
+                },
+            }
+        },
+        f"{base}/game/stats/?games=4894478": {
+            "statistics": [
+                {"id": 10, "competitorId": 57190, "value": "55%"},
+                {"id": 10, "competitorId": 7077, "value": "45%"},
+                {"id": 3, "competitorId": 57190, "value": "6"},
+                {"id": 3, "competitorId": 7077, "value": "14"},
+                {"id": 4, "competitorId": 57190, "value": "3"},
+                {"id": 4, "competitorId": 7077, "value": "5"},
+            ]
+        },
+    }
+
+
+class TestScores365Collector:
+    def test_parses_match_without_inventing_xg(self) -> None:
+        http = FakeHttpClient(_scores365_routes())
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        assert season.tournament_id == "408"
+        assert season.season_id == "55"
+
+        res = collector.fetch_round(season, 12)
+        assert len(res.matches) == 1
+        m = res.matches[0]
+        assert m.match_id == "qsl-2026-27-r12-lusail-al-rayyan"
+        assert m.xg_home is None
+        assert m.xg_away is None
+        assert m.possession_home == 55.0 and m.possession_away == 45.0
+        assert m.shots_home == 6 and m.shots_away == 14
+        assert m.shots_on_target_home == 3 and m.shots_on_target_away == 5
+        assert len(m.goals) == 2
+        assert m.goals[0].extra_minute == 3 and m.goals[0].half == 1
+        assert m.goals[1].is_penalty is True and m.goals[1].half == 2
+        cats = {p.name: p.category for p in m.players}
+        assert cats == {"Rodrigo Moreno": PlayerCategory.FOREIGN, "Young Pro": PlayerCategory.TALENTED}
+
+    def test_missing_country_code_in_squads_preserves_qatar_local(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        # Simulate 365Scores omitting 'code' for country 115 in /squads/.
+        routes[f"{base}/squads/?competitors=7077,57190"]["countries"] = [
+            {"id": 115, "name": "Qatar"},
+            {"id": 2, "code": "ES"},
+        ]
+        routes[f"{base}/game/?gameId=4894478"]["game"]["awayCompetitor"]["lineups"]["members"][0]["nationalId"] = 115
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        cats = {p.name: p.category for p in res.matches[0].players}
+        assert cats["Young Pro"] == PlayerCategory.LOCAL
+
+
+# ---------------------------------------------------------------------------
+# 5. Incremental sync, xG preservation safeguard, and end-to-end CLI tests
+# ---------------------------------------------------------------------------
+
+
+class _BlockedSource(LeagueDataSource):
+    @property
+    def source_name(self) -> str:
+        return "sofascore"
+
+    def discover_season(self, season_label: str = "2026-2027") -> SeasonContext:
+        raise SourceBlockedError("403 Forbidden")
+
+    def fetch_round(
+        self,
+        season: SeasonContext,
+        round_number: int,
+        existing_finished: Optional[dict[str, MatchInput]] = None,
+        force: bool = False,
+    ) -> RoundSyncResult:
+        raise AssertionError("Should not be called")
+
+
+class TestSyncAndSafeguards:
+    def test_incremental_sync_skips_finished_match_details_unless_forced(self, tmp_path: Path) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+
+        http1 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c1 = SofascoreQSLCollector(http_client=http1, overrides={})
+        sync_with_source(c1, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+        detail_calls_first = [u for u, _ in http1.calls if "/event/5001/" in u]
+        assert len(detail_calls_first) == 3
+
+        # Second sync without --force: ZERO detail calls on finished match 5001.
+        http2 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c2 = SofascoreQSLCollector(http_client=http2, overrides={})
+        rep2 = sync_with_source(c2, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+        detail_calls_second = [u for u, _ in http2.calls if "/event/5001/" in u]
+        assert detail_calls_second == []
+        assert rep2.cached_matches == 1
+        assert rep2.fetched_matches == 1
+
+        # Third sync WITH --force: re-fetches finished match 5001.
+        http3 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c3 = SofascoreQSLCollector(http_client=http3, overrides={})
+        rep3 = sync_with_source(c3, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=True)
+        detail_calls_third = [u for u, _ in http3.calls if "/event/5001/" in u]
+        assert len(detail_calls_third) == 3
+        assert rep3.cached_matches == 0
+        assert rep3.fetched_matches == 2
+
+    def test_preserve_existing_xg_on_force_or_fallback(self, tmp_path: Path) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+
+        # Seed round_12.json with real xG values (e.g., from an earlier Sofascore sync).
+        http_xg = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c_xg = SofascoreQSLCollector(http_client=http_xg, overrides={})
+        sync_with_source(c_xg, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+
+        # Force re-sync with a payload where xG is None (simulating fallback or transient omission).
+        http_no_xg = FakeHttpClient(_sofascore_routes(include_xg=False))
+        c_no_xg = SofascoreQSLCollector(http_client=http_no_xg, overrides={})
+        rep = sync_with_source(c_no_xg, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=True)
+        assert rep.xg_preserved_count == 1
+        assert any("preserved existing xG" in w for w in rep.warnings)
+
+        reloaded = RoundFile.model_validate_json((raw_dir / "round_12.json").read_text(encoding="utf-8"))
+        finished = next(m for m in reloaded.matches if m.status == MatchStatus.FINISHED)
+        assert finished.xg_home == 2.15
+        assert finished.xg_away == 0.84
+
+    def test_cli_auto_fallback_and_full_analytics_build(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+
+        factories = [
+            ("sofascore", lambda: _BlockedSource()),
+            ("365scores", lambda: Scores365QSLCollector(http_client=FakeHttpClient(_scores365_routes()), overrides={})),
+        ]
+        rc = sync_main(
+            [
+                "--round",
+                "12",
+                "--raw-dir",
+                str(raw_dir),
+                "--output-dir",
+                str(out_dir),
+            ],
+            source_factories=factories,
+        )
+        assert rc == 0
+
+        stdout = capsys.readouterr().out
+        assert "Source used          : 365scores" in stdout
+        assert "Rounds synchronized  : 1 (12)" in stdout
+
+        round_data = RoundFile.model_validate_json((raw_dir / "round_12.json").read_text(encoding="utf-8"))
+        standings = StandingsOutput.model_validate_json((out_dir / "standings.json").read_text(encoding="utf-8"))
+        clubs = ClubsOutput.model_validate_json((out_dir / "clubs.json").read_text(encoding="utf-8"))
+        matches = MatchesOutput.model_validate_json((out_dir / "matches.json").read_text(encoding="utf-8"))
+
+        assert round_data.round_number == 12
+        assert standings.matches_finished == 1
+        assert standings.matches_with_xg == 0
+        assert clubs.clubs_count == 2
+        assert matches.matches_count == 1
+        assert matches.matches[0].xg.available is False
+
+    def test_preserve_existing_xg_direct_helper(self) -> None:
+        http = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c = SofascoreQSLCollector(http_client=http, overrides={})
+        season = c.discover_season("2026-2027")
+        m_with_xg = next(m for m in c.fetch_round(season, 12).matches if m.status == MatchStatus.FINISHED)
+        m_without_xg = m_with_xg.model_copy(update={"xg_home": None, "xg_away": None})
+
+        merged, count, notes = preserve_existing_xg([m_without_xg], {m_with_xg.match_id: m_with_xg})
+        assert count == 1
+        assert len(notes) == 1
+        assert merged[0].xg_home == m_with_xg.xg_home
+        assert merged[0].xg_away == m_with_xg.xg_away

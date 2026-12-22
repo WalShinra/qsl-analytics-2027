@@ -1,0 +1,2276 @@
+{
+  "season": "2026-2027",
+  "league": "Qatar Stars League",
+  "round_number": 12,
+  "matches": [
+    {
+      "match_id": "qsl-2026-27-r12-al-shamal-al-arabi",
+      "round_number": 12,
+      "kickoff_utc": "2026-12-03T13:00:00Z",
+      "status": "finished",
+      "stadium": null,
+      "home_team": {
+        "id": "al-shamal",
+        "name": {
+          "ar": "الشمال",
+          "en": "Al-Shamal",
+          "fr": "Al-Shamal"
+        },
+        "short_name": {
+          "ar": "شمال",
+          "en": "SHM",
+          "fr": "SHM"
+        },
+        "primary_color": "#ff0000",
+        "secondary_color": "#ffffff",
+        "logo_url": null
+      },
+      "away_team": {
+        "id": "al-arabi",
+        "name": {
+          "ar": "العربي",
+          "en": "Al-Arabi",
+          "fr": "Al-Arabi"
+        },
+        "short_name": {
+          "ar": "عربي",
+          "en": "ARA",
+          "fr": "ARA"
+        },
+        "primary_color": "#ff0000",
+        "secondary_color": "#ffffff",
+        "logo_url": null
+      },
+      "home_goals": 1,
+      "away_goals": 0,
+      "xg_home": null,
+      "xg_away": null,
+      "shots_home": 9,
+      "shots_away": 16,
+      "shots_on_target_home": 4,
+      "shots_on_target_away": 5,
+      "possession_home": 53.0,
+      "possession_away": 47.0,
+      "goals": [
+        {
+          "minute": 90,
+          "extra_minute": 8,
+          "half": 2,
+          "team_id": "al-shamal",
+          "scorer_id": "859767",
+          "scorer_name": "Alex Collado",
+          "assist_id": null,
+          "assist_name": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "players": [
+        {
+          "player_id": "1105675",
+          "name": "Babacar Seck",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "791782",
+          "name": "Musab Khoder",
+          "team_id": "al-shamal",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "920763",
+          "name": "Ahmed Suhail",
+          "team_id": "al-shamal",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "208988",
+          "name": "Pablo Marí",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "2082065",
+          "name": "Federico Bais",
+          "team_id": "al-shamal",
+          "category": "talented",
+          "minutes_played": 59,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "867277",
+          "name": "Abdullah Al-Ahrak",
+          "team_id": "al-shamal",
+          "category": "local",
+          "minutes_played": 59,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "996960",
+          "name": "Nassim Benaissa",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "158213",
+          "name": "Riyad Mahrez",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 84,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "859767",
+          "name": "Alex Collado",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "786141",
+          "name": "Ali Asad",
+          "team_id": "al-shamal",
+          "category": "local",
+          "minutes_played": 71,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "785926",
+          "name": "Baghdad Bounedjah",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1007794",
+          "name": "Fahad Waad",
+          "team_id": "al-shamal",
+          "category": "local",
+          "minutes_played": 31,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "252095",
+          "name": "Tiago Silva",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 31,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1139870",
+          "name": "Omar Ali",
+          "team_id": "al-shamal",
+          "category": "local",
+          "minutes_played": 19,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "227862",
+          "name": "Wesley Saïd",
+          "team_id": "al-shamal",
+          "category": "foreign",
+          "minutes_played": 18,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "992936",
+          "name": "Jasem Adel Al Hail",
+          "team_id": "al-arabi",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1174234",
+          "name": "Khatab Bauobida Ziadeh",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1184318",
+          "name": "Wassim Keddari",
+          "team_id": "al-arabi",
+          "category": "talented",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "602812",
+          "name": "Alexis Pérez",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "926216",
+          "name": "Mohammed Al-Naimi",
+          "team_id": "al-arabi",
+          "category": "local",
+          "minutes_played": 89,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1474257",
+          "name": "Mohamed Gouda",
+          "team_id": "al-arabi",
+          "category": "local",
+          "minutes_played": 63,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1535677",
+          "name": "Amid Mahajna",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 89,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "151124",
+          "name": "Jordan Veretout",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "980403",
+          "name": "Isaac Lihadji",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "138573",
+          "name": "Pablo Sarabia",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 63,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "249435",
+          "name": "Oussama Tannane",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 89,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1141681",
+          "name": "Lotfi Madjer",
+          "team_id": "al-arabi",
+          "category": "local",
+          "minutes_played": 27,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "825044",
+          "name": "Michael Olunga",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 27,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1547603",
+          "name": "Marwan Hassan",
+          "team_id": "al-arabi",
+          "category": "local",
+          "minutes_played": 13,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "796483",
+          "name": "Salem Al-Hajri",
+          "team_id": "al-arabi",
+          "category": "local",
+          "minutes_played": 9,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1102846",
+          "name": "Youssef Snana",
+          "team_id": "al-arabi",
+          "category": "foreign",
+          "minutes_played": 8,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "match_id": "qsl-2026-27-r12-al-ahli-al-sadd",
+      "round_number": 12,
+      "kickoff_utc": "2026-12-03T15:30:00Z",
+      "status": "finished",
+      "stadium": null,
+      "home_team": {
+        "id": "al-ahli",
+        "name": {
+          "ar": "الأهلي",
+          "en": "Al-Ahli",
+          "fr": "Al-Ahli"
+        },
+        "short_name": {
+          "ar": "أهلي",
+          "en": "AHL",
+          "fr": "AHL"
+        },
+        "primary_color": "#008800",
+        "secondary_color": "#ffffff",
+        "logo_url": null
+      },
+      "away_team": {
+        "id": "al-sadd",
+        "name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "primary_color": "#ffffff",
+        "secondary_color": "#ffffff",
+        "logo_url": null
+      },
+      "home_goals": 2,
+      "away_goals": 2,
+      "xg_home": null,
+      "xg_away": null,
+      "shots_home": 16,
+      "shots_away": 20,
+      "shots_on_target_home": 5,
+      "shots_on_target_away": 8,
+      "possession_home": 41.0,
+      "possession_away": 59.0,
+      "goals": [
+        {
+          "minute": 44,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-ahli",
+          "scorer_id": "1996474",
+          "scorer_name": "Younis Abdelrahman",
+          "assist_id": "1398182",
+          "assist_name": "Suhaib Gannan",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 53,
+          "extra_minute": null,
+          "half": 2,
+          "team_id": "al-sadd",
+          "scorer_id": "794541",
+          "scorer_name": "Akram Afif",
+          "assist_id": "985156",
+          "assist_name": "Yusuf Abdurisag",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 57,
+          "extra_minute": null,
+          "half": 2,
+          "team_id": "al-ahli",
+          "scorer_id": "1398182",
+          "scorer_name": "Suhaib Gannan",
+          "assist_id": "868122",
+          "assist_name": "Erik Expósito",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 77,
+          "extra_minute": null,
+          "half": 2,
+          "team_id": "al-sadd",
+          "scorer_id": "143697",
+          "scorer_name": "Roberto Firmino",
+          "assist_id": "794541",
+          "assist_name": "Akram Afif",
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "players": [
+        {
+          "player_id": "1393499",
+          "name": "Mohamed Lingliz",
+          "team_id": "al-ahli",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1019987",
+          "name": "Robin Tihi",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 86,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1410432",
+          "name": "Zinedine Sassi",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1129757",
+          "name": "Ayoub Amraoui",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1139920",
+          "name": "Islam Yaseen",
+          "team_id": "al-ahli",
+          "category": "local",
+          "minutes_played": 75,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "324399",
+          "name": "Benjamin Bourigeaud",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "303840",
+          "name": "Luiz Ceara",
+          "team_id": "al-ahli",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "39025",
+          "name": "Driss Fettouhi",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1996474",
+          "name": "Younis Abdelrahman",
+          "team_id": "al-ahli",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "868122",
+          "name": "Erik Expósito",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "1398182",
+          "name": "Suhaib Gannan",
+          "team_id": "al-ahli",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 1
+        },
+        {
+          "player_id": "2001778",
+          "name": "Ghanem Al Minhali",
+          "team_id": "al-ahli",
+          "category": "local",
+          "minutes_played": 15,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1013744",
+          "name": "Jassem Mohammed",
+          "team_id": "al-ahli",
+          "category": "local",
+          "minutes_played": 14,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "891157",
+          "name": "Meshaal Barsham",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "796502",
+          "name": "Tarek Salman",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 62,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "233746",
+          "name": "Boualem Khoukhi",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "227864",
+          "name": "Alessio Romagnoli",
+          "team_id": "al-sadd",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "552180",
+          "name": "Paulo Otávio",
+          "team_id": "al-sadd",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1008849",
+          "name": "Mohamed Camara",
+          "team_id": "al-sadd",
+          "category": "foreign",
+          "minutes_played": 62,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "243241",
+          "name": "Guilherme",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "991387",
+          "name": "Hashim Ali",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 74,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "143697",
+          "name": "Roberto Firmino",
+          "team_id": "al-sadd",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "794541",
+          "name": "Akram Afif",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 1
+        },
+        {
+          "player_id": "985156",
+          "name": "Yusuf Abdurisag",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 62,
+          "started": true,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "894238",
+          "name": "Youcef Atal",
+          "team_id": "al-sadd",
+          "category": "foreign",
+          "minutes_played": 28,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "108800",
+          "name": "Marcelo Brozović",
+          "team_id": "al-sadd",
+          "category": "foreign",
+          "minutes_played": 29,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "326185",
+          "name": "Mohammed Muntari",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 28,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "926473",
+          "name": "Mohammed Waad",
+          "team_id": "al-sadd",
+          "category": "local",
+          "minutes_played": 16,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "match_id": "qsl-2026-27-r12-al-shahaniya-al-gharafa",
+      "round_number": 12,
+      "kickoff_utc": "2026-12-04T13:00:00Z",
+      "status": "finished",
+      "stadium": null,
+      "home_team": {
+        "id": "al-shahaniya",
+        "name": {
+          "ar": "الشحانية",
+          "en": "Al-Shahaniya",
+          "fr": "Al-Shahaniya"
+        },
+        "short_name": {
+          "ar": "شحان",
+          "en": "SHH",
+          "fr": "SHH"
+        },
+        "primary_color": "#2645a0",
+        "secondary_color": "#ba1823",
+        "logo_url": null
+      },
+      "away_team": {
+        "id": "al-gharafa",
+        "name": {
+          "ar": "الغرافة",
+          "en": "Al-Gharafa",
+          "fr": "Al-Gharafa"
+        },
+        "short_name": {
+          "ar": "غرفة",
+          "en": "GHA",
+          "fr": "GHA"
+        },
+        "primary_color": "#ffff00",
+        "secondary_color": "#0047ab",
+        "logo_url": null
+      },
+      "home_goals": 3,
+      "away_goals": 2,
+      "xg_home": null,
+      "xg_away": null,
+      "shots_home": 20,
+      "shots_away": 17,
+      "shots_on_target_home": 7,
+      "shots_on_target_away": 9,
+      "possession_home": 43.0,
+      "possession_away": 57.0,
+      "goals": [
+        {
+          "minute": 3,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-gharafa",
+          "scorer_id": "39066",
+          "scorer_name": "Yacine Brahimi",
+          "assist_id": "818440",
+          "assist_name": "Adam Ounas",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 35,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-shahaniya",
+          "scorer_id": "826175",
+          "scorer_name": "Francesco Antonucci",
+          "assist_id": "1466553",
+          "assist_name": "Abdoulaye Traore",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 53,
+          "extra_minute": null,
+          "half": 2,
+          "team_id": "al-shahaniya",
+          "scorer_id": "930266",
+          "scorer_name": "Álvaro Sanz Catalán",
+          "assist_id": "1466553",
+          "assist_name": "Abdoulaye Traore",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 55,
+          "extra_minute": null,
+          "half": 2,
+          "team_id": "al-shahaniya",
+          "scorer_id": "1466553",
+          "scorer_name": "Abdoulaye Traore",
+          "assist_id": null,
+          "assist_name": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 73,
+          "extra_minute": null,
+          "half": 2,
+          "team_id": "al-gharafa",
+          "scorer_id": "818440",
+          "scorer_name": "Adam Ounas",
+          "assist_id": "1007789",
+          "assist_name": "Mostafa Essam Qadeera",
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "players": [
+        {
+          "player_id": "832426",
+          "name": "Shehab Ellethy",
+          "team_id": "al-shahaniya",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1063048",
+          "name": "Mohammed Alaaeldin",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "309302",
+          "name": "Sven van Beek",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "926472",
+          "name": "Bahaa Ellethy",
+          "team_id": "al-shahaniya",
+          "category": "local",
+          "minutes_played": 81,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1120709",
+          "name": "Abdulla Al-Salati",
+          "team_id": "al-shahaniya",
+          "category": "local",
+          "minutes_played": 89,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "949785",
+          "name": "Ibrahima Diallo",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "930266",
+          "name": "Álvaro Sanz Catalán",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "1140635",
+          "name": "Mohamed Surag",
+          "team_id": "al-shahaniya",
+          "category": "local",
+          "minutes_played": 87,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "826175",
+          "name": "Francesco Antonucci",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "1466553",
+          "name": "Abdoulaye Traore",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 2
+        },
+        {
+          "player_id": "1123233",
+          "name": "Lucão",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 81,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1512011",
+          "name": "Jawad El Jamili",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 9,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "802716",
+          "name": "Mohamed Sayyar",
+          "team_id": "al-shahaniya",
+          "category": "foreign",
+          "minutes_played": 9,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "823570",
+          "name": "Adel Al Sulimane",
+          "team_id": "al-shahaniya",
+          "category": "local",
+          "minutes_played": 11,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "144285",
+          "name": "Khaled Muftah",
+          "team_id": "al-shahaniya",
+          "category": "local",
+          "minutes_played": 1,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "826963",
+          "name": "Khalifa N'Diaye",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "758452",
+          "name": "Abdulrahman Faiz Al Rashidi",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 45,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1396639",
+          "name": "Ayoub Al Oui",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 60,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "160875",
+          "name": "Hyun-soo Jang",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 45,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1120007",
+          "name": "Saifeldeen Fadlalla",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1017428",
+          "name": "Fabricio Díaz",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "332537",
+          "name": "Ferjani Sassi",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "947302",
+          "name": "Amro Abdelfatah Surag",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "818440",
+          "name": "Adam Ounas",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 89,
+          "started": true,
+          "goals": 1,
+          "assists": 1
+        },
+        {
+          "player_id": "39066",
+          "name": "Yacine Brahimi",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "1169436",
+          "name": "Frank Magri",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "19401",
+          "name": "Dame Traore",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 45,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1007789",
+          "name": "Mostafa Essam Qadeera",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 45,
+          "started": false,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "1473414",
+          "name": "Alaa Aladdin Hassan",
+          "team_id": "al-gharafa",
+          "category": "foreign",
+          "minutes_played": 30,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1110127",
+          "name": "Yousef Saaed Ahmed",
+          "team_id": "al-gharafa",
+          "category": "local",
+          "minutes_played": 1,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "match_id": "qsl-2026-27-r12-al-sailiya-al-duhail",
+      "round_number": 12,
+      "kickoff_utc": "2026-12-04T15:30:00Z",
+      "status": "finished",
+      "stadium": null,
+      "home_team": {
+        "id": "al-sailiya",
+        "name": {
+          "ar": "السيلية",
+          "en": "Al-Sailiya",
+          "fr": "Al-Sailiya"
+        },
+        "short_name": {
+          "ar": "سيل",
+          "en": "SAI",
+          "fr": "SAI"
+        },
+        "primary_color": "#000000",
+        "secondary_color": "#3344cc",
+        "logo_url": null
+      },
+      "away_team": {
+        "id": "al-duhail",
+        "name": {
+          "ar": "الدحيل",
+          "en": "Al-Duhail",
+          "fr": "Al-Duhail"
+        },
+        "short_name": {
+          "ar": "دحيل",
+          "en": "DUH",
+          "fr": "DUH"
+        },
+        "primary_color": "#cc0033",
+        "secondary_color": "#cc0033",
+        "logo_url": null
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "xg_home": null,
+      "xg_away": null,
+      "shots_home": 4,
+      "shots_away": 25,
+      "shots_on_target_home": 3,
+      "shots_on_target_away": 12,
+      "possession_home": 28.0,
+      "possession_away": 72.0,
+      "goals": [
+        {
+          "minute": 8,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-sailiya",
+          "scorer_id": "362470",
+          "scorer_name": "Anwar El Ghazi",
+          "assist_id": "947046",
+          "assist_name": "Mohamed Taabouni",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 13,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-duhail",
+          "scorer_id": "558738",
+          "scorer_name": "Krzysztof Piątek",
+          "assist_id": null,
+          "assist_name": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 36,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-duhail",
+          "scorer_id": "558738",
+          "scorer_name": "Krzysztof Piątek",
+          "assist_id": "796499",
+          "assist_name": "Bassam Al Rawi",
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "players": [
+        {
+          "player_id": "1476294",
+          "name": "Bautista Burke",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1002132",
+          "name": "Moataz Bostami",
+          "team_id": "al-sailiya",
+          "category": "local",
+          "minutes_played": 65,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "993051",
+          "name": "Kellian van der Kaap",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "891873",
+          "name": "Matías Nani",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 65,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1083925",
+          "name": "Mouz Jaad",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "947046",
+          "name": "Mohamed Taabouni",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "565686",
+          "name": "Mathias Normann",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 74,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1006961",
+          "name": "Ahmed Doozandeh",
+          "team_id": "al-sailiya",
+          "category": "local",
+          "minutes_played": 45,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "980728",
+          "name": "Ali Olwan",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1088542",
+          "name": "Mohab Mohammed Eissa",
+          "team_id": "al-sailiya",
+          "category": "local",
+          "minutes_played": 88,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "362470",
+          "name": "Anwar El Ghazi",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "2174572",
+          "name": "Mohammed Osman",
+          "team_id": "al-sailiya",
+          "category": "local",
+          "minutes_played": 45,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "93919",
+          "name": "Ibrahim Majid",
+          "team_id": "al-sailiya",
+          "category": "local",
+          "minutes_played": 25,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "786097",
+          "name": "Mus'ab Al Battat",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 25,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1470306",
+          "name": "Raoul Danzabe Sanda",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 16,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1808829",
+          "name": "Abdulaziz Muhammad Al Bakri",
+          "team_id": "al-sailiya",
+          "category": "foreign",
+          "minutes_played": 2,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "985171",
+          "name": "Salah Zakaria",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "191204",
+          "name": "Jean-Charles Castelletto",
+          "team_id": "al-duhail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "964191",
+          "name": "Tuta",
+          "team_id": "al-duhail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "796499",
+          "name": "Bassam Al Rawi",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "1551013",
+          "name": "Amidou Doumbouya",
+          "team_id": "al-duhail",
+          "category": "talented",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "796501",
+          "name": "Almoez Ali",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 66,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "126691",
+          "name": "Marco Verratti",
+          "team_id": "al-duhail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "887581",
+          "name": "Boubakary Soumaré",
+          "team_id": "al-duhail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "797734",
+          "name": "Edmilson Junior",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 61,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1019338",
+          "name": "Mubark Shanan",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 84,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "558738",
+          "name": "Krzysztof Piątek",
+          "team_id": "al-duhail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 2,
+          "assists": 0
+        },
+        {
+          "player_id": "1110062",
+          "name": "Sekou Oumar Yansane",
+          "team_id": "al-duhail",
+          "category": "foreign",
+          "minutes_played": 29,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "303826",
+          "name": "Karim Boudiaf",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 24,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1184977",
+          "name": "Rashid Al Abdulla",
+          "team_id": "al-duhail",
+          "category": "local",
+          "minutes_played": 11,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "match_id": "qsl-2026-27-r12-qatar-sc-al-wakrah",
+      "round_number": 12,
+      "kickoff_utc": "2026-12-05T13:00:00Z",
+      "status": "finished",
+      "stadium": null,
+      "home_team": {
+        "id": "qatar-sc",
+        "name": {
+          "ar": "قطر",
+          "en": "Qatar SC",
+          "fr": "Qatar SC"
+        },
+        "short_name": {
+          "ar": "قطر",
+          "en": "QSC",
+          "fr": "QSC"
+        },
+        "primary_color": "#000000",
+        "secondary_color": "#ffdf00",
+        "logo_url": null
+      },
+      "away_team": {
+        "id": "al-wakrah",
+        "name": {
+          "ar": "الوكرة",
+          "en": "Al-Wakrah",
+          "fr": "Al-Wakrah"
+        },
+        "short_name": {
+          "ar": "وكرة",
+          "en": "WAK",
+          "fr": "WAK"
+        },
+        "primary_color": "#6a9afc",
+        "secondary_color": "#ffffff",
+        "logo_url": null
+      },
+      "home_goals": 0,
+      "away_goals": 0,
+      "xg_home": null,
+      "xg_away": null,
+      "shots_home": 11,
+      "shots_away": 17,
+      "shots_on_target_home": 1,
+      "shots_on_target_away": 5,
+      "possession_home": 40.0,
+      "possession_away": 60.0,
+      "goals": [],
+      "players": [
+        {
+          "player_id": "1013753",
+          "name": "Ali Nader Mahmoud",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1542819",
+          "name": "Serigne Fallou Diouf",
+          "team_id": "qatar-sc",
+          "category": "talented",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "30441",
+          "name": "Aron Gunnarsson",
+          "team_id": "qatar-sc",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1470022",
+          "name": "Ali Saoudi",
+          "team_id": "qatar-sc",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1086625",
+          "name": "Yasen Abdallah Lafrid",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 80,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "842745",
+          "name": "Faïz Selemani",
+          "team_id": "qatar-sc",
+          "category": "foreign",
+          "minutes_played": 80,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "832044",
+          "name": "Abdullah Marafee",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "830554",
+          "name": "Niall Mason",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "796494",
+          "name": "Said Brahmi",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 67,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1402914",
+          "name": "Pau Prim Coma",
+          "team_id": "qatar-sc",
+          "category": "talented",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "351734",
+          "name": "Joao Pedro",
+          "team_id": "qatar-sc",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "871936",
+          "name": "Ibrahim Masoud",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 23,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "985135",
+          "name": "Eisa Palangi",
+          "team_id": "qatar-sc",
+          "category": "local",
+          "minutes_played": 10,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "797732",
+          "name": "Yohan Boli",
+          "team_id": "qatar-sc",
+          "category": "foreign",
+          "minutes_played": 10,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1002392",
+          "name": "Mohammed Al Bakri",
+          "team_id": "al-wakrah",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1148494",
+          "name": "Nabil Irfan",
+          "team_id": "al-wakrah",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "818108",
+          "name": "Almahdi Ali",
+          "team_id": "al-wakrah",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "243199",
+          "name": "Lucas Mendes",
+          "team_id": "al-wakrah",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "803976",
+          "name": "Murad Naji",
+          "team_id": "al-wakrah",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1458018",
+          "name": "Omar Al-Asad",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 67,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "918913",
+          "name": "Hamdy Fathy",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1401589",
+          "name": "Amine Zouhzouh",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "828077",
+          "name": "Aissa Laïdouni",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "111416",
+          "name": "Luis Alberto",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1655417",
+          "name": "Redouane Berkane",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 45,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "825067",
+          "name": "Gelson Dala",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 45,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "990365",
+          "name": "Ayoub Assal",
+          "team_id": "al-wakrah",
+          "category": "foreign",
+          "minutes_played": 23,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        }
+      ]
+    },
+    {
+      "match_id": "qsl-2026-27-r12-lusail-al-rayyan",
+      "round_number": 12,
+      "kickoff_utc": "2026-12-05T15:30:00Z",
+      "status": "finished",
+      "stadium": null,
+      "home_team": {
+        "id": "lusail",
+        "name": {
+          "ar": "لوسيل",
+          "en": "Lusail SC",
+          "fr": "Lusail SC"
+        },
+        "short_name": {
+          "ar": "لوسيل",
+          "en": "LUS",
+          "fr": "LUS"
+        },
+        "primary_color": "#91171a",
+        "secondary_color": "#ebbc5c",
+        "logo_url": null
+      },
+      "away_team": {
+        "id": "al-rayyan",
+        "name": {
+          "ar": "الريان",
+          "en": "Al-Rayyan",
+          "fr": "Al-Rayyan"
+        },
+        "short_name": {
+          "ar": "ريان",
+          "en": "RAY",
+          "fr": "RAY"
+        },
+        "primary_color": "#cc3300",
+        "secondary_color": "#000000",
+        "logo_url": null
+      },
+      "home_goals": 1,
+      "away_goals": 2,
+      "xg_home": null,
+      "xg_away": null,
+      "shots_home": 6,
+      "shots_away": 14,
+      "shots_on_target_home": 3,
+      "shots_on_target_away": 5,
+      "possession_home": 55.0,
+      "possession_away": 45.0,
+      "goals": [
+        {
+          "minute": 4,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-rayyan",
+          "scorer_id": "192144",
+          "scorer_name": "Aleksandar Mitrović",
+          "assist_id": "936542",
+          "assist_name": "Ahmed Al-Ganehi",
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 19,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "al-rayyan",
+          "scorer_id": "192144",
+          "scorer_name": "Aleksandar Mitrović",
+          "assist_id": null,
+          "assist_name": null,
+          "is_own_goal": false,
+          "is_penalty": true
+        },
+        {
+          "minute": 33,
+          "extra_minute": null,
+          "half": 1,
+          "team_id": "lusail",
+          "scorer_id": "542472",
+          "scorer_name": "Rodrigo",
+          "assist_id": "1464873",
+          "assist_name": "Amin Pilali",
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "players": [
+        {
+          "player_id": "1500741",
+          "name": "Arsha Shakouri",
+          "team_id": "lusail",
+          "category": "talented",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "985126",
+          "name": "Ali Karami",
+          "team_id": "lusail",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "914775",
+          "name": "Franco Russo",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 84,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1014562",
+          "name": "Mohamed Emad Ayash",
+          "team_id": "lusail",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "932486",
+          "name": "Ali Nemati",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "150993",
+          "name": "Omid Ebrahimi",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1464873",
+          "name": "Amin Pilali",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "2143535",
+          "name": "Saud Jjbril",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 75,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "921334",
+          "name": "Khaled Mohammed",
+          "team_id": "lusail",
+          "category": "local",
+          "minutes_played": 84,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "978410",
+          "name": "Khaled Mansour",
+          "team_id": "lusail",
+          "category": "local",
+          "minutes_played": 59,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "542472",
+          "name": "Rodrigo",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 1,
+          "assists": 0
+        },
+        {
+          "player_id": "1139867",
+          "name": "Mohamed Khaled",
+          "team_id": "lusail",
+          "category": "local",
+          "minutes_played": 31,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1017412",
+          "name": "Naif Al-Hadhrami",
+          "team_id": "lusail",
+          "category": "local",
+          "minutes_played": 15,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "2622975",
+          "name": "Sattar Rajaeinejad",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 13,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1605040",
+          "name": "Georg Stojanovski",
+          "team_id": "lusail",
+          "category": "foreign",
+          "minutes_played": 13,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1012458",
+          "name": "Mahmud Abunada",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1014561",
+          "name": "Jassem Gaber Abdulsallam",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 86,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1095752",
+          "name": "André Amaro",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "591136",
+          "name": "David García",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "832293",
+          "name": "Hazem Shehata",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 86,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "840276",
+          "name": "Gregore",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1521002",
+          "name": "Diogo Amaro",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1046435",
+          "name": "Gabriel Pereira",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "777341",
+          "name": "Róger Guedes",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 90,
+          "started": true,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "936542",
+          "name": "Ahmed Al-Ganehi",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 64,
+          "started": true,
+          "goals": 0,
+          "assists": 1
+        },
+        {
+          "player_id": "192144",
+          "name": "Aleksandar Mitrović",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 86,
+          "started": true,
+          "goals": 2,
+          "assists": 0
+        },
+        {
+          "player_id": "1474870",
+          "name": "Ibrahim Al-Hassan",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 26,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1859196",
+          "name": "Daoud Soliman",
+          "team_id": "al-rayyan",
+          "category": "foreign",
+          "minutes_played": 12,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "897882",
+          "name": "Abdelaziz Hatem",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 12,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        },
+        {
+          "player_id": "1144626",
+          "name": "Ahmed Al-Rawi",
+          "team_id": "al-rayyan",
+          "category": "local",
+          "minutes_played": 12,
+          "started": false,
+          "goals": 0,
+          "assists": 0
+        }
+      ]
+    }
+  ]
+}

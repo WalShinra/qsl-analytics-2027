@@ -1,0 +1,158 @@
+import { describe, expect, it } from "vitest";
+import {
+  DEFAULT_PLAYERS_QUERY,
+  filterAndSortPlayers,
+  selectSuperSubs,
+} from "@/lib/players";
+import type { PlayerStat } from "@/lib/types";
+
+const FIXTURE_PLAYERS: PlayerStat[] = [
+  {
+    player_id: "p1",
+    name: "Local Star",
+    club_id: "club-a",
+    club_name: { ar: "أ", en: "Club A", fr: "Club A" },
+    category: "local",
+    matches_played: 10,
+    starts: 10,
+    sub_appearances: 0,
+    minutes_played: 900,
+    goals: 8,
+    assists: 4,
+    goal_involvements: 12,
+    goals_per_90: 0.8,
+    assists_per_90: 0.4,
+    gi_per_90: 1.2,
+    sub_goals: 0,
+    sub_assists: 0,
+    sub_goal_involvements: 0,
+  },
+  {
+    player_id: "p2",
+    name: "U21 Prospect",
+    club_id: "club-a",
+    club_name: { ar: "أ", en: "Club A", fr: "Club A" },
+    category: "talented",
+    matches_played: 6,
+    starts: 2,
+    sub_appearances: 4,
+    minutes_played: 270,
+    goals: 2,
+    assists: 3,
+    goal_involvements: 5,
+    goals_per_90: 0.67,
+    assists_per_90: 1.0,
+    gi_per_90: 1.67,
+    sub_goals: 2,
+    sub_assists: 1,
+    sub_goal_involvements: 3,
+  },
+  {
+    player_id: "p3",
+    name: "Foreign Finisher",
+    club_id: "club-b",
+    club_name: { ar: "ب", en: "Club B", fr: "Club B" },
+    category: "foreign",
+    matches_played: 10,
+    starts: 9,
+    sub_appearances: 1,
+    minutes_played: 800,
+    goals: 9,
+    assists: 1,
+    goal_involvements: 10,
+    goals_per_90: 1.01,
+    assists_per_90: 0.11,
+    gi_per_90: 1.13,
+    sub_goals: 1,
+    sub_assists: 0,
+    sub_goal_involvements: 1,
+  },
+  {
+    player_id: "p4",
+    name: "Cameo Sub",
+    club_id: "club-b",
+    club_name: { ar: "ب", en: "Club B", fr: "Club B" },
+    category: "local",
+    matches_played: 4,
+    starts: 0,
+    sub_appearances: 4,
+    minutes_played: 90,
+    goals: 2,
+    assists: 2,
+    goal_involvements: 4,
+    goals_per_90: 2.0,
+    assists_per_90: 2.0,
+    gi_per_90: 4.0,
+    sub_goals: 2,
+    sub_assists: 2,
+    sub_goal_involvements: 4,
+  },
+];
+
+describe("players selectors", () => {
+  it("applies default minMinutes=180 and sorts by impact90 desc", () => {
+    const res = filterAndSortPlayers(FIXTURE_PLAYERS, DEFAULT_PLAYERS_QUERY);
+    expect(res.map((p) => p.player_id)).toEqual(["p2", "p1", "p3"]);
+  });
+
+  it("filters by category and club", () => {
+    expect(
+      filterAndSortPlayers(FIXTURE_PLAYERS, {
+        category: "local",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+      }).map((p) => p.player_id),
+    ).toEqual(["p1", "p4"]);
+
+    expect(
+      filterAndSortPlayers(FIXTURE_PLAYERS, {
+        category: "talented",
+        clubId: "club-a",
+        minMinutes: 180,
+        sort: "impact90",
+      }).map((p) => p.player_id),
+    ).toEqual(["p2"]);
+  });
+
+  it("supports goals, assists, and bench sorting", () => {
+    expect(
+      filterAndSortPlayers(FIXTURE_PLAYERS, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3", "p1", "p4", "p2"]);
+
+    expect(
+      filterAndSortPlayers(FIXTURE_PLAYERS, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "assists",
+      }).map((p) => p.player_id),
+    ).toEqual(["p1", "p2", "p4", "p3"]);
+
+    expect(
+      filterAndSortPlayers(FIXTURE_PLAYERS, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "bench",
+      }).map((p) => p.player_id),
+    ).toEqual(["p4", "p2", "p3", "p1"]);
+  });
+
+  it("selects super-subs ignoring minMinutes and optionally filtering by club", () => {
+    expect(selectSuperSubs(FIXTURE_PLAYERS, 5).map((p) => p.player_id)).toEqual([
+      "p4",
+      "p2",
+      "p3",
+    ]);
+    expect(
+      selectSuperSubs(FIXTURE_PLAYERS, 5, "club-a").map((p) => p.player_id),
+    ).toEqual(["p2"]);
+    expect(selectSuperSubs([], 5)).toEqual([]);
+  });
+});

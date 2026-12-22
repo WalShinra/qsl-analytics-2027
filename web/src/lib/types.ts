@@ -1,0 +1,280 @@
+export type Locale = "ar" | "en" | "fr";
+
+export interface LocalizedText {
+  ar: string;
+  en: string;
+  fr: string;
+}
+
+export interface ClubRef {
+  id: string;
+  name: LocalizedText;
+  short_name: LocalizedText | null;
+  primary_color?: string | null;
+  secondary_color?: string | null;
+  logo_url?: string | null;
+}
+
+export type MatchResultCode = "W" | "D" | "L";
+export type MatchStatus = "finished" | "scheduled" | "postponed";
+export type IntervalLabel =
+  | "0-15"
+  | "16-30"
+  | "31-45+"
+  | "46-60"
+  | "61-75"
+  | "76-90+";
+
+export interface ClubStanding {
+  rank: number;
+  expected_rank: number | null;
+  rank_diff: number | null;
+  club_id: string;
+  name: LocalizedText;
+  short_name: LocalizedText | null;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goals_for: number;
+  goals_against: number;
+  goal_difference: number;
+  points: number;
+  xg_matches_played: number;
+  xg_coverage_complete: boolean;
+  xg_for: number | null;
+  xg_against: number | null;
+  xg_diff: number | null;
+  xpts: number | null;
+  points_minus_xpts: number | null;
+  attack_goals_minus_xg: number | null;
+  defense_goals_minus_xg: number | null;
+  form: MatchResultCode[];
+}
+
+export interface StandingsOutput {
+  season: string;
+  league: string;
+  generated_at: string | null;
+  rounds_processed: number;
+  clubs_count: number;
+  matches_finished: number;
+  matches_with_xg: number;
+  standings: ClubStanding[];
+}
+
+export interface QfaQuotaRule {
+  season: string;
+  max_foreign: number;
+  max_talented: number;
+  label: string;
+}
+
+export interface ClubSummary {
+  rank: number;
+  expected_rank: number | null;
+  played: number;
+  points: number;
+  xpts: number | null;
+  goals_for: number;
+  goals_against: number;
+  xg_for: number | null;
+  xg_against: number | null;
+  attack_goals_minus_xg: number | null;
+  defense_goals_minus_xg: number | null;
+}
+
+export interface GoalIntervalBucket {
+  interval: IntervalLabel;
+  goals_for: number;
+  goals_against: number;
+  net: number;
+}
+
+export interface QuotaGroupStats {
+  unique_players: number;
+  appearances: number;
+  minutes_played: number;
+  minutes_share_pct: number | null;
+  goals: number;
+  assists: number;
+  goal_involvements: number;
+  goal_involvements_share_pct: number | null;
+}
+
+export interface QuotaGroupVsLocal {
+  foreign_plus_talented: QuotaGroupStats;
+  local: QuotaGroupStats;
+}
+
+export interface QuotaUsageStats {
+  max_foreign_in_match: number | null;
+  max_talented_in_match: number | null;
+  foreign_cap: number;
+  talented_cap: number;
+}
+
+export interface QfaQuotaBreakdown {
+  matches_with_lineups: number;
+  total_minutes: number;
+  total_goal_involvements: number;
+  by_category: {
+    foreign: QuotaGroupStats;
+    talented: QuotaGroupStats;
+    local: QuotaGroupStats;
+  };
+  quota_group_vs_local: QuotaGroupVsLocal;
+  quota_usage: QuotaUsageStats;
+}
+
+export interface ClubBenchImpact {
+  bench_appearances: number;
+  bench_goals: number;
+  bench_assists: number;
+  bench_goal_involvements: number;
+}
+
+export interface ClubGameState {
+  matches_scored_first: number;
+  points_after_scoring_first: number;
+  matches_conceded_first: number;
+  points_after_conceding_first: number;
+}
+
+export type PlayerCategory = "local" | "foreign" | "talented";
+
+export interface PlayerStat {
+  player_id: string;
+  name: string;
+  club_id: string;
+  club_name: LocalizedText;
+  category: PlayerCategory;
+  matches_played: number;
+  starts: number;
+  sub_appearances: number;
+  minutes_played: number;
+  goals: number;
+  assists: number;
+  goal_involvements: number;
+  goals_per_90: number;
+  assists_per_90: number;
+  gi_per_90: number;
+  sub_goals: number;
+  sub_assists: number;
+  sub_goal_involvements: number;
+}
+
+export interface PlayersOutput {
+  season: string;
+  league: string;
+  generated_at: string | null;
+  players_count: number;
+  players: PlayerStat[];
+}
+
+export interface ClubProfile {
+  club_id: string;
+  name: LocalizedText;
+  short_name: LocalizedText | null;
+  summary: ClubSummary;
+  goal_events_matches_available: number;
+  goal_intervals: GoalIntervalBucket[];
+  qfa_quota: QfaQuotaBreakdown;
+  bench_impact?: ClubBenchImpact;
+  game_state?: ClubGameState;
+}
+
+export interface ClubsOutput {
+  season: string;
+  league: string;
+  generated_at: string | null;
+  qfa_quota_rule: QfaQuotaRule;
+  clubs_count: number;
+  clubs: ClubProfile[];
+}
+
+export interface MatchScore {
+  home: number | null;
+  away: number | null;
+  winner: "home" | "away" | "draw" | null;
+}
+
+export interface MatchXgStats {
+  available: boolean;
+  home: number | null;
+  away: number | null;
+  diff_home: number | null;
+  goals_minus_xg_home: number | null;
+  goals_minus_xg_away: number | null;
+}
+
+export interface MatchExpectedOutcome {
+  win_prob_home: number;
+  draw_prob: number;
+  win_prob_away: number;
+  xpts_home: number;
+  xpts_away: number;
+}
+
+export interface EnrichedGoalEvent {
+  minute: number;
+  extra_minute: number | null;
+  display_minute: string;
+  interval: IntervalLabel;
+  half: 1 | 2 | null;
+  team_id: string;
+  scorer_id: string | null;
+  scorer_name: string | null;
+  assist_id: string | null;
+  assist_name: string | null;
+  is_own_goal: boolean;
+  is_penalty: boolean;
+}
+
+export interface MatchTeamQuotaSummary {
+  foreign_players: number;
+  foreign_minutes: number;
+  talented_players: number;
+  talented_minutes: number;
+  local_players: number;
+  local_minutes: number;
+}
+
+export interface MatchQuotaBlock {
+  available: boolean;
+  home: MatchTeamQuotaSummary | null;
+  away: MatchTeamQuotaSummary | null;
+}
+
+export interface MatchTeamStats {
+  shots_home: number | null;
+  shots_away: number | null;
+  shots_on_target_home: number | null;
+  shots_on_target_away: number | null;
+  possession_home: number | null;
+  possession_away: number | null;
+}
+
+export interface MatchCard {
+  match_id: string;
+  round_number: number;
+  kickoff_utc: string;
+  status: MatchStatus;
+  stadium: LocalizedText | null;
+  home_team: ClubRef;
+  away_team: ClubRef;
+  score: MatchScore;
+  xg: MatchXgStats;
+  expected_outcome: MatchExpectedOutcome | null;
+  stats?: MatchTeamStats;
+  goals: EnrichedGoalEvent[];
+  qfa_quota_match: MatchQuotaBlock;
+}
+
+export interface MatchesOutput {
+  season: string;
+  league: string;
+  generated_at: string | null;
+  matches_count: number;
+  matches: MatchCard[];
+}

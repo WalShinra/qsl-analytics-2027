@@ -1,0 +1,398 @@
+"""End-to-end automated sync CLI for Qatar Stars League 2026-2027.
+
+Examples:
+    python pipeline/sync_season.py
+    python pipeline/sync_season.py --round 12
+    python pipeline/sync_season.py --latest
+    python pipeline/sync_season.py --round 12 --force
+    python pipeline/sync_season.py --source 365scores --all
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import sys
+import tempfile
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Optional, Sequence
+
+# Allow running both as `python pipeline/sync_season.py` and `python -m pipeline.sync_season`.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pipeline.build_analytics import DEFAULT_OUTPUT_DIR, DEFAULT_RAW_DIR, build_all  # noqa: E402
+from pipeline.ingestion.base import (  # noqa: E402
+    IngestionError,
+    LeagueDataSource,
+    SeasonContext,
+    SourceBlockedError,
+)
+from pipeline.ingestion.qsl_collector import (  # noqa: E402
+    DEFAULT_QFA_OVERRIDES_PATH,
+    Scores365QSLCollector,
+    SofascoreQSLCollector,
+    load_qfa_overrides,
+)
+from pipeline.schemas import MatchInput, MatchStatus, RoundFile  # noqa: E402
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class SyncReport:
+    source_used: str
+    rounds_synced: list[int] = field(default_factory=list)
+    total_matches: int = 0
+    finished_matches: int = 0
+    fetched_matches: int = 0
+    cached_matches: int = 0
+    matches_with_xg: int = 0
+    matches_with_lineups: int = 0
+    xg_preserved_count: int = 0
+    warnings: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    written_raw_files: list[Path] = field(default_factory=list)
+    analytics_outputs: dict[str, Path] = field(default_factory=dict)
+
+
+def _round_path(raw_dir: Path, round_number: int) -> Path:
+    return raw_dir / f"round_{round_number:02d}.json"
+
+
+def load_existing_round(raw_dir: Path, round_number: int) -> tuple[dict[str, MatchInput], dict[str, MatchInput]]:
+    """Load an existing round file and split into all matches vs already-finished matches."""
+    path = _round_path(raw_dir, round_number)
+    if not path.exists():
+        return {}, {}
+    round_file = RoundFile.model_validate_json(path.read_text(encoding="utf-8"))
+    by_id = {m.match_id: m for m in round_file.matches}
+    finished = {m.match_id: m for m in round_file.matches if m.status == MatchStatus.FINISHED}
+    return by_id, finished
+
+
+def preserve_existing_xg(
+    matches: list[MatchInput],
+    existing_by_id: dict[str, MatchInput],
+) -> tuple[list[MatchInput], int, list[str]]:
+    """Preserve previously recorded non-null ``xg_home``/``xg_away`` values.
+
+    Guards ``--force`` re-syncs and provider fallbacks (such as 365Scores, which
+    omits QSL xG) from overwriting valid existing xG with ``None``.
+    """
+    updated: list[MatchInput] = []
+    preserved_count = 0
+    notes: list[str] = []
+
+    for match in matches:
+        prev = existing_by_id.get(match.match_id)
+        if (
+            prev is not None
+            and match.status == MatchStatus.FINISHED
+            and prev.xg_home is not None
+            and prev.xg_away is not None
+            and (match.xg_home is None or match.xg_away is None)
+        ):
+            updated.append(
+                match.model_copy(
+                    update={"xg_home": prev.xg_home, "xg_away": prev.xg_away}
+                )
+            )
+            preserved_count += 1
+            notes.append(
+                f"{match.match_id}: preserved existing xG ({prev.xg_home}, {prev.xg_away}) "
+                "instead of overwriting with None."
+            )
+        else:
+            updated.append(match)
+
+    return updated, preserved_count, notes
+
+
+def write_round_atomic(raw_dir: Path, round_file: RoundFile) -> Path:
+    """Validate and atomically write ``data/raw/round_XX.json`` in UTF-8."""
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    target = _round_path(raw_dir, round_file.round_number)
+    payload = json.dumps(round_file.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
+
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".round_{round_file.round_number:02d}_",
+        suffix=".tmp",
+        dir=str(raw_dir),
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+        os.replace(tmp_name, target)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+    return target
+
+
+def select_target_rounds(
+    season: SeasonContext,
+    *,
+    round_number: Optional[int] = None,
+    latest: bool = False,
+) -> list[int]:
+    """Determine which round numbers to synchronize."""
+    if round_number is not None:
+        return [round_number]
+    if latest:
+        if season.current_round is not None:
+            return [season.current_round]
+        return [season.available_rounds[-1]] if season.available_rounds else []
+    if not season.available_rounds:
+        return []
+    if season.current_round is not None:
+        return [r for r in season.available_rounds if r <= season.current_round]
+    return list(season.available_rounds)
+
+
+def sync_with_source(
+    source: LeagueDataSource,
+    *,
+    raw_dir: Path = DEFAULT_RAW_DIR,
+    output_dir: Path = DEFAULT_OUTPUT_DIR,
+    season_label: str = "2026-2027",
+    round_number: Optional[int] = None,
+    latest: bool = False,
+    force: bool = False,
+    run_build: bool = True,
+    season: Optional[SeasonContext] = None,
+) -> SyncReport:
+    """Run synchronization for the selected rounds using a concrete ``LeagueDataSource``."""
+    resolved_season = season or source.discover_season(season_label=season_label)
+    target_rounds = select_target_rounds(
+        resolved_season,
+        round_number=round_number,
+        latest=latest,
+    )
+
+    report = SyncReport(source_used=source.source_name)
+    for rnd in target_rounds:
+        existing_by_id, existing_finished = load_existing_round(raw_dir, rnd)
+        result = source.fetch_round(
+            resolved_season,
+            rnd,
+            existing_finished=existing_finished,
+            force=force,
+        )
+        report.warnings.extend(result.warnings)
+
+        merged_matches, preserved, xg_notes = preserve_existing_xg(
+            result.matches,
+            existing_by_id,
+        )
+        report.xg_preserved_count += preserved
+        report.warnings.extend(xg_notes)
+
+        merged_matches.sort(key=lambda m: (m.kickoff_utc, m.match_id))
+
+        round_file = RoundFile.model_validate(
+            {
+                "season": resolved_season.season_label,
+                "league": resolved_season.league_name,
+                "round_number": rnd,
+                "matches": [m.model_dump(mode="python") for m in merged_matches],
+            }
+        )
+        written_path = write_round_atomic(raw_dir, round_file)
+        report.written_raw_files.append(written_path)
+        report.rounds_synced.append(rnd)
+        report.fetched_matches += result.fetched_matches
+        report.cached_matches += result.cached_matches
+        report.total_matches += len(round_file.matches)
+        for m in round_file.matches:
+            if m.status == MatchStatus.FINISHED:
+                report.finished_matches += 1
+            if m.xg_home is not None and m.xg_away is not None:
+                report.matches_with_xg += 1
+            if m.players:
+                report.matches_with_lineups += 1
+
+    if run_build:
+        report.analytics_outputs = build_all(raw_dir=raw_dir, output_dir=output_dir)
+
+    return report
+
+
+def _build_default_factories(
+    source_choice: str,
+    overrides_path: Optional[Path],
+    *,
+    headed: bool = False,
+) -> list[tuple[str, Callable[[], LeagueDataSource]]]:
+    overrides = load_qfa_overrides(overrides_path)
+    sofascore_factory = lambda: SofascoreQSLCollector(overrides=overrides, headed=headed)  # noqa: E731
+    scores365_factory = lambda: Scores365QSLCollector(overrides=overrides)  # noqa: E731
+
+    if source_choice == "sofascore":
+        return [("sofascore", sofascore_factory)]
+    if source_choice == "365scores":
+        return [("365scores", scores365_factory)]
+    return [("sofascore", sofascore_factory), ("365scores", scores365_factory)]
+
+
+def _print_summary(report: SyncReport) -> None:
+    rounds_str = ", ".join(str(r) for r in report.rounds_synced) if report.rounds_synced else "none"
+    print("=== QSL 2026-2027 Ingestion Summary ===")
+    print(f"Source used          : {report.source_used}")
+    print(f"Rounds synchronized  : {len(report.rounds_synced)} ({rounds_str})")
+    print(
+        f"Matches processed    : {report.total_matches} "
+        f"(finished={report.finished_matches}, fetched={report.fetched_matches}, cached={report.cached_matches})"
+    )
+    print(f"Matches with xG      : {report.matches_with_xg}")
+    print(f"Matches with QFA     : {report.matches_with_lineups}")
+    if report.xg_preserved_count:
+        print(f"Existing xG preserved: {report.xg_preserved_count}")
+    if report.analytics_outputs:
+        print("Analytics JSON built : " + ", ".join(str(p) for p in report.analytics_outputs.values()))
+    if report.warnings:
+        print(f"Warnings ({len(report.warnings)}):")
+        for w in report.warnings[:20]:
+            print(f"  - {w}")
+        if len(report.warnings) > 20:
+            print(f"  ... and {len(report.warnings) - 20} more warning(s)")
+    if report.errors:
+        print(f"Errors ({len(report.errors)}):")
+        for err in report.errors:
+            print(f"  - {err}")
+
+
+def main(
+    argv: Optional[Sequence[str]] = None,
+    *,
+    source_factories: Optional[list[tuple[str, Callable[[], LeagueDataSource]]]] = None,
+) -> int:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Automatically fetch Qatar Stars League 2026-2027 matchweeks, "
+            "validate with Pydantic, write data/raw/round_XX.json, and rebuild web/public/data/*.json."
+        )
+    )
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
+        "--all",
+        action="store_true",
+        help="Sync all available rounds up to the latest finished/active round (default).",
+    )
+    mode_group.add_argument(
+        "--round",
+        type=int,
+        dest="round_number",
+        help="Sync only the specified matchweek round number.",
+    )
+    mode_group.add_argument(
+        "--latest",
+        action="store_true",
+        help="Sync only the latest finished/current matchweek round.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-fetch matches even if already saved with status='finished' (existing non-null xG is never overwritten with None).",
+    )
+    parser.add_argument(
+        "--source",
+        choices=("auto", "sofascore", "365scores"),
+        default="auto",
+        help="Data provider selection (default: auto = Sofascore with 365Scores fallback).",
+    )
+    parser.add_argument(
+        "--season",
+        default="2026-2027",
+        help="Season label to discover and record (default: 2026-2027).",
+    )
+    parser.add_argument(
+        "--raw-dir",
+        type=Path,
+        default=DEFAULT_RAW_DIR,
+        help=f"Destination directory for round_XX.json files (default: {DEFAULT_RAW_DIR}).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_OUTPUT_DIR,
+        help=f"Destination directory for analytics JSON outputs (default: {DEFAULT_OUTPUT_DIR}).",
+    )
+    parser.add_argument(
+        "--overrides",
+        type=Path,
+        default=DEFAULT_QFA_OVERRIDES_PATH,
+        help=f"Optional QFA category override JSON path (default: {DEFAULT_QFA_OVERRIDES_PATH}).",
+    )
+    parser.add_argument(
+        "--headed",
+        action="store_true",
+        help="Launch Chromium in visible (non-headless) mode if Playwright fallback is triggered.",
+    )
+    parser.add_argument(
+        "--no-build",
+        action="store_true",
+        help="Skip running build_analytics.build_all() after syncing.",
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Enable verbose debug logging.",
+    )
+    args = parser.parse_args(list(argv) if argv is not None else None)
+
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(levelname)s: %(message)s",
+    )
+
+    factories = (
+        source_factories
+        if source_factories is not None
+        else _build_default_factories(args.source, args.overrides, headed=args.headed)
+    )
+
+    fallback_warnings: list[str] = []
+    last_error: Optional[Exception] = None
+
+    for idx, (name, factory) in enumerate(factories):
+        is_last = idx == len(factories) - 1
+        try:
+            with factory() as collector:
+                report = sync_with_source(
+                    collector,
+                    raw_dir=args.raw_dir,
+                    output_dir=args.output_dir,
+                    season_label=args.season,
+                    round_number=args.round_number,
+                    latest=args.latest,
+                    force=args.force,
+                    run_build=not args.no_build,
+                )
+            if fallback_warnings:
+                report.warnings = fallback_warnings + report.warnings
+            _print_summary(report)
+            return 0
+        except (SourceBlockedError, IngestionError) as exc:
+            last_error = exc
+            if not is_last:
+                msg = f"Provider '{name}' unavailable ({exc}); falling back to '{factories[idx + 1][0]}'."
+                logger.warning(msg)
+                fallback_warnings.append(msg)
+                continue
+            print(f"Error: provider '{name}' failed: {exc}", file=sys.stderr)
+            return 1
+
+    if last_error is not None:
+        print(f"Error: {last_error}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

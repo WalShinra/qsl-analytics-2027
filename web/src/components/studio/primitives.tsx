@@ -1,0 +1,392 @@
+"use client";
+
+import React from "react";
+import { STUDIO_COLORS, STUDIO_FONTS } from "@/components/studio/tokens";
+import type { Locale, MatchResultCode } from "@/lib/types";
+
+export function IsoNum({
+  children,
+  monoFont = STUDIO_FONTS.mono,
+  style,
+}: {
+  children: React.ReactNode;
+  monoFont?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <span
+      dir="ltr"
+      style={{
+        display: "inline-block",
+        unicodeBidi: "isolate",
+        fontVariantNumeric: "tabular-nums",
+        fontFamily: monoFont,
+        ...style,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function MirrorBar({
+  label,
+  valueA,
+  valueB,
+  displayA,
+  displayB,
+  subA,
+  subB,
+  isArabic,
+  compact = false,
+  barHeight = 8,
+  maxScale,
+  labelWidth,
+}: {
+  label: React.ReactNode;
+  valueA: number | null;
+  valueB: number | null;
+  displayA: string;
+  displayB: string;
+  subA?: string | null;
+  subB?: string | null;
+  isArabic: boolean;
+  compact?: boolean;
+  barHeight?: number;
+  maxScale?: number;
+  labelWidth?: number;
+}) {
+  const available = valueA !== null && valueB !== null;
+  const total = available ? valueA + valueB : 0;
+  const pctA = available
+    ? maxScale && maxScale > 0
+      ? Math.min(100, (valueA / maxScale) * 100)
+      : total > 0
+        ? (valueA / total) * 100
+        : 50
+    : 50;
+  const pctB = available
+    ? maxScale && maxScale > 0
+      ? Math.min(100, (valueB / maxScale) * 100)
+      : total > 0
+        ? 100 - pctA
+        : 50
+    : 50;
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: compact ? "6px" : "8px",
+      }}
+    >
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: labelWidth
+            ? `1fr ${labelWidth}px 1fr`
+            : "1fr auto 1fr",
+          alignItems: "baseline",
+          gap: "12px",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            justifyContent: "flex-start",
+            gap: "8px",
+          }}
+        >
+          <IsoNum
+            style={{
+              fontSize: compact ? "24px" : "30px",
+              fontWeight: 700,
+              color: available ? STUDIO_COLORS.ink : STUDIO_COLORS.muted,
+              lineHeight: 1.1,
+            }}
+          >
+            {displayA}
+          </IsoNum>
+          {subA ? (
+            <IsoNum
+              style={{
+                fontSize: compact ? "15px" : "17px",
+                color: STUDIO_COLORS.muted,
+                fontWeight: 500,
+              }}
+            >
+              {subA}
+            </IsoNum>
+          ) : null}
+        </div>
+
+        <span
+          style={{
+            fontSize: compact ? "17px" : "19px",
+            fontWeight: 600,
+            color: STUDIO_COLORS.muted,
+            letterSpacing: isArabic ? "0px" : "0.06em",
+            textTransform: isArabic ? "none" : "uppercase",
+            textAlign: "center",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {label}
+        </span>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            justifyContent: "flex-end",
+            gap: "8px",
+          }}
+        >
+          {subB ? (
+            <IsoNum
+              style={{
+                fontSize: compact ? "15px" : "17px",
+                color: STUDIO_COLORS.muted,
+                fontWeight: 500,
+              }}
+            >
+              {subB}
+            </IsoNum>
+          ) : null}
+          <IsoNum
+            style={{
+              fontSize: compact ? "24px" : "30px",
+              fontWeight: 700,
+              color: available ? STUDIO_COLORS.ink : STUDIO_COLORS.muted,
+              lineHeight: 1.1,
+            }}
+          >
+            {displayB}
+          </IsoNum>
+        </div>
+      </div>
+
+      {available ? (
+        <div
+          style={{
+            display: "flex",
+            width: "100%",
+            height: `${barHeight}px`,
+            backgroundColor: STUDIO_COLORS.border,
+            gap: "2px",
+          }}
+        >
+          <div
+            style={{
+              width: `${Math.max(valueA > 0 ? 3 : 0, pctA)}%`,
+              height: "100%",
+              backgroundColor: STUDIO_COLORS.maroon,
+            }}
+          />
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              justifyContent: "flex-end",
+              height: "100%",
+            }}
+          >
+            <div
+              style={{
+                width: `${
+                  maxScale
+                    ? Math.max(valueB > 0 ? 3 : 0, pctB)
+                    : valueB > 0
+                      ? 100
+                      : 0
+                }%`,
+                height: "100%",
+                backgroundColor: STUDIO_COLORS.sand,
+              }}
+            />
+          </div>
+        </div>
+      ) : (
+        <div
+          style={{
+            width: "100%",
+            height: `${barHeight}px`,
+            border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
+            backgroundColor: STUDIO_COLORS.paper,
+            boxSizing: "border-box",
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+const FORM_LABEL_MAP: Record<Locale, Record<MatchResultCode, string>> = {
+  ar: { W: "ف", D: "ت", L: "خ" },
+  en: { W: "W", D: "D", L: "L" },
+  fr: { W: "V", D: "N", L: "D" },
+};
+
+function getFormColor(code: MatchResultCode): string {
+  if (code === "W") return STUDIO_COLORS.positive;
+  if (code === "L") return STUDIO_COLORS.negative;
+  return STUDIO_COLORS.muted;
+}
+
+export function FormPips({
+  form,
+  locale,
+  size = 24,
+  fontSize = 13,
+  gap = 6,
+}: {
+  form: readonly MatchResultCode[];
+  locale: Locale;
+  size?: number;
+  fontSize?: number;
+  gap?: number;
+}) {
+  const latestFive = form.slice(-5);
+  const missingCount = Math.max(0, 5 - latestFive.length);
+  const labels = FORM_LABEL_MAP[locale];
+
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", gap: `${gap}px` }}>
+      {Array.from({ length: missingCount }).map((_, idx) => (
+        <span
+          key={`empty-${idx}`}
+          aria-hidden="true"
+          style={{
+            width: `${size}px`,
+            height: `${size}px`,
+            borderRadius: "2px",
+            border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
+            backgroundColor: STUDIO_COLORS.paper,
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: `${fontSize}px`,
+            color: STUDIO_COLORS.muted,
+            boxSizing: "border-box",
+          }}
+        >
+          –
+        </span>
+      ))}
+      {latestFive.map((code, idx) => {
+        const color = getFormColor(code);
+        return (
+          <span
+            key={`pip-${idx}-${code}`}
+            style={{
+              width: `${size}px`,
+              height: `${size}px`,
+              borderRadius: "2px",
+              border: `1px solid ${STUDIO_COLORS.borderStrong}`,
+              borderBottom: `3px solid ${color}`,
+              backgroundColor: STUDIO_COLORS.surface,
+              color,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: `${fontSize}px`,
+              fontWeight: 700,
+              fontFamily:
+                locale === "ar" ? STUDIO_FONTS.arabic : STUDIO_FONTS.mono,
+              lineHeight: 1,
+              boxSizing: "border-box",
+            }}
+          >
+            {labels[code]}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+export function CanvasHeader({
+  eyebrow,
+  endLabel,
+  isArabic,
+  fontSize = 20,
+  paddingBottom = 14,
+}: {
+  eyebrow: React.ReactNode;
+  endLabel?: React.ReactNode;
+  isArabic: boolean;
+  fontSize?: number;
+  paddingBottom?: number;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "16px",
+        paddingBottom: `${paddingBottom}px`,
+        borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+      }}
+    >
+      <span
+        style={{
+          fontSize: `${fontSize}px`,
+          fontWeight: 700,
+          color: STUDIO_COLORS.maroon,
+          letterSpacing: isArabic ? "0px" : "0.06em",
+          textTransform: isArabic ? "none" : "uppercase",
+        }}
+      >
+        {eyebrow}
+      </span>
+      {endLabel ? (
+        <span
+          style={{
+            fontSize: `${Math.max(15, fontSize - 2)}px`,
+            fontWeight: 600,
+            color: STUDIO_COLORS.muted,
+            letterSpacing: isArabic ? "0px" : "0.04em",
+            textTransform: isArabic ? "none" : "uppercase",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {endLabel}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+export function CanvasFooter({
+  text,
+  endText,
+  fontSize = 16,
+  paddingTop = 14,
+}: {
+  text: React.ReactNode;
+  endText?: React.ReactNode;
+  fontSize?: number;
+  paddingTop?: number;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "16px",
+        paddingTop: `${paddingTop}px`,
+        borderTop: `1px solid ${STUDIO_COLORS.border}`,
+        fontSize: `${fontSize}px`,
+        color: STUDIO_COLORS.muted,
+        fontWeight: 500,
+      }}
+    >
+      <span>{text}</span>
+      {endText ? <span>{endText}</span> : null}
+    </div>
+  );
+}

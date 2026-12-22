@@ -1,0 +1,1616 @@
+"""Concrete QSL 2026-2027 collectors (Sofascore primary, 365Scores fallback) and QFA classifier."""
+
+from __future__ import annotations
+
+import json
+import logging
+import random
+import re
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Optional
+from urllib.parse import urlencode
+
+from pipeline.ingestion.base import (
+    IngestionError,
+    LeagueDataSource,
+    RoundSyncResult,
+    SeasonContext,
+    SourceBlockedError,
+    TournamentNotFoundError,
+)
+from pipeline.ingestion.club_registry import (
+    make_match_id,
+    normalize_alias_key,
+    resolve_club,
+    resolve_stadium,
+)
+from pipeline.schemas import (
+    GoalEvent,
+    MatchInput,
+    MatchStatus,
+    PlayerAppearance,
+    PlayerCategory,
+)
+
+logger = logging.getLogger(__name__)
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+DEFAULT_QFA_OVERRIDES_PATH = REPO_ROOT / "data" / "reference" / "qfa_overrides.json"
+QFA_TALENTED_MIN_BIRTH_YEAR = 2005  # Foreign players born in 2005 or later (<= 21 in 2026-27)
+
+_DEFAULT_HEADERS = {
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9,ar;q=0.8",
+}
+
+_CHALLENGE_MARKERS = (
+    "cf-turnstile",
+    "turnstile_silent",
+    "g-recaptcha",
+    "hcaptcha",
+    "verify you are human",
+    "just a moment...",
+    "challenge-platform",
+)
+
+
+# ---------------------------------------------------------------------------
+# QFA 2026-2027 squad quota classification & overrides
+# ---------------------------------------------------------------------------
+
+
+def _parse_category(value: Any) -> Optional[PlayerCategory]:
+    if isinstance(value, PlayerCategory):
+        return value
+    if not isinstance(value, str):
+        return None
+    low = value.strip().lower()
+    for cat in PlayerCategory:
+        if cat.value == low:
+            return cat
+    return None
+
+
+def load_qfa_overrides(path: Optional[Path] = DEFAULT_QFA_OVERRIDES_PATH) -> dict[str, PlayerCategory]:
+    """Load optional ``data/reference/qfa_overrides.json`` mapping player IDs/names to QFA category.
+
+    Returns an empty dict when the file does not exist so ingestion never blocks on it.
+    Accepts either a flat dict (``{"12345": "local", "player name": "local"}``) or
+    a structured dict (``{"by_id": {...}, "by_name": {...}}``).
+    """
+    if path is None or not path.exists():
+        return {}
+
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        logger.warning("QFA overrides file '%s' is not a JSON object; ignoring.", path)
+        return {}
+
+    overrides: dict[str, PlayerCategory] = {}
+
+    if "by_id" in raw or "by_name" in raw:
+        by_id = raw.get("by_id") or {}
+        if isinstance(by_id, dict):
+            for k, v in by_id.items():
+                cat = _parse_category(v)
+                if cat is not None:
+                    overrides[f"id:{str(k).strip()}"] = cat
+        by_name = raw.get("by_name") or {}
+        if isinstance(by_name, dict):
+            for k, v in by_name.items():
+                cat = _parse_category(v)
+                if cat is not None:
+                    overrides[f"name:{normalize_alias_key(str(k))}"] = cat
+        return overrides
+
+    for k, v in raw.items():
+        if str(k).startswith("_"):
+            continue
+        cat = _parse_category(v)
+        if cat is None:
+            continue
+        key_str = str(k).strip()
+        overrides[f"id:{key_str}"] = cat
+        norm_name = normalize_alias_key(key_str)
+        if norm_name:
+            overrides[f"name:{norm_name}"] = cat
+
+    return overrides
+
+
+def _extract_birth_year(
+    *,
+    birth_year: Optional[int] = None,
+    dob_timestamp: Optional[int] = None,
+    birthdate_iso: Optional[str] = None,
+) -> Optional[int]:
+    if birth_year is not None and 1950 <= birth_year <= 2020:
+        return birth_year
+    if dob_timestamp is not None:
+        try:
+            return datetime.fromtimestamp(dob_timestamp, tz=timezone.utc).year
+        except (OSError, OverflowError, ValueError):
+            pass
+    if birthdate_iso:
+        match = re.match(r"^(\d{4})", birthdate_iso.strip())
+        if match:
+            year = int(match.group(1))
+            if 1950 <= year <= 2020:
+                return year
+    return None
+
+
+def classify_qfa_category(
+    *,
+    player_id: Optional[str] = None,
+    player_name: Optional[str] = None,
+    nationality: Optional[str] = None,
+    birth_year: Optional[int] = None,
+    dob_timestamp: Optional[int] = None,
+    birthdate_iso: Optional[str] = None,
+    overrides: Optional[dict[str, PlayerCategory]] = None,
+    talented_min_birth_year: int = QFA_TALENTED_MIN_BIRTH_YEAR,
+) -> PlayerCategory:
+    """Classify a player under the QFA 2026-2027 quota rules (5 foreign + 2 talented).
+
+    Priority:
+    1. Explicit override from ``data/reference/qfa_overrides.json``.
+    2. Nationality ``QAT`` / ``QA`` / ``Qatar`` -> ``local``.
+    3. Non-Qatari born in 2005 or later (age <= 21) -> ``talented``.
+    4. Otherwise -> ``foreign``.
+    """
+    if overrides:
+        if player_id is not None:
+            pid_key = f"id:{str(player_id).strip()}"
+            if pid_key in overrides:
+                return overrides[pid_key]
+            # Support plain dict callers passing bare player_id/name keys.
+            if str(player_id).strip() in overrides:
+                return overrides[str(player_id).strip()]
+        if player_name:
+            norm = normalize_alias_key(player_name)
+            name_key = f"name:{norm}"
+            if name_key in overrides:
+                return overrides[name_key]
+            if norm in overrides:
+                return overrides[norm]
+
+    nat = (nationality or "").strip().upper()
+    if nat in {"QAT", "QA", "QATAR"}:
+        return PlayerCategory.LOCAL
+
+    year = _extract_birth_year(
+        birth_year=birth_year,
+        dob_timestamp=dob_timestamp,
+        birthdate_iso=birthdate_iso,
+    )
+    if year is not None and year >= talented_min_birth_year:
+        return PlayerCategory.TALENTED
+
+    return PlayerCategory.FOREIGN
+
+
+# ---------------------------------------------------------------------------
+# Polite HTTP transport (curl_cffi Chrome impersonation + optional Playwright)
+# ---------------------------------------------------------------------------
+
+
+def _contains_challenge(text: str) -> bool:
+    low = (text or "").lower()
+    return any(marker in low for marker in _CHALLENGE_MARKERS)
+
+
+class PoliteHttpClient:
+    """HTTP JSON client using ``curl_cffi`` impersonating Chrome with polite jitter & retry.
+
+    Falls back to headless Playwright on persistent 403 responses when installed,
+    and immediately aborts with ``SourceBlockedError`` if a CAPTCHA/Turnstile
+    challenge is encountered (no challenge bypassing).
+    """
+
+    def __init__(
+        self,
+        *,
+        min_delay: float = 1.0,
+        max_delay: float = 2.0,
+        max_retries: int = 3,
+        backoff_base: float = 1.5,
+        timeout: float = 20.0,
+        enable_playwright_fallback: bool = True,
+        headless: bool = True,
+        browser_origin: Optional[str] = None,
+        extra_headers: Optional[dict[str, str]] = None,
+    ) -> None:
+        self.min_delay = min_delay
+        self.max_delay = max_delay
+        self.max_retries = max_retries
+        self.backoff_base = backoff_base
+        self.timeout = timeout
+        self.enable_playwright_fallback = enable_playwright_fallback
+        self.headless = headless
+        self.browser_origin = browser_origin
+        self.headers = {**_DEFAULT_HEADERS, **(extra_headers or {})}
+
+        self._session: Any = None
+        self._last_request_ts: Optional[float] = None
+        self._playwright: Any = None
+        self._browser: Any = None
+        self._context: Any = None
+        self._page: Any = None
+        self._api_page: Any = None
+        self._browser_origin_loaded: Optional[str] = None
+        self._use_playwright_only: bool = False
+
+    def _ensure_session(self) -> Any:
+        if self._session is not None:
+            return self._session
+        try:
+            from curl_cffi import requests as curl_requests
+
+            self._session = curl_requests.Session(impersonate="chrome")
+        except ImportError:
+            import requests
+
+            self._session = requests.Session()
+        return self._session
+
+    def _polite_sleep(self) -> None:
+        if self.max_delay <= 0:
+            return
+        if self._last_request_ts is not None:
+            target_gap = random.uniform(self.min_delay, self.max_delay)
+            elapsed = time.monotonic() - self._last_request_ts
+            remaining = target_gap - elapsed
+            if remaining > 0:
+                time.sleep(remaining)
+        self._last_request_ts = time.monotonic()
+
+    def _build_url(self, url: str, params: Optional[dict[str, Any]] = None) -> str:
+        if not params:
+            return url
+        return f"{url}{'&' if '?' in url else '?'}{urlencode(params)}"
+
+    def _fetch_via_playwright(self, full_url: str) -> Any:
+        if not self.enable_playwright_fallback:
+            raise SourceBlockedError(f"403 Forbidden from {full_url} (Playwright fallback disabled).")
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError as exc:
+            raise SourceBlockedError(
+                f"403 Forbidden from {full_url} and optional 'playwright' package is not installed."
+            ) from exc
+
+        origin = self.browser_origin
+        if not origin:
+            match = re.match(r"^(https?://[^/]+)", full_url)
+            origin = match.group(1) if match else full_url
+
+        if self._page is None:
+            self._playwright = sync_playwright().start()
+            self._browser = self._playwright.chromium.launch(headless=self.headless)
+            context_kwargs: dict[str, Any] = {"locale": "en-US"}
+            if "User-Agent" in self.headers:
+                context_kwargs["user_agent"] = self.headers["User-Agent"]
+            self._context = self._browser.new_context(**context_kwargs)
+            self._page = self._context.new_page()
+
+        if self._browser_origin_loaded != origin:
+            resp = self._page.goto(origin, wait_until="domcontentloaded", timeout=int(self.timeout * 1000))
+            body_preview = self._page.content()[:4000]
+            if (resp is not None and resp.status == 403) or _contains_challenge(body_preview):
+                raise SourceBlockedError(
+                    f"Access blocked or anti-bot challenge detected at {origin}."
+                )
+            self._browser_origin_loaded = origin
+
+        self._polite_sleep()
+        result = self._page.evaluate(
+            """async (targetUrl) => {
+                try {
+                    const res = await fetch(targetUrl, {
+                        headers: { 'Accept': 'application/json, text/plain, */*' },
+                        credentials: 'include'
+                    });
+                    return { ok: true, status: res.status, text: await res.text() };
+                } catch (err) {
+                    return { ok: false, status: 0, text: '', error: String(err) };
+                }
+            }""",
+            full_url,
+        )
+
+        if not result.get("ok", True):
+            logger.info(
+                "Playwright fetch(%s) failed (%s); falling back to direct page navigation.",
+                full_url,
+                result.get("error"),
+            )
+            if self._api_page is None:
+                self._api_page = self._context.new_page()
+            resp = self._api_page.goto(
+                full_url,
+                wait_until="domcontentloaded",
+                timeout=int(self.timeout * 1000),
+            )
+            if resp is None:
+                raise IngestionError(f"No response received via Playwright navigation for {full_url}.")
+            status = int(resp.status)
+            text = resp.text()
+        else:
+            status = int(result.get("status", 0))
+            text = str(result.get("text", ""))
+
+        if status == 403 or _contains_challenge(text):
+            raise SourceBlockedError(f"Blocked (HTTP {status}) via Playwright for {full_url}.")
+        if status >= 400:
+            raise IngestionError(f"HTTP {status} via Playwright for {full_url}.")
+        return json.loads(text)
+
+    def get_json(self, url: str, params: Optional[dict[str, Any]] = None) -> Any:
+        full_url = self._build_url(url, params)
+
+        if self._use_playwright_only:
+            return self._fetch_via_playwright(full_url)
+
+        session = self._ensure_session()
+        last_error: Optional[Exception] = None
+
+        for attempt in range(self.max_retries + 1):
+            self._polite_sleep()
+            try:
+                resp = session.get(full_url, headers=self.headers, timeout=self.timeout)
+                status = int(resp.status_code)
+                text = resp.text or ""
+
+                if status == 200:
+                    return resp.json()
+
+                if status == 403 or _contains_challenge(text):
+                    if _contains_challenge(text):
+                        raise SourceBlockedError(
+                            f"Anti-bot challenge detected at {full_url} (HTTP {status})."
+                        )
+                    logger.info("HTTP 403 for %s; attempting optional Playwright fallback.", full_url)
+                    data = self._fetch_via_playwright(full_url)
+                    self._use_playwright_only = True
+                    return data
+
+                if status in (429, 500, 502, 503, 504) and attempt < self.max_retries:
+                    delay = self.backoff_base * (2**attempt) + random.uniform(0.0, 0.5)
+                    logger.warning(
+                        "HTTP %d for %s (attempt %d/%d); retrying in %.1fs.",
+                        status,
+                        full_url,
+                        attempt + 1,
+                        self.max_retries + 1,
+                        delay,
+                    )
+                    time.sleep(delay)
+                    continue
+
+                raise IngestionError(f"HTTP {status} from {full_url}: {text[:200]}")
+
+            except SourceBlockedError:
+                raise
+            except (json.JSONDecodeError, ValueError) as exc:
+                raise IngestionError(f"Invalid JSON returned by {full_url}: {exc}") from exc
+            except IngestionError:
+                raise
+            except Exception as exc:
+                last_error = exc
+                if attempt < self.max_retries:
+                    delay = self.backoff_base * (2**attempt) + random.uniform(0.0, 0.5)
+                    logger.warning(
+                        "Request error for %s (%s, attempt %d/%d); retrying in %.1fs.",
+                        full_url,
+                        exc,
+                        attempt + 1,
+                        self.max_retries + 1,
+                        delay,
+                    )
+                    time.sleep(delay)
+                    continue
+
+        raise IngestionError(f"Failed to fetch {full_url} after {self.max_retries + 1} attempts: {last_error}")
+
+    def close(self) -> None:
+        if self._api_page is not None:
+            try:
+                self._api_page.close()
+            except Exception:
+                pass
+            self._api_page = None
+        if self._page is not None:
+            try:
+                self._page.close()
+            except Exception:
+                pass
+            self._page = None
+        if self._context is not None:
+            try:
+                self._context.close()
+            except Exception:
+                pass
+            self._context = None
+        if self._browser is not None:
+            try:
+                self._browser.close()
+            except Exception:
+                pass
+            self._browser = None
+        if self._playwright is not None:
+            try:
+                self._playwright.stop()
+            except Exception:
+                pass
+            self._playwright = None
+        if self._session is not None:
+            try:
+                self._session.close()
+            except Exception:
+                pass
+            self._session = None
+
+
+# ---------------------------------------------------------------------------
+# Shared stat/goal validation helpers
+# ---------------------------------------------------------------------------
+
+
+def _parse_float(value: Any) -> Optional[float]:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        cleaned = value.strip().rstrip("%").replace(",", ".")
+        if not cleaned or cleaned in {"-", "N/A"}:
+            return None
+        try:
+            return float(cleaned)
+        except ValueError:
+            return None
+    return None
+
+
+def _parse_int(value: Any) -> Optional[int]:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return int(round(value))
+    if isinstance(value, str):
+        cleaned = value.strip().rstrip("'")
+        if not cleaned or cleaned in {"-", "N/A"}:
+            return None
+        # Handle fraction formats like "2/5" if ever encountered -> take leading integer.
+        match = re.match(r"^(-?\d+)", cleaned)
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def _sanitize_shots(
+    match_id: str,
+    shots_home: Optional[int],
+    shots_away: Optional[int],
+    sot_home: Optional[int],
+    sot_away: Optional[int],
+    warnings: list[str],
+) -> tuple[Optional[int], Optional[int], Optional[int], Optional[int]]:
+    if shots_home is not None and shots_home < 0:
+        shots_home = None
+    if shots_away is not None and shots_away < 0:
+        shots_away = None
+    if sot_home is not None and sot_home < 0:
+        sot_home = None
+    if sot_away is not None and sot_away < 0:
+        sot_away = None
+
+    if shots_home is not None and sot_home is not None and sot_home > shots_home:
+        warnings.append(
+            f"{match_id}: shots_on_target_home ({sot_home}) > shots_home ({shots_home}); clearing SOT."
+        )
+        sot_home = None
+    if shots_away is not None and sot_away is not None and sot_away > shots_away:
+        warnings.append(
+            f"{match_id}: shots_on_target_away ({sot_away}) > shots_away ({shots_away}); clearing SOT."
+        )
+        sot_away = None
+    return shots_home, shots_away, sot_home, sot_away
+
+
+def _sanitize_possession(
+    match_id: str,
+    poss_home: Optional[float],
+    poss_away: Optional[float],
+    warnings: list[str],
+) -> tuple[Optional[float], Optional[float]]:
+    if poss_home is not None and not (0.0 <= poss_home <= 100.0):
+        poss_home = None
+    if poss_away is not None and not (0.0 <= poss_away <= 100.0):
+        poss_away = None
+    if poss_home is not None and poss_away is not None and abs((poss_home + poss_away) - 100.0) > 1.5:
+        warnings.append(
+            f"{match_id}: possession sum ({poss_home} + {poss_away}) invalid; clearing possession."
+        )
+        return None, None
+    return poss_home, poss_away
+
+
+def _season_matches_label(candidate: str, target_label: str) -> bool:
+    """Match season strings like '26/27', '2026/2027', or '2026-2027'."""
+    target_years = re.findall(r"\d{4}", target_label)
+    if len(target_years) >= 2:
+        y1, y2 = target_years[0], target_years[1]
+        short_pair = (y1[-2:], y2[-2:])
+        nums = re.findall(r"\d{2,4}", candidate)
+        if y1 in nums and y2 in nums:
+            return True
+        if len(nums) >= 2 and (nums[0][-2:], nums[1][-2:]) == short_pair:
+            return True
+        return False
+    return target_label.lower() in candidate.lower()
+
+
+def _guard_goal_events(
+    match_id: str,
+    home_id: str,
+    home_goals: Optional[int],
+    away_goals: Optional[int],
+    goals: list[GoalEvent],
+    warnings: list[str],
+) -> list[GoalEvent]:
+    if not goals:
+        return []
+    home_ev = sum(1 for g in goals if g.team_id == home_id)
+    away_ev = len(goals) - home_ev
+    if home_goals is not None and away_goals is not None and (home_ev != home_goals or away_ev != away_goals):
+        warnings.append(
+            f"{match_id}: goal events ({home_ev}-{away_ev}) != score ({home_goals}-{away_goals}); "
+            "dropping goal events to keep round valid."
+        )
+        return []
+    return sorted(goals, key=lambda g: (g.minute, g.extra_minute or 0))
+
+
+# ---------------------------------------------------------------------------
+# Primary adapter: Sofascore
+# ---------------------------------------------------------------------------
+
+
+class SofascoreQSLCollector(LeagueDataSource):
+    """Collects Doha Bank Stars League 2026-2027 data from Sofascore public JSON endpoints."""
+
+    BASE_URL = "https://www.sofascore.com/api/v1"
+    QSL_TOURNAMENT_ID = "825"
+
+    def __init__(
+        self,
+        *,
+        http_client: Optional[Any] = None,
+        overrides: Optional[dict[str, PlayerCategory]] = None,
+        overrides_path: Optional[Path] = DEFAULT_QFA_OVERRIDES_PATH,
+        min_delay: float = 1.0,
+        max_delay: float = 2.0,
+        headed: bool = False,
+        tournament_id: str = QSL_TOURNAMENT_ID,
+    ) -> None:
+        self._owns_client = http_client is None
+        self.tournament_id = str(tournament_id)
+        self.http = http_client or PoliteHttpClient(
+            min_delay=min_delay,
+            max_delay=max_delay,
+            headless=not headed,
+            browser_origin="https://www.sofascore.com",
+            extra_headers={
+                "Origin": "https://www.sofascore.com",
+                "Referer": "https://www.sofascore.com/",
+            },
+        )
+        self.overrides = overrides if overrides is not None else load_qfa_overrides(overrides_path)
+        self._player_meta_cache: dict[str, tuple[Optional[str], Optional[int]]] = {}
+
+    @property
+    def source_name(self) -> str:
+        return "sofascore"
+
+    def close(self) -> None:
+        if self._owns_client and hasattr(self.http, "close"):
+            self.http.close()
+
+    def discover_season(self, season_label: str = "2026-2027") -> SeasonContext:
+        tid = self.tournament_id
+        seasons_payload = self.http.get_json(f"{self.BASE_URL}/unique-tournament/{tid}/seasons")
+        seasons = seasons_payload.get("seasons") or []
+        chosen_season: Optional[dict[str, Any]] = None
+        for s in seasons:
+            year_text = f"{s.get('year', '')} {s.get('name', '')}"
+            if _season_matches_label(year_text, season_label):
+                chosen_season = s
+                break
+
+        if chosen_season is None:
+            raise TournamentNotFoundError(
+                f"Season '{season_label}' not found for Sofascore unique-tournament {tid}."
+            )
+
+        sid = str(chosen_season["id"])
+        rounds_payload = self.http.get_json(
+            f"{self.BASE_URL}/unique-tournament/{tid}/season/{sid}/rounds"
+        )
+        raw_rounds = rounds_payload.get("rounds") or []
+        available_rounds = sorted(
+            {
+                int(r["round"])
+                for r in raw_rounds
+                if isinstance(r, dict) and r.get("round") is not None and str(r["round"]).isdigit()
+            }
+        )
+        current_round_obj = rounds_payload.get("currentRound") or {}
+        current_round = _parse_int(current_round_obj.get("round"))
+
+        return SeasonContext(
+            tournament_id=tid,
+            season_id=sid,
+            season_label=season_label,
+            league_name="Qatar Stars League",
+            available_rounds=available_rounds,
+            current_round=current_round,
+        )
+
+    def fetch_round(
+        self,
+        season: SeasonContext,
+        round_number: int,
+        existing_finished: Optional[dict[str, MatchInput]] = None,
+        force: bool = False,
+    ) -> RoundSyncResult:
+        payload = self.http.get_json(
+            f"{self.BASE_URL}/unique-tournament/{season.tournament_id}"
+            f"/season/{season.season_id}/events/round/{round_number}"
+        )
+        events = payload.get("events") or []
+
+        matches: list[MatchInput] = []
+        warnings: list[str] = []
+        fetched = 0
+        cached = 0
+
+        for ev in events:
+            home_raw = ev.get("homeTeam") or {}
+            away_raw = ev.get("awayTeam") or {}
+            home_team = resolve_club(
+                str(home_raw.get("name") or ""),
+                primary_color=(home_raw.get("teamColors") or {}).get("primary"),
+                secondary_color=(home_raw.get("teamColors") or {}).get("secondary"),
+            )
+            away_team = resolve_club(
+                str(away_raw.get("name") or ""),
+                primary_color=(away_raw.get("teamColors") or {}).get("primary"),
+                secondary_color=(away_raw.get("teamColors") or {}).get("secondary"),
+            )
+            match_id = make_match_id(round_number, home_team.id, away_team.id, season.season_label)
+
+            if not force and existing_finished and match_id in existing_finished:
+                matches.append(existing_finished[match_id])
+                cached += 1
+                continue
+
+            status_type = str((ev.get("status") or {}).get("type") or "").lower()
+            status_desc = str((ev.get("status") or {}).get("description") or "").lower()
+            if status_type == "finished":
+                status = MatchStatus.FINISHED
+            elif status_type in {"postponed", "canceled", "cancelled"} or "postpon" in status_desc:
+                status = MatchStatus.POSTPONED
+            else:
+                if status_type == "inprogress":
+                    warnings.append(f"{match_id}: match is still in progress; stored as scheduled.")
+                status = MatchStatus.SCHEDULED
+
+            start_ts = ev.get("startTimestamp")
+            kickoff_utc = (
+                datetime.fromtimestamp(int(start_ts), tz=timezone.utc)
+                if start_ts is not None
+                else datetime.now(timezone.utc)
+            )
+
+            venue_name = ((ev.get("venue") or {}).get("stadium") or {}).get("name") or (
+                ev.get("venue") or {}
+            ).get("name")
+
+            if status != MatchStatus.FINISHED:
+                matches.append(
+                    MatchInput(
+                        match_id=match_id,
+                        round_number=round_number,
+                        kickoff_utc=kickoff_utc,
+                        status=status,
+                        stadium=resolve_stadium(venue_name),
+                        home_team=home_team,
+                        away_team=away_team,
+                    )
+                )
+                fetched += 1
+                continue
+
+            event_id = str(ev["id"])
+            home_goals = _parse_int((ev.get("homeScore") or {}).get("display"))
+            if home_goals is None:
+                home_goals = _parse_int((ev.get("homeScore") or {}).get("current"))
+            away_goals = _parse_int((ev.get("awayScore") or {}).get("display"))
+            if away_goals is None:
+                away_goals = _parse_int((ev.get("awayScore") or {}).get("current"))
+
+            if home_goals is None or away_goals is None:
+                warnings.append(f"{match_id}: finished match missing final score; skipping.")
+                continue
+
+            if not venue_name:
+                try:
+                    detail = self.http.get_json(f"{self.BASE_URL}/event/{event_id}")
+                    ev_detail = detail.get("event") or detail
+                    venue_obj = ev_detail.get("venue") or {}
+                    venue_name = (venue_obj.get("stadium") or {}).get("name") or venue_obj.get("name")
+                except IngestionError as exc:
+                    warnings.append(f"{match_id}: could not fetch event detail ({exc}).")
+
+            # Statistics (xG, shots, shots on target, possession)
+            stats_map = self._fetch_statistics(event_id, match_id, warnings)
+            shots_h, shots_a, sot_h, sot_a = _sanitize_shots(
+                match_id,
+                stats_map["shots_home"],
+                stats_map["shots_away"],
+                stats_map["shots_on_target_home"],
+                stats_map["shots_on_target_away"],
+                warnings,
+            )
+            poss_h, poss_a = _sanitize_possession(
+                match_id,
+                stats_map["possession_home"],
+                stats_map["possession_away"],
+                warnings,
+            )
+
+            # Goals
+            goals = self._fetch_goals(
+                event_id,
+                match_id,
+                home_team.id,
+                away_team.id,
+                home_goals,
+                away_goals,
+                warnings,
+            )
+
+            # Lineups & QFA classification
+            players = self._fetch_lineups(
+                event_id,
+                match_id,
+                home_team.id,
+                away_team.id,
+                warnings,
+            )
+
+            matches.append(
+                MatchInput(
+                    match_id=match_id,
+                    round_number=round_number,
+                    kickoff_utc=kickoff_utc,
+                    status=MatchStatus.FINISHED,
+                    stadium=resolve_stadium(venue_name),
+                    home_team=home_team,
+                    away_team=away_team,
+                    home_goals=home_goals,
+                    away_goals=away_goals,
+                    xg_home=stats_map["xg_home"],
+                    xg_away=stats_map["xg_away"],
+                    shots_home=shots_h,
+                    shots_away=shots_a,
+                    shots_on_target_home=sot_h,
+                    shots_on_target_away=sot_a,
+                    possession_home=poss_h,
+                    possession_away=poss_a,
+                    goals=goals,
+                    players=players,
+                )
+            )
+            fetched += 1
+
+        return RoundSyncResult(
+            round_number=round_number,
+            matches=matches,
+            fetched_matches=fetched,
+            cached_matches=cached,
+            warnings=warnings,
+        )
+
+    def _fetch_statistics(
+        self,
+        event_id: str,
+        match_id: str,
+        warnings: list[str],
+    ) -> dict[str, Any]:
+        result: dict[str, Any] = {
+            "xg_home": None,
+            "xg_away": None,
+            "shots_home": None,
+            "shots_away": None,
+            "shots_on_target_home": None,
+            "shots_on_target_away": None,
+            "possession_home": None,
+            "possession_away": None,
+        }
+        try:
+            payload = self.http.get_json(f"{self.BASE_URL}/event/{event_id}/statistics")
+        except IngestionError as exc:
+            warnings.append(f"{match_id}: statistics unavailable ({exc}).")
+            return result
+
+        periods = payload.get("statistics") or []
+        all_period = next((p for p in periods if str(p.get("period") or "").upper() == "ALL"), None)
+        if all_period is None:
+            return result
+
+        for group in all_period.get("groups") or []:
+            for item in group.get("statisticsItems") or []:
+                key = str(item.get("key") or "").strip()
+                home_val = item.get("homeValue", item.get("home"))
+                away_val = item.get("awayValue", item.get("away"))
+
+                if key == "expectedGoals":
+                    result["xg_home"] = _parse_float(home_val)
+                    result["xg_away"] = _parse_float(away_val)
+                elif key == "totalShotsOnGoal":
+                    result["shots_home"] = _parse_int(home_val)
+                    result["shots_away"] = _parse_int(away_val)
+                elif key == "shotsOnGoal":
+                    result["shots_on_target_home"] = _parse_int(home_val)
+                    result["shots_on_target_away"] = _parse_int(away_val)
+                elif key == "ballPossession":
+                    result["possession_home"] = _parse_float(home_val)
+                    result["possession_away"] = _parse_float(away_val)
+
+        return result
+
+    def _fetch_goals(
+        self,
+        event_id: str,
+        match_id: str,
+        home_id: str,
+        away_id: str,
+        home_goals: int,
+        away_goals: int,
+        warnings: list[str],
+    ) -> list[GoalEvent]:
+        try:
+            payload = self.http.get_json(f"{self.BASE_URL}/event/{event_id}/incidents")
+        except IngestionError as exc:
+            warnings.append(f"{match_id}: incidents unavailable ({exc}).")
+            return []
+
+        incidents = payload.get("incidents") or []
+        goals: list[GoalEvent] = []
+        for inc in incidents:
+            if str(inc.get("incidentType") or "").lower() != "goal":
+                continue
+            inc_class = str(inc.get("incidentClass") or "").lower()
+            period = str(inc.get("period") or "").lower()
+            if inc_class == "penaltyshootout" or period == "penalties":
+                continue
+
+            raw_time = _parse_int(inc.get("time"))
+            if raw_time is None or raw_time < 1:
+                continue
+            raw_added = _parse_int(inc.get("addedTime"))
+            extra_minute: Optional[int] = raw_added if (raw_added is not None and raw_added >= 1) else None
+            minute = raw_time
+            if minute > 90 and extra_minute is None and minute <= 120:
+                extra_minute = min(minute - 90, 30)
+                minute = 90
+            minute = min(max(minute, 1), 120)
+            if extra_minute is not None:
+                extra_minute = min(max(extra_minute, 1), 30)
+
+            half: Optional[int]
+            if minute <= 45:
+                half = 1
+            else:
+                half = 2
+
+            is_home = bool(inc.get("isHome"))
+            team_id = home_id if is_home else away_id
+            scorer = inc.get("player") or {}
+            assist = inc.get("assist1") or {}
+
+            goals.append(
+                GoalEvent(
+                    minute=minute,
+                    extra_minute=extra_minute,
+                    half=half,  # type: ignore[arg-type]
+                    team_id=team_id,
+                    scorer_id=str(scorer["id"]) if scorer.get("id") is not None else None,
+                    scorer_name=scorer.get("name") or None,
+                    assist_id=str(assist["id"]) if assist.get("id") is not None else None,
+                    assist_name=assist.get("name") or None,
+                    is_own_goal=(inc_class == "owngoal"),
+                    is_penalty=(inc_class == "penalty"),
+                )
+            )
+
+        return _guard_goal_events(match_id, home_id, home_goals, away_goals, goals, warnings)
+
+    def _get_player_meta(self, player_id: str) -> tuple[Optional[str], Optional[int]]:
+        if player_id in self._player_meta_cache:
+            return self._player_meta_cache[player_id]
+        try:
+            payload = self.http.get_json(f"{self.BASE_URL}/player/{player_id}")
+            player = payload.get("player") or {}
+            country = player.get("country") or {}
+            nat = country.get("alpha3") or country.get("alpha2") or country.get("name")
+            dob_ts = _parse_int(player.get("dateOfBirthTimestamp"))
+            meta = (str(nat) if nat else None, dob_ts)
+        except IngestionError:
+            meta = (None, None)
+        self._player_meta_cache[player_id] = meta
+        return meta
+
+    def _fetch_lineups(
+        self,
+        event_id: str,
+        match_id: str,
+        home_id: str,
+        away_id: str,
+        warnings: list[str],
+    ) -> list[PlayerAppearance]:
+        try:
+            payload = self.http.get_json(f"{self.BASE_URL}/event/{event_id}/lineups")
+        except IngestionError as exc:
+            warnings.append(f"{match_id}: lineups unavailable ({exc}).")
+            return []
+
+        players: list[PlayerAppearance] = []
+        seen: set[tuple[str, str]] = set()
+
+        for side, team_id in (("home", home_id), ("away", away_id)):
+            team_block = payload.get(side) or {}
+            for entry in team_block.get("players") or []:
+                player_obj = entry.get("player") or {}
+                raw_pid = player_obj.get("id")
+                name = str(player_obj.get("name") or "").strip()
+                if raw_pid is None or not name:
+                    continue
+                player_id = str(raw_pid)
+                dedup_key = (team_id, player_id)
+                if dedup_key in seen:
+                    continue
+
+                stats = entry.get("statistics") or {}
+                minutes = _parse_int(stats.get("minutesPlayed")) or 0
+                started = not bool(entry.get("substitute", False))
+                if minutes <= 0 and not started:
+                    continue
+                minutes = min(max(minutes, 0), 130)
+
+                goals = max(_parse_int(stats.get("goals")) or 0, 0)
+                assists = max(_parse_int(stats.get("goalAssist")) or 0, 0)
+
+                country = player_obj.get("country") or {}
+                nationality = country.get("alpha3") or country.get("alpha2") or country.get("name")
+                dob_ts = _parse_int(player_obj.get("dateOfBirthTimestamp"))
+
+                if (not nationality) or (
+                    str(nationality).upper() not in {"QAT", "QA", "QATAR"} and dob_ts is None
+                ):
+                    meta_nat, meta_dob = self._get_player_meta(player_id)
+                    nationality = nationality or meta_nat
+                    dob_ts = dob_ts if dob_ts is not None else meta_dob
+
+                category = classify_qfa_category(
+                    player_id=player_id,
+                    player_name=name,
+                    nationality=str(nationality) if nationality else None,
+                    dob_timestamp=dob_ts,
+                    overrides=self.overrides,
+                )
+
+                seen.add(dedup_key)
+                players.append(
+                    PlayerAppearance(
+                        player_id=player_id,
+                        name=name,
+                        team_id=team_id,
+                        category=category,
+                        minutes_played=minutes,
+                        started=started,
+                        goals=goals,
+                        assists=assists,
+                    )
+                )
+
+        return players
+
+
+# ---------------------------------------------------------------------------
+# Secondary adapter: 365Scores (live verified HTTP 200; xG only if present)
+# ---------------------------------------------------------------------------
+
+
+class Scores365QSLCollector(LeagueDataSource):
+    """Collects Doha Bank Stars League 2026-2027 data from 365Scores public JSON API.
+
+    Note: 365Scores currently omits xG for the Qatar Stars League. Missing xG
+    values are strictly preserved as ``None`` (never synthesized as ``0.0``).
+    """
+
+    BASE_URL = "https://webws.365scores.com/web"
+
+    def __init__(
+        self,
+        *,
+        http_client: Optional[Any] = None,
+        overrides: Optional[dict[str, PlayerCategory]] = None,
+        overrides_path: Optional[Path] = DEFAULT_QFA_OVERRIDES_PATH,
+        min_delay: float = 1.0,
+        max_delay: float = 2.0,
+    ) -> None:
+        self._owns_client = http_client is None
+        self.http = http_client or PoliteHttpClient(
+            min_delay=min_delay,
+            max_delay=max_delay,
+            enable_playwright_fallback=False,
+        )
+        self.overrides = overrides if overrides is not None else load_qfa_overrides(overrides_path)
+        self._games_by_round: dict[int, list[dict[str, Any]]] = {}
+        self._squad_cache: dict[int, dict[str, dict[str, Any]]] = {}
+        self._country_codes: dict[int, str] = {}
+
+    @property
+    def source_name(self) -> str:
+        return "365scores"
+
+    def close(self) -> None:
+        if self._owns_client and hasattr(self.http, "close"):
+            self.http.close()
+
+    def discover_season(self, season_label: str = "2026-2027") -> SeasonContext:
+        search_payload = self.http.get_json(
+            f"{self.BASE_URL}/search/",
+            params={"query": "Stars League", "langId": 1, "sports": 1},
+        )
+        countries = {
+            int(c["id"]): (str(c.get("code") or c.get("name") or "").strip().upper())
+            for c in (search_payload.get("countries") or [])
+            if c.get("id") is not None
+        }
+        for cid_num, code in countries.items():
+            if code:
+                self._country_codes[cid_num] = code
+
+        comp: Optional[dict[str, Any]] = None
+        for c in search_payload.get("competitions") or []:
+            cid_country = c.get("countryId")
+            is_qatar = countries.get(int(cid_country)) in {"QA", "QAT", "QATAR"} if cid_country is not None else False
+            name = str(c.get("name") or "").lower()
+            if is_qatar and "stars league" in name and "cup" not in name:
+                comp = c
+                break
+
+        if comp is None:
+            raise TournamentNotFoundError("Could not auto-discover Doha Bank Stars League on 365Scores.")
+
+        comp_id = str(comp["id"])
+        comp_payload = self.http.get_json(
+            f"{self.BASE_URL}/competitions/",
+            params={"competitions": comp_id, "langId": 1, "withSeasons": "true"},
+        )
+        full_comp = (comp_payload.get("competitions") or [comp])[0]
+        seasons = full_comp.get("seasons") or []
+
+        chosen_season: Optional[dict[str, Any]] = None
+        for s in seasons:
+            if _season_matches_label(str(s.get("name") or ""), season_label):
+                chosen_season = s
+                break
+        if chosen_season is None:
+            raise TournamentNotFoundError(
+                f"Season '{season_label}' not found for 365Scores competition {comp_id}."
+            )
+
+        season_num = int(chosen_season["num"])
+        self._load_all_season_games(comp_id, season_num)
+
+        available_rounds = sorted(self._games_by_round.keys())
+        finished_rounds = [
+            rnd
+            for rnd, gs in self._games_by_round.items()
+            if any(int(g.get("statusGroup") or 0) == 4 for g in gs)
+        ]
+        current_round = max(finished_rounds) if finished_rounds else (available_rounds[0] if available_rounds else None)
+
+        return SeasonContext(
+            tournament_id=comp_id,
+            season_id=str(season_num),
+            season_label=season_label,
+            league_name="Qatar Stars League",
+            available_rounds=available_rounds,
+            current_round=current_round,
+        )
+
+    def _index_games(self, games: list[dict[str, Any]], season_num: int, seen_ids: set[int]) -> int:
+        added = 0
+        for g in games:
+            gid = g.get("id")
+            if gid is None or int(gid) in seen_ids:
+                continue
+            if int(g.get("seasonNum") or -1) != season_num:
+                continue
+            rnum = _parse_int(g.get("roundNum"))
+            if rnum is None or rnum < 1:
+                continue
+            seen_ids.add(int(gid))
+            self._games_by_round.setdefault(rnum, []).append(g)
+            added += 1
+        return added
+
+    def _load_all_season_games(self, comp_id: str, season_num: int) -> None:
+        self._games_by_round.clear()
+        seen_ids: set[int] = set()
+
+        # Walk results backward via previousPage until no more games from the target season appear.
+        url = f"{self.BASE_URL}/games/results/?competitions={comp_id}&langId=1&timezoneName=UTC"
+        for _ in range(10):
+            payload = self.http.get_json(url)
+            games = payload.get("games") or []
+            added = self._index_games(games, season_num, seen_ids)
+            if added == 0 or not games:
+                break
+            prev_path = (payload.get("paging") or {}).get("previousPage")
+            if not prev_path:
+                break
+            if prev_path.startswith("http"):
+                url = prev_path
+            else:
+                url = f"https://webws.365scores.com{prev_path}"
+
+        # Also load upcoming fixtures for completeness.
+        try:
+            fx_payload = self.http.get_json(
+                f"{self.BASE_URL}/games/fixtures/",
+                params={"competitions": comp_id, "langId": 1, "timezoneName": "UTC"},
+            )
+            self._index_games(fx_payload.get("games") or [], season_num, seen_ids)
+        except IngestionError as exc:
+            logger.warning("Could not fetch 365Scores upcoming fixtures: %s", exc)
+
+    def _ensure_squads(self, competitor_ids: list[int]) -> None:
+        missing = sorted({cid for cid in competitor_ids if cid not in self._squad_cache})
+        if not missing:
+            return
+        try:
+            payload = self.http.get_json(
+                f"{self.BASE_URL}/squads/",
+                params={"competitors": ",".join(str(c) for c in missing), "langId": 1},
+            )
+        except IngestionError as exc:
+            logger.warning("Could not fetch 365Scores squads for %s: %s", missing, exc)
+            for cid in missing:
+                self._squad_cache[cid] = {}
+            return
+
+        for c in payload.get("countries") or []:
+            if c.get("id") is not None:
+                cid_num = int(c["id"])
+                code = str(c.get("code") or "").strip().upper()
+                if code:
+                    self._country_codes[cid_num] = code
+                elif cid_num not in self._country_codes or not self._country_codes[cid_num]:
+                    name = str(c.get("name") or "").strip().upper()
+                    if name:
+                        self._country_codes[cid_num] = name
+
+        for cid in missing:
+            self._squad_cache[cid] = {}
+
+        for squad in payload.get("squads") or []:
+            cid = _parse_int(squad.get("competitorId"))
+            athletes = squad.get("athletes") or []
+            if cid is None and athletes:
+                cid = _parse_int(athletes[0].get("clubId"))
+            if cid is None:
+                continue
+            bucket = self._squad_cache.setdefault(cid, {})
+            for ath in athletes:
+                if ath.get("id") is not None:
+                    bucket[f"ath:{ath['id']}"] = ath
+                if ath.get("name"):
+                    bucket[f"name:{normalize_alias_key(str(ath['name']))}"] = ath
+
+    def _lookup_squad_athlete(
+        self,
+        competitor_id: int,
+        *,
+        athlete_id: Optional[int],
+        player_name: str,
+    ) -> Optional[dict[str, Any]]:
+        bucket = self._squad_cache.get(competitor_id) or {}
+        if athlete_id is not None and f"ath:{athlete_id}" in bucket:
+            return bucket[f"ath:{athlete_id}"]
+        norm = normalize_alias_key(player_name)
+        if norm and f"name:{norm}" in bucket:
+            return bucket[f"name:{norm}"]
+        return None
+
+    def fetch_round(
+        self,
+        season: SeasonContext,
+        round_number: int,
+        existing_finished: Optional[dict[str, MatchInput]] = None,
+        force: bool = False,
+    ) -> RoundSyncResult:
+        if round_number not in self._games_by_round:
+            self._load_all_season_games(season.tournament_id, int(season.season_id))
+
+        round_games = self._games_by_round.get(round_number) or []
+        matches: list[MatchInput] = []
+        warnings: list[str] = []
+        fetched = 0
+        cached = 0
+
+        for g in round_games:
+            home_comp = g.get("homeCompetitor") or {}
+            away_comp = g.get("awayCompetitor") or {}
+            home_team = resolve_club(
+                str(home_comp.get("name") or ""),
+                primary_color=home_comp.get("color"),
+            )
+            away_team = resolve_club(
+                str(away_comp.get("name") or ""),
+                primary_color=away_comp.get("color"),
+            )
+            match_id = make_match_id(round_number, home_team.id, away_team.id, season.season_label)
+
+            if not force and existing_finished and match_id in existing_finished:
+                matches.append(existing_finished[match_id])
+                cached += 1
+                continue
+
+            status_group = int(g.get("statusGroup") or 0)
+            status_text = str(g.get("statusText") or "").lower()
+            if status_group == 4 and "postpon" not in status_text and "cancel" not in status_text:
+                status = MatchStatus.FINISHED
+            elif status_group == 5 or "postpon" in status_text or "cancel" in status_text or "suspend" in status_text:
+                status = MatchStatus.POSTPONED
+            else:
+                if status_group == 3:
+                    warnings.append(f"{match_id}: match is currently live; stored as scheduled.")
+                status = MatchStatus.SCHEDULED
+
+            start_str = str(g.get("startTime") or "")
+            kickoff_utc = (
+                datetime.fromisoformat(start_str.replace("Z", "+00:00"))
+                if start_str
+                else datetime.now(timezone.utc)
+            )
+            if kickoff_utc.tzinfo is None:
+                kickoff_utc = kickoff_utc.replace(tzinfo=timezone.utc)
+
+            if status != MatchStatus.FINISHED:
+                matches.append(
+                    MatchInput(
+                        match_id=match_id,
+                        round_number=round_number,
+                        kickoff_utc=kickoff_utc,
+                        status=status,
+                        home_team=home_team,
+                        away_team=away_team,
+                    )
+                )
+                fetched += 1
+                continue
+
+            game_id = int(g["id"])
+            home_comp_id = int(home_comp["id"])
+            away_comp_id = int(away_comp["id"])
+            home_goals = _parse_int(home_comp.get("score"))
+            away_goals = _parse_int(away_comp.get("score"))
+            if home_goals is None or away_goals is None:
+                warnings.append(f"{match_id}: finished match missing final score; skipping.")
+                continue
+
+            # Ensure squads are loaded for DOB/nationality enrichment.
+            self._ensure_squads([home_comp_id, away_comp_id])
+
+            detail_payload = self.http.get_json(
+                f"{self.BASE_URL}/game/",
+                params={"gameId": game_id, "langId": 1, "timezoneName": "UTC"},
+            )
+            detail_game = detail_payload.get("game") or {}
+            venue_en = (detail_game.get("venue") or {}).get("name")
+            stadium = resolve_stadium(venue_en)
+
+            # Parse statistics
+            stats_map = self._fetch_stats(game_id, home_comp_id, away_comp_id, match_id, warnings)
+            shots_h, shots_a, sot_h, sot_a = _sanitize_shots(
+                match_id,
+                stats_map["shots_home"],
+                stats_map["shots_away"],
+                stats_map["shots_on_target_home"],
+                stats_map["shots_on_target_away"],
+                warnings,
+            )
+            poss_h, poss_a = _sanitize_possession(
+                match_id,
+                stats_map["possession_home"],
+                stats_map["possession_away"],
+                warnings,
+            )
+
+            # Member lookup index (id -> member dict)
+            members_by_id: dict[int, dict[str, Any]] = {}
+            for m in detail_game.get("members") or []:
+                if m.get("id") is not None:
+                    members_by_id[int(m["id"])] = m
+
+            # Parse goal events
+            goals = self._parse_goals(
+                detail_game.get("events") or [],
+                members_by_id,
+                home_comp_id,
+                home_team.id,
+                away_team.id,
+                home_goals,
+                away_goals,
+                match_id,
+                warnings,
+            )
+
+            # Parse lineups & QFA classification
+            players = self._parse_lineups(
+                detail_game,
+                members_by_id,
+                home_comp_id,
+                away_comp_id,
+                home_team.id,
+                away_team.id,
+            )
+
+            matches.append(
+                MatchInput(
+                    match_id=match_id,
+                    round_number=round_number,
+                    kickoff_utc=kickoff_utc,
+                    status=MatchStatus.FINISHED,
+                    stadium=stadium,
+                    home_team=home_team,
+                    away_team=away_team,
+                    home_goals=home_goals,
+                    away_goals=away_goals,
+                    xg_home=stats_map["xg_home"],
+                    xg_away=stats_map["xg_away"],
+                    shots_home=shots_h,
+                    shots_away=shots_a,
+                    shots_on_target_home=sot_h,
+                    shots_on_target_away=sot_a,
+                    possession_home=poss_h,
+                    possession_away=poss_a,
+                    goals=goals,
+                    players=players,
+                )
+            )
+            fetched += 1
+
+        return RoundSyncResult(
+            round_number=round_number,
+            matches=matches,
+            fetched_matches=fetched,
+            cached_matches=cached,
+            warnings=warnings,
+        )
+
+    def _fetch_stats(
+        self,
+        game_id: int,
+        home_comp_id: int,
+        away_comp_id: int,
+        match_id: str,
+        warnings: list[str],
+    ) -> dict[str, Any]:
+        result: dict[str, Any] = {
+            "xg_home": None,
+            "xg_away": None,
+            "shots_home": None,
+            "shots_away": None,
+            "shots_on_target_home": None,
+            "shots_on_target_away": None,
+            "possession_home": None,
+            "possession_away": None,
+        }
+        try:
+            payload = self.http.get_json(
+                f"{self.BASE_URL}/game/stats/",
+                params={"games": game_id, "langId": 1},
+            )
+        except IngestionError as exc:
+            warnings.append(f"{match_id}: stats unavailable ({exc}).")
+            return result
+
+        for stat in payload.get("statistics") or []:
+            sid = _parse_int(stat.get("id"))
+            cid = _parse_int(stat.get("competitorId"))
+            if cid not in (home_comp_id, away_comp_id):
+                continue
+            side = "home" if cid == home_comp_id else "away"
+            val = stat.get("value")
+
+            if sid == 76 or str(stat.get("name") or "").strip().lower() == "expected goals":
+                result[f"xg_{side}"] = _parse_float(val)
+            elif sid == 3:
+                result[f"shots_{side}"] = _parse_int(val)
+            elif sid == 4:
+                result[f"shots_on_target_{side}"] = _parse_int(val)
+            elif sid == 10:
+                result[f"possession_{side}"] = _parse_float(val)
+
+        return result
+
+    def _parse_goals(
+        self,
+        events: list[dict[str, Any]],
+        members_by_id: dict[int, dict[str, Any]],
+        home_comp_id: int,
+        home_id: str,
+        away_id: str,
+        home_goals: int,
+        away_goals: int,
+        match_id: str,
+        warnings: list[str],
+    ) -> list[GoalEvent]:
+        goals: list[GoalEvent] = []
+        for ev in events:
+            ev_type = ev.get("eventType") or {}
+            if _parse_int(ev_type.get("id")) != 1:
+                continue
+            sub_type_id = _parse_int(ev_type.get("subTypeId"))
+            sub_type_name = str(ev_type.get("subTypeName") or "").lower()
+            if "shootout" in sub_type_name:
+                continue
+
+            raw_time = _parse_int(ev.get("gameTime"))
+            if raw_time is None or raw_time < 1:
+                continue
+            raw_added = _parse_int(ev.get("addedTime"))
+            extra_minute: Optional[int] = raw_added if (raw_added is not None and raw_added >= 1) else None
+            minute = raw_time
+            if minute > 90 and extra_minute is None and minute <= 120:
+                extra_minute = min(minute - 90, 30)
+                minute = 90
+            minute = min(max(minute, 1), 120)
+            if extra_minute is not None:
+                extra_minute = min(max(extra_minute, 1), 30)
+
+            stage_id = _parse_int(ev.get("stageId"))
+            if stage_id == 7:
+                half: Optional[int] = 1
+            elif stage_id == 9:
+                half = 2
+            else:
+                half = 1 if minute <= 45 else 2
+
+            comp_id = _parse_int(ev.get("competitorId"))
+            team_id = home_id if comp_id == home_comp_id else away_id
+
+            scorer_raw_id = _parse_int(ev.get("playerId"))
+            scorer_obj = members_by_id.get(scorer_raw_id) if scorer_raw_id is not None else None
+
+            extra_players = ev.get("extraPlayers") or []
+            assist_raw_id = _parse_int(extra_players[0]) if extra_players else None
+            assist_obj = members_by_id.get(assist_raw_id) if assist_raw_id is not None else None
+
+            is_penalty = sub_type_id == 3 or "penalty" in sub_type_name
+            is_own_goal = sub_type_id == 2 or "own" in sub_type_name
+
+            goals.append(
+                GoalEvent(
+                    minute=minute,
+                    extra_minute=extra_minute,
+                    half=half,  # type: ignore[arg-type]
+                    team_id=team_id,
+                    scorer_id=str(scorer_raw_id) if scorer_raw_id is not None else None,
+                    scorer_name=scorer_obj.get("name") if scorer_obj else None,
+                    assist_id=str(assist_raw_id) if assist_raw_id is not None else None,
+                    assist_name=assist_obj.get("name") if assist_obj else None,
+                    is_own_goal=is_own_goal,
+                    is_penalty=is_penalty,
+                )
+            )
+
+        return _guard_goal_events(match_id, home_id, home_goals, away_goals, goals, warnings)
+
+    def _parse_lineups(
+        self,
+        detail_game: dict[str, Any],
+        members_by_id: dict[int, dict[str, Any]],
+        home_comp_id: int,
+        away_comp_id: int,
+        home_id: str,
+        away_id: str,
+    ) -> list[PlayerAppearance]:
+        players: list[PlayerAppearance] = []
+        seen: set[tuple[str, str]] = set()
+
+        for side_key, comp_id, team_id in (
+            ("homeCompetitor", home_comp_id, home_id),
+            ("awayCompetitor", away_comp_id, away_id),
+        ):
+            lineups = (detail_game.get(side_key) or {}).get("lineups") or {}
+            for lu_member in lineups.get("members") or []:
+                raw_mid = _parse_int(lu_member.get("id"))
+                if raw_mid is None:
+                    continue
+                top_member = members_by_id.get(raw_mid) or {}
+                name = str(top_member.get("name") or lu_member.get("name") or "").strip()
+                if not name:
+                    continue
+
+                player_id = str(raw_mid)
+                dedup_key = (team_id, player_id)
+                if dedup_key in seen:
+                    continue
+
+                stat_minutes = 0
+                stat_goals = 0
+                stat_assists = 0
+                for st in lu_member.get("stats") or []:
+                    st_type = _parse_int(st.get("type"))
+                    if st_type == 30:
+                        stat_minutes = _parse_int(st.get("value")) or 0
+                    elif st_type == 27:
+                        stat_goals = max(_parse_int(st.get("value")) or 0, 0)
+                    elif st_type == 26:
+                        stat_assists = max(_parse_int(st.get("value")) or 0, 0)
+
+                started = int(lu_member.get("status") or 0) == 1
+                if stat_minutes <= 0 and not started:
+                    continue
+                minutes = min(max(stat_minutes, 0), 130)
+
+                athlete_id = _parse_int(top_member.get("athleteId"))
+                squad_ath = self._lookup_squad_athlete(
+                    comp_id,
+                    athlete_id=athlete_id,
+                    player_name=name,
+                )
+
+                nat_id = _parse_int(lu_member.get("nationalId"))
+                if nat_id is None and squad_ath is not None:
+                    nat_id = _parse_int(squad_ath.get("nationalityId"))
+                nationality_code = self._country_codes.get(nat_id) if nat_id is not None else None
+                birthdate_iso = squad_ath.get("birthdate") if squad_ath else None
+
+                category = classify_qfa_category(
+                    player_id=player_id,
+                    player_name=name,
+                    nationality=nationality_code,
+                    birthdate_iso=birthdate_iso,
+                    overrides=self.overrides,
+                )
+
+                seen.add(dedup_key)
+                players.append(
+                    PlayerAppearance(
+                        player_id=player_id,
+                        name=name,
+                        team_id=team_id,
+                        category=category,
+                        minutes_played=minutes,
+                        started=started,
+                        goals=stat_goals,
+                        assists=stat_assists,
+                    )
+                )
+
+        return players

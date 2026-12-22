@@ -1,0 +1,265 @@
+"use client";
+
+import Link from "next/link";
+import { BidiNum } from "@/components/BidiNum";
+import { useLanguage } from "@/components/LanguageProvider";
+import type { QfaQuotaRule } from "@/lib/types";
+
+export function MethodologyClient({
+  season,
+  league,
+  qfaRule,
+  matchesFinished,
+  matchesWithXg,
+}: {
+  season: string;
+  league: string;
+  qfaRule: QfaQuotaRule;
+  matchesFinished: number;
+  matchesWithXg: number;
+}) {
+  const { t } = useLanguage();
+
+  return (
+    <article className="mx-auto max-w-2xl space-y-10">
+      {/* Article Front Matter */}
+      <header className="space-y-4">
+        <Link
+          href="/"
+          className="inline-block text-xs font-medium text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+        >
+          {t.common.backToDashboard}
+        </Link>
+
+        <p className="text-xs font-semibold tracking-wide text-[var(--accent-maroon)] uppercase">
+          {t.methodology.eyebrow}
+        </p>
+
+        <h1
+          className="font-editorial font-semibold text-[var(--text-primary)]"
+          style={{
+            fontSize: "clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem)",
+            lineHeight: 1.12,
+          }}
+        >
+          {t.methodology.title}
+        </h1>
+
+        <p className="font-editorial text-lg leading-relaxed text-[var(--text-secondary)]">
+          {t.methodology.description}
+        </p>
+
+        {/* Academic metadata strip */}
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-[var(--border-subtle)] py-4 text-xs sm:grid-cols-4">
+          <div>
+            <dt className="font-medium text-[var(--text-secondary)]">
+              {t.methodology.seasonLabel}
+            </dt>
+            <dd className="mt-0.5 font-semibold text-[var(--text-primary)]">
+              <BidiNum>{season}</BidiNum>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-[var(--text-secondary)]">
+              {t.methodology.leagueLabel}
+            </dt>
+            <dd className="mt-0.5 truncate font-semibold text-[var(--text-primary)]">
+              {league}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-[var(--text-secondary)]">
+              {t.methodology.quotaRuleLabel}
+            </dt>
+            <dd className="mt-0.5 font-semibold text-[var(--accent-maroon)]">
+              <BidiNum>
+                {qfaRule.max_foreign}+{qfaRule.max_talented}
+              </BidiNum>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-medium text-[var(--text-secondary)]">
+              {t.methodology.xgMatchesLabel}
+            </dt>
+            <dd className="mt-0.5 font-semibold text-[var(--text-primary)]">
+              <BidiNum>
+                {matchesWithXg}/{matchesFinished}
+              </BidiNum>
+            </dd>
+          </div>
+        </dl>
+      </header>
+
+      {/* Section 1: xPTS from raw xG */}
+      <section className="space-y-4">
+        <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+          {t.methodology.sections.xpts.title}
+        </h2>
+
+        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+          {t.methodology.sections.xpts.p1}
+        </p>
+        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+          {t.methodology.sections.xpts.p2}
+        </p>
+
+        {/* Mathematical formulation block (LTR isolated) */}
+        <div
+          dir="ltr"
+          className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-4 py-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[0.8125rem]"
+        >
+          <p>
+            P(H = i, A = j) = (e^(-xG_home) · xG_home^i / i!) × (e^(-xG_away) ·
+            xG_away^j / j!)
+          </p>
+          <p className="mt-2 text-[var(--text-secondary)]">
+            P_win_home = Σ P(i &gt; j) &nbsp;|&nbsp; P_draw = Σ P(i = j)
+            &nbsp;|&nbsp; P_win_away = Σ P(i &lt; j)
+          </p>
+          <p className="mt-2 font-semibold text-[var(--accent-maroon)]">
+            xPTS_home = 3 × P_win_home + P_draw &nbsp;|&nbsp; xPTS_away = 3 ×
+            P_win_away + P_draw
+          </p>
+        </div>
+
+        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+          {t.methodology.sections.xpts.formulaNote}
+        </p>
+
+        <div className="space-y-2 pt-2">
+          <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+            {t.methodology.sections.xpts.deltaBulletsTitle}
+          </h3>
+          <ul className="font-editorial list-disc space-y-1.5 ps-5 text-base leading-relaxed text-[var(--text-primary)]">
+            <li>{t.methodology.sections.xpts.bulletAttack}</li>
+            <li>{t.methodology.sections.xpts.bulletDefense}</li>
+            <li>{t.methodology.sections.xpts.bulletPoints}</li>
+          </ul>
+        </div>
+
+        <aside className="rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-sand)] bg-[var(--bg-surface)] p-4">
+          <h3 className="text-xs font-semibold tracking-wide text-[var(--text-primary)] uppercase">
+            {t.methodology.sections.xpts.missingXgTitle}
+          </h3>
+          <p className="font-editorial mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {t.methodology.sections.xpts.missingXgBody}
+          </p>
+        </aside>
+      </section>
+
+      {/* Section 2: 15-minute intervals */}
+      <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
+        <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+          {t.methodology.sections.intervals.title}
+        </h2>
+
+        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+          {t.methodology.sections.intervals.p1}
+        </p>
+
+        <div className="overflow-x-auto border-y border-[var(--text-primary)]/20 bg-[var(--bg-surface)]">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-xs font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
+                <th scope="col" className="px-4 py-2.5 text-start">
+                  {t.methodology.sections.intervals.bucketHeaders[0]}
+                </th>
+                <th scope="col" className="px-4 py-2.5 text-start">
+                  {t.methodology.sections.intervals.bucketHeaders[1]}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {t.methodology.sections.intervals.buckets.map(
+                ([interval, desc]) => (
+                  <tr key={interval}>
+                    <th
+                      scope="row"
+                      className="px-4 py-2.5 text-start font-semibold text-[var(--accent-maroon)]"
+                    >
+                      <BidiNum>{interval}</BidiNum>
+                    </th>
+                    <td className="font-editorial px-4 py-2.5 text-[var(--text-primary)]">
+                      {desc}
+                    </td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+          {t.methodology.sections.intervals.ownGoalNote}
+        </p>
+      </section>
+
+      {/* Section 3: QFA 5+2 Quota Rules */}
+      <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
+        <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+          {t.methodology.sections.quota.title}
+        </h2>
+
+        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+          {t.methodology.sections.quota.p1}
+        </p>
+
+        <dl className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[8rem_1fr] sm:items-baseline">
+            <dt className="text-xs font-semibold text-[var(--accent-maroon)] uppercase">
+              {t.club.quota.foreign}
+            </dt>
+            <dd className="font-editorial text-sm text-[var(--text-primary)]">
+              {t.methodology.sections.quota.foreignRule}
+            </dd>
+          </div>
+          <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[8rem_1fr] sm:items-baseline">
+            <dt className="text-xs font-semibold text-[var(--accent-sand)] uppercase">
+              {t.club.quota.talented}
+            </dt>
+            <dd className="font-editorial text-sm text-[var(--text-primary)]">
+              {t.methodology.sections.quota.talentedRule}
+            </dd>
+          </div>
+          <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[8rem_1fr] sm:items-baseline">
+            <dt className="text-xs font-semibold text-[var(--text-secondary)] uppercase">
+              {t.club.quota.local}
+            </dt>
+            <dd className="font-editorial text-sm text-[var(--text-primary)]">
+              {t.methodology.sections.quota.localRule}
+            </dd>
+          </div>
+        </dl>
+
+        <p className="font-editorial text-sm leading-relaxed text-[var(--text-secondary)]">
+          {t.methodology.sections.quota.metricsNote}
+        </p>
+      </section>
+
+      {/* Section 4: Static pipeline */}
+      <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
+        <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+          {t.methodology.sections.pipeline.title}
+        </h2>
+
+        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+          {t.methodology.sections.pipeline.p1}
+        </p>
+
+        <ol className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          {t.methodology.sections.pipeline.steps.map((step, idx) => (
+            <li
+              key={idx}
+              className="flex items-baseline gap-4 px-4 py-3 text-sm text-[var(--text-primary)]"
+            >
+              <BidiNum className="shrink-0 text-xs font-semibold text-[var(--accent-maroon)]">
+                {`0${idx + 1}`}
+              </BidiNum>
+              <span className="font-editorial">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  );
+}

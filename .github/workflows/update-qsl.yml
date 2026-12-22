@@ -1,0 +1,144 @@
+name: Update QSL Analytics Data
+
+on:
+  push:
+    paths:
+      - 'data/raw/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-qsl-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Python test suite
+        run: pytest
+
+      - name: Build analytics JSON
+        run: python pipeline/build_analytics.py
+
+      - name: Verify web/public/data and detect analytical changes
+        id: verify-data
+        shell: bash
+        run: |
+          PYTHONPATH=. python - <<'EOF'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          from pipeline.schemas import ClubsOutput, MatchesOutput, StandingsOutput
+
+          files = [
+              ("standings.json", StandingsOutput),
+              ("clubs.json", ClubsOutput),
+              ("matches.json", MatchesOutput),
+          ]
+          data_dir = Path("web/public/data")
+          changed = False
+
+          def strip_generated_at(payload: dict) -> dict:
+              return {k: v for k, v in payload.items() if k != "generated_at"}
+
+          for filename, schema in files:
+              file_path = data_dir / filename
+              if not file_path.exists():
+                  print(f"Missing generated file: {file_path}", file=sys.stderr)
+                  sys.exit(1)
+
+              raw_current = file_path.read_text(encoding="utf-8")
+              schema.model_validate_json(raw_current)
+              current_data = strip_generated_at(json.loads(raw_current))
+
+              rel_path = f"web/public/data/{filename}"
+              head_proc = subprocess.run(
+                  ["git", "show", f"HEAD:{rel_path}"],
+                  capture_output=True,
+                  text=True,
+                  encoding="utf-8",
+              )
+              if head_proc.returncode != 0:
+                  print(f"{rel_path}: not present in HEAD (marking changed)")
+                  changed = True
+                  continue
+
+              try:
+                  schema.model_validate_json(head_proc.stdout)
+                  head_data = strip_generated_at(json.loads(head_proc.stdout))
+              except Exception as exc:
+                  print(f"{rel_path}: HEAD version invalid ({exc}); marking changed")
+                  changed = True
+                  continue
+
+              if current_data != head_data:
+                  print(f"{rel_path}: analytical content changed")
+                  changed = True
+              else:
+                  print(f"{rel_path}: unchanged (ignoring generated_at)")
+
+          if not changed:
+              print("All generated files match HEAD semantically; restoring timestamps.")
+              subprocess.run(
+                  ["git", "checkout", "--", "web/public/data/"],
+                  check=True,
+              )
+
+          github_output = os.environ.get("GITHUB_OUTPUT")
+          if github_output:
+              with open(github_output, "a", encoding="utf-8") as fh:
+                  fh.write(f"changed={'true' if changed else 'false'}\n")
+          print(f"verify-data changed={'true' if changed else 'false'}")
+          EOF
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install, lint, test, and build frontend
+        working-directory: web
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Verify static export output
+        run: test -f web/out/index.html
+
+      - name: Commit and push updated analytics JSON
+        if: steps.verify-data.outputs.changed == 'true' && github.ref_type == 'branch'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/standings.json web/public/data/clubs.json web/public/data/matches.json
+          if git diff --cached --quiet; then
+            echo "No staged changes in web/public/data/; skipping commit."
+            exit 0
+          fi
+          git commit -m "chore(data): update QSL analytics JSON"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

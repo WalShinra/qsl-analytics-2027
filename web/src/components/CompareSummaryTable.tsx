@@ -1,0 +1,488 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { BidiNum } from "@/components/BidiNum";
+import { useLanguage } from "@/components/LanguageProvider";
+import { FormPips } from "@/components/studio/primitives";
+import {
+  buildIntervalRows,
+  getBenchRatio,
+  type CompareClubVM,
+} from "@/lib/compare";
+import {
+  formatDecimal,
+  formatPercent,
+  formatSignedDecimal,
+  getLocalizedText,
+  NA,
+} from "@/lib/format";
+import type { PlayerCategory } from "@/lib/types";
+
+function InlineBadge({
+  category,
+  qatLabel,
+  u21Label,
+}: {
+  category: PlayerCategory;
+  qatLabel: string;
+  u21Label: string;
+}) {
+  if (category === "local") {
+    return (
+      <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#8A1538] px-1 py-px font-mono text-[0.6875rem] leading-4 font-semibold text-[#8A1538]">
+        {qatLabel}
+      </span>
+    );
+  }
+  if (category === "talented") {
+    return (
+      <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#B8935A] bg-[#FAF8F5] px-1 py-px font-mono text-[0.6875rem] leading-4 font-semibold text-[#181414]">
+        {u21Label}
+      </span>
+    );
+  }
+  return null;
+}
+
+export function CompareSummaryTable({
+  clubA,
+  clubB,
+}: {
+  clubA: CompareClubVM;
+  clubB: CompareClubVM;
+}) {
+  const { locale, t } = useLanguage();
+  const r = t.compare.rows;
+  const nameA = getLocalizedText(clubA.name, locale);
+  const nameB = getLocalizedText(clubB.name, locale);
+  const intervalRows = buildIntervalRows(clubA, clubB);
+  const hasIntervals =
+    clubA.goal_events_matches_available > 0 ||
+    clubB.goal_events_matches_available > 0;
+  const ratioA = getBenchRatio(clubA.bench);
+  const ratioB = getBenchRatio(clubB.bench);
+
+  return (
+    <section
+      aria-labelledby="compare-summary-heading"
+      className="space-y-4 border-t border-[var(--border-subtle)] pt-8"
+    >
+      <div>
+        <h2
+          id="compare-summary-heading"
+          className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+        >
+          {t.compare.summaryHeading}
+        </h2>
+        <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+          {t.compare.summarySubheading}
+        </p>
+      </div>
+
+      <div className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <table className="w-full min-w-[22rem] border-collapse text-sm">
+          <caption className="sr-only">{`${nameA} ${t.common.vs} ${nameB}`}</caption>
+          <thead>
+            <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)]">
+              <th scope="col" className="px-4 py-2.5 text-start font-semibold">
+                <Link
+                  href={`/club/${clubA.club_id}/`}
+                  className="text-[var(--accent-maroon)] hover:underline"
+                >
+                  {nameA}
+                </Link>
+              </th>
+              <th scope="col" className="px-4 py-2.5 text-center font-medium">
+                {t.common.vs}
+              </th>
+              <th scope="col" className="px-4 py-2.5 text-end font-semibold">
+                <Link
+                  href={`/club/${clubB.club_id}/`}
+                  className="text-[var(--text-primary)] hover:underline"
+                >
+                  {nameB}
+                </Link>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td className="px-4 py-2.5 text-start">
+                <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                  {`#${clubA.rank}`}
+                </BidiNum>{" "}
+                · <BidiNum>{clubA.points}</BidiNum> {r.pointsShort}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.rankShort} / {r.pointsShort}
+              </th>
+              <td className="px-4 py-2.5 text-end">
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {`#${clubB.rank}`}
+                </BidiNum>{" "}
+                · <BidiNum>{clubB.points}</BidiNum> {r.pointsShort}
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-[var(--text-secondary)]">
+                <BidiNum
+                  className={
+                    clubA.xpts !== null
+                      ? "font-semibold text-[var(--text-primary)]"
+                      : ""
+                  }
+                >
+                  {clubA.xpts !== null ? formatDecimal(clubA.xpts, 2) : NA}
+                </BidiNum>{" "}
+                (
+                <BidiNum>
+                  {clubA.expected_rank !== null
+                    ? `#${clubA.expected_rank}`
+                    : NA}
+                </BidiNum>
+                ) ·{" "}
+                <BidiNum>
+                  {clubA.points_minus_xpts !== null
+                    ? formatSignedDecimal(clubA.points_minus_xpts, 2)
+                    : NA}
+                </BidiNum>
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.xptsShort} ({r.expectedRankShort}) · {r.deltaShort}
+              </th>
+              <td className="px-4 py-2.5 text-end text-[var(--text-secondary)]">
+                <BidiNum
+                  className={
+                    clubB.xpts !== null
+                      ? "font-semibold text-[var(--text-primary)]"
+                      : ""
+                  }
+                >
+                  {clubB.xpts !== null ? formatDecimal(clubB.xpts, 2) : NA}
+                </BidiNum>{" "}
+                (
+                <BidiNum>
+                  {clubB.expected_rank !== null
+                    ? `#${clubB.expected_rank}`
+                    : NA}
+                </BidiNum>
+                ) ·{" "}
+                <BidiNum>
+                  {clubB.points_minus_xpts !== null
+                    ? formatSignedDecimal(clubB.points_minus_xpts, 2)
+                    : NA}
+                </BidiNum>
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start">
+                <FormPips
+                  form={clubA.form}
+                  locale={locale}
+                  size={22}
+                  fontSize={12}
+                  gap={4}
+                />
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.form}
+              </th>
+              <td className="px-4 py-2.5 text-end">
+                <FormPips
+                  form={clubB.form}
+                  locale={locale}
+                  size={22}
+                  fontSize={12}
+                  gap={4}
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {clubA.qfa.quota_minutes_share_pct !== null
+                    ? formatPercent(clubA.qfa.quota_minutes_share_pct, 1)
+                    : NA}
+                </BidiNum>{" "}
+                /{" "}
+                <BidiNum>
+                  {clubA.qfa.quota_gi_share_pct !== null
+                    ? formatPercent(clubA.qfa.quota_gi_share_pct, 1)
+                    : NA}
+                </BidiNum>
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.quotaMinutesShare} / {r.quotaGiShare}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {clubB.qfa.quota_minutes_share_pct !== null
+                    ? formatPercent(clubB.qfa.quota_minutes_share_pct, 1)
+                    : NA}
+                </BidiNum>{" "}
+                /{" "}
+                <BidiNum>
+                  {clubB.qfa.quota_gi_share_pct !== null
+                    ? formatPercent(clubB.qfa.quota_gi_share_pct, 1)
+                    : NA}
+                </BidiNum>
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {clubA.bench ? (
+                  <>
+                    <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                      {clubA.bench.bench_goal_involvements}
+                    </BidiNum>{" "}
+                    G+A (<BidiNum>{clubA.bench.bench_appearances}</BidiNum>{" "}
+                    {r.benchApps} ·{" "}
+                    <BidiNum>
+                      {ratioA !== null ? formatDecimal(ratioA, 2) : NA}
+                    </BidiNum>
+                    )
+                  </>
+                ) : (
+                  NA
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.benchImpact}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {clubB.bench ? (
+                  <>
+                    <BidiNum className="font-semibold text-[var(--text-primary)]">
+                      {clubB.bench.bench_goal_involvements}
+                    </BidiNum>{" "}
+                    G+A (<BidiNum>{clubB.bench.bench_appearances}</BidiNum>{" "}
+                    {r.benchApps} ·{" "}
+                    <BidiNum>
+                      {ratioB !== null ? formatDecimal(ratioB, 2) : NA}
+                    </BidiNum>
+                    )
+                  </>
+                ) : (
+                  NA
+                )}
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {clubA.gameState ? (
+                  <div className="space-y-0.5">
+                    <div>
+                      {r.scoredFirst}:{" "}
+                      <BidiNum>{clubA.gameState.scoredFirst}</BidiNum> ·{" "}
+                      <BidiNum>{clubA.gameState.ptsAfterScoredFirst}</BidiNum>{" "}
+                      {r.pointsShort} (
+                      <BidiNum>
+                        {clubA.gameState.ppmScoredFirst !== null
+                          ? formatDecimal(clubA.gameState.ppmScoredFirst, 2)
+                          : NA}
+                      </BidiNum>
+                      )
+                    </div>
+                    <div>
+                      {r.concededFirst}:{" "}
+                      <BidiNum>{clubA.gameState.concededFirst}</BidiNum> ·{" "}
+                      <BidiNum>{clubA.gameState.ptsAfterConcededFirst}</BidiNum>{" "}
+                      {r.pointsShort} (
+                      <BidiNum>
+                        {clubA.gameState.ppmConcededFirst !== null
+                          ? formatDecimal(clubA.gameState.ppmConcededFirst, 2)
+                          : NA}
+                      </BidiNum>
+                      )
+                    </div>
+                  </div>
+                ) : (
+                  NA
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.gameState}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {clubB.gameState ? (
+                  <div className="space-y-0.5">
+                    <div>
+                      {r.scoredFirst}:{" "}
+                      <BidiNum>{clubB.gameState.scoredFirst}</BidiNum> ·{" "}
+                      <BidiNum>{clubB.gameState.ptsAfterScoredFirst}</BidiNum>{" "}
+                      {r.pointsShort} (
+                      <BidiNum>
+                        {clubB.gameState.ppmScoredFirst !== null
+                          ? formatDecimal(clubB.gameState.ppmScoredFirst, 2)
+                          : NA}
+                      </BidiNum>
+                      )
+                    </div>
+                    <div>
+                      {r.concededFirst}:{" "}
+                      <BidiNum>{clubB.gameState.concededFirst}</BidiNum> ·{" "}
+                      <BidiNum>{clubB.gameState.ptsAfterConcededFirst}</BidiNum>{" "}
+                      {r.pointsShort} (
+                      <BidiNum>
+                        {clubB.gameState.ppmConcededFirst !== null
+                          ? formatDecimal(clubB.gameState.ppmConcededFirst, 2)
+                          : NA}
+                      </BidiNum>
+                      )
+                    </div>
+                  </div>
+                ) : (
+                  NA
+                )}
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {clubA.topPlayers.length === 0 ? (
+                  NA
+                ) : (
+                  <ul className="space-y-1">
+                    {clubA.topPlayers.map((p) => (
+                      <li
+                        key={`sum-a-${p.player_id}`}
+                        className="flex flex-wrap items-center gap-1.5"
+                      >
+                        <bdi className="font-semibold text-[var(--text-primary)]">
+                          {p.name}
+                        </bdi>
+                        <InlineBadge
+                          category={p.category}
+                          qatLabel={t.players.badge.qat}
+                          u21Label={t.players.badge.u21}
+                        />
+                        <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                          {p.goal_involvements}
+                        </BidiNum>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.topPlayers}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {clubB.topPlayers.length === 0 ? (
+                  NA
+                ) : (
+                  <ul className="space-y-1">
+                    {clubB.topPlayers.map((p) => (
+                      <li
+                        key={`sum-b-${p.player_id}`}
+                        className="flex flex-wrap items-center justify-end gap-1.5"
+                      >
+                        <bdi className="font-semibold text-[var(--text-primary)]">
+                          {p.name}
+                        </bdi>
+                        <InlineBadge
+                          category={p.category}
+                          qatLabel={t.players.badge.qat}
+                          u21Label={t.players.badge.u21}
+                        />
+                        <BidiNum className="font-semibold text-[var(--text-primary)]">
+                          {p.goal_involvements}
+                        </BidiNum>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {hasIntervals ? (
+        <div className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <table className="w-full min-w-[22rem] border-collapse text-xs">
+            <caption className="sr-only">{r.intervalsTitle}</caption>
+            <thead>
+              <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]">
+                <th scope="col" className="px-3 py-2 text-start font-semibold">
+                  {nameA} {t.club.intervals.goalsFor}
+                </th>
+                <th scope="col" className="px-3 py-2 text-start font-semibold">
+                  {nameB} {t.club.intervals.goalsAgainst}
+                </th>
+                <th scope="col" className="px-3 py-2 text-center font-semibold">
+                  {r.intervalsTitle}
+                </th>
+                <th scope="col" className="px-3 py-2 text-end font-semibold">
+                  {nameB} {t.club.intervals.goalsFor}
+                </th>
+                <th scope="col" className="px-3 py-2 text-end font-semibold">
+                  {nameA} {t.club.intervals.goalsAgainst}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border-subtle)]">
+              {intervalRows.map((row) => (
+                <tr key={`sum-int-${row.interval}`}>
+                  <td className="px-3 py-2 text-start">
+                    <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                      {row.aFor}
+                    </BidiNum>
+                  </td>
+                  <td className="px-3 py-2 text-start">
+                    <BidiNum>{row.bAgainst}</BidiNum>
+                  </td>
+                  <th
+                    scope="row"
+                    className="px-3 py-2 text-center font-medium text-[var(--text-secondary)]"
+                  >
+                    <BidiNum>{`${row.interval}'`}</BidiNum>
+                  </th>
+                  <td className="px-3 py-2 text-end">
+                    <BidiNum className="font-semibold text-[var(--text-primary)]">
+                      {row.bFor}
+                    </BidiNum>
+                  </td>
+                  <td className="px-3 py-2 text-end">
+                    <BidiNum>{row.aAgainst}</BidiNum>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="border-y border-[var(--border-subtle)] py-3 text-center text-xs text-[var(--text-secondary)]">
+          {r.intervalsEmpty}
+        </p>
+      )}
+    </section>
+  );
+}
