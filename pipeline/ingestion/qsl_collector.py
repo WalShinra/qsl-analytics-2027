@@ -1618,6 +1618,13 @@ class Scores365QSLCollector(LeagueDataSource):
                 if dedup_key in seen:
                     continue
 
+                raw_rating = _parse_float(lu_member.get("ranking"))
+                rating: Optional[float] = (
+                    round(raw_rating, 2)
+                    if raw_rating is not None and 0.0 < raw_rating <= 10.0
+                    else None
+                )
+
                 stat_minutes = 0
                 stat_goals = 0
                 stat_assists = 0
@@ -1626,9 +1633,12 @@ class Scores365QSLCollector(LeagueDataSource):
                 stat_duels_direct: Optional[int] = None
                 stat_ground_duels: Optional[int] = None
                 stat_aerial_duels: Optional[int] = None
+                has_individual_stats: bool = rating is not None
                 for st in lu_member.get("stats") or []:
                     st_type = _parse_int(st.get("type"))
                     st_name = str(st.get("name") or "").strip().lower()
+                    if st_type not in (30, 27, 26):
+                        has_individual_stats = True
                     if st_type == 30:
                         stat_minutes = _parse_int(st.get("value")) or 0
                     elif st_type == 27:
@@ -1658,12 +1668,11 @@ class Scores365QSLCollector(LeagueDataSource):
                     continue
                 minutes = min(max(stat_minutes, 0), 130)
 
-                raw_rating = _parse_float(lu_member.get("ranking"))
-                rating: Optional[float] = (
-                    round(raw_rating, 2)
-                    if raw_rating is not None and 0.0 < raw_rating <= 10.0
-                    else None
-                )
+                if has_individual_stats and minutes > 0:
+                    if stat_key_passes is None:
+                        stat_key_passes = 0
+                    if stat_tackles is None:
+                        stat_tackles = 0
 
                 athlete_id = _parse_int(top_member.get("athleteId"))
                 squad_ath = self._lookup_squad_athlete(

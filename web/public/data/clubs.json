@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-22T20:16:10.812222Z",
+  "generated_at": "2026-12-22T21:11:06.309025Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -137,6 +137,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 0,
+          "max_foreign_starters_in_match": 7,
+          "max_talented_starters_in_match": 0,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -280,6 +282,8 @@
         "quota_usage": {
           "max_foreign_in_match": 7,
           "max_talented_in_match": 1,
+          "max_foreign_starters_in_match": 7,
+          "max_talented_starters_in_match": 1,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -423,6 +427,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 0,
+          "max_foreign_starters_in_match": 6,
+          "max_talented_starters_in_match": 0,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -566,6 +572,8 @@
         "quota_usage": {
           "max_foreign_in_match": 11,
           "max_talented_in_match": 1,
+          "max_foreign_starters_in_match": 8,
+          "max_talented_starters_in_match": 1,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -709,6 +717,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 2,
+          "max_foreign_starters_in_match": 6,
+          "max_talented_starters_in_match": 2,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -852,6 +862,8 @@
         "quota_usage": {
           "max_foreign_in_match": 10,
           "max_talented_in_match": 0,
+          "max_foreign_starters_in_match": 7,
+          "max_talented_starters_in_match": 0,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -995,6 +1007,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 1,
+          "max_foreign_starters_in_match": 7,
+          "max_talented_starters_in_match": 1,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -1138,6 +1152,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 1,
+          "max_foreign_starters_in_match": 6,
+          "max_talented_starters_in_match": 1,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -1281,6 +1297,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 0,
+          "max_foreign_starters_in_match": 7,
+          "max_talented_starters_in_match": 0,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -1424,6 +1442,8 @@
         "quota_usage": {
           "max_foreign_in_match": 9,
           "max_talented_in_match": 1,
+          "max_foreign_starters_in_match": 7,
+          "max_talented_starters_in_match": 0,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -1567,6 +1587,8 @@
         "quota_usage": {
           "max_foreign_in_match": 6,
           "max_talented_in_match": 2,
+          "max_foreign_starters_in_match": 5,
+          "max_talented_starters_in_match": 2,
           "foreign_cap": 5,
           "talented_cap": 2
         }
@@ -1710,6 +1732,8 @@
         "quota_usage": {
           "max_foreign_in_match": 12,
           "max_talented_in_match": 1,
+          "max_foreign_starters_in_match": 9,
+          "max_talented_starters_in_match": 0,
           "foreign_cap": 5,
           "talented_cap": 2
         }

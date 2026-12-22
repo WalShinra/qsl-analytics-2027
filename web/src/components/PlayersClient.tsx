@@ -40,6 +40,7 @@ export function PlayersClient({
     DEFAULT_PLAYERS_QUERY.minMinutes,
   );
   const [sort, setSort] = useState<SortKey>(DEFAULT_PLAYERS_QUERY.sort);
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [visibleLimit, setVisibleLimit] = useState<number>(INITIAL_VISIBLE);
 
   const filteredPlayers = useMemo(
@@ -49,8 +50,9 @@ export function PlayersClient({
         clubId,
         minMinutes,
         sort,
+        search: searchQuery,
       }),
-    [players, category, clubId, minMinutes, sort],
+    [players, category, clubId, minMinutes, sort, searchQuery],
   );
 
   const superSubs = useMemo(
@@ -77,6 +79,7 @@ export function PlayersClient({
     setClubId(DEFAULT_PLAYERS_QUERY.clubId);
     setMinMinutes(DEFAULT_PLAYERS_QUERY.minMinutes);
     setSort(DEFAULT_PLAYERS_QUERY.sort);
+    setSearchQuery("");
     setVisibleLimit(INITIAL_VISIBLE);
   };
 
@@ -108,101 +111,137 @@ export function PlayersClient({
       </header>
 
       {/* Single-row editorial filter bar */}
-      <form
-        role="search"
-        onSubmit={(e) => e.preventDefault()}
-        className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-3 lg:flex-row lg:items-end lg:justify-between lg:gap-6"
-      >
-        <div
-          role="radiogroup"
-          aria-label={t.players.filters.categoryLabel}
-          className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm"
+      <search>
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-3 xl:flex-row xl:items-end xl:justify-between xl:gap-5"
         >
-          {categoryOptions.map((opt) => {
-            const active = category === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => {
-                  setCategory(opt.id);
+          <div
+            role="radiogroup"
+            aria-label={t.players.filters.categoryLabel}
+            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm"
+          >
+            {categoryOptions.map((opt) => {
+              const active = category === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => {
+                    setCategory(opt.id);
+                    setVisibleLimit(INITIAL_VISIBLE);
+                  }}
+                  className={`min-h-10 border-b-2 pb-1 whitespace-nowrap transition-colors ${
+                    active
+                      ? "border-[var(--accent-maroon)] font-semibold text-[var(--text-primary)]"
+                      : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
+            <div className="relative flex items-center gap-2">
+              <label htmlFor="player-search" className="sr-only">
+                {t.players.filters.searchLabel}
+              </label>
+              <input
+                id="player-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
                   setVisibleLimit(INITIAL_VISIBLE);
                 }}
-                className={`min-h-10 border-b-2 pb-1 whitespace-nowrap transition-colors ${
-                  active
-                    ? "border-[var(--accent-maroon)] font-semibold text-[var(--text-primary)]"
-                    : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
+                placeholder={t.players.filters.searchPlaceholder}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="search"
+                className="min-h-10 w-full min-w-[12rem] rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 pe-7 text-base font-medium text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/75 sm:w-52 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+              />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setVisibleLimit(INITIAL_VISIBLE);
+                  }}
+                  aria-label={t.players.filters.clearSearch}
+                  className="absolute end-1.5 inline-flex h-6 w-6 items-center justify-center rounded-[2px] text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-maroon)]"
+                >
+                  ×
+                </button>
+              ) : null}
+            </div>
+
+            <label className="flex items-center gap-2">
+              <span className="shrink-0 font-medium">{t.players.filters.club}</span>
+              <select
+                value={clubId}
+                onChange={(e) => {
+                  setClubId(e.target.value);
+                  setVisibleLimit(INITIAL_VISIBLE);
+                }}
+                className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
               >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
+                <option value="all">{t.players.filters.allClubs}</option>
+                {sortedClubs.map((c) => (
+                  <option key={c.club_id} value={c.club_id}>
+                    {getLocalizedText(c.name, locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
-          <label className="flex items-center gap-2">
-            <span className="shrink-0 font-medium">{t.players.filters.club}</span>
-            <select
-              value={clubId}
-              onChange={(e) => {
-                setClubId(e.target.value);
-                setVisibleLimit(INITIAL_VISIBLE);
-              }}
-              className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
-            >
-              <option value="all">{t.players.filters.allClubs}</option>
-              {sortedClubs.map((c) => (
-                <option key={c.club_id} value={c.club_id}>
-                  {getLocalizedText(c.name, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
+            <label className="flex items-center gap-2">
+              <span className="shrink-0 font-medium">
+                {t.players.filters.minMinutes}
+              </span>
+              <select
+                value={minMinutes}
+                onChange={(e) => {
+                  setMinMinutes(Number(e.target.value));
+                  setVisibleLimit(INITIAL_VISIBLE);
+                }}
+                className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)] tabular-nums"
+              >
+                {MIN_MINUTES_OPTIONS.map((m) => (
+                  <option key={m} value={m}>
+                    {`≥ ${m}`}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          <label className="flex items-center gap-2">
-            <span className="shrink-0 font-medium">
-              {t.players.filters.minMinutes}
-            </span>
-            <select
-              value={minMinutes}
-              onChange={(e) => {
-                setMinMinutes(Number(e.target.value));
-                setVisibleLimit(INITIAL_VISIBLE);
-              }}
-              className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)] tabular-nums"
-            >
-              {MIN_MINUTES_OPTIONS.map((m) => (
-                <option key={m} value={m}>
-                  {`≥ ${m}`}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex items-center gap-2">
-            <span className="shrink-0 font-medium">{t.players.filters.sort}</span>
-            <select
-              value={sort}
-              onChange={(e) => {
-                setSort(e.target.value as SortKey);
-                setVisibleLimit(INITIAL_VISIBLE);
-              }}
-              className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
-            >
-              <option value="impact90">{t.players.sort.impact90}</option>
-              <option value="rating">{t.players.sort.rating}</option>
-              <option value="keyPasses90">{t.players.sort.keyPasses90}</option>
-              <option value="tackles90">{t.players.sort.tackles90}</option>
-              <option value="goals">{t.players.sort.goals}</option>
-              <option value="assists">{t.players.sort.assists}</option>
-              <option value="bench">{t.players.sort.bench}</option>
-            </select>
-          </label>
-        </div>
-      </form>
+            <label className="flex items-center gap-2">
+              <span className="shrink-0 font-medium">{t.players.filters.sort}</span>
+              <select
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value as SortKey);
+                  setVisibleLimit(INITIAL_VISIBLE);
+                }}
+                className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+              >
+                <option value="impact90">{t.players.sort.impact90}</option>
+                <option value="rating">{t.players.sort.rating}</option>
+                <option value="keyPasses90">{t.players.sort.keyPasses90}</option>
+                <option value="tackles90">{t.players.sort.tackles90}</option>
+                <option value="goals">{t.players.sort.goals}</option>
+                <option value="assists">{t.players.sort.assists}</option>
+                <option value="bench">{t.players.sort.bench}</option>
+              </select>
+            </label>
+          </div>
+        </form>
+      </search>
 
       {/* Asymmetric 12-col layout: 8 (table) / 4 (Top Super-Subs aside) */}
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-0">
@@ -217,7 +256,8 @@ export function PlayersClient({
             {(category !== "all" ||
               clubId !== "all" ||
               minMinutes !== DEFAULT_PLAYERS_QUERY.minMinutes ||
-              sort !== DEFAULT_PLAYERS_QUERY.sort) && (
+              sort !== DEFAULT_PLAYERS_QUERY.sort ||
+              searchQuery.trim() !== "") && (
               <button
                 type="button"
                 onClick={resetFilters}

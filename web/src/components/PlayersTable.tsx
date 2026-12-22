@@ -147,7 +147,7 @@ export function PlayersTable({
                 </div>
                 <Link
                   href={`/club/${player.club_id}/`}
-                  className="block truncate text-xs text-[var(--text-secondary)] hover:text-[var(--accent-maroon)] hover:underline"
+                  className="inline-block max-w-full truncate text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                 >
                   {getLocalizedText(player.club_name, locale)}
                 </Link>

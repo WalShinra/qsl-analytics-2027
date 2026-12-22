@@ -92,7 +92,8 @@ export function MethodologyClient({
           {generatedAt ? (
             <div className="col-span-2 sm:col-span-4">
               <dt className="inline font-medium text-[var(--text-secondary)]">
-                {t.methodology.dataUpdatedLabel}:{" "}
+                {t.methodology.dataUpdatedLabel}
+                {locale === "fr" ? " " : ": "}
               </dt>
               <dd className="inline font-semibold text-[var(--text-primary)]">
                 <BidiNum>{formatDateTime(generatedAt, locale)}</BidiNum>
@@ -115,6 +116,9 @@ export function MethodologyClient({
           <p className="font-editorial mt-1.5 text-base leading-relaxed text-[var(--text-primary)]">
             {t.methodology.sections.xpts.xgSummaryBody}
           </p>
+          <p className="mt-2 border-t border-[var(--border-subtle)] pt-2 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+            {t.methodology.sections.xpts.xgWeightsLine}
+          </p>
         </aside>
 
         <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
@@ -130,8 +134,9 @@ export function MethodologyClient({
             className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[0.8125rem]"
           >
             <p>
-              P(H = i, A = j) = (e^(-xG_home) · xG_home^i / i!) × (e^(-xG_away) ·
-              xG_away^j / j!)
+              <span className="whitespace-nowrap">P(H = i, A = j) =</span>{" "}
+              <span className="whitespace-nowrap">(e^(-xG_home) · xG_home^i / i!)</span>{" "}
+              <span className="whitespace-nowrap">× (e^(-xG_away) · xG_away^j / j!)</span>
             </p>
             <p className="mt-2 text-[var(--text-secondary)]">
               P_win_home = Σ P(i &gt; j) &nbsp;|&nbsp; P_draw = Σ P(i = j)

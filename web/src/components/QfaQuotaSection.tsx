@@ -129,13 +129,17 @@ function StackedShareRow({
 function UsageRow({
   label,
   capNote,
+  totalUsedLabel,
   used,
+  totalUsed,
   cap,
   barColor,
 }: {
   label: string;
   capNote?: string;
+  totalUsedLabel?: string;
   used: number | null;
+  totalUsed?: number | null;
   cap: number;
   barColor: string;
 }) {
@@ -166,6 +170,18 @@ function UsageRow({
       {capNote ? (
         <p className="text-[0.6875rem] leading-snug text-[var(--text-secondary)]">
           {capNote}
+        </p>
+      ) : null}
+      {totalUsedLabel ? (
+        <p className="flex items-baseline justify-between gap-2 border-t border-dashed border-[var(--border-subtle)] pt-1.5 text-[0.6875rem] text-[var(--text-secondary)]">
+          <span>{totalUsedLabel}</span>
+          {totalUsed !== null && totalUsed !== undefined ? (
+            <BidiNum className="shrink-0 font-semibold text-[var(--text-primary)]">
+              {totalUsed}
+            </BidiNum>
+          ) : (
+            <span className="shrink-0 font-semibold">{t.common.na}</span>
+          )}
         </p>
       ) : null}
     </div>
@@ -259,14 +275,24 @@ export function QfaQuotaSection({
               <UsageRow
                 label={t.club.quota.peakForeign}
                 capNote={t.club.quota.peakForeignCapNote}
-                used={quota.quota_usage.max_foreign_in_match}
+                totalUsedLabel={t.club.quota.totalUsedInMatch}
+                used={
+                  quota.quota_usage.max_foreign_starters_in_match ??
+                  quota.quota_usage.max_foreign_in_match
+                }
+                totalUsed={quota.quota_usage.max_foreign_in_match}
                 cap={quota.quota_usage.foreign_cap}
                 barColor="bg-[var(--accent-maroon)]"
               />
               <UsageRow
                 label={t.club.quota.peakTalented}
                 capNote={t.club.quota.peakTalentedCapNote}
-                used={quota.quota_usage.max_talented_in_match}
+                totalUsedLabel={t.club.quota.totalUsedInMatch}
+                used={
+                  quota.quota_usage.max_talented_starters_in_match ??
+                  quota.quota_usage.max_talented_in_match
+                }
+                totalUsed={quota.quota_usage.max_talented_in_match}
                 cap={quota.quota_usage.talented_cap}
                 barColor="bg-[var(--accent-sand)]"
               />

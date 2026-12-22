@@ -514,6 +514,8 @@ class _ClubDetailAcc:
     )
     max_foreign_in_match: Optional[int] = None
     max_talented_in_match: Optional[int] = None
+    max_foreign_starters_in_match: Optional[int] = None
+    max_talented_starters_in_match: Optional[int] = None
     bench_appearances: int = 0
     bench_goals: int = 0
     bench_assists: int = 0
@@ -592,8 +594,15 @@ def build_clubs(
                 acc.matches_with_lineups += 1
                 foreign_used = 0
                 talented_used = 0
+                foreign_starters = 0
+                talented_starters = 0
                 for player in team_players:
                     acc.quota_by_cat[player.category].add(player)
+                    if player.started:
+                        if player.category == PlayerCategory.FOREIGN:
+                            foreign_starters += 1
+                        elif player.category == PlayerCategory.TALENTED:
+                            talented_starters += 1
                     if player.minutes_played > 0:
                         if player.category == PlayerCategory.FOREIGN:
                             foreign_used += 1
@@ -607,6 +616,16 @@ def build_clubs(
                     acc.max_foreign_in_match = foreign_used
                 if acc.max_talented_in_match is None or talented_used > acc.max_talented_in_match:
                     acc.max_talented_in_match = talented_used
+                if (
+                    acc.max_foreign_starters_in_match is None
+                    or foreign_starters > acc.max_foreign_starters_in_match
+                ):
+                    acc.max_foreign_starters_in_match = foreign_starters
+                if (
+                    acc.max_talented_starters_in_match is None
+                    or talented_starters > acc.max_talented_starters_in_match
+                ):
+                    acc.max_talented_starters_in_match = talented_starters
 
     clubs_list: list[ClubProfile] = []
     for row in standings.standings:
@@ -678,6 +697,8 @@ def build_clubs(
                     quota_usage=QuotaUsageStats(
                         max_foreign_in_match=acc.max_foreign_in_match,
                         max_talented_in_match=acc.max_talented_in_match,
+                        max_foreign_starters_in_match=acc.max_foreign_starters_in_match,
+                        max_talented_starters_in_match=acc.max_talented_starters_in_match,
                         foreign_cap=QFA_MAX_FOREIGN,
                         talented_cap=QFA_MAX_TALENTED,
                     ),

@@ -9,6 +9,7 @@ export interface Dictionary {
   nav: {
     ariaLabel: string;
     standings: string;
+    matches: string;
     players: string;
     compare: string;
     dashboard: string;
@@ -49,6 +50,9 @@ export interface Dictionary {
     description: string;
     headlineFactLabel: string;
     latestRoundHeading: string;
+    latestRoundBanner: string;
+    viewAllMatches: string;
+    matchesCountSuffix: string;
     matchCardLink: string;
     noRoundYet: string;
     leaderLabel: string;
@@ -110,6 +114,19 @@ export interface Dictionary {
       action: string;
     };
   };
+  matchesPage: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    roundLabel: string;
+    clubFilterLabel: string;
+    allClubs: string;
+    prevRound: string;
+    nextRound: string;
+    countLabel: string;
+    empty: string;
+    resetFilters: string;
+  };
   club: {
     breadcrumb: string;
     switcherLabel: string;
@@ -141,6 +158,7 @@ export interface Dictionary {
       peakForeignCapNote: string;
       peakTalented: string;
       peakTalentedCapNote: string;
+      totalUsedInMatch: string;
       capSuffix: string;
       minutesShareTitle: string;
       giShareTitle: string;
@@ -213,6 +231,9 @@ export interface Dictionary {
     switcherLabel: string;
     roundShortPrefix: string;
     openStudio: string;
+    viewRead: string;
+    viewExport: string;
+    backToMatch: string;
     formatLabel: string;
     formatSocial: string;
     formatBroadcast: string;
@@ -295,6 +316,9 @@ export interface Dictionary {
       allClubs: string;
       minMinutes: string;
       sort: string;
+      searchLabel: string;
+      searchPlaceholder: string;
+      clearSearch: string;
     };
     sort: {
       impact90: string;
@@ -411,6 +435,7 @@ export interface Dictionary {
         title: string;
         xgSummaryTitle: string;
         xgSummaryBody: string;
+        xgWeightsLine: string;
         p1: string;
         p2: string;
         formulaNote: string;
@@ -450,6 +475,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       ariaLabel: "التنقل الرئيسي",
       standings: "الترتيب",
+      matches: "المباريات",
       players: "اللاعبون",
       compare: "المقارنة",
       dashboard: "الترتيب",
@@ -491,6 +517,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         "مقارنة بين نقاط الأندية الفعلية وما تعكسه جودة الفرص من نقاط متوقعة.",
       headlineFactLabel: "رقم الجولة",
       latestRoundHeading: "آخر جولة",
+      latestRoundBanner: "آخر جولة",
+      viewAllMatches: "عرض جميع المباريات",
+      matchesCountSuffix: "مباريات",
       matchCardLink: "بطاقة المباراة",
       noRoundYet: "بانتظار الجولة 1",
       leaderLabel: "المتصدر",
@@ -552,6 +581,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         action: "عرض المنهجية",
       },
     },
+    matchesPage: {
+      eyebrow: "دوري بنك الدوحة لنجوم قطر",
+      title: "المباريات",
+      subtitle: "نتائج الجولات والأهداف المتوقعة والوصول المباشر إلى بطاقة كل مباراة.",
+      roundLabel: "الجولة",
+      clubFilterLabel: "النادي",
+      allClubs: "جميع الأندية",
+      prevRound: "الجولة السابقة",
+      nextRound: "الجولة التالية",
+      countLabel: "مباريات",
+      empty: "لا توجد مباريات مطابقة.",
+      resetFilters: "إعادة الضبط",
+    },
     club: {
       breadcrumb: "الأندية",
       switcherLabel: "النادي",
@@ -579,10 +621,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         subheading: "توزيع الدقائق والمساهمات التهديفية بين فئات اللاعبين.",
         ruleLabel: "2026-2027",
         lineupsCoverage: "مباريات بتشكيلة",
-        peakForeign: "أقصى أجانب في مباراة",
+        peakForeign: "أقصى أجانب أساسيين في مباراة",
         peakForeignCapNote: "الحد الأقصى 5 لاعبين في الملعب في الوقت ذاته",
-        peakTalented: "أقصى موهوبين في مباراة",
+        peakTalented: "أقصى موهوبين أساسيين في مباراة",
         peakTalentedCapNote: "الحد الأقصى لاعبان في الملعب في الوقت ذاته",
+        totalUsedInMatch: "إجمالي المستخدمين في مباراة (مع البدلاء)",
         capSuffix: "الحد الأقصى",
         minutesShareTitle: "حصة الدقائق",
         giShareTitle: "حصة الأهداف والتمريرات",
@@ -655,6 +698,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       switcherLabel: "المباراة",
       roundShortPrefix: "ج",
       openStudio: "بطاقة المباراة",
+      viewRead: "ملخص المباراة",
+      viewExport: "تصدير PNG",
+      backToMatch: "العودة للمباراة",
       formatLabel: "التنسيق",
       formatSocial: "سوشيال",
       formatBroadcast: "بث تلفزيوني",
@@ -737,6 +783,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         allClubs: "جميع الأندية",
         minMinutes: "الدقائق",
         sort: "الترتيب",
+        searchLabel: "بحث",
+        searchPlaceholder: "ابحث باسم اللاعب...",
+        clearSearch: "مسح البحث",
       },
       sort: {
         impact90: "التأثير / 90",
@@ -855,6 +904,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           xgSummaryTitle: "الأهداف المتوقعة xG",
           xgSummaryBody:
             "يقيس xG جودة الفرص في كل مباراة اعتماداً على ركلات الجزاء والفرص الكبيرة ومكان التسديد داخل المنطقة أو خارجها. نستخدم هذا التقدير لغياب أرقام xG الرسمية هذا الموسم.",
+          xgWeightsLine:
+            "الأوزان: ركلة جزاء 0.76 · فرصة كبيرة 0.36 · تسديدة أخرى داخل المنطقة 0.09 · تسديدة خارج المنطقة 0.03.",
           p1: "تحسب احتمالات الفوز والتعادل والخسارة انطلاقاً من xG كل فريق عبر توزيع بواسون.",
           p2: "تمتد الحسابات تلقائياً لتغطية المباريات ذات الفرص الكثيرة بدقة.",
           formulaNote: "تُحسب النقاط المتوقعة بثلاث نقاط للفوز ونقطة للتعادل:",
@@ -902,6 +953,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       ariaLabel: "Primary navigation",
       standings: "Standings",
+      matches: "Matches",
       players: "Players",
       compare: "Compare",
       dashboard: "Standings",
@@ -943,6 +995,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         "Actual club points set against expected points built from shot quality.",
       headlineFactLabel: "Round stat",
       latestRoundHeading: "Latest round",
+      latestRoundBanner: "Latest round",
+      viewAllMatches: "View all matches",
+      matchesCountSuffix: "matches",
       matchCardLink: "Match card",
       noRoundYet: "Awaiting Round 1",
       leaderLabel: "Leader",
@@ -1004,6 +1059,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         action: "Read methodology",
       },
     },
+    matchesPage: {
+      eyebrow: "Doha Bank Stars League",
+      title: "Matches",
+      subtitle: "Results, expected goals, and direct access to every match card.",
+      roundLabel: "Round",
+      clubFilterLabel: "Club",
+      allClubs: "All clubs",
+      prevRound: "Previous round",
+      nextRound: "Next round",
+      countLabel: "matches",
+      empty: "No matches found.",
+      resetFilters: "Reset",
+    },
     club: {
       breadcrumb: "Clubs",
       switcherLabel: "Club",
@@ -1031,10 +1099,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         subheading: "Minutes and goal contributions split across registration groups.",
         ruleLabel: "2026-2027",
         lineupsCoverage: "Matches with lineups",
-        peakForeign: "Peak foreign players in a match",
+        peakForeign: "Peak foreign starters",
         peakForeignCapNote: "QFA cap: 5 on pitch at once",
-        peakTalented: "Peak talented players in a match",
+        peakTalented: "Peak talented U21 starters",
         peakTalentedCapNote: "QFA cap: 2 on pitch at once",
+        totalUsedInMatch: "Total used in a match (incl. subs)",
         capSuffix: "Cap",
         minutesShareTitle: "Share of minutes",
         giShareTitle: "Share of goal involvements",
@@ -1107,6 +1176,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       switcherLabel: "Match",
       roundShortPrefix: "R",
       openStudio: "Match card",
+      viewRead: "Match view",
+      viewExport: "Export PNG",
+      backToMatch: "Back to match",
       formatLabel: "Format",
       formatSocial: "Social",
       formatBroadcast: "Broadcast TV",
@@ -1189,6 +1261,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         allClubs: "All",
         minMinutes: "Minutes",
         sort: "Sort",
+        searchLabel: "Search",
+        searchPlaceholder: "Search player name...",
+        clearSearch: "Clear search",
       },
       sort: {
         impact90: "Impact / 90",
@@ -1307,6 +1382,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           xgSummaryTitle: "Expected goals xG",
           xgSummaryBody:
             "xG measures shot quality from penalties, big chances, and whether each effort comes inside or outside the box. Official league xG is absent this season, so this shot model serves as our reference.",
+          xgWeightsLine:
+            "Weights: penalty 0.76 · big chance 0.36 · other shot inside box 0.09 · shot outside box 0.03.",
           p1: "Using both teams' xG, a Poisson distribution estimates win, draw, and loss probabilities.",
           p2: "The score grid scales with each match's xG so probabilities add up to 100%.",
           formulaNote: "Expected points award 3 for a win and 1 for a draw:",
@@ -1354,6 +1431,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       ariaLabel: "Navigation principale",
       standings: "Classement",
+      matches: "Matchs",
       players: "Joueurs",
       compare: "Comparateur",
       dashboard: "Classement",
@@ -1395,6 +1473,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         "Points réels de chaque club comparés aux points attendus selon la qualité des tirs.",
       headlineFactLabel: "Chiffre de la journée",
       latestRoundHeading: "Dernière journée",
+      latestRoundBanner: "Dernière journée",
+      viewAllMatches: "Voir tous les matchs",
+      matchesCountSuffix: "matchs",
       matchCardLink: "Fiche match",
       noRoundYet: "En attente de la J1",
       leaderLabel: "Leader",
@@ -1424,11 +1505,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         colPtsDelta: "Pts − xPTS",
         colXgPair: "xG / xGA",
         colAttackDelta: "Buts − xG",
-        colDefenseDelta: "GA − xGA",
+        colDefenseDelta: "BC − xGA",
         colForm: "Forme",
         sortHint: "Triable",
         partialNote: "Les écarts portent uniquement sur les matchs avec xG.",
-        defenseHint: "Un GA − xGA négatif signale moins de buts encaissés que prévu.",
+        defenseHint: "Un BC − xGA négatif signale moins de buts encaissés que prévu.",
         xgPendingNotice: "Les colonnes xG s'affichent dès que les données sont disponibles.",
       },
       chart: {
@@ -1456,6 +1537,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         action: "Voir la méthodologie",
       },
     },
+    matchesPage: {
+      eyebrow: "Doha Bank Stars League",
+      title: "Matchs",
+      subtitle: "Résultats, xG et accès direct à chaque fiche match.",
+      roundLabel: "Journée",
+      clubFilterLabel: "Club",
+      allClubs: "Tous les clubs",
+      prevRound: "Journée précédente",
+      nextRound: "Journée suivante",
+      countLabel: "matchs",
+      empty: "Aucun match trouvé.",
+      resetFilters: "Réinitialiser",
+    },
     club: {
       breadcrumb: "Clubs",
       switcherLabel: "Club",
@@ -1468,7 +1562,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgForLabel: "xG",
       xgAgainstLabel: "xGA",
       attackDeltaLabel: "Buts − xG",
-      defenseDeltaLabel: "GA − xGA",
+      defenseDeltaLabel: "BC − xGA",
       intervals: {
         heading: "Buts par tranches de 15 minutes",
         subheading: "Buts marqués et encaissés au fil du match.",
@@ -1483,10 +1577,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         subheading: "Part des minutes et des actions décisives par catégorie.",
         ruleLabel: "2026-2027",
         lineupsCoverage: "Matchs avec compo",
-        peakForeign: "Max étrangers sur un match",
+        peakForeign: "Pic de titulaires étrangers",
         peakForeignCapNote: "Plafond QFA : 5 simultanément sur le terrain",
-        peakTalented: "Max talentueux sur un match",
+        peakTalented: "Pic de titulaires espoirs U21",
         peakTalentedCapNote: "Plafond QFA : 2 simultanément sur le terrain",
+        totalUsedInMatch: "Total utilisés sur un match (entrants inclus)",
         capSuffix: "Plafond",
         minutesShareTitle: "Part des minutes",
         giShareTitle: "Part des actions décisives",
@@ -1559,6 +1654,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       switcherLabel: "Match",
       roundShortPrefix: "J",
       openStudio: "Fiche match",
+      viewRead: "Vue match",
+      viewExport: "Exporter PNG",
+      backToMatch: "Retour au match",
       formatLabel: "Format",
       formatSocial: "Social",
       formatBroadcast: "Diffusion TV",
@@ -1635,12 +1733,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         categoryLabel: "Catégorie",
         all: "Tous",
         localQat: "Locaux QAT",
-        talentedU21: "Talentueux U21",
+        talentedU21: "Espoirs U21",
         foreign: "Étrangers",
         club: "Club",
         allClubs: "Tous",
         minMinutes: "Minutes",
         sort: "Trier",
+        searchLabel: "Recherche",
+        searchPlaceholder: "Nom du joueur...",
+        clearSearch: "Effacer la recherche",
       },
       sort: {
         impact90: "Impact / 90",
@@ -1759,12 +1860,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           xgSummaryTitle: "Modèle xG",
           xgSummaryBody:
             "Le xG estime la qualité des tirs à partir des penalties, des grosses occasions et de la zone de tir. Aucun xG officiel n'étant fourni cette saison, ce modèle sert de référence.",
+          xgWeightsLine:
+            "Pondérations : penalty 0.76 · grosse occasion 0.36 · autre tir dans la surface 0.09 · tir hors surface 0.03.",
           p1: "À partir du xG des deux équipes, la loi de Poisson calcule les probabilités de victoire, de nul et de défaite.",
           p2: "La grille de scores s'adapte à chaque match pour couvrir tous les scénarios probables.",
           formulaNote: "Conversion en points attendus : 3 pour une victoire, 1 pour un nul.",
           deltaBulletsTitle: "Lecture des écarts",
           bulletAttack: "Buts − xG : positif signifie une finition au-dessus des attentes.",
-          bulletDefense: "GA − xGA : négatif signifie moins de buts encaissés que prévu.",
+          bulletDefense: "BC − xGA : négatif signifie moins de buts encaissés que prévu.",
           bulletPoints: "Pts − xPTS : écart entre les points réels et attendus.",
           missingXgTitle: "Si le xG manque",
           missingXgBody:

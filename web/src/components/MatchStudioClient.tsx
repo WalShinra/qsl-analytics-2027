@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BidiNum, ScorePair } from "@/components/BidiNum";
@@ -33,6 +33,7 @@ export function MatchStudioClient({
 }) {
   const { locale, t } = useLanguage();
   const router = useRouter();
+  const [viewMode, setViewMode] = useState<"read" | "export">("read");
 
   const {
     preset,
@@ -71,15 +72,24 @@ export function MatchStudioClient({
   };
 
   return (
-    <div className="min-w-0 max-w-full space-y-6">
+    <div className="min-w-0 max-w-full space-y-5">
       {/* Breadcrumb + match switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
           <Link
             href="/"
-            className="hover:text-[var(--accent-maroon)] hover:underline"
+            className="underline-offset-4 hover:text-[#8A1538] hover:underline"
           >
             {t.nav.standings}
+          </Link>
+          <span aria-hidden="true" className="text-[var(--border-strong)]">
+            /
+          </span>
+          <Link
+            href="/matches/"
+            className="underline-offset-4 hover:text-[#8A1538] hover:underline"
+          >
+            {t.nav.matches}
           </Link>
           <span aria-hidden="true" className="text-[var(--border-strong)]">
             /
@@ -109,68 +119,102 @@ export function MatchStudioClient({
         ) : null}
       </div>
 
-      {/* Editorial title + metadata */}
-      <header className="space-y-1.5 border-b border-[var(--border-subtle)] pb-5">
-        <p className="text-xs font-semibold text-[var(--accent-maroon)]">
-          {match ? (
-            <>
-              {t.common.round} <BidiNum>{match.round_number}</BidiNum> ·{" "}
-              <BidiNum>{t.brand.seasonBadge}</BidiNum>
-            </>
-          ) : (
-            <>
-              {t.matchStudio.breadcrumb} ·{" "}
-              <BidiNum>{t.brand.seasonBadge}</BidiNum>
-            </>
-          )}
-        </p>
-
-        <h1
-          className="font-editorial font-semibold text-[var(--text-primary)]"
-          style={{
-            fontSize: "clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem)",
-            lineHeight: 1.15,
-          }}
-        >
-          {match ? (
-            <span className="inline-flex flex-wrap items-baseline gap-x-2">
-              <span>{getLocalizedText(match.home_team.name, locale)}</span>
-              <ScorePair
-                home={match.score.home}
-                away={match.score.away}
-                naLabel={t.common.na}
-                className="font-semibold text-[var(--accent-maroon)]"
-              />
-              <span>{getLocalizedText(match.away_team.name, locale)}</span>
-            </span>
-          ) : (
-            t.matchStudio.unavailable.title
-          )}
-        </h1>
-
-        {match ? (
-          <p className="text-sm text-[var(--text-secondary)]">
-            {match.stadium
-              ? getLocalizedText(match.stadium, locale)
-              : t.common.na}{" "}
-            · <BidiNum>{formatDateTime(match.kickoff_utc, locale)}</BidiNum>
+      {/* Editorial title (clickable club names) + mode switch (Match view / Export PNG) */}
+      <header className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-4 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0 space-y-1">
+          <p className="text-xs font-semibold text-[var(--accent-maroon)]">
+            {match ? (
+              <>
+                {t.common.round} <BidiNum>{match.round_number}</BidiNum> ·{" "}
+                <BidiNum>{t.brand.seasonBadge}</BidiNum>
+              </>
+            ) : (
+              <>
+                {t.matchStudio.breadcrumb} ·{" "}
+                <BidiNum>{t.brand.seasonBadge}</BidiNum>
+              </>
+            )}
           </p>
+
+          <h1
+            className="font-editorial font-semibold text-[var(--text-primary)]"
+            style={{
+              fontSize: "clamp(1.45rem, 1.15rem + 1.25vw, 2.15rem)",
+              lineHeight: 1.15,
+            }}
+          >
+            {match ? (
+              <span className="inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <Link
+                  href={`/club/${match.home_team.id}/`}
+                  className="underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                >
+                  {getLocalizedText(match.home_team.name, locale)}
+                </Link>
+                <ScorePair
+                  home={match.score.home}
+                  away={match.score.away}
+                  naLabel={t.common.na}
+                  className="font-semibold text-[var(--accent-maroon)]"
+                />
+                <Link
+                  href={`/club/${match.away_team.id}/`}
+                  className="underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                >
+                  {getLocalizedText(match.away_team.name, locale)}
+                </Link>
+              </span>
+            ) : (
+              t.matchStudio.unavailable.title
+            )}
+          </h1>
+
+          {match ? (
+            <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
+              {match.stadium
+                ? getLocalizedText(match.stadium, locale)
+                : t.common.na}{" "}
+              · <BidiNum>{formatDateTime(match.kickoff_utc, locale)}</BidiNum>
+            </p>
+          ) : null}
+        </div>
+
+        {/* Mode switch: Web reading view (default) vs PNG Export Studio */}
+        {match ? (
+          <div
+            role="tablist"
+            aria-label={t.matchStudio.formatLabel}
+            className="flex shrink-0 items-center gap-2 self-start md:self-end"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "read"}
+              onClick={() => setViewMode("read")}
+              className={`min-h-9 rounded-[2px] border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                viewMode === "read"
+                  ? "border-[var(--text-primary)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                  : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {t.matchStudio.viewRead}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "export"}
+              onClick={() => setViewMode("export")}
+              className={`min-h-9 rounded-[2px] border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                viewMode === "export"
+                  ? "border-[var(--accent-maroon)] bg-[var(--accent-maroon)] text-white"
+                  : "border-[var(--accent-maroon)] bg-[var(--bg-surface)] text-[var(--accent-maroon)] hover:bg-[var(--accent-maroon)] hover:text-white"
+              }`}
+            >
+              {t.matchStudio.viewExport}
+            </button>
+          </div>
         ) : null}
       </header>
-
-      {/* Export Toolbar (Social, Broadcast, Lineup) */}
-      <ExportToolbar
-        preset={preset}
-        onPresetChange={setPreset}
-        onExport={handleExport}
-        isExporting={isExporting}
-        formatGroupLabel={t.matchStudio.formatLabel}
-        socialLabel={t.matchStudio.formatSocial}
-        broadcastLabel={t.matchStudio.formatBroadcast}
-        lineupLabel={t.matchStudio.formatLineup}
-        exportLabel={t.matchStudio.exportPng}
-        exportingLabel={t.matchStudio.exporting}
-      />
 
       {/* Unavailable Notice */}
       {!match ? (
@@ -184,33 +228,54 @@ export function MatchStudioClient({
           <p className="mt-1.5 max-w-[66ch] text-xs text-[var(--text-secondary)]">
             {t.matchStudio.unavailable.hint}
           </p>
+          <p className="mt-3 text-xs text-[var(--text-secondary)]">
+            <span className="font-mono font-semibold">{t.common.na}</span>
+          </p>
         </section>
-      ) : null}
-
-      {/* Responsive Preview Stage */}
-      <ExportStage
-        preset={preset}
-        exportStatus={exportStatus}
-        exportError={exportError}
-        exportedResult={exportedResult}
-        exportedTitle={t.matchStudio.exportedPreviewTitle}
-        downloadAgainLabel={t.matchStudio.downloadAgain}
-        previewAlt={titleText}
-      >
-        {preset === "lineup" ? (
-          <LineupCanvas ref={canvasRef} match={match} locale={locale} />
-        ) : (
-          <MatchStudioCanvas
-            ref={canvasRef}
-            match={match}
-            format={preset}
-            locale={locale}
+      ) : viewMode === "read" ? (
+        /* Default Web Reading View: 7/5 layout fitting on 1280px screen */
+        <MatchLineups match={match} />
+      ) : (
+        /* Separate PNG Export Studio (Social 1080×1350, Broadcast TV 1920×1080, Lineup 1080×1350) */
+        <section
+          aria-label={t.matchStudio.viewExport}
+          className="space-y-4"
+        >
+          <ExportToolbar
+            preset={preset}
+            onPresetChange={setPreset}
+            onExport={handleExport}
+            isExporting={isExporting}
+            formatGroupLabel={t.matchStudio.formatLabel}
+            socialLabel={t.matchStudio.formatSocial}
+            broadcastLabel={t.matchStudio.formatBroadcast}
+            lineupLabel={t.matchStudio.formatLineup}
+            exportLabel={t.matchStudio.exportPng}
+            exportingLabel={t.matchStudio.exporting}
           />
-        )}
-      </ExportStage>
 
-      {/* Tactical Pitch 11v11 + Enriched Match Key Stats Summary */}
-      {match ? <MatchLineups match={match} /> : null}
+          <ExportStage
+            preset={preset}
+            exportStatus={exportStatus}
+            exportError={exportError}
+            exportedResult={exportedResult}
+            exportedTitle={t.matchStudio.exportedPreviewTitle}
+            downloadAgainLabel={t.matchStudio.downloadAgain}
+            previewAlt={titleText}
+          >
+            {preset === "lineup" ? (
+              <LineupCanvas ref={canvasRef} match={match} locale={locale} />
+            ) : (
+              <MatchStudioCanvas
+                ref={canvasRef}
+                match={match}
+                format={preset}
+                locale={locale}
+              />
+            )}
+          </ExportStage>
+        </section>
+      )}
     </div>
   );
 }

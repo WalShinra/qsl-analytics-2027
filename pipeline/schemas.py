@@ -326,6 +326,8 @@ class QuotaGroupVsLocal(BaseModel):
 class QuotaUsageStats(BaseModel):
     max_foreign_in_match: Optional[int] = None
     max_talented_in_match: Optional[int] = None
+    max_foreign_starters_in_match: Optional[int] = None
+    max_talented_starters_in_match: Optional[int] = None
     foreign_cap: int = 5
     talented_cap: int = 2
 

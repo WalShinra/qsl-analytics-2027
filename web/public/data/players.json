@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-22T20:16:10.812222Z",
+  "generated_at": "2026-12-22T21:11:06.309025Z",
   "players_count": 278,
   "players": [
     {
@@ -29,7 +29,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 8.87,
       "key_passes_per_90": 5.03,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "120007",
@@ -56,7 +56,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.86,
       "key_passes_per_90": 2.1,
-      "tackles_per_90": 1.65
+      "tackles_per_90": 1.3
     },
     {
       "player_id": "612126",
@@ -83,7 +83,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.63,
       "key_passes_per_90": 1.09,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.08
     },
     {
       "player_id": "72994",
@@ -110,7 +110,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.33,
       "key_passes_per_90": 0.58,
-      "tackles_per_90": 1.78
+      "tackles_per_90": 0.77
     },
     {
       "player_id": "97262",
@@ -137,7 +137,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 8.24,
       "key_passes_per_90": 4.76,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.17
     },
     {
       "player_id": "50554203",
@@ -164,7 +164,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.8,
       "key_passes_per_90": 2.87,
-      "tackles_per_90": 1.51
+      "tackles_per_90": 0.96
     },
     {
       "player_id": "331904",
@@ -191,7 +191,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.97,
       "key_passes_per_90": 3.12,
-      "tackles_per_90": 3.0
+      "tackles_per_90": 0.52
     },
     {
       "player_id": "892128",
@@ -218,7 +218,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.79,
       "key_passes_per_90": 1.51,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.25
     },
     {
       "player_id": "66641438",
@@ -245,7 +245,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.79,
       "key_passes_per_90": 2.28,
-      "tackles_per_90": 1.2
+      "tackles_per_90": 0.51
     },
     {
       "player_id": "70840862",
@@ -272,7 +272,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.28,
       "key_passes_per_90": 1.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.17
     },
     {
       "player_id": "3800395",
@@ -299,7 +299,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.27,
       "key_passes_per_90": 1.08,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 0.5
     },
     {
       "player_id": "280286",
@@ -326,7 +326,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 7.85,
       "key_passes_per_90": 3.92,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 1.14
     },
     {
       "player_id": "95490",
@@ -353,7 +353,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.12,
       "key_passes_per_90": 1.28,
-      "tackles_per_90": 1.45
+      "tackles_per_90": 0.73
     },
     {
       "player_id": "3219504",
@@ -380,7 +380,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.49,
       "key_passes_per_90": 1.45,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.27
     },
     {
       "player_id": "3071293",
@@ -407,7 +407,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.84,
       "key_passes_per_90": 3.2,
-      "tackles_per_90": 1.82
+      "tackles_per_90": 0.88
     },
     {
       "player_id": "404218",
@@ -434,7 +434,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 8.01,
       "key_passes_per_90": 2.64,
-      "tackles_per_90": 2.4
+      "tackles_per_90": 0.93
     },
     {
       "player_id": "56162394",
@@ -461,7 +461,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.29,
       "key_passes_per_90": 1.78,
-      "tackles_per_90": 1.57
+      "tackles_per_90": 0.97
     },
     {
       "player_id": "444665",
@@ -488,7 +488,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.8,
       "key_passes_per_90": 0.51,
-      "tackles_per_90": 1.29
+      "tackles_per_90": 0.34
     },
     {
       "player_id": "317938",
@@ -515,7 +515,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.31,
       "key_passes_per_90": 1.23,
-      "tackles_per_90": null
+      "tackles_per_90": 0.92
     },
     {
       "player_id": "8433790",
@@ -542,7 +542,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 7.05,
       "key_passes_per_90": 1.08,
-      "tackles_per_90": 1.37
+      "tackles_per_90": 0.27
     },
     {
       "player_id": "982966",
@@ -569,7 +569,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 8.03,
       "key_passes_per_90": 2.55,
-      "tackles_per_90": 1.05
+      "tackles_per_90": 0.45
     },
     {
       "player_id": "78275557",
@@ -596,7 +596,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 7.22,
       "key_passes_per_90": 2.56,
-      "tackles_per_90": 2.38
+      "tackles_per_90": 2.03
     },
     {
       "player_id": "3055840",
@@ -623,7 +623,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.21,
       "key_passes_per_90": 0.85,
-      "tackles_per_90": 2.71
+      "tackles_per_90": 1.61
     },
     {
       "player_id": "906857",
@@ -650,7 +650,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.65,
       "key_passes_per_90": 1.42,
-      "tackles_per_90": 1.43
+      "tackles_per_90": 1.14
     },
     {
       "player_id": "500031",
@@ -677,7 +677,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.11,
       "key_passes_per_90": 2.61,
-      "tackles_per_90": 1.35
+      "tackles_per_90": 0.9
     },
     {
       "player_id": "681229",
@@ -704,7 +704,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 7.12,
       "key_passes_per_90": 1.31,
-      "tackles_per_90": 1.68
+      "tackles_per_90": 1.53
     },
     {
       "player_id": "1397816",
@@ -731,7 +731,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.91,
       "key_passes_per_90": 1.46,
-      "tackles_per_90": null
+      "tackles_per_90": 0.13
     },
     {
       "player_id": "169621",
@@ -758,7 +758,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.26,
       "key_passes_per_90": 2.95,
-      "tackles_per_90": 1.45
+      "tackles_per_90": 0.76
     },
     {
       "player_id": "76789209",
@@ -785,7 +785,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 6.96,
       "key_passes_per_90": 1.97,
-      "tackles_per_90": 1.81
+      "tackles_per_90": 0.59
     },
     {
       "player_id": "343397",
@@ -812,7 +812,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.72,
       "key_passes_per_90": 0.67,
-      "tackles_per_90": 1.31
+      "tackles_per_90": 0.58
     },
     {
       "player_id": "63129054",
@@ -839,7 +839,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 7.02,
       "key_passes_per_90": 1.48,
-      "tackles_per_90": 1.61
+      "tackles_per_90": 0.32
     },
     {
       "player_id": "1206575",
@@ -866,7 +866,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 7.06,
       "key_passes_per_90": 1.26,
-      "tackles_per_90": 1.89
+      "tackles_per_90": 0.36
     },
     {
       "player_id": "1383831",
@@ -893,7 +893,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.78,
       "key_passes_per_90": 0.91,
-      "tackles_per_90": null
+      "tackles_per_90": 0.18
     },
     {
       "player_id": "375133",
@@ -920,7 +920,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 7.92,
       "key_passes_per_90": 5.27,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 0.66
     },
     {
       "player_id": "3227437",
@@ -947,7 +947,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.18,
       "key_passes_per_90": 1.37,
-      "tackles_per_90": 1.67
+      "tackles_per_90": 0.62
     },
     {
       "player_id": "506158",
@@ -974,7 +974,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.28,
       "key_passes_per_90": 3.49,
-      "tackles_per_90": 1.8
+      "tackles_per_90": 1.16
     },
     {
       "player_id": "378938",
@@ -1001,7 +1001,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.23,
       "key_passes_per_90": 1.36,
-      "tackles_per_90": 1.6
+      "tackles_per_90": 0.73
     },
     {
       "player_id": "64870140",
@@ -1028,7 +1028,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.02,
       "key_passes_per_90": 1.32,
-      "tackles_per_90": 1.34
+      "tackles_per_90": 0.77
     },
     {
       "player_id": "6525780",
@@ -1055,7 +1055,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.7,
       "key_passes_per_90": 1.06,
-      "tackles_per_90": 1.67
+      "tackles_per_90": 0.47
     },
     {
       "player_id": "78275558",
@@ -1082,7 +1082,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.96,
       "key_passes_per_90": 0.6,
-      "tackles_per_90": 1.1
+      "tackles_per_90": 0.45
     },
     {
       "player_id": "67757772",
@@ -1109,7 +1109,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.91,
       "key_passes_per_90": 1.1,
-      "tackles_per_90": null
+      "tackles_per_90": 0.22
     },
     {
       "player_id": "855152",
@@ -1136,7 +1136,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 7.32,
       "key_passes_per_90": 1.06,
-      "tackles_per_90": 2.92
+      "tackles_per_90": 1.33
     },
     {
       "player_id": "12515163",
@@ -1163,7 +1163,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.85,
       "key_passes_per_90": 1.13,
-      "tackles_per_90": 1.81
+      "tackles_per_90": 0.94
     },
     {
       "player_id": "62986601",
@@ -1190,7 +1190,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.13,
       "key_passes_per_90": 1.36,
-      "tackles_per_90": 1.46
+      "tackles_per_90": 0.78
     },
     {
       "player_id": "53069005",
@@ -1217,7 +1217,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.73,
       "key_passes_per_90": 1.05,
-      "tackles_per_90": 1.32
+      "tackles_per_90": 0.53
     },
     {
       "player_id": "526756",
@@ -1244,7 +1244,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.86,
       "key_passes_per_90": 0.6,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.24
     },
     {
       "player_id": "64055964",
@@ -1271,7 +1271,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 7.09,
       "key_passes_per_90": 1.34,
-      "tackles_per_90": 1.76
+      "tackles_per_90": 0.94
     },
     {
       "player_id": "13803655",
@@ -1298,7 +1298,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.76,
       "key_passes_per_90": 0.81,
-      "tackles_per_90": 2.63
+      "tackles_per_90": 1.34
     },
     {
       "player_id": "65558299",
@@ -1352,7 +1352,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.74,
       "key_passes_per_90": 1.1,
-      "tackles_per_90": 1.44
+      "tackles_per_90": 1.1
     },
     {
       "player_id": "6152292",
@@ -1379,7 +1379,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.66,
       "key_passes_per_90": 1.75,
-      "tackles_per_90": 2.47
+      "tackles_per_90": 1.64
     },
     {
       "player_id": "287032",
@@ -1406,7 +1406,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.17,
       "key_passes_per_90": 2.26,
-      "tackles_per_90": 2.19
+      "tackles_per_90": 1.67
     },
     {
       "player_id": "49537671",
@@ -1433,7 +1433,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.7,
       "key_passes_per_90": 5.21,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.24
     },
     {
       "player_id": "62289546",
@@ -1460,7 +1460,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.02,
       "key_passes_per_90": 1.0,
-      "tackles_per_90": 1.71
+      "tackles_per_90": 1.0
     },
     {
       "player_id": "51234002",
@@ -1487,7 +1487,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.94,
       "key_passes_per_90": 0.51,
-      "tackles_per_90": 1.7
+      "tackles_per_90": 1.27
     },
     {
       "player_id": "2346710",
@@ -1514,7 +1514,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.48,
       "key_passes_per_90": 0.43,
-      "tackles_per_90": 2.31
+      "tackles_per_90": 2.17
     },
     {
       "player_id": "68057117",
@@ -1541,7 +1541,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.93,
       "key_passes_per_90": 1.28,
-      "tackles_per_90": 1.15
+      "tackles_per_90": 0.73
     },
     {
       "player_id": "273282",
@@ -1568,7 +1568,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.16,
       "key_passes_per_90": 1.85,
-      "tackles_per_90": 2.13
+      "tackles_per_90": 1.48
     },
     {
       "player_id": "75519715",
@@ -1595,7 +1595,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.84,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.26
     },
     {
       "player_id": "169681",
@@ -1622,7 +1622,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.96,
       "key_passes_per_90": 0.51,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "895212",
@@ -1649,7 +1649,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.7,
       "key_passes_per_90": 0.57,
-      "tackles_per_90": null
+      "tackles_per_90": 0.19
     },
     {
       "player_id": "71886406",
@@ -1676,7 +1676,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 6.93,
       "key_passes_per_90": 1.69,
-      "tackles_per_90": 2.87
+      "tackles_per_90": 1.27
     },
     {
       "player_id": "39433433",
@@ -1703,7 +1703,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 7.16,
       "key_passes_per_90": 0.85,
-      "tackles_per_90": 1.28
+      "tackles_per_90": 0.85
     },
     {
       "player_id": "46866788",
@@ -1730,7 +1730,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.38,
       "key_passes_per_90": 1.0,
-      "tackles_per_90": 1.91
+      "tackles_per_90": 1.75
     },
     {
       "player_id": "29828294",
@@ -1757,7 +1757,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.83,
       "key_passes_per_90": 1.37,
-      "tackles_per_90": 1.09
+      "tackles_per_90": 0.46
     },
     {
       "player_id": "681245",
@@ -1784,7 +1784,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.01,
       "key_passes_per_90": 0.72,
-      "tackles_per_90": 2.6
+      "tackles_per_90": 1.53
     },
     {
       "player_id": "3161651",
@@ -1811,7 +1811,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.9,
       "key_passes_per_90": 1.27,
-      "tackles_per_90": 2.09
+      "tackles_per_90": 1.38
     },
     {
       "player_id": "372827",
@@ -1838,7 +1838,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.96,
       "key_passes_per_90": 1.52,
-      "tackles_per_90": 1.55
+      "tackles_per_90": 0.97
     },
     {
       "player_id": "76799040",
@@ -1865,7 +1865,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.68,
       "key_passes_per_90": 0.93,
-      "tackles_per_90": 2.41
+      "tackles_per_90": 1.98
     },
     {
       "player_id": "67739799",
@@ -1892,7 +1892,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.89,
       "key_passes_per_90": 0.12,
-      "tackles_per_90": 1.88
+      "tackles_per_90": 0.6
     },
     {
       "player_id": "67776560",
@@ -1919,7 +1919,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.18,
       "key_passes_per_90": 1.24,
-      "tackles_per_90": 2.04
+      "tackles_per_90": 0.99
     },
     {
       "player_id": "44727777",
@@ -1946,7 +1946,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.76,
       "key_passes_per_90": 1.3,
-      "tackles_per_90": 1.97
+      "tackles_per_90": 1.01
     },
     {
       "player_id": "376789",
@@ -1973,7 +1973,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.87,
       "key_passes_per_90": 1.03,
-      "tackles_per_90": 1.68
+      "tackles_per_90": 0.59
     },
     {
       "player_id": "75400764",
@@ -2000,7 +2000,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.1,
       "key_passes_per_90": 2.18,
-      "tackles_per_90": 1.73
+      "tackles_per_90": 1.45
     },
     {
       "player_id": "50926064",
@@ -2027,7 +2027,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.61,
       "key_passes_per_90": 0.19,
-      "tackles_per_90": 2.43
+      "tackles_per_90": 1.15
     },
     {
       "player_id": "72478439",
@@ -2054,7 +2054,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.04,
       "key_passes_per_90": 2.98,
-      "tackles_per_90": 1.95
+      "tackles_per_90": 0.79
     },
     {
       "player_id": "329832",
@@ -2081,7 +2081,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.76,
       "key_passes_per_90": 0.2,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "66591746",
@@ -2108,7 +2108,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.0,
       "key_passes_per_90": 0.95,
-      "tackles_per_90": null
+      "tackles_per_90": 0.48
     },
     {
       "player_id": "50340860",
@@ -2162,7 +2162,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.66,
       "key_passes_per_90": 1.45,
-      "tackles_per_90": 2.81
+      "tackles_per_90": 2.13
     },
     {
       "player_id": "3097248",
@@ -2189,7 +2189,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.85,
       "key_passes_per_90": 1.62,
-      "tackles_per_90": 2.67
+      "tackles_per_90": 2.22
     },
     {
       "player_id": "690852",
@@ -2216,7 +2216,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.26,
       "key_passes_per_90": 2.23,
-      "tackles_per_90": 1.2
+      "tackles_per_90": 0.64
     },
     {
       "player_id": "65019634",
@@ -2243,7 +2243,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.67,
       "key_passes_per_90": 1.13,
-      "tackles_per_90": 2.67
+      "tackles_per_90": 2.26
     },
     {
       "player_id": "7630360",
@@ -2270,7 +2270,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.81,
       "key_passes_per_90": 1.77,
-      "tackles_per_90": 2.75
+      "tackles_per_90": 0.89
     },
     {
       "player_id": "66406085",
@@ -2297,7 +2297,7 @@
       "sub_goal_involvements": 2,
       "avg_rating": 6.76,
       "key_passes_per_90": 1.37,
-      "tackles_per_90": 1.63
+      "tackles_per_90": 0.82
     },
     {
       "player_id": "2579143",
@@ -2324,7 +2324,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.68,
       "key_passes_per_90": 0.68,
-      "tackles_per_90": 1.75
+      "tackles_per_90": 0.59
     },
     {
       "player_id": "333316",
@@ -2351,7 +2351,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.8,
       "key_passes_per_90": 0.77,
-      "tackles_per_90": 1.36
+      "tackles_per_90": 0.77
     },
     {
       "player_id": "138546",
@@ -2378,7 +2378,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.4,
       "key_passes_per_90": 3.34,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 1.05
     },
     {
       "player_id": "6235435",
@@ -2405,7 +2405,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.02,
       "key_passes_per_90": 1.24,
-      "tackles_per_90": 1.47
+      "tackles_per_90": 0.62
     },
     {
       "player_id": "67752387",
@@ -2432,7 +2432,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.81,
       "key_passes_per_90": 0.1,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 0.9
     },
     {
       "player_id": "349020",
@@ -2459,7 +2459,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.68,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.22
     },
     {
       "player_id": "445415",
@@ -2486,7 +2486,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.92,
       "key_passes_per_90": 0.89,
-      "tackles_per_90": 1.61
+      "tackles_per_90": 0.89
     },
     {
       "player_id": "539531",
@@ -2513,7 +2513,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.69,
       "key_passes_per_90": 0.56,
-      "tackles_per_90": 1.25
+      "tackles_per_90": 0.56
     },
     {
       "player_id": "50575197",
@@ -2540,7 +2540,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.26,
       "key_passes_per_90": 0.12,
-      "tackles_per_90": 1.05
+      "tackles_per_90": 0.36
     },
     {
       "player_id": "223921",
@@ -2567,7 +2567,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.32,
       "key_passes_per_90": 0.28,
-      "tackles_per_90": 1.82
+      "tackles_per_90": 0.99
     },
     {
       "player_id": "430067",
@@ -2594,7 +2594,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.6,
       "key_passes_per_90": 0.72,
-      "tackles_per_90": 1.9
+      "tackles_per_90": 0.86
     },
     {
       "player_id": "690840",
@@ -2621,7 +2621,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.6,
       "key_passes_per_90": 0.49,
-      "tackles_per_90": 1.8
+      "tackles_per_90": 0.33
     },
     {
       "player_id": "76842",
@@ -2648,7 +2648,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.94,
       "key_passes_per_90": 0.4,
-      "tackles_per_90": 1.08
+      "tackles_per_90": 0.4
     },
     {
       "player_id": "15496954",
@@ -2675,7 +2675,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.79,
       "key_passes_per_90": 1.01,
-      "tackles_per_90": 2.38
+      "tackles_per_90": 1.62
     },
     {
       "player_id": "353680",
@@ -2702,7 +2702,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.2,
       "key_passes_per_90": 1.09,
-      "tackles_per_90": 1.71
+      "tackles_per_90": 0.44
     },
     {
       "player_id": "71346953",
@@ -2729,7 +2729,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.71,
       "key_passes_per_90": 0.82,
-      "tackles_per_90": 1.54
+      "tackles_per_90": 0.82
     },
     {
       "player_id": "77377780",
@@ -2756,7 +2756,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.67,
       "key_passes_per_90": 1.05,
-      "tackles_per_90": 3.36
+      "tackles_per_90": 1.76
     },
     {
       "player_id": "6438695",
@@ -2783,7 +2783,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 5.92,
       "key_passes_per_90": 0.38,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 0.76
     },
     {
       "player_id": "3140005",
@@ -2810,7 +2810,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 7.18,
       "key_passes_per_90": 3.8,
-      "tackles_per_90": 3.4
+      "tackles_per_90": 1.69
     },
     {
       "player_id": "17496903",
@@ -2837,7 +2837,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.88,
       "key_passes_per_90": 0.93,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "63029050",
@@ -2864,7 +2864,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.3,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 1.07
     },
     {
       "player_id": "60228866",
@@ -2891,7 +2891,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.63,
       "key_passes_per_90": 0.6,
-      "tackles_per_90": 3.49
+      "tackles_per_90": 2.98
     },
     {
       "player_id": "66405863",
@@ -2918,7 +2918,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.33,
       "key_passes_per_90": 0.75,
-      "tackles_per_90": null
+      "tackles_per_90": 0.75
     },
     {
       "player_id": "77150627",
@@ -2945,7 +2945,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.41,
       "key_passes_per_90": 0.42,
-      "tackles_per_90": 1.35
+      "tackles_per_90": 0.67
     },
     {
       "player_id": "2713882",
@@ -2972,7 +2972,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.83,
       "key_passes_per_90": 0.26,
-      "tackles_per_90": 1.33
+      "tackles_per_90": 0.34
     },
     {
       "player_id": "354181",
@@ -2999,7 +2999,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.51,
       "key_passes_per_90": 0.38,
-      "tackles_per_90": 1.53
+      "tackles_per_90": 1.14
     },
     {
       "player_id": "50461094",
@@ -3026,7 +3026,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.53,
       "key_passes_per_90": 0.61,
-      "tackles_per_90": 2.02
+      "tackles_per_90": 1.23
     },
     {
       "player_id": "71037298",
@@ -3053,7 +3053,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.81,
       "key_passes_per_90": 0.21,
-      "tackles_per_90": 2.36
+      "tackles_per_90": 1.72
     },
     {
       "player_id": "218677",
@@ -3080,7 +3080,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.78,
       "key_passes_per_90": 0.11,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 0.34
     },
     {
       "player_id": "51879478",
@@ -3107,7 +3107,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.73,
       "key_passes_per_90": 0.7,
-      "tackles_per_90": 1.81
+      "tackles_per_90": 0.94
     },
     {
       "player_id": "938131",
@@ -3134,7 +3134,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.92,
       "key_passes_per_90": 2.34,
-      "tackles_per_90": 1.21
+      "tackles_per_90": 0.59
     },
     {
       "player_id": "681242",
@@ -3161,7 +3161,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.42,
       "key_passes_per_90": 0.36,
-      "tackles_per_90": 2.07
+      "tackles_per_90": 1.32
     },
     {
       "player_id": "64932188",
@@ -3188,7 +3188,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.57,
       "key_passes_per_90": 1.41,
-      "tackles_per_90": 1.14
+      "tackles_per_90": 0.39
     },
     {
       "player_id": "8433792",
@@ -3215,7 +3215,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.66,
       "key_passes_per_90": 1.55,
-      "tackles_per_90": 1.66
+      "tackles_per_90": 1.16
     },
     {
       "player_id": "51439302",
@@ -3242,7 +3242,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.24,
       "key_passes_per_90": 0.85,
-      "tackles_per_90": 1.96
+      "tackles_per_90": 1.55
     },
     {
       "player_id": "66399149",
@@ -3269,7 +3269,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.19,
       "key_passes_per_90": 0.29,
-      "tackles_per_90": 1.75
+      "tackles_per_90": 1.01
     },
     {
       "player_id": "415833",
@@ -3296,7 +3296,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.6,
       "key_passes_per_90": 0.51,
-      "tackles_per_90": 3.26
+      "tackles_per_90": 2.39
     },
     {
       "player_id": "1765553",
@@ -3323,7 +3323,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.39,
       "key_passes_per_90": 0.2,
-      "tackles_per_90": 1.88
+      "tackles_per_90": 1.01
     },
     {
       "player_id": "2576359",
@@ -3350,7 +3350,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.92,
       "key_passes_per_90": 1.29,
-      "tackles_per_90": 2.81
+      "tackles_per_90": 1.03
     },
     {
       "player_id": "77166333",
@@ -3377,7 +3377,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.74,
       "key_passes_per_90": 0.92,
-      "tackles_per_90": 3.0
+      "tackles_per_90": 1.22
     },
     {
       "player_id": "681251",
@@ -3404,7 +3404,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.48,
       "key_passes_per_90": 0.71,
-      "tackles_per_90": null
+      "tackles_per_90": 0.71
     },
     {
       "player_id": "78275555",
@@ -3431,7 +3431,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.77,
       "key_passes_per_90": 1.18,
-      "tackles_per_90": 2.57
+      "tackles_per_90": 1.58
     },
     {
       "player_id": "66682362",
@@ -3458,7 +3458,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.7,
       "key_passes_per_90": 0.8,
-      "tackles_per_90": 3.03
+      "tackles_per_90": 2.41
     },
     {
       "player_id": "77693907",
@@ -3485,7 +3485,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.4,
       "key_passes_per_90": 1.01,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "65438064",
@@ -3512,7 +3512,7 @@
       "sub_goal_involvements": 1,
       "avg_rating": 6.6,
       "key_passes_per_90": 2.01,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "76170718",
@@ -3620,7 +3620,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.65,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "41063742",
@@ -3647,7 +3647,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.51,
       "key_passes_per_90": 0.5,
-      "tackles_per_90": 1.89
+      "tackles_per_90": 1.42
     },
     {
       "player_id": "71899224",
@@ -3674,7 +3674,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.53,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "66406069",
@@ -3701,7 +3701,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.42,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.08
     },
     {
       "player_id": "66398966",
@@ -3728,7 +3728,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.6,
       "key_passes_per_90": 0.08,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "50431467",
@@ -3755,7 +3755,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.73,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "416177",
@@ -3782,7 +3782,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.69,
       "key_passes_per_90": 0.67,
-      "tackles_per_90": 1.33
+      "tackles_per_90": 0.33
     },
     {
       "player_id": "50461093",
@@ -3809,7 +3809,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.83,
       "key_passes_per_90": 0.17,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "10347027",
@@ -3836,7 +3836,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.71,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "10396391",
@@ -3863,7 +3863,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.38,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "66528866",
@@ -3890,7 +3890,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.52,
       "key_passes_per_90": 0.52,
-      "tackles_per_90": 2.28
+      "tackles_per_90": 1.56
     },
     {
       "player_id": "67771755",
@@ -3917,7 +3917,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.44,
       "key_passes_per_90": 0.52,
-      "tackles_per_90": 1.85
+      "tackles_per_90": 0.96
     },
     {
       "player_id": "8050353",
@@ -3944,7 +3944,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.77,
       "key_passes_per_90": 0.44,
-      "tackles_per_90": 2.03
+      "tackles_per_90": 1.05
     },
     {
       "player_id": "480874",
@@ -3971,7 +3971,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.51,
       "key_passes_per_90": 0.35,
-      "tackles_per_90": 1.2
+      "tackles_per_90": 0.53
     },
     {
       "player_id": "2557783",
@@ -3998,7 +3998,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.13,
       "key_passes_per_90": 0.18,
-      "tackles_per_90": 1.43
+      "tackles_per_90": 0.88
     },
     {
       "player_id": "67874330",
@@ -4025,7 +4025,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.61,
       "key_passes_per_90": 0.92,
-      "tackles_per_90": 1.32
+      "tackles_per_90": 0.83
     },
     {
       "player_id": "66398963",
@@ -4052,7 +4052,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.31,
       "key_passes_per_90": 0.18,
-      "tackles_per_90": 1.6
+      "tackles_per_90": 1.39
     },
     {
       "player_id": "70867636",
@@ -4079,7 +4079,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.47,
       "key_passes_per_90": 0.28,
-      "tackles_per_90": 1.93
+      "tackles_per_90": 1.21
     },
     {
       "player_id": "472865",
@@ -4106,7 +4106,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.55,
       "key_passes_per_90": 0.38,
-      "tackles_per_90": 2.11
+      "tackles_per_90": 1.71
     },
     {
       "player_id": "47750680",
@@ -4133,7 +4133,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.36,
       "key_passes_per_90": 0.1,
-      "tackles_per_90": 1.95
+      "tackles_per_90": 0.78
     },
     {
       "player_id": "62966733",
@@ -4160,7 +4160,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.4,
       "key_passes_per_90": 0.39,
-      "tackles_per_90": 1.62
+      "tackles_per_90": 1.27
     },
     {
       "player_id": "4645736",
@@ -4187,7 +4187,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.34,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "66391638",
@@ -4214,7 +4214,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.8,
       "key_passes_per_90": 0.1,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "70868419",
@@ -4241,7 +4241,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.74,
       "key_passes_per_90": 0.41,
-      "tackles_per_90": 2.23
+      "tackles_per_90": 1.12
     },
     {
       "player_id": "54342292",
@@ -4268,7 +4268,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.85,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.07
+      "tackles_per_90": 0.52
     },
     {
       "player_id": "49569405",
@@ -4295,7 +4295,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.88,
       "key_passes_per_90": 0.42,
-      "tackles_per_90": 1.03
+      "tackles_per_90": 0.21
     },
     {
       "player_id": "50461096",
@@ -4322,7 +4322,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.36,
       "key_passes_per_90": 0.73,
-      "tackles_per_90": 1.58
+      "tackles_per_90": 1.15
     },
     {
       "player_id": "481827",
@@ -4349,7 +4349,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.66,
       "key_passes_per_90": 0.32,
-      "tackles_per_90": 1.29
+      "tackles_per_90": 0.95
     },
     {
       "player_id": "66499958",
@@ -4376,7 +4376,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.51,
       "key_passes_per_90": 0.76,
-      "tackles_per_90": 1.52
+      "tackles_per_90": 1.3
     },
     {
       "player_id": "75401106",
@@ -4403,7 +4403,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.14,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "71166654",
@@ -4430,7 +4430,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.49,
       "key_passes_per_90": 0.57,
-      "tackles_per_90": 1.94
+      "tackles_per_90": 1.72
     },
     {
       "player_id": "356709",
@@ -4457,7 +4457,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.53,
       "key_passes_per_90": 0.25,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.12
     },
     {
       "player_id": "66405899",
@@ -4484,7 +4484,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.15,
       "key_passes_per_90": 0.37,
-      "tackles_per_90": 1.97
+      "tackles_per_90": 0.99
     },
     {
       "player_id": "6441779",
@@ -4511,7 +4511,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.49,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 0.39
     },
     {
       "player_id": "4644826",
@@ -4538,7 +4538,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.21,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "70959684",
@@ -4565,7 +4565,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.27,
       "key_passes_per_90": 0.14,
-      "tackles_per_90": 1.37
+      "tackles_per_90": 1.09
     },
     {
       "player_id": "66222999",
@@ -4592,7 +4592,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.83,
       "key_passes_per_90": 0.28,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 0.84
     },
     {
       "player_id": "324775",
@@ -4619,7 +4619,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.62,
       "key_passes_per_90": 1.12,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 1.96
     },
     {
       "player_id": "3267923",
@@ -4646,7 +4646,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.6,
       "key_passes_per_90": 0.98,
-      "tackles_per_90": 2.42
+      "tackles_per_90": 1.97
     },
     {
       "player_id": "67895619",
@@ -4673,7 +4673,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.44,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.42
     },
     {
       "player_id": "3509038",
@@ -4700,7 +4700,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.22,
       "key_passes_per_90": 0.14,
-      "tackles_per_90": 1.07
+      "tackles_per_90": 0.43
     },
     {
       "player_id": "48083616",
@@ -4727,7 +4727,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.67,
       "key_passes_per_90": 0.46,
-      "tackles_per_90": 2.56
+      "tackles_per_90": 1.07
     },
     {
       "player_id": "3403493",
@@ -4754,7 +4754,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.96,
       "key_passes_per_90": 0.97,
-      "tackles_per_90": 1.94
+      "tackles_per_90": 1.62
     },
     {
       "player_id": "5009580",
@@ -4781,7 +4781,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.23,
       "key_passes_per_90": 0.49,
-      "tackles_per_90": 1.05
+      "tackles_per_90": 0.49
     },
     {
       "player_id": "426536",
@@ -4808,7 +4808,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.39,
       "key_passes_per_90": 0.18,
-      "tackles_per_90": 1.7
+      "tackles_per_90": 0.91
     },
     {
       "player_id": "67686860",
@@ -4835,7 +4835,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.5,
       "key_passes_per_90": 0.37,
-      "tackles_per_90": 1.12
+      "tackles_per_90": 0.55
     },
     {
       "player_id": "10347029",
@@ -4862,7 +4862,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.45,
       "key_passes_per_90": 0.19,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.38
     },
     {
       "player_id": "328913",
@@ -4889,7 +4889,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.17,
       "key_passes_per_90": 0.19,
-      "tackles_per_90": 3.0
+      "tackles_per_90": 1.73
     },
     {
       "player_id": "66405900",
@@ -4916,7 +4916,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.39,
       "key_passes_per_90": 1.0,
-      "tackles_per_90": 2.16
+      "tackles_per_90": 1.4
     },
     {
       "player_id": "173983",
@@ -4943,7 +4943,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.56,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.54
+      "tackles_per_90": 0.85
     },
     {
       "player_id": "66650547",
@@ -4970,7 +4970,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.88,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "71327986",
@@ -4997,7 +4997,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.47,
       "key_passes_per_90": 0.22,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.22
     },
     {
       "player_id": "350173",
@@ -5024,7 +5024,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.65,
       "key_passes_per_90": 0.22,
-      "tackles_per_90": 2.2
+      "tackles_per_90": 1.34
     },
     {
       "player_id": "56480104",
@@ -5051,7 +5051,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.45,
       "key_passes_per_90": 0.22,
-      "tackles_per_90": 2.49
+      "tackles_per_90": 2.02
     },
     {
       "player_id": "59364649",
@@ -5078,7 +5078,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.53,
       "key_passes_per_90": 0.68,
-      "tackles_per_90": 1.6
+      "tackles_per_90": 0.9
     },
     {
       "player_id": "8433788",
@@ -5105,7 +5105,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.07,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.49
+      "tackles_per_90": 0.94
     },
     {
       "player_id": "75401109",
@@ -5132,7 +5132,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.42,
       "key_passes_per_90": 1.19,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.24
     },
     {
       "player_id": "66406072",
@@ -5159,7 +5159,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.54,
       "key_passes_per_90": 0.27,
-      "tackles_per_90": 2.72
+      "tackles_per_90": 2.13
     },
     {
       "player_id": "66391262",
@@ -5186,7 +5186,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.2,
       "key_passes_per_90": 0.27,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.54
     },
     {
       "player_id": "887252",
@@ -5213,7 +5213,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.88,
       "key_passes_per_90": 1.91,
-      "tackles_per_90": 1.08
+      "tackles_per_90": 0.55
     },
     {
       "player_id": "408653",
@@ -5240,7 +5240,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.64,
       "key_passes_per_90": 0.84,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 0.56
     },
     {
       "player_id": "66399147",
@@ -5267,7 +5267,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.22,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.12
+      "tackles_per_90": 0.57
     },
     {
       "player_id": "67696734",
@@ -5294,7 +5294,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.5,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.91
+      "tackles_per_90": 0.58
     },
     {
       "player_id": "66391261",
@@ -5321,7 +5321,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.37,
       "key_passes_per_90": 1.48,
-      "tackles_per_90": 2.54
+      "tackles_per_90": 2.07
     },
     {
       "player_id": "10120332",
@@ -5348,7 +5348,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.46,
       "key_passes_per_90": 1.19,
-      "tackles_per_90": 2.57
+      "tackles_per_90": 0.89
     },
     {
       "player_id": "541756",
@@ -5375,7 +5375,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.6,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 1.26
     },
     {
       "player_id": "66656229",
@@ -5402,7 +5402,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 4.9,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "78936956",
@@ -5429,7 +5429,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.18,
       "key_passes_per_90": 0.33,
-      "tackles_per_90": 1.5
+      "tackles_per_90": 1.0
     },
     {
       "player_id": "3217507",
@@ -5456,7 +5456,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.45,
       "key_passes_per_90": 1.02,
-      "tackles_per_90": 2.12
+      "tackles_per_90": 1.7
     },
     {
       "player_id": "66398938",
@@ -5483,7 +5483,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.32,
       "key_passes_per_90": 0.35,
-      "tackles_per_90": 2.98
+      "tackles_per_90": 1.74
     },
     {
       "player_id": "355144",
@@ -5510,7 +5510,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.52,
       "key_passes_per_90": 1.51,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 0.75
     },
     {
       "player_id": "355140",
@@ -5537,7 +5537,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.28,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 2.37
+      "tackles_per_90": 1.51
     },
     {
       "player_id": "3235996",
@@ -5564,7 +5564,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.2,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.76
     },
     {
       "player_id": "38775113",
@@ -5591,7 +5591,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.25,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.64
+      "tackles_per_90": 0.78
     },
     {
       "player_id": "66405894",
@@ -5618,7 +5618,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.51,
       "key_passes_per_90": 1.17,
-      "tackles_per_90": 1.82
+      "tackles_per_90": 0.78
     },
     {
       "player_id": "52203140",
@@ -5645,7 +5645,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.23,
       "key_passes_per_90": 1.61,
-      "tackles_per_90": null
+      "tackles_per_90": 0.4
     },
     {
       "player_id": "8433795",
@@ -5672,7 +5672,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.52,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.43
     },
     {
       "player_id": "70918990",
@@ -5699,7 +5699,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.44,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.8
+      "tackles_per_90": 1.32
     },
     {
       "player_id": "66391279",
@@ -5726,7 +5726,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.33,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 1.39
     },
     {
       "player_id": "454341",
@@ -5753,7 +5753,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.34,
       "key_passes_per_90": 0.95,
-      "tackles_per_90": null
+      "tackles_per_90": 0.48
     },
     {
       "player_id": "67865822",
@@ -5780,7 +5780,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.55,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 5.0
+      "tackles_per_90": 2.45
     },
     {
       "player_id": "407381",
@@ -5807,7 +5807,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.6,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "681243",
@@ -5834,7 +5834,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.65,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "70880219",
@@ -5861,7 +5861,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.55,
       "key_passes_per_90": 0.5,
-      "tackles_per_90": null
+      "tackles_per_90": 0.5
     },
     {
       "player_id": "66469086",
@@ -5888,7 +5888,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.17,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 2.73
+      "tackles_per_90": 2.03
     },
     {
       "player_id": "14275668",
@@ -5915,7 +5915,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.6,
       "key_passes_per_90": 1.06,
-      "tackles_per_90": 1.78
+      "tackles_per_90": 1.59
     },
     {
       "player_id": "77403475",
@@ -5942,7 +5942,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.3,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 2.81
+      "tackles_per_90": 2.65
     },
     {
       "player_id": "540727",
@@ -5969,7 +5969,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.45,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.73
+      "tackles_per_90": 1.07
     },
     {
       "player_id": "71680318",
@@ -5996,7 +5996,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.03,
       "key_passes_per_90": 1.08,
-      "tackles_per_90": null
+      "tackles_per_90": 0.54
     },
     {
       "player_id": "67874355",
@@ -6023,7 +6023,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.62,
       "key_passes_per_90": 4.34,
-      "tackles_per_90": null
+      "tackles_per_90": 3.25
     },
     {
       "player_id": "6304389",
@@ -6050,7 +6050,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.47,
       "key_passes_per_90": 1.65,
-      "tackles_per_90": 3.24
+      "tackles_per_90": 2.74
     },
     {
       "player_id": "66391260",
@@ -6077,7 +6077,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.18,
       "key_passes_per_90": 2.24,
-      "tackles_per_90": null
+      "tackles_per_90": 1.12
     },
     {
       "player_id": "6568127",
@@ -6104,7 +6104,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.58,
       "key_passes_per_90": 0.57,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "78936955",
@@ -6131,7 +6131,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.03,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 1.74
     },
     {
       "player_id": "66405862",
@@ -6158,7 +6158,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.49,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.58
     },
     {
       "player_id": "66399150",
@@ -6185,7 +6185,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.43,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.61
     },
     {
       "player_id": "10347030",
@@ -6212,7 +6212,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.85,
       "key_passes_per_90": 0.68,
-      "tackles_per_90": null
+      "tackles_per_90": 0.68
     },
     {
       "player_id": "606516",
@@ -6239,7 +6239,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.36,
       "key_passes_per_90": 1.49,
-      "tackles_per_90": null
+      "tackles_per_90": 0.74
     },
     {
       "player_id": "78936978",
@@ -6266,7 +6266,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.22,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 1.55
     },
     {
       "player_id": "54309885",
@@ -6293,7 +6293,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.7,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 1.0
+      "tackles_per_90": 0.8
     },
     {
       "player_id": "5548320",
@@ -6320,7 +6320,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.4,
       "key_passes_per_90": 0.84,
-      "tackles_per_90": null
+      "tackles_per_90": 0.84
     },
     {
       "player_id": "3070594",
@@ -6347,7 +6347,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.4,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.89
     },
     {
       "player_id": "77097346",
@@ -6374,7 +6374,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.73,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 4.59
     },
     {
       "player_id": "66695977",
@@ -6401,7 +6401,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 5.95,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": 2.0
+      "tackles_per_90": 1.84
     },
     {
       "player_id": "33798330",
@@ -6428,7 +6428,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.5,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "77648028",
@@ -6455,7 +6455,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.3,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.99
     },
     {
       "player_id": "77329280",
@@ -6509,7 +6509,7 @@
       "sub_goal_involvements": 0,
       "avg_rating": 6.5,
       "key_passes_per_90": 0.0,
-      "tackles_per_90": null
+      "tackles_per_90": 0.0
     },
     {
       "player_id": "349465",

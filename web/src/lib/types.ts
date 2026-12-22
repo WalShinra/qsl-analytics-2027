@@ -115,6 +115,8 @@ export interface QuotaGroupVsLocal {
 export interface QuotaUsageStats {
   max_foreign_in_match: number | null;
   max_talented_in_match: number | null;
+  max_foreign_starters_in_match?: number | null;
+  max_talented_starters_in_match?: number | null;
   foreign_cap: number;
   talented_cap: number;
 }

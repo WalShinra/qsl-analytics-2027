@@ -87,7 +87,7 @@ export function CompareSummaryTable({
               <th scope="col" className="px-4 py-2.5 text-start font-semibold">
                 <Link
                   href={`/club/${clubA.club_id}/`}
-                  className="text-[var(--accent-maroon)] hover:underline"
+                  className="text-[var(--accent-maroon)] underline decoration-[var(--accent-maroon)]/40 underline-offset-4 transition-colors hover:decoration-[#8A1538]"
                 >
                   {nameA}
                 </Link>
@@ -98,7 +98,7 @@ export function CompareSummaryTable({
               <th scope="col" className="px-4 py-2.5 text-end font-semibold">
                 <Link
                   href={`/club/${clubB.club_id}/`}
-                  className="text-[var(--text-primary)] hover:underline"
+                  className="text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                 >
                   {nameB}
                 </Link>

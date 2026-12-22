@@ -205,4 +205,34 @@ describe("players selectors", () => {
       }).map((p) => p.player_id),
     ).toEqual(["p2", "p3", "p1"]);
   });
+
+  it("filters players by search query case-insensitively and diacritic-insensitively", () => {
+    const accented = [
+      ...FIXTURE_PLAYERS,
+      {
+        ...FIXTURE_PLAYERS[0],
+        player_id: "p_accent",
+        name: "Álex Collado",
+      },
+    ];
+    expect(
+      filterAndSortPlayers(accented, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+        search: "alex",
+      }).map((p) => p.player_id),
+    ).toEqual(["p_accent"]);
+
+    expect(
+      filterAndSortPlayers(accented, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+        search: "foreign",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3"]);
+  });
 });

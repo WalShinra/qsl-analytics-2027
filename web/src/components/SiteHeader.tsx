@@ -47,6 +47,14 @@ export function SiteHeader({
       active: normalizedPath === "/",
     },
     {
+      href: "/matches/",
+      label: t.nav.matches,
+      active:
+        normalizedPath === "/matches" ||
+        normalizedPath.startsWith("/matches/") ||
+        normalizedPath.startsWith("/match/"),
+    },
+    {
       href: "/players/",
       label: t.nav.players,
       active:
@@ -119,17 +127,17 @@ export function SiteHeader({
           })}
         </div>
 
-        {/* Strictly 4 single-line links */}
+        {/* Strictly 5 single-line links */}
         <nav
           aria-label={t.nav.ariaLabel}
-          className="order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-5 overflow-x-auto px-4 pb-2 whitespace-nowrap sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 md:order-2 md:m-0 md:ms-auto md:w-auto md:gap-6 md:overflow-visible md:p-0"
+          className="order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-3 overflow-x-auto px-4 pb-2 whitespace-nowrap sm:-mx-6 sm:w-[calc(100%+3rem)] sm:gap-5 sm:px-6 md:order-2 md:m-0 md:ms-auto md:w-auto md:gap-6 md:overflow-visible md:p-0"
         >
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
-              className="relative py-1 text-sm font-medium whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--accent-maroon)] aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-[2px] aria-[current=page]:after:h-[2px] aria-[current=page]:after:bg-[var(--accent-maroon)]"
+              className="relative py-1 text-[0.8125rem] font-medium whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--accent-maroon)] aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-[2px] aria-[current=page]:after:h-[2px] aria-[current=page]:after:bg-[var(--accent-maroon)] sm:text-sm"
             >
               {item.label}
             </Link>

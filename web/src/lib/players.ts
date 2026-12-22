@@ -15,6 +15,7 @@ export interface PlayersQuery {
   clubId: string | "all";
   minMinutes: number;
   sort: SortKey;
+  search?: string;
 }
 
 export const MIN_MINUTES_OPTIONS = [0, 90, 180, 360, 540] as const;
@@ -24,7 +25,16 @@ export const DEFAULT_PLAYERS_QUERY: PlayersQuery = {
   clubId: "all",
   minMinutes: 180,
   sort: "impact90",
+  search: "",
 };
+
+function normalizeSearch(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 function compareNameAsc(a: PlayerStat, b: PlayerStat): number {
   return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
@@ -99,6 +109,7 @@ export function filterAndSortPlayers(
   players: readonly PlayerStat[],
   query: PlayersQuery,
 ): PlayerStat[] {
+  const normalizedQuery = query.search ? normalizeSearch(query.search) : "";
   return players
     .filter((p) => {
       if (query.category !== "all" && p.category !== query.category) {
@@ -108,6 +119,9 @@ export function filterAndSortPlayers(
         return false;
       }
       if (p.minutes_played < query.minMinutes) {
+        return false;
+      }
+      if (normalizedQuery && !normalizeSearch(p.name).includes(normalizedQuery)) {
         return false;
       }
       return true;

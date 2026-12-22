@@ -591,6 +591,8 @@ class TestQfaQuota:
 
         assert q1.quota_usage.max_foreign_in_match == 2
         assert q1.quota_usage.max_talented_in_match == 1
+        assert q1.quota_usage.max_foreign_starters_in_match == 1
+        assert q1.quota_usage.max_talented_starters_in_match == 1
 
         # Opponent had no lineup entries -> shares must be None (no division by zero).
         q2 = by_id[c2.id].qfa_quota
@@ -599,6 +601,8 @@ class TestQfaQuota:
         assert q2.by_category["local"].goal_involvements_share_pct is None
         assert q2.quota_usage.max_foreign_in_match is None
         assert q2.quota_usage.max_talented_in_match is None
+        assert q2.quota_usage.max_foreign_starters_in_match is None
+        assert q2.quota_usage.max_talented_starters_in_match is None
 
 
 # ---------------------------------------------------------------------------

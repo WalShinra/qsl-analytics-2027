@@ -123,7 +123,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -159,7 +159,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -177,7 +177,7 @@
           "field_position": 4,
           "field_side": 66,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -249,7 +249,7 @@
           "field_position": 8,
           "field_side": 33,
           "key_passes": 4,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 4
         },
         {
@@ -267,7 +267,7 @@
           "field_position": 9,
           "field_side": 66,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -285,7 +285,7 @@
           "field_position": 10,
           "field_side": 100,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -303,7 +303,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 3,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 5
         },
         {
@@ -321,7 +321,7 @@
           "field_position": 18,
           "field_side": null,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -339,7 +339,7 @@
           "field_position": 16,
           "field_side": null,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -375,7 +375,7 @@
           "field_position": 12,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 0
         },
         {
@@ -393,7 +393,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -429,7 +429,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 6
         },
         {
@@ -447,7 +447,7 @@
           "field_position": 4,
           "field_side": 66,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -537,7 +537,7 @@
           "field_position": 9,
           "field_side": 50,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -573,7 +573,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 5
         },
         {
@@ -591,7 +591,7 @@
           "field_position": 12,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -609,7 +609,7 @@
           "field_position": 23,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -645,7 +645,7 @@
           "field_position": 17,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         }
       ]
@@ -806,7 +806,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -842,7 +842,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -860,7 +860,7 @@
           "field_position": 4,
           "field_side": 66,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -896,7 +896,7 @@
           "field_position": 6,
           "field_side": 20,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -914,7 +914,7 @@
           "field_position": 7,
           "field_side": 80,
           "key_passes": 3,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -968,7 +968,7 @@
           "field_position": 10,
           "field_side": 100,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1004,7 +1004,7 @@
           "field_position": 15,
           "field_side": null,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1094,7 +1094,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1130,7 +1130,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 5
         },
         {
@@ -1148,7 +1148,7 @@
           "field_position": 4,
           "field_side": 66,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -1220,7 +1220,7 @@
           "field_position": 8,
           "field_side": 0,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -1238,7 +1238,7 @@
           "field_position": 9,
           "field_side": 50,
           "key_passes": 4,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1292,7 +1292,7 @@
           "field_position": 16,
           "field_side": null,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1328,7 +1328,7 @@
           "field_position": 18,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1346,7 +1346,7 @@
           "field_position": 13,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1501,7 +1501,7 @@
           "field_position": 10,
           "field_side": 100,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1519,7 +1519,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1555,7 +1555,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -1591,7 +1591,7 @@
           "field_position": 5,
           "field_side": 100,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 9
         },
         {
@@ -1645,7 +1645,7 @@
           "field_position": 8,
           "field_side": 0,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 6
         },
         {
@@ -1681,7 +1681,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1699,7 +1699,7 @@
           "field_position": 12,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1735,7 +1735,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1771,7 +1771,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1843,7 +1843,7 @@
           "field_position": 7,
           "field_side": 80,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1861,7 +1861,7 @@
           "field_position": 8,
           "field_side": 0,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 4
         },
         {
@@ -1879,7 +1879,7 @@
           "field_position": 9,
           "field_side": 50,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1915,7 +1915,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 6
         },
         {
@@ -1951,7 +1951,7 @@
           "field_position": 17,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1969,7 +1969,7 @@
           "field_position": 21,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -1987,7 +1987,7 @@
           "field_position": 12,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         }
       ]
@@ -2075,7 +2075,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -2111,7 +2111,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -2201,7 +2201,7 @@
           "field_position": 8,
           "field_side": 33,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 0
         },
         {
@@ -2219,7 +2219,7 @@
           "field_position": 9,
           "field_side": 66,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2273,7 +2273,7 @@
           "field_position": 17,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -2291,7 +2291,7 @@
           "field_position": 16,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2309,7 +2309,7 @@
           "field_position": 14,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2345,7 +2345,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2381,7 +2381,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 4
         },
         {
@@ -2435,7 +2435,7 @@
           "field_position": 6,
           "field_side": 20,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 0
         },
         {
@@ -2471,7 +2471,7 @@
           "field_position": 8,
           "field_side": 0,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -2525,7 +2525,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 0
         },
         {
@@ -2561,7 +2561,7 @@
           "field_position": 22,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2579,7 +2579,7 @@
           "field_position": 13,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 0
         },
         {
@@ -2597,7 +2597,7 @@
           "field_position": 12,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         }
       ]
@@ -2746,7 +2746,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -2782,7 +2782,7 @@
           "field_position": 3,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2800,7 +2800,7 @@
           "field_position": 4,
           "field_side": 66,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 6
         },
         {
@@ -2818,7 +2818,7 @@
           "field_position": 5,
           "field_side": 100,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -2836,7 +2836,7 @@
           "field_position": 6,
           "field_side": 20,
           "key_passes": 4,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2854,7 +2854,7 @@
           "field_position": 7,
           "field_side": 80,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2872,7 +2872,7 @@
           "field_position": 8,
           "field_side": 0,
           "key_passes": 4,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -2908,7 +2908,7 @@
           "field_position": 10,
           "field_side": 100,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -2962,7 +2962,7 @@
           "field_position": 23,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -2998,7 +2998,7 @@
           "field_position": 13,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3034,7 +3034,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3052,7 +3052,7 @@
           "field_position": 2,
           "field_side": 0,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -3124,7 +3124,7 @@
           "field_position": 6,
           "field_side": 0,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -3142,7 +3142,7 @@
           "field_position": 7,
           "field_side": 33,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 7
         },
         {
@@ -3232,7 +3232,7 @@
           "field_position": 15,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3250,7 +3250,7 @@
           "field_position": 14,
           "field_side": null,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3356,7 +3356,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -3410,7 +3410,7 @@
           "field_position": 4,
           "field_side": 66,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 5
         },
         {
@@ -3446,7 +3446,7 @@
           "field_position": 6,
           "field_side": 20,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3482,7 +3482,7 @@
           "field_position": 8,
           "field_side": 0,
           "key_passes": 2,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 8
         },
         {
@@ -3500,7 +3500,7 @@
           "field_position": 9,
           "field_side": 50,
           "key_passes": 1,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -3536,7 +3536,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -3554,7 +3554,7 @@
           "field_position": 14,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3572,7 +3572,7 @@
           "field_position": 20,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -3590,7 +3590,7 @@
           "field_position": 15,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 3
         },
         {
@@ -3608,7 +3608,7 @@
           "field_position": 1,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -3698,7 +3698,7 @@
           "field_position": 6,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -3716,7 +3716,7 @@
           "field_position": 7,
           "field_side": 0,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3734,7 +3734,7 @@
           "field_position": 8,
           "field_side": 33,
           "key_passes": 5,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 5
         },
         {
@@ -3788,7 +3788,7 @@
           "field_position": 11,
           "field_side": 50,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 2
         },
         {
@@ -3806,7 +3806,7 @@
           "field_position": 19,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": null
         },
         {
@@ -3824,7 +3824,7 @@
           "field_position": 12,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 1
         },
         {
@@ -3842,7 +3842,7 @@
           "field_position": 13,
           "field_side": null,
           "key_passes": 0,
-          "tackles": null,
+          "tackles": 0,
           "duels_won": 0
         },
         {

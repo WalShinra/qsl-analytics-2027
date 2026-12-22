@@ -284,8 +284,16 @@ export function DashboardClient({
       ? t.common.allRounds
       : `${t.dashboard.latestRoundHeading} · ${t.common.round} ${selectedRound}`;
 
+  const latestRoundMatchCount = useMemo(() => {
+    if (latestRound === null) return 0;
+    return matchesData.matches.filter((m) => m.round_number === latestRound)
+      .length;
+  }, [latestRound, matchesData.matches]);
+
+  const arrowGlyph = locale === "ar" ? "←" : "→";
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Compact Editorial Masthead + 1 Major Factual Metric */}
       <section className="grid grid-cols-1 gap-6 border-b border-[var(--border-subtle)] pb-6 lg:grid-cols-12 lg:items-end lg:gap-0">
         <div className="space-y-2 lg:col-span-8 lg:pe-8">
@@ -364,6 +372,37 @@ export function DashboardClient({
           </p>
         </aside>
       </section>
+
+      {/* Compact direct-access banner to Latest Round / All Matches */}
+      {matchesData.matches.length > 0 && latestRound !== null ? (
+        <div>
+          <Link
+            href="/matches/"
+            className="group flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs transition-colors hover:border-[#8A1538] hover:bg-white cursor-pointer"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-[var(--text-secondary)]">
+              <span className="font-semibold text-[var(--text-primary)]">
+                {t.dashboard.latestRoundBanner} (
+                {t.matchStudio.roundShortPrefix}
+                <BidiNum>{latestRound}</BidiNum>)
+              </span>
+              <span aria-hidden="true" className="text-[var(--border-strong)]">
+                ·
+              </span>
+              <span>
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {latestRoundMatchCount}
+                </BidiNum>{" "}
+                {t.dashboard.matchesCountSuffix}
+              </span>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-maroon)] underline-offset-4 group-hover:underline">
+              <span>{t.dashboard.viewAllMatches}</span>
+              <span aria-hidden="true">{arrowGlyph}</span>
+            </span>
+          </Link>
+        </div>
+      ) : null}
 
       {/* Full-width Standings Table + Latest Round Matches below */}
       <div className="space-y-10">
@@ -788,7 +827,7 @@ export function DashboardClient({
                             <div className="flex flex-col gap-0.5">
                               <Link
                                 href={`/club/${row.club_id}/`}
-                                className="text-[var(--text-primary)] underline-offset-4 hover:text-[var(--accent-maroon)] hover:underline"
+                                className="text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                               >
                                 {getLocalizedText(row.name, locale)}
                               </Link>
@@ -972,7 +1011,7 @@ export function DashboardClient({
               {t.dashboard.matches.empty}
             </div>
           ) : (
-            <ul className="grid grid-cols-1 gap-px border-y border-[var(--border-subtle)] bg-[var(--border-subtle)] md:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {filteredMatches.map((match) => {
                 const statusLabel =
                   match.status === "finished"
@@ -990,78 +1029,79 @@ export function DashboardClient({
                     : null;
 
                 return (
-                  <li key={match.match_id} className="bg-[var(--bg-surface)] px-4 py-3.5">
-                    <div className="flex items-center justify-between gap-2 text-[0.6875rem] text-[var(--text-secondary)]">
-                      <span>
-                        {t.common.round}{" "}
-                        <BidiNum className="font-medium text-[var(--text-primary)]">
-                          {match.round_number}
-                        </BidiNum>
-                      </span>
-                      <span
-                        className={
-                          match.status === "finished"
-                            ? "font-medium text-[var(--text-primary)]"
-                            : "font-medium text-[var(--accent-sand)]"
-                        }
-                      >
-                        {statusLabel}
-                      </span>
-                    </div>
-
-                    <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm">
-                      <Link
-                        href={`/club/${match.home_team.id}/`}
-                        className={`truncate text-start hover:text-[var(--accent-maroon)] hover:underline ${
-                          match.score.winner === "home"
-                            ? "font-semibold text-[var(--text-primary)]"
-                            : "font-medium text-[var(--text-secondary)]"
-                        }`}
-                      >
-                        {getLocalizedText(match.home_team.name, locale)}
-                      </Link>
-
-                      <ScorePair
-                        home={match.score.home}
-                        away={match.score.away}
-                        naLabel={t.common.na}
-                        className="px-1.5 text-sm font-bold text-[var(--text-primary)]"
-                      />
-
-                      <Link
-                        href={`/club/${match.away_team.id}/`}
-                        className={`truncate text-end hover:text-[var(--accent-maroon)] hover:underline ${
-                          match.score.winner === "away"
-                            ? "font-semibold text-[var(--text-primary)]"
-                            : "font-medium text-[var(--text-secondary)]"
-                        }`}
-                      >
-                        {getLocalizedText(match.away_team.name, locale)}
-                      </Link>
-                    </div>
-
-                    <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                      <span className="inline-flex items-center gap-1">
-                        <span>{t.dashboard.matches.xgLabel}</span>
-                        <ScorePair
-                          home={xgHome}
-                          away={xgAway}
-                          naLabel={t.common.na}
+                  <li key={match.match_id}>
+                    <Link
+                      href={`/match/${match.match_id}/`}
+                      className="group flex h-full cursor-pointer flex-col justify-between rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 transition-colors hover:border-[#8A1538] hover:bg-white focus-visible:border-[#8A1538]"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[0.6875rem] text-[var(--text-secondary)]">
+                        <span>
+                          {t.common.round}{" "}
+                          <BidiNum className="font-medium text-[var(--text-primary)]">
+                            {match.round_number}
+                          </BidiNum>
+                        </span>
+                        <span
                           className={
-                            match.xg.available
+                            match.status === "finished"
                               ? "font-medium text-[var(--text-primary)]"
-                              : "text-[var(--text-secondary)]"
+                              : "font-medium text-[var(--accent-sand)]"
                           }
-                        />
-                      </span>
+                        >
+                          {statusLabel}
+                        </span>
+                      </div>
 
-                      <Link
-                        href={`/match/${match.match_id}/`}
-                        className="font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:text-[var(--accent-maroon-hover)] hover:underline"
-                      >
-                        {t.dashboard.matchCardLink}
-                      </Link>
-                    </div>
+                      <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm">
+                        <span
+                          className={`truncate text-start ${
+                            match.score.winner === "home"
+                              ? "font-semibold text-[var(--text-primary)]"
+                              : "font-medium text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {getLocalizedText(match.home_team.name, locale)}
+                        </span>
+
+                        <ScorePair
+                          home={match.score.home}
+                          away={match.score.away}
+                          naLabel={t.common.na}
+                          className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 text-sm font-bold text-[var(--text-primary)] transition-colors group-hover:border-[#8A1538]/40"
+                        />
+
+                        <span
+                          className={`truncate text-end ${
+                            match.score.winner === "away"
+                              ? "font-semibold text-[var(--text-primary)]"
+                              : "font-medium text-[var(--text-secondary)]"
+                          }`}
+                        >
+                          {getLocalizedText(match.away_team.name, locale)}
+                        </span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+                        <span className="inline-flex items-center gap-1">
+                          <span>{t.dashboard.matches.xgLabel}</span>
+                          <ScorePair
+                            home={xgHome}
+                            away={xgAway}
+                            naLabel={t.common.na}
+                            className={
+                              match.xg.available
+                                ? "font-medium text-[var(--text-primary)]"
+                                : "text-[var(--text-secondary)]"
+                            }
+                          />
+                        </span>
+
+                        <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-maroon)] underline-offset-4 group-hover:underline">
+                          <span>{t.dashboard.matchCardLink}</span>
+                          <span aria-hidden="true">{arrowGlyph}</span>
+                        </span>
+                      </div>
+                    </Link>
                   </li>
                 );
               })}

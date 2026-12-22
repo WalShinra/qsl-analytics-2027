@@ -9,6 +9,7 @@ import {
   LOCALE_STORAGE_KEY,
 } from "@/components/LanguageProvider";
 import { MatchStudioClient } from "@/components/MatchStudioClient";
+import { MatchesClient } from "@/components/MatchesClient";
 import { MethodologyClient } from "@/components/MethodologyClient";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TacticalPitch } from "@/components/TacticalPitch";
@@ -404,16 +405,17 @@ describe("Dashboard edge cases", () => {
     expect(screen.queryByText("Scheduled")).not.toBeInTheDocument();
   });
 
-  it("renders strictly 4 editorial nav links and AR · EN · FR switcher in header", () => {
+  it("renders strictly 5 editorial nav links and AR · EN · FR switcher in header", () => {
     renderWithLang(<SiteHeader clubs={[]} />);
 
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const links = within(nav).getAllByRole("link");
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(5);
     expect(links[0]).toHaveTextContent("Standings");
-    expect(links[1]).toHaveTextContent("Players");
-    expect(links[2]).toHaveTextContent("Compare");
-    expect(links[3]).toHaveTextContent("Methodology");
+    expect(links[1]).toHaveTextContent("Matches");
+    expect(links[2]).toHaveTextContent("Players");
+    expect(links[3]).toHaveTextContent("Compare");
+    expect(links[4]).toHaveTextContent("Methodology");
 
     const langGroup = screen.getByRole("group", { name: "Select language" });
     expect(within(langGroup).getByRole("button", { name: "العربية" })).toHaveTextContent("AR");
@@ -655,32 +657,47 @@ describe("MatchStudioClient", () => {
     vi.mocked(toPng).mockClear();
   });
 
-  it("renders scores, xG, shots, possession, goal timeline, and Poisson probabilities", () => {
+  it("renders scores, xG, shots, possession, goal timeline, Poisson probabilities, and clickable club links in default web view", () => {
     renderWithLang(
       <MatchStudioClient match={STUDIO_FULL_MATCH} allMatches={[]} />,
     );
 
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(
+      within(heading).getByRole("link", { name: "Al Sadd" }).getAttribute("href")?.replace(/\/$/, ""),
+    ).toBe("/club/al_sadd");
+    expect(
+      within(heading).getByRole("link", { name: "Al Duhail" }).getAttribute("href")?.replace(/\/$/, ""),
+    ).toBe("/club/al_duhail");
     expect(screen.getAllByText("Al Sadd").length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText("Al Duhail").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("1.85").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("1.12").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("57.4%").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("42.6%").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("1.85").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("1.12").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("57.4%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("42.6%").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("56.0%")).toBeInTheDocument();
     expect(screen.getByText("Akram Afif")).toBeInTheDocument();
     expect(screen.getByText("Almoez Ali")).toBeInTheDocument();
     expect(screen.getByText("Rafa Mujica")).toBeInTheDocument();
     expect(screen.getByText("45+2'")).toBeInTheDocument();
-    expect(screen.getAllByText("1080×1350").length).toBeGreaterThanOrEqual(1);
+    // Tactical pitch is directly visible in read view without needing to click Export PNG
+    expect(screen.getByText("Lineups")).toBeInTheDocument();
+    // Export PNG tab exists but giant 1080x1350 studio canvas is hidden by default
+    expect(screen.queryByRole("button", { name: "Download PNG" })).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Export PNG" })).toBeInTheDocument();
   });
 
-  it("switches between Social (1080x1350) and Broadcast TV (1920x1080) and exports PNG in EN, AR, and FR", async () => {
+  it("opens PNG Export studio, switches between Social (1080x1350) and Broadcast TV (1920x1080), and exports PNG in EN, AR, and FR", async () => {
     renderWithLang(
       <>
         <SiteHeader clubs={[]} firstMatchId={STUDIO_FULL_MATCH.match_id} />
         <MatchStudioClient match={STUDIO_FULL_MATCH} allMatches={[]} />
       </>,
     );
+
+    // Open PNG Export studio
+    fireEvent.click(screen.getByRole("tab", { name: "Export PNG" }));
+    expect(screen.getAllByText("1080×1350").length).toBeGreaterThanOrEqual(1);
 
     // Export Social in EN
     fireEvent.click(screen.getByRole("button", { name: "Download PNG" }));
@@ -737,8 +754,8 @@ describe("MatchStudioClient", () => {
   });
 });
 
-describe("SiteHeader (4 single-line links) & Dashboard match links", () => {
-  it("renders strictly 4 navigation links with no menu burger button", () => {
+describe("SiteHeader (5 single-line links) & Dashboard match links", () => {
+  it("renders strictly 5 navigation links with no menu burger button", () => {
     renderWithLang(<SiteHeader clubs={[]} />);
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const links = within(nav).getAllByRole("link");
@@ -746,11 +763,24 @@ describe("SiteHeader (4 single-line links) & Dashboard match links", () => {
       href && href.length > 1 && href.endsWith("/") ? href.slice(0, -1) : href;
     expect(links.map((l) => normalize(l.getAttribute("href")))).toEqual([
       "/",
+      "/matches",
       "/players",
       "/compare",
       "/methodology",
     ]);
     expect(screen.queryByRole("button", { name: /menu/i })).not.toBeInTheDocument();
+  });
+
+  it("renders compact top-of-page latest round banner linking to /matches/", () => {
+    renderWithLang(
+      <DashboardClient
+        standingsData={PARTIAL_XG_STANDINGS}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+    const viewAll = screen.getByRole("link", { name: /View all matches/i });
+    expect(viewAll.getAttribute("href")?.replace(/\/$/, "")).toBe("/matches");
+    expect(viewAll).toHaveTextContent("Latest round (R2)");
   });
 
   it("keeps every dashboard sidebar match linking to /match/<id>/", () => {
@@ -1293,11 +1323,148 @@ describe("Audit fixes verification", () => {
     expect(screen.getAllByText("Tirs dans la surface").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("Passes dernier tiers").length).toBeGreaterThanOrEqual(1);
 
+    fireEvent.click(screen.getByRole("tab", { name: "Exporter PNG" }));
     fireEvent.click(screen.getByRole("radio", { name: /Compo/i }));
     fireEvent.click(screen.getByRole("button", { name: "Télécharger PNG" }));
     await waitFor(() => {
       expect(vi.mocked(toPng)).toHaveBeenCalled();
     });
+  });
+
+  it("renders MatchesClient with round selector, club filter, and full clickable match cards", () => {
+    renderWithLang(
+      <MatchesClient
+        matches={PARTIAL_ROUND_MATCHES.matches}
+        clubs={[
+          { club_id: "test_alpha", name: { ar: "اختبار ألفا", en: "Test Alpha", fr: "Test Alpha" } },
+          { club_id: "test_beta", name: { ar: "اختبار بيتا", en: "Test Beta", fr: "Test Beta" } },
+        ]}
+      />,
+    );
+
+    // Defaults to latest round (Round 2 -> 2 matches)
+    expect(screen.getByRole("status")).toHaveTextContent(/^2\s+matches$/);
+    const cardLinks = screen.getAllByRole("link");
+    expect(cardLinks.every((l) => l.getAttribute("href")?.startsWith("/match/"))).toBe(true);
+
+    // Switch to Round 1 -> 1 match
+    fireEvent.change(screen.getByLabelText("Round"), { target: { value: "1" } });
+    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+matches$/);
+  });
+
+  it("filters players by search input and shows Espoirs U21 in French", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <PlayersClient
+        players={[
+          {
+            player_id: "p_a",
+            name: "Álex Collado",
+            club_id: "test_alpha",
+            club_name: { ar: "أ", en: "Test Alpha", fr: "Test Alpha" },
+            category: "talented",
+            matches_played: 5,
+            starts: 5,
+            sub_appearances: 0,
+            minutes_played: 450,
+            goals: 2,
+            assists: 1,
+            goal_involvements: 3,
+            goals_per_90: 0.4,
+            assists_per_90: 0.2,
+            gi_per_90: 0.6,
+            sub_goals: 0,
+            sub_assists: 0,
+            sub_goal_involvements: 0,
+          },
+          {
+            player_id: "p_b",
+            name: "Karim Test",
+            club_id: "test_alpha",
+            club_name: { ar: "أ", en: "Test Alpha", fr: "Test Alpha" },
+            category: "local",
+            matches_played: 5,
+            starts: 5,
+            sub_appearances: 0,
+            minutes_played: 450,
+            goals: 1,
+            assists: 0,
+            goal_involvements: 1,
+            goals_per_90: 0.2,
+            assists_per_90: 0,
+            gi_per_90: 0.2,
+            sub_goals: 0,
+            sub_assists: 0,
+            sub_goal_involvements: 0,
+          },
+        ]}
+        clubs={[{ club_id: "test_alpha", name: { ar: "أ", en: "Test Alpha", fr: "Test Alpha" } }]}
+      />,
+    );
+
+    expect(screen.getByRole("radio", { name: "Espoirs U21" })).toBeInTheDocument();
+    const searchInput = screen.getByRole("searchbox");
+    fireEvent.change(searchInput, { target: { value: "alex" } });
+    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+joueurs$/);
+    expect(screen.getByText("Álex Collado")).toBeInTheDocument();
+    expect(screen.queryByText("Karim Test")).not.toBeInTheDocument();
+  });
+
+  it("distinguishes peak foreign starters (<= 5 / 5) from total used without / 5 on ClubProfileClient", () => {
+    const clubWithStarters: ClubProfile = {
+      ...TEST_CLUB_PROFILE,
+      qfa_quota: {
+        ...TEST_CLUB_PROFILE.qfa_quota,
+        quota_usage: {
+          max_foreign_in_match: 9,
+          max_talented_in_match: 2,
+          max_foreign_starters_in_match: 5,
+          max_talented_starters_in_match: 1,
+          foreign_cap: 5,
+          talented_cap: 2,
+        },
+      },
+    };
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <ClubProfileClient
+        club={clubWithStarters}
+        allClubs={[{ club_id: "test_alpha", name: clubWithStarters.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+      />,
+    );
+
+    expect(screen.getByText("Pic de titulaires étrangers")).toBeInTheDocument();
+    expect(screen.getByText("5 / 5")).toBeInTheDocument();
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Total utilisés sur un match (entrants inclus)").length,
+    ).toBe(2);
+    expect(screen.getByText("9")).toBeInTheDocument();
+    expect(screen.queryByText("9 / 5")).not.toBeInTheDocument();
+  });
+
+  it("renders French BC − xGA, Données au without colon, and 4 xG model weights on MethodologyClient", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <MethodologyClient
+        season="2026-2027"
+        league="Qatar Stars League"
+        qfaRule={RULE_5_2}
+        matchesFinished={72}
+        matchesWithXg={72}
+        generatedAt="2026-12-22T20:00:00Z"
+      />,
+    );
+
+    expect(screen.getByText(/BC − xGA/)).toBeInTheDocument();
+    expect(screen.queryByText(/GA − xGA/)).not.toBeInTheDocument();
+    expect(screen.getByText("Données au")).toBeInTheDocument();
+    expect(screen.queryByText("Données au :")).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/0\.76.*0\.36.*0\.09.*0\.03/),
+    ).toBeInTheDocument();
   });
 
   it("renders club Squad section with rating, key passes, and tackles", () => {

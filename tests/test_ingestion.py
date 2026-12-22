@@ -768,9 +768,43 @@ class TestScores365Collector:
         assert young.position_line == 5
         assert young.field_position == 13
         assert young.field_side is None
-        assert young.key_passes is None
-        assert young.tackles is None
+        assert young.key_passes == 0
+        assert young.tackles == 0
         assert young.duels_won == 6
+
+    def test_omitted_key_passes_and_tackles_zero_only_when_individual_stats_exist(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        game = routes[f"{base}/game/?gameId=4894478"]["game"]
+
+        # Home player has ONLY basic stats (30, 27, 26) and no rating -> keep None.
+        home_member = game["homeCompetitor"]["lineups"]["members"][0]
+        home_member["ranking"] = -1.0
+        home_member["stats"] = [
+            {"type": 30, "value": "90'"},
+            {"type": 27, "value": "1"},
+            {"type": 26, "value": "0"},
+        ]
+
+        # Away player has a rating (7.2) with omitted key passes & tackles -> default to 0.
+        away_member = game["awayCompetitor"]["lineups"]["members"][0]
+        away_member["ranking"] = 7.2
+        away_member["stats"] = [
+            {"type": 30, "value": "90'"},
+            {"type": 27, "value": "1"},
+            {"type": 26, "value": "0"},
+        ]
+
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        by_name = {p.name: p for p in res.matches[0].players}
+
+        assert by_name["Rodrigo Moreno"].key_passes is None
+        assert by_name["Rodrigo Moreno"].tackles is None
+        assert by_name["Young Pro"].key_passes == 0
+        assert by_name["Young Pro"].tackles == 0
 
 
 # ---------------------------------------------------------------------------
