@@ -32,6 +32,8 @@ export default async function MatchPage({
     round_number: m.round_number,
     home_name: m.home_team.name,
     away_name: m.away_team.name,
+    home_score: m.score.home,
+    away_score: m.score.away,
     score_label:
       m.score.home !== null && m.score.away !== null
         ? `${m.score.home}–${m.score.away}`

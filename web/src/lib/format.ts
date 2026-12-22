@@ -2,6 +2,10 @@ import type { Locale, LocalizedText } from "@/lib/types";
 
 export const NA = "N/A";
 
+export function getNaLabel(locale: Locale): string {
+  return locale === "ar" ? "غير متاح" : NA;
+}
+
 export function isLocale(value: string | null | undefined): value is Locale {
   return value === "ar" || value === "en" || value === "fr";
 }
@@ -13,9 +17,10 @@ export function getDirection(locale: Locale): "rtl" | "ltr" {
 export function formatDecimal(
   val: number | null | undefined,
   digits = 2,
+  naLabel = NA,
 ): string {
   if (val === null || val === undefined || Number.isNaN(val)) {
-    return NA;
+    return naLabel;
   }
   return val.toFixed(digits);
 }
@@ -23,18 +28,22 @@ export function formatDecimal(
 export function formatSignedDecimal(
   val: number | null | undefined,
   digits = 2,
+  naLabel = NA,
 ): string {
   if (val === null || val === undefined || Number.isNaN(val)) {
-    return NA;
+    return naLabel;
   }
   const fixed = Math.abs(val) < Math.pow(10, -(digits + 1)) ? 0 : val;
   const formatted = fixed.toFixed(digits);
   return fixed > 0 ? `+${formatted}` : formatted;
 }
 
-export function formatSignedInt(val: number | null | undefined): string {
+export function formatSignedInt(
+  val: number | null | undefined,
+  naLabel = NA,
+): string {
   if (val === null || val === undefined || Number.isNaN(val)) {
-    return NA;
+    return naLabel;
   }
   return val > 0 ? `+${val}` : String(val);
 }
@@ -42,16 +51,20 @@ export function formatSignedInt(val: number | null | undefined): string {
 export function formatPercent(
   val: number | null | undefined,
   digits = 1,
+  naLabel = NA,
 ): string {
   if (val === null || val === undefined || Number.isNaN(val)) {
-    return NA;
+    return naLabel;
   }
   return `${val.toFixed(digits)}%`;
 }
 
-export function formatInt(val: number | null | undefined): string {
+export function formatInt(
+  val: number | null | undefined,
+  naLabel = NA,
+): string {
   if (val === null || val === undefined || Number.isNaN(val)) {
-    return NA;
+    return naLabel;
   }
   return String(val);
 }
@@ -61,9 +74,9 @@ export function getLocalizedText(
   locale: Locale,
 ): string {
   if (!text) {
-    return NA;
+    return getNaLabel(locale);
   }
-  return text[locale] || text.en || NA;
+  return text[locale] || text.en || getNaLabel(locale);
 }
 
 export function formatDateTime(
@@ -71,11 +84,11 @@ export function formatDateTime(
   locale: Locale,
 ): string {
   if (!iso) {
-    return NA;
+    return getNaLabel(locale);
   }
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
-    return NA;
+    return getNaLabel(locale);
   }
   const intlLocale =
     locale === "ar" ? "ar-QA" : locale === "fr" ? "fr-FR" : "en-GB";

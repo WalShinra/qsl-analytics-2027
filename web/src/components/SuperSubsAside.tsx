@@ -18,6 +18,9 @@ export function SuperSubsAside({ players }: { players: PlayerStat[] }) {
       >
         {t.players.superSubs.heading}
       </h2>
+      <p className="mt-0.5 text-[0.6875rem] font-medium text-[var(--accent-maroon)]">
+        {t.players.superSubs.scopeNote}
+      </p>
       <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
         {t.players.superSubs.subtitle}
       </p>
@@ -45,7 +48,9 @@ export function SuperSubsAside({ players }: { players: PlayerStat[] }) {
                     {getLocalizedText(p.club_name, locale)}
                   </Link>{" "}
                   · <BidiNum>{p.sub_appearances}</BidiNum>{" "}
-                  {t.players.superSubs.appsSuffix}
+                  {p.sub_appearances <= 1
+                    ? t.players.superSubs.appsSuffixSingular
+                    : t.players.superSubs.appsSuffix}
                 </span>
               </div>
 

@@ -253,7 +253,15 @@ export function FormPips({
   const labels = FORM_LABEL_MAP[locale];
 
   return (
-    <div style={{ display: "inline-flex", alignItems: "center", gap: `${gap}px` }}>
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: `${gap}px`,
+        whiteSpace: "nowrap",
+        flexShrink: 0,
+      }}
+    >
       {Array.from({ length: missingCount }).map((_, idx) => (
         <span
           key={`empty-${idx}`}
@@ -270,6 +278,7 @@ export function FormPips({
             fontSize: `${fontSize}px`,
             color: STUDIO_COLORS.muted,
             boxSizing: "border-box",
+            flexShrink: 0,
           }}
         >
           –
@@ -297,6 +306,7 @@ export function FormPips({
                 locale === "ar" ? STUDIO_FONTS.arabic : STUDIO_FONTS.mono,
               lineHeight: 1,
               boxSizing: "border-box",
+              flexShrink: 0,
             }}
           >
             {labels[code]}

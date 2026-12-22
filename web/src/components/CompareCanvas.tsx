@@ -24,7 +24,6 @@ import {
   formatSignedDecimal,
   getDirection,
   getLocalizedText,
-  NA,
 } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import type { Locale, PlayerCategory, PlayerStat } from "@/lib/types";
@@ -279,7 +278,7 @@ function TopPlayersColumn({
           textAlign: alignEnd ? "end" : "start",
         }}
       >
-        {NA}
+        {t.common.na}
       </div>
     );
   }
@@ -532,27 +531,43 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
         >
           <span>
             {r.xptsShort}:{" "}
-            <IsoNum style={{ fontWeight: 700, color: club.xpts !== null ? STUDIO_COLORS.ink : STUDIO_COLORS.muted }}>
-              {club.xpts !== null ? formatDecimal(club.xpts, 2) : NA}
-            </IsoNum>
+            {club.xpts !== null ? (
+              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                {formatDecimal(club.xpts, 2)}
+              </IsoNum>
+            ) : (
+              <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                {t.common.na}
+              </span>
+            )}
           </span>
           <span>
             {r.expectedRankShort}:{" "}
-            <IsoNum style={{ fontWeight: 700, color: club.expected_rank !== null ? STUDIO_COLORS.ink : STUDIO_COLORS.muted }}>
-              {club.expected_rank !== null ? `#${club.expected_rank}` : NA}
-            </IsoNum>
+            {club.expected_rank !== null ? (
+              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                {`#${club.expected_rank}`}
+              </IsoNum>
+            ) : (
+              <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                {t.common.na}
+              </span>
+            )}
           </span>
           <span>
-            <IsoNum
-              style={{
-                fontWeight: 700,
-                color: deltaColor(club.points_minus_xpts),
-              }}
-            >
-              {club.points_minus_xpts !== null
-                ? formatSignedDecimal(club.points_minus_xpts, 2)
-                : NA}
-            </IsoNum>
+            {club.points_minus_xpts !== null ? (
+              <IsoNum
+                style={{
+                  fontWeight: 700,
+                  color: deltaColor(club.points_minus_xpts),
+                }}
+              >
+                {formatSignedDecimal(club.points_minus_xpts, 2)}
+              </IsoNum>
+            ) : (
+              <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                {t.common.na}
+              </span>
+            )}
           </span>
         </div>
       </div>
@@ -578,19 +593,27 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
         >
           <span>
             {r.quotaMinutesShare}:{" "}
-            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
-              {club.qfa.quota_minutes_share_pct !== null
-                ? formatPercent(club.qfa.quota_minutes_share_pct, 1)
-                : NA}
-            </IsoNum>
+            {club.qfa.quota_minutes_share_pct !== null ? (
+              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                {formatPercent(club.qfa.quota_minutes_share_pct, 1)}
+              </IsoNum>
+            ) : (
+              <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                {t.common.na}
+              </span>
+            )}
           </span>
           <span>
             {r.quotaGiShare}:{" "}
-            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
-              {club.qfa.quota_gi_share_pct !== null
-                ? formatPercent(club.qfa.quota_gi_share_pct, 1)
-                : NA}
-            </IsoNum>
+            {club.qfa.quota_gi_share_pct !== null ? (
+              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                {formatPercent(club.qfa.quota_gi_share_pct, 1)}
+              </IsoNum>
+            ) : (
+              <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                {t.common.na}
+              </span>
+            )}
           </span>
         </div>
         <div style={{ width: "100%" }}>
@@ -609,13 +632,28 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
           }}
         >
           <span>
-            {r.quotaForeign} <IsoNum>{formatPercent(club.qfa.foreign_min_pct, 0)}</IsoNum>
+            {r.quotaForeign}{" "}
+            {club.qfa.foreign_min_pct !== null ? (
+              <IsoNum>{formatPercent(club.qfa.foreign_min_pct, 0)}</IsoNum>
+            ) : (
+              <span>{t.common.na}</span>
+            )}
           </span>
           <span>
-            {r.quotaTalented} <IsoNum>{formatPercent(club.qfa.talented_min_pct, 0)}</IsoNum>
+            {r.quotaTalented}{" "}
+            {club.qfa.talented_min_pct !== null ? (
+              <IsoNum>{formatPercent(club.qfa.talented_min_pct, 0)}</IsoNum>
+            ) : (
+              <span>{t.common.na}</span>
+            )}
           </span>
           <span>
-            {r.quotaLocal} <IsoNum>{formatPercent(club.qfa.local_min_pct, 0)}</IsoNum>
+            {r.quotaLocal}{" "}
+            {club.qfa.local_min_pct !== null ? (
+              <IsoNum>{formatPercent(club.qfa.local_min_pct, 0)}</IsoNum>
+            ) : (
+              <span>{t.common.na}</span>
+            )}
           </span>
         </div>
       </div>
@@ -648,23 +686,33 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
                 {club.bench.bench_goal_involvements}
               </IsoNum>
               <span style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
-                G+A (<IsoNum>{club.bench.bench_goals}</IsoNum>
+                {r.giShort} (<IsoNum>{club.bench.bench_goals}</IsoNum>
                 {r.goalsShort} · <IsoNum>{club.bench.bench_assists}</IsoNum>
                 {r.assistsShort})
               </span>
             </div>
             <div style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
-              <IsoNum>{club.bench.bench_appearances}</IsoNum> {r.benchApps} ·{" "}
-              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
-                {ratio !== null ? formatDecimal(ratio, 2) : NA}
-              </IsoNum>{" "}
+              <IsoNum>{club.bench.bench_appearances}</IsoNum>{" "}
+              {club.bench.bench_appearances <= 1
+                ? r.benchAppsSingular
+                : r.benchApps}{" "}
+              ·{" "}
+              {ratio !== null ? (
+                <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                  {formatDecimal(ratio, 2)}
+                </IsoNum>
+              ) : (
+                <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                  {t.common.na}
+                </span>
+              )}{" "}
               {r.benchPerApp}
             </div>
           </>
         ) : (
-          <IsoNum style={{ fontSize: "20px", color: STUDIO_COLORS.muted }}>
-            {NA}
-          </IsoNum>
+          <span style={{ fontSize: "18px", color: STUDIO_COLORS.muted }}>
+            {t.common.na}
+          </span>
         )}
       </div>
     );
@@ -696,11 +744,15 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
                 {club.gameState.ptsAfterScoredFirst}
               </IsoNum>{" "}
               {r.pointsShort} (
-              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.positive }}>
-                {club.gameState.ppmScoredFirst !== null
-                  ? formatDecimal(club.gameState.ppmScoredFirst, 2)
-                  : NA}
-              </IsoNum>{" "}
+              {club.gameState.ppmScoredFirst !== null ? (
+                <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.positive }}>
+                  {formatDecimal(club.gameState.ppmScoredFirst, 2)}
+                </IsoNum>
+              ) : (
+                <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                  {t.common.na}
+                </span>
+              )}{" "}
               {r.ppmShort})
             </div>
             <div>
@@ -713,18 +765,22 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
                 {club.gameState.ptsAfterConcededFirst}
               </IsoNum>{" "}
               {r.pointsShort} (
-              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
-                {club.gameState.ppmConcededFirst !== null
-                  ? formatDecimal(club.gameState.ppmConcededFirst, 2)
-                  : NA}
-              </IsoNum>{" "}
+              {club.gameState.ppmConcededFirst !== null ? (
+                <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                  {formatDecimal(club.gameState.ppmConcededFirst, 2)}
+                </IsoNum>
+              ) : (
+                <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                  {t.common.na}
+                </span>
+              )}{" "}
               {r.ppmShort})
             </div>
           </>
         ) : (
-          <IsoNum style={{ fontSize: "20px", color: STUDIO_COLORS.muted }}>
-            {NA}
-          </IsoNum>
+          <span style={{ fontSize: "18px", color: STUDIO_COLORS.muted }}>
+            {t.common.na}
+          </span>
         )}
       </div>
     );

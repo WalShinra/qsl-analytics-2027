@@ -28,32 +28,41 @@ export function ExportStage({
   children: React.ReactNode;
 }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const [scale, setScale] = useState<number>(0.45);
+  const [containerWidth, setContainerWidth] = useState<number>(0);
   const dims = EXPORT_PRESETS[preset];
+  const scale =
+    containerWidth > 0 ? Math.min(1, containerWidth / dims.width) : 0.25;
 
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
 
-    const updateScale = () => {
-      const available = el.clientWidth;
+    const updateWidth = () => {
+      const available = Math.floor(el.clientWidth);
       if (available <= 0) return;
-      setScale(Math.min(1, available / dims.width));
+      setContainerWidth(available);
     };
 
-    updateScale();
+    updateWidth();
     if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", updateScale);
-      return () => window.removeEventListener("resize", updateScale);
+      window.addEventListener("resize", updateWidth);
+      return () => window.removeEventListener("resize", updateWidth);
     }
 
-    const observer = new ResizeObserver(updateScale);
+    const observer = new ResizeObserver(updateWidth);
     observer.observe(el);
     return () => observer.disconnect();
   }, [dims.width]);
 
+  const boxWidth =
+    containerWidth > 0
+      ? Math.min(containerWidth, Math.floor(dims.width * scale))
+      : undefined;
+  const boxHeight =
+    containerWidth > 0 ? Math.max(1, Math.round(dims.height * scale)) : undefined;
+
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 max-w-full space-y-3">
       <div role="status" aria-live="polite" className="sr-only-live">
         {exportStatus}
       </div>
@@ -101,13 +110,18 @@ export function ExportStage({
 
       <div
         ref={stageRef}
-        className="flex w-full justify-center overflow-hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+        className="flex w-full max-w-full min-w-0 justify-center overflow-hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
       >
         <div
           dir="ltr"
           style={{
-            width: `${Math.max(1, Math.round(dims.width * scale))}px`,
-            height: `${Math.max(1, Math.round(dims.height * scale))}px`,
+            width: boxWidth !== undefined ? `${boxWidth}px` : "100%",
+            maxWidth: "100%",
+            height: boxHeight !== undefined ? `${boxHeight}px` : undefined,
+            aspectRatio:
+              boxHeight !== undefined
+                ? undefined
+                : `${dims.width} / ${dims.height}`,
             position: "relative",
             overflow: "hidden",
             flexShrink: 0,
@@ -115,6 +129,9 @@ export function ExportStage({
         >
           <div
             style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
               width: `${dims.width}px`,
               height: `${dims.height}px`,
               transform: `scale(${scale})`,

@@ -24,9 +24,12 @@ import type {
   StandingsOutput,
 } from "@/lib/types";
 
+const mockReplace = vi.fn();
+const mockPush = vi.fn();
+
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  useRouter: () => ({ push: mockPush, replace: mockReplace }),
   useSearchParams: () => new URLSearchParams(),
 }));
 
@@ -345,6 +348,8 @@ function renderWithLang(ui: React.ReactElement) {
 beforeEach(() => {
   cleanup();
   window.localStorage.clear();
+  mockReplace.mockClear();
+  mockPush.mockClear();
   document.documentElement.lang = "en";
   document.documentElement.dir = "ltr";
   window.history.replaceState({}, "", "/");
@@ -947,5 +952,234 @@ describe("PlayersClient & CompareClient", () => {
       width: 1080,
       height: 1350,
     });
+  });
+});
+
+describe("Audit fixes verification", () => {
+  it("hides all 5 xG columns when matches_with_xg === 0 and shows pending notice", () => {
+    const noXgStandings: StandingsOutput = {
+      ...PARTIAL_XG_STANDINGS,
+      matches_with_xg: 0,
+      standings: PARTIAL_XG_STANDINGS.standings.map((r) => ({
+        ...r,
+        expected_rank: null,
+        rank_diff: null,
+        xg_matches_played: 0,
+        xg_coverage_complete: false,
+        xg_for: null,
+        xg_against: null,
+        xg_diff: null,
+        xpts: null,
+        points_minus_xpts: null,
+        attack_goals_minus_xg: null,
+        defense_goals_minus_xg: null,
+      })),
+    };
+
+    renderWithLang(
+      <DashboardClient
+        standingsData={noXgStandings}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+
+    expect(screen.getByRole("note")).toHaveTextContent(
+      /xG data pending synchronization/i,
+    );
+    const table = screen.getByRole("table");
+    expect(within(table).queryByText("xRk")).not.toBeInTheDocument();
+    expect(within(table).queryByText("xPTS")).not.toBeInTheDocument();
+    expect(within(table).queryByText("Pts - xPTS")).not.toBeInTheDocument();
+    expect(within(table).queryByText("G - xG")).not.toBeInTheDocument();
+    expect(within(table).queryByText("GA - xGA")).not.toBeInTheDocument();
+    expect(within(table).getByText("Form")).toBeInTheDocument();
+  });
+
+  it("localizes form pips and scores without wrapping home–away in dir=ltr", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
+    renderWithLang(
+      <DashboardClient
+        standingsData={PARTIAL_XG_STANDINGS}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+
+    // Arabic form pips for W/W and L -> ف and خ
+    const table = screen.getByRole("table");
+    expect(within(table).getAllByText("ف").length).toBeGreaterThanOrEqual(2);
+    expect(within(table).getByText("خ")).toBeInTheDocument();
+
+    // Arabic pending/missing value uses غير متاح
+    expect(screen.getAllByText("غير متاح").length).toBeGreaterThanOrEqual(1);
+
+    // Score pair separator in sidebar follows RTL flex without dir=ltr wrapper
+    const aside = screen.getAllByRole("complementary").at(-1)!;
+    const scoreSep = within(aside).getAllByText("–")[0];
+    expect(scoreSep.parentElement?.getAttribute("dir")).toBeNull();
+  });
+
+  it("renders French translations cleanly without anglicisms and uses singular entry", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const singleAppPlayers: PlayersOutput["players"] = [
+      {
+        player_id: "pl_sub_1",
+        name: "Sub One",
+        club_id: "test_alpha",
+        club_name: { ar: "ألفا", en: "Test Alpha", fr: "Test Alpha" },
+        category: "local",
+        matches_played: 3,
+        starts: 2,
+        sub_appearances: 1,
+        minutes_played: 210,
+        goals: 1,
+        assists: 0,
+        goal_involvements: 1,
+        goals_per_90: 0.43,
+        assists_per_90: 0,
+        gi_per_90: 0.43,
+        sub_goals: 1,
+        sub_assists: 0,
+        sub_goal_involvements: 1,
+      },
+    ];
+
+    renderWithLang(
+      <>
+        <SiteHeader clubs={[]} />
+        <PlayersClient
+          players={singleAppPlayers}
+          clubs={[
+            {
+              club_id: "test_alpha",
+              name: { ar: "ألفا", en: "Test Alpha", fr: "Test Alpha" },
+            },
+          ]}
+        />
+      </>,
+    );
+
+    expect(screen.getByText("Meilleurs remplaçants")).toBeInTheDocument();
+    expect(screen.getByText("Classement global de la ligue")).toBeInTheDocument();
+    const superSubAside = screen.getByRole("complementary");
+    expect(superSubAside.textContent).toMatch(/1\s+entrée(?!s)/);
+    expect(screen.queryByText("Top Super-Subs")).not.toBeInTheDocument();
+    expect(screen.queryByText("Match Card")).not.toBeInTheDocument();
+  });
+
+  it("renders Bench Impact, Game State, QFA cap notes, and non-truncated scorer name on ClubProfileClient", () => {
+    const richClub: ClubProfile = {
+      ...TEST_CLUB_PROFILE,
+      bench_impact: {
+        bench_appearances: 1,
+        bench_goals: 1,
+        bench_assists: 0,
+        bench_goal_involvements: 1,
+      },
+      game_state: {
+        matches_scored_first: 2,
+        points_after_scoring_first: 6,
+        matches_conceded_first: 0,
+        points_after_conceding_first: 0,
+      },
+    };
+    const longScorerMatch: MatchCard = {
+      ...PARTIAL_ROUND_MATCHES.matches[0],
+      goals: [
+        {
+          ...PARTIAL_ROUND_MATCHES.matches[0].goals[0],
+          scorer_name: "Boubakary Soumaré",
+        },
+      ],
+    };
+
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <ClubProfileClient
+        club={richClub}
+        allClubs={[{ club_id: "test_alpha", name: richClub.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[longScorerMatch]}
+      />,
+    );
+
+    expect(screen.getByText("Impact du banc")).toBeInTheDocument();
+    expect(screen.getByText("Gestion de match")).toBeInTheDocument();
+    expect(
+      screen.getByText("Plafond QFA : 5 simultanément sur le terrain"),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("Matchs").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("B+P").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("Boubakary Soumaré")).toBeInTheDocument();
+    // 0 matches conceded first -> N/A for pts/match instead of 0.00
+    expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Fiche match")).toBeInTheDocument();
+  });
+
+  it("avoids URL race condition on rapid consecutive Club A and Club B updates in CompareClient", () => {
+    const mkClub = (id: string, rank: number): ClubProfile => ({
+      ...TEST_CLUB_PROFILE,
+      club_id: id,
+      name: { ar: id, en: id, fr: id },
+      summary: { ...TEST_CLUB_PROFILE.summary, rank },
+    });
+    const clubsOutput: ClubsOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-22T12:00:00Z",
+      qfa_quota_rule: RULE_5_2,
+      clubs_count: 3,
+      clubs: [mkClub("club-a", 1), mkClub("club-b", 2), mkClub("club-c", 3)],
+    };
+    const standings: StandingsOutput = {
+      ...PARTIAL_XG_STANDINGS,
+      clubs_count: 3,
+      standings: [
+        { ...PARTIAL_XG_STANDINGS.standings[0], club_id: "club-a", rank: 1, name: { ar: "club-a", en: "club-a", fr: "club-a" } },
+        { ...PARTIAL_XG_STANDINGS.standings[1], club_id: "club-b", rank: 2, name: { ar: "club-b", en: "club-b", fr: "club-b" } },
+        { ...PARTIAL_XG_STANDINGS.standings[1], club_id: "club-c", rank: 3, name: { ar: "club-c", en: "club-c", fr: "club-c" } },
+      ],
+    };
+    const players: PlayersOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-22T12:00:00Z",
+      players_count: 0,
+      players: [],
+    };
+    const dataset = buildCompareDataset(standings, clubsOutput, players);
+
+    renderWithLang(<CompareClient dataset={dataset} />);
+    const selectA = screen.getByRole("combobox", { name: "Club A" });
+    const selectB = screen.getByRole("combobox", { name: "Club B" });
+
+    // Rapidly change Club A to club-c, then Club B to club-a before searchParams updates.
+    fireEvent.change(selectA, { target: { value: "club-c" } });
+    fireEvent.change(selectB, { target: { value: "club-a" } });
+
+    expect(mockReplace).toHaveBeenCalledTimes(2);
+    expect(mockReplace.mock.calls[1][0]).toContain("a=club-c");
+    expect(mockReplace.mock.calls[1][0]).toContain("b=club-a");
+  });
+
+  it("places the expected points conversion note directly above xPTS_home inside the formula box", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <MethodologyClient
+        season="2026-2027"
+        league="Qatar Stars League"
+        qfaRule={RULE_5_2}
+        matchesFinished={10}
+        matchesWithXg={0}
+      />,
+    );
+
+    const note = screen.getByText(
+      "Conversion en points attendus (3 pts victoire, 1 pt nul) :",
+    );
+    const xptsLine = screen.getByText(/xPTS_home = 3/);
+    expect(note.compareDocumentPosition(xptsLine)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(note.parentElement).toContainElement(xptsLine);
   });
 });

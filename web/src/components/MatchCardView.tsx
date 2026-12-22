@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { BidiNum } from "@/components/BidiNum";
+import { BidiNum, ScorePair } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   formatDateTime,
   formatDecimal,
   getLocalizedText,
-  NA,
 } from "@/lib/format";
 import type { MatchCard } from "@/lib/types";
 
@@ -27,19 +26,21 @@ export function MatchCardView({
         ? t.common.postponed
         : t.common.scheduled;
 
-  const scoreText =
-    match.score.home !== null && match.score.away !== null
-      ? `${match.score.home} – ${match.score.away}`
-      : NA;
+  const xgHome =
+    match.xg.available && match.xg.home !== null
+      ? formatDecimal(match.xg.home)
+      : null;
+  const xgAway =
+    match.xg.available && match.xg.away !== null
+      ? formatDecimal(match.xg.away)
+      : null;
 
-  const xgText =
-    match.xg.available && match.xg.home !== null && match.xg.away !== null
-      ? `${formatDecimal(match.xg.home)} – ${formatDecimal(match.xg.away)}`
-      : NA;
-
-  const xptsText = match.expected_outcome
-    ? `${formatDecimal(match.expected_outcome.xpts_home)} – ${formatDecimal(match.expected_outcome.xpts_away)}`
-    : NA;
+  const xptsHome = match.expected_outcome
+    ? formatDecimal(match.expected_outcome.xpts_home)
+    : null;
+  const xptsAway = match.expected_outcome
+    ? formatDecimal(match.expected_outcome.xpts_away)
+    : null;
 
   return (
     <article className="editorial-panel flex flex-col justify-between gap-3 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
@@ -76,7 +77,11 @@ export function MatchCardView({
         </Link>
 
         <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-center text-sm font-bold text-[var(--text-primary)]">
-          <BidiNum>{scoreText}</BidiNum>
+          <ScorePair
+            home={match.score.home}
+            away={match.score.away}
+            naLabel={t.common.na}
+          />
         </div>
 
         <Link
@@ -97,29 +102,31 @@ export function MatchCardView({
           <span className="text-[var(--text-secondary)]">
             {t.dashboard.matches.xgLabel}
           </span>
-          <BidiNum
+          <ScorePair
+            home={xgHome}
+            away={xgAway}
+            naLabel={t.common.na}
             className={
               match.xg.available
                 ? "font-semibold text-[var(--text-primary)]"
                 : "text-[var(--text-secondary)]"
             }
-          >
-            {xgText}
-          </BidiNum>
+          />
         </div>
         <div className="flex items-center justify-between gap-2 border-s border-[var(--border-subtle)] ps-2">
           <span className="text-[var(--text-secondary)]">
             {t.dashboard.matches.xptsLabel}
           </span>
-          <BidiNum
+          <ScorePair
+            home={xptsHome}
+            away={xptsAway}
+            naLabel={t.common.na}
             className={
               match.expected_outcome
                 ? "font-semibold text-[var(--accent-sand)]"
                 : "text-[var(--text-secondary)]"
             }
-          >
-            {xptsText}
-          </BidiNum>
+          />
         </div>
       </div>
 
@@ -129,14 +136,14 @@ export function MatchCardView({
           {match.goals.map((g, idx) => (
             <span
               key={`${match.match_id}-g-${idx}`}
-              className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[0.7rem] text-[var(--text-secondary)]"
+              className="inline-flex flex-wrap items-center gap-1 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[0.7rem] text-[var(--text-secondary)]"
             >
-              <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+              <BidiNum className="shrink-0 font-semibold text-[var(--accent-maroon)]">
                 {g.display_minute}
               </BidiNum>
-              <span className="max-w-[12ch] truncate text-[var(--text-primary)]">
-                {g.scorer_name || NA}
-              </span>
+              <bdi className="break-words text-[var(--text-primary)]">
+                {g.scorer_name || t.common.na}
+              </bdi>
               {g.is_own_goal ? (
                 <span className="font-mono text-[0.625rem] font-semibold text-[var(--data-negative)]">
                   {t.club.matches.ownGoalTag}

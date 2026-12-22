@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BidiNum } from "@/components/BidiNum";
+import { BidiNum, ScorePair } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MatchStudioCanvas } from "@/components/MatchStudioCanvas";
 import { ExportStage } from "@/components/studio/ExportStage";
@@ -14,7 +14,6 @@ import {
   formatDecimal,
   formatPercent,
   getLocalizedText,
-  NA,
 } from "@/lib/format";
 import type { LocalizedText, MatchCard } from "@/lib/types";
 
@@ -23,6 +22,8 @@ export interface MatchNavOption {
   round_number: number;
   home_name: LocalizedText;
   away_name: LocalizedText;
+  home_score?: number | null;
+  away_score?: number | null;
   score_label: string;
 }
 
@@ -58,16 +59,11 @@ export function MatchStudioClient({
     ? `${getLocalizedText(match.home_team.name, locale)} ${t.common.vs} ${getLocalizedText(match.away_team.name, locale)}`
     : t.matchStudio.unavailable.title;
 
-  const scoreText =
-    match && match.score.home !== null && match.score.away !== null
-      ? `${match.score.home}–${match.score.away}`
-      : NA;
-
   const formatShotsWithSot = (
     shots: number | null | undefined,
     sot: number | null | undefined,
   ) => {
-    if (shots === null || shots === undefined) return NA;
+    if (shots === null || shots === undefined) return t.common.na;
     if (sot === null || sot === undefined) return String(shots);
     return `${shots} (${sot})`;
   };
@@ -75,12 +71,26 @@ export function MatchStudioClient({
   const formatQuotaMinutes = (
     q: NonNullable<MatchCard["qfa_quota_match"]["home"]> | null,
   ) => {
-    if (!q) return NA;
+    if (!q) return t.common.na;
     return `${q.foreign_minutes}' / ${q.talented_minutes}' / ${q.local_minutes}'`;
   };
 
+  const formatOptionScore = (m: MatchNavOption) => {
+    if (
+      m.home_score !== null &&
+      m.home_score !== undefined &&
+      m.away_score !== null &&
+      m.away_score !== undefined
+    ) {
+      return locale === "ar"
+        ? `\u200F${m.home_score}\u200F–\u200F${m.away_score}\u200F`
+        : `${m.home_score}–${m.away_score}`;
+    }
+    return t.common.na;
+  };
+
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 max-w-full space-y-6">
       {/* L1: 1-line breadcrumb + match switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2">
@@ -108,8 +118,9 @@ export function MatchStudioClient({
             >
               {allMatches.map((m) => (
                 <option key={m.match_id} value={m.match_id}>
-                  R{m.round_number} · {getLocalizedText(m.home_name, locale)}{" "}
-                  {m.score_label} {getLocalizedText(m.away_name, locale)}
+                  {t.matchStudio.roundShortPrefix}
+                  {m.round_number} · {getLocalizedText(m.home_name, locale)}{" "}
+                  {formatOptionScore(m)} {getLocalizedText(m.away_name, locale)}
                 </option>
               ))}
             </select>
@@ -141,13 +152,16 @@ export function MatchStudioClient({
           }}
         >
           {match ? (
-            <>
-              {getLocalizedText(match.home_team.name, locale)}{" "}
-              <BidiNum className="font-semibold text-[var(--accent-maroon)]">
-                {scoreText}
-              </BidiNum>{" "}
-              {getLocalizedText(match.away_team.name, locale)}
-            </>
+            <span className="inline-flex flex-wrap items-baseline gap-x-2">
+              <span>{getLocalizedText(match.home_team.name, locale)}</span>
+              <ScorePair
+                home={match.score.home}
+                away={match.score.away}
+                naLabel={t.common.na}
+                className="font-semibold text-[var(--accent-maroon)]"
+              />
+              <span>{getLocalizedText(match.away_team.name, locale)}</span>
+            </span>
           ) : (
             t.matchStudio.unavailable.title
           )}
@@ -155,8 +169,10 @@ export function MatchStudioClient({
 
         {match ? (
           <p className="text-sm text-[var(--text-secondary)]">
-            {match.stadium ? getLocalizedText(match.stadium, locale) : NA} ·{" "}
-            <BidiNum>{formatDateTime(match.kickoff_utc, locale)}</BidiNum>
+            {match.stadium
+              ? getLocalizedText(match.stadium, locale)
+              : t.common.na}{" "}
+            · <BidiNum>{formatDateTime(match.kickoff_utc, locale)}</BidiNum>
           </p>
         ) : null}
       </header>
@@ -274,7 +290,13 @@ export function MatchStudioClient({
               <tbody className="divide-y divide-[var(--border-subtle)]">
                 <tr>
                   <td className="px-4 py-2.5 text-start font-bold text-[var(--text-primary)]">
-                    <BidiNum>{match.score.home ?? NA}</BidiNum>
+                    {match.score.home !== null ? (
+                      <BidiNum>{match.score.home}</BidiNum>
+                    ) : (
+                      <span className="font-normal text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                   <th
                     scope="row"
@@ -283,22 +305,26 @@ export function MatchStudioClient({
                     {t.dashboard.matches.scoreLabel}
                   </th>
                   <td className="px-4 py-2.5 text-end font-bold text-[var(--text-primary)]">
-                    <BidiNum>{match.score.away ?? NA}</BidiNum>
+                    {match.score.away !== null ? (
+                      <BidiNum>{match.score.away}</BidiNum>
+                    ) : (
+                      <span className="font-normal text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 text-start">
-                    <BidiNum
-                      className={
-                        match.xg.available
-                          ? "font-semibold text-[var(--text-primary)]"
-                          : "text-[var(--text-secondary)]"
-                      }
-                    >
-                      {match.xg.available
-                        ? formatDecimal(match.xg.home, 2)
-                        : NA}
-                    </BidiNum>
+                    {match.xg.available ? (
+                      <BidiNum className="font-semibold text-[var(--text-primary)]">
+                        {formatDecimal(match.xg.home, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                   <th
                     scope="row"
@@ -307,27 +333,32 @@ export function MatchStudioClient({
                     {t.matchStudio.card.xg}
                   </th>
                   <td className="px-4 py-2.5 text-end">
-                    <BidiNum
-                      className={
-                        match.xg.available
-                          ? "font-semibold text-[var(--text-primary)]"
-                          : "text-[var(--text-secondary)]"
-                      }
-                    >
-                      {match.xg.available
-                        ? formatDecimal(match.xg.away, 2)
-                        : NA}
-                    </BidiNum>
+                    {match.xg.available ? (
+                      <BidiNum className="font-semibold text-[var(--text-primary)]">
+                        {formatDecimal(match.xg.away, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 text-start">
-                    <BidiNum className="text-[var(--text-primary)]">
-                      {formatShotsWithSot(
-                        match.stats?.shots_home,
-                        match.stats?.shots_on_target_home,
-                      )}
-                    </BidiNum>
+                    {match.stats?.shots_home !== null &&
+                    match.stats?.shots_home !== undefined ? (
+                      <BidiNum className="text-[var(--text-primary)]">
+                        {formatShotsWithSot(
+                          match.stats.shots_home,
+                          match.stats.shots_on_target_home,
+                        )}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                   <th
                     scope="row"
@@ -337,22 +368,33 @@ export function MatchStudioClient({
                     {t.matchStudio.card.shotsOnTarget})
                   </th>
                   <td className="px-4 py-2.5 text-end">
-                    <BidiNum className="text-[var(--text-primary)]">
-                      {formatShotsWithSot(
-                        match.stats?.shots_away,
-                        match.stats?.shots_on_target_away,
-                      )}
-                    </BidiNum>
+                    {match.stats?.shots_away !== null &&
+                    match.stats?.shots_away !== undefined ? (
+                      <BidiNum className="text-[var(--text-primary)]">
+                        {formatShotsWithSot(
+                          match.stats.shots_away,
+                          match.stats.shots_on_target_away,
+                        )}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 text-start">
-                    <BidiNum className="text-[var(--text-primary)]">
-                      {match.stats?.possession_home !== null &&
-                      match.stats?.possession_home !== undefined
-                        ? formatPercent(match.stats.possession_home, 1)
-                        : NA}
-                    </BidiNum>
+                    {match.stats?.possession_home !== null &&
+                    match.stats?.possession_home !== undefined ? (
+                      <BidiNum className="text-[var(--text-primary)]">
+                        {formatPercent(match.stats.possession_home, 1)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                   <th
                     scope="row"
@@ -361,27 +403,29 @@ export function MatchStudioClient({
                     {t.matchStudio.card.possession}
                   </th>
                   <td className="px-4 py-2.5 text-end">
-                    <BidiNum className="text-[var(--text-primary)]">
-                      {match.stats?.possession_away !== null &&
-                      match.stats?.possession_away !== undefined
-                        ? formatPercent(match.stats.possession_away, 1)
-                        : NA}
-                    </BidiNum>
+                    {match.stats?.possession_away !== null &&
+                    match.stats?.possession_away !== undefined ? (
+                      <BidiNum className="text-[var(--text-primary)]">
+                        {formatPercent(match.stats.possession_away, 1)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 text-start">
-                    <BidiNum
-                      className={
-                        match.expected_outcome
-                          ? "font-semibold text-[var(--text-primary)]"
-                          : "text-[var(--text-secondary)]"
-                      }
-                    >
-                      {match.expected_outcome
-                        ? `${formatDecimal(match.expected_outcome.xpts_home, 2)} (${formatPercent(match.expected_outcome.win_prob_home * 100, 1)})`
-                        : NA}
-                    </BidiNum>
+                    {match.expected_outcome ? (
+                      <BidiNum className="font-semibold text-[var(--text-primary)]">
+                        {`${formatDecimal(match.expected_outcome.xpts_home, 2)} (${formatPercent(match.expected_outcome.win_prob_home * 100, 1)})`}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                   <th
                     scope="row"
@@ -390,26 +434,28 @@ export function MatchStudioClient({
                     {t.matchStudio.card.xpts} / {t.matchStudio.card.winProb}
                   </th>
                   <td className="px-4 py-2.5 text-end">
-                    <BidiNum
-                      className={
-                        match.expected_outcome
-                          ? "font-semibold text-[var(--text-primary)]"
-                          : "text-[var(--text-secondary)]"
-                      }
-                    >
-                      {match.expected_outcome
-                        ? `${formatDecimal(match.expected_outcome.xpts_away, 2)} (${formatPercent(match.expected_outcome.win_prob_away * 100, 1)})`
-                        : NA}
-                    </BidiNum>
+                    {match.expected_outcome ? (
+                      <BidiNum className="font-semibold text-[var(--text-primary)]">
+                        {`${formatDecimal(match.expected_outcome.xpts_away, 2)} (${formatPercent(match.expected_outcome.win_prob_away * 100, 1)})`}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-2.5 text-start">
-                    <BidiNum className="text-xs text-[var(--text-primary)]">
-                      {match.qfa_quota_match.available
-                        ? formatQuotaMinutes(match.qfa_quota_match.home)
-                        : NA}
-                    </BidiNum>
+                    {match.qfa_quota_match.available ? (
+                      <BidiNum className="text-xs text-[var(--text-primary)]">
+                        {formatQuotaMinutes(match.qfa_quota_match.home)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                   <th
                     scope="row"
@@ -418,11 +464,15 @@ export function MatchStudioClient({
                     {`${t.matchStudio.card.quotaForeign} / ${t.matchStudio.card.quotaTalented} / ${t.matchStudio.card.quotaLocal}`}
                   </th>
                   <td className="px-4 py-2.5 text-end">
-                    <BidiNum className="text-xs text-[var(--text-primary)]">
-                      {match.qfa_quota_match.available
-                        ? formatQuotaMinutes(match.qfa_quota_match.away)
-                        : NA}
-                    </BidiNum>
+                    {match.qfa_quota_match.available ? (
+                      <BidiNum className="text-xs text-[var(--text-primary)]">
+                        {formatQuotaMinutes(match.qfa_quota_match.away)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
                   </td>
                 </tr>
               </tbody>

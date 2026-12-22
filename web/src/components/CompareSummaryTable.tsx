@@ -15,7 +15,6 @@ import {
   formatPercent,
   formatSignedDecimal,
   getLocalizedText,
-  NA,
 } from "@/lib/format";
 import type { PlayerCategory } from "@/lib/types";
 
@@ -130,27 +129,27 @@ export function CompareSummaryTable({
 
             <tr>
               <td className="px-4 py-2.5 text-start text-[var(--text-secondary)]">
-                <BidiNum
-                  className={
-                    clubA.xpts !== null
-                      ? "font-semibold text-[var(--text-primary)]"
-                      : ""
-                  }
-                >
-                  {clubA.xpts !== null ? formatDecimal(clubA.xpts, 2) : NA}
-                </BidiNum>{" "}
+                {clubA.xpts !== null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {formatDecimal(clubA.xpts, 2)}
+                  </BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}{" "}
                 (
-                <BidiNum>
-                  {clubA.expected_rank !== null
-                    ? `#${clubA.expected_rank}`
-                    : NA}
-                </BidiNum>
+                {clubA.expected_rank !== null ? (
+                  <BidiNum>{`#${clubA.expected_rank}`}</BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}
                 ) ·{" "}
-                <BidiNum>
-                  {clubA.points_minus_xpts !== null
-                    ? formatSignedDecimal(clubA.points_minus_xpts, 2)
-                    : NA}
-                </BidiNum>
+                {clubA.points_minus_xpts !== null ? (
+                  <BidiNum>
+                    {formatSignedDecimal(clubA.points_minus_xpts, 2)}
+                  </BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}
               </td>
               <th
                 scope="row"
@@ -159,27 +158,27 @@ export function CompareSummaryTable({
                 {r.xptsShort} ({r.expectedRankShort}) · {r.deltaShort}
               </th>
               <td className="px-4 py-2.5 text-end text-[var(--text-secondary)]">
-                <BidiNum
-                  className={
-                    clubB.xpts !== null
-                      ? "font-semibold text-[var(--text-primary)]"
-                      : ""
-                  }
-                >
-                  {clubB.xpts !== null ? formatDecimal(clubB.xpts, 2) : NA}
-                </BidiNum>{" "}
+                {clubB.xpts !== null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {formatDecimal(clubB.xpts, 2)}
+                  </BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}{" "}
                 (
-                <BidiNum>
-                  {clubB.expected_rank !== null
-                    ? `#${clubB.expected_rank}`
-                    : NA}
-                </BidiNum>
+                {clubB.expected_rank !== null ? (
+                  <BidiNum>{`#${clubB.expected_rank}`}</BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}
                 ) ·{" "}
-                <BidiNum>
-                  {clubB.points_minus_xpts !== null
-                    ? formatSignedDecimal(clubB.points_minus_xpts, 2)
-                    : NA}
-                </BidiNum>
+                {clubB.points_minus_xpts !== null ? (
+                  <BidiNum>
+                    {formatSignedDecimal(clubB.points_minus_xpts, 2)}
+                  </BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}
               </td>
             </tr>
 
@@ -212,17 +211,25 @@ export function CompareSummaryTable({
 
             <tr>
               <td className="px-4 py-2.5 text-start text-xs">
-                <BidiNum className="font-semibold text-[var(--text-primary)]">
-                  {clubA.qfa.quota_minutes_share_pct !== null
-                    ? formatPercent(clubA.qfa.quota_minutes_share_pct, 1)
-                    : NA}
-                </BidiNum>{" "}
+                {clubA.qfa.quota_minutes_share_pct !== null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {formatPercent(clubA.qfa.quota_minutes_share_pct, 1)}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}{" "}
                 /{" "}
-                <BidiNum>
-                  {clubA.qfa.quota_gi_share_pct !== null
-                    ? formatPercent(clubA.qfa.quota_gi_share_pct, 1)
-                    : NA}
-                </BidiNum>
+                {clubA.qfa.quota_gi_share_pct !== null ? (
+                  <BidiNum>
+                    {formatPercent(clubA.qfa.quota_gi_share_pct, 1)}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
               </td>
               <th
                 scope="row"
@@ -231,17 +238,25 @@ export function CompareSummaryTable({
                 {r.quotaMinutesShare} / {r.quotaGiShare}
               </th>
               <td className="px-4 py-2.5 text-end text-xs">
-                <BidiNum className="font-semibold text-[var(--text-primary)]">
-                  {clubB.qfa.quota_minutes_share_pct !== null
-                    ? formatPercent(clubB.qfa.quota_minutes_share_pct, 1)
-                    : NA}
-                </BidiNum>{" "}
+                {clubB.qfa.quota_minutes_share_pct !== null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {formatPercent(clubB.qfa.quota_minutes_share_pct, 1)}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}{" "}
                 /{" "}
-                <BidiNum>
-                  {clubB.qfa.quota_gi_share_pct !== null
-                    ? formatPercent(clubB.qfa.quota_gi_share_pct, 1)
-                    : NA}
-                </BidiNum>
+                {clubB.qfa.quota_gi_share_pct !== null ? (
+                  <BidiNum>
+                    {formatPercent(clubB.qfa.quota_gi_share_pct, 1)}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
               </td>
             </tr>
 
@@ -252,15 +267,21 @@ export function CompareSummaryTable({
                     <BidiNum className="font-semibold text-[var(--accent-maroon)]">
                       {clubA.bench.bench_goal_involvements}
                     </BidiNum>{" "}
-                    G+A (<BidiNum>{clubA.bench.bench_appearances}</BidiNum>{" "}
-                    {r.benchApps} ·{" "}
-                    <BidiNum>
-                      {ratioA !== null ? formatDecimal(ratioA, 2) : NA}
-                    </BidiNum>
+                    {r.giShort} (
+                    <BidiNum>{clubA.bench.bench_appearances}</BidiNum>{" "}
+                    {clubA.bench.bench_appearances <= 1
+                      ? r.benchAppsSingular
+                      : r.benchApps}{" "}
+                    ·{" "}
+                    {ratioA !== null ? (
+                      <BidiNum>{formatDecimal(ratioA, 2)}</BidiNum>
+                    ) : (
+                      <span>{t.common.na}</span>
+                    )}
                     )
                   </>
                 ) : (
-                  NA
+                  t.common.na
                 )}
               </td>
               <th
@@ -275,15 +296,21 @@ export function CompareSummaryTable({
                     <BidiNum className="font-semibold text-[var(--text-primary)]">
                       {clubB.bench.bench_goal_involvements}
                     </BidiNum>{" "}
-                    G+A (<BidiNum>{clubB.bench.bench_appearances}</BidiNum>{" "}
-                    {r.benchApps} ·{" "}
-                    <BidiNum>
-                      {ratioB !== null ? formatDecimal(ratioB, 2) : NA}
-                    </BidiNum>
+                    {r.giShort} (
+                    <BidiNum>{clubB.bench.bench_appearances}</BidiNum>{" "}
+                    {clubB.bench.bench_appearances <= 1
+                      ? r.benchAppsSingular
+                      : r.benchApps}{" "}
+                    ·{" "}
+                    {ratioB !== null ? (
+                      <BidiNum>{formatDecimal(ratioB, 2)}</BidiNum>
+                    ) : (
+                      <span>{t.common.na}</span>
+                    )}
                     )
                   </>
                 ) : (
-                  NA
+                  t.common.na
                 )}
               </td>
             </tr>
@@ -297,11 +324,13 @@ export function CompareSummaryTable({
                       <BidiNum>{clubA.gameState.scoredFirst}</BidiNum> ·{" "}
                       <BidiNum>{clubA.gameState.ptsAfterScoredFirst}</BidiNum>{" "}
                       {r.pointsShort} (
-                      <BidiNum>
-                        {clubA.gameState.ppmScoredFirst !== null
-                          ? formatDecimal(clubA.gameState.ppmScoredFirst, 2)
-                          : NA}
-                      </BidiNum>
+                      {clubA.gameState.ppmScoredFirst !== null ? (
+                        <BidiNum>
+                          {formatDecimal(clubA.gameState.ppmScoredFirst, 2)}
+                        </BidiNum>
+                      ) : (
+                        <span>{t.common.na}</span>
+                      )}
                       )
                     </div>
                     <div>
@@ -309,16 +338,18 @@ export function CompareSummaryTable({
                       <BidiNum>{clubA.gameState.concededFirst}</BidiNum> ·{" "}
                       <BidiNum>{clubA.gameState.ptsAfterConcededFirst}</BidiNum>{" "}
                       {r.pointsShort} (
-                      <BidiNum>
-                        {clubA.gameState.ppmConcededFirst !== null
-                          ? formatDecimal(clubA.gameState.ppmConcededFirst, 2)
-                          : NA}
-                      </BidiNum>
+                      {clubA.gameState.ppmConcededFirst !== null ? (
+                        <BidiNum>
+                          {formatDecimal(clubA.gameState.ppmConcededFirst, 2)}
+                        </BidiNum>
+                      ) : (
+                        <span>{t.common.na}</span>
+                      )}
                       )
                     </div>
                   </div>
                 ) : (
-                  NA
+                  t.common.na
                 )}
               </td>
               <th
@@ -335,11 +366,13 @@ export function CompareSummaryTable({
                       <BidiNum>{clubB.gameState.scoredFirst}</BidiNum> ·{" "}
                       <BidiNum>{clubB.gameState.ptsAfterScoredFirst}</BidiNum>{" "}
                       {r.pointsShort} (
-                      <BidiNum>
-                        {clubB.gameState.ppmScoredFirst !== null
-                          ? formatDecimal(clubB.gameState.ppmScoredFirst, 2)
-                          : NA}
-                      </BidiNum>
+                      {clubB.gameState.ppmScoredFirst !== null ? (
+                        <BidiNum>
+                          {formatDecimal(clubB.gameState.ppmScoredFirst, 2)}
+                        </BidiNum>
+                      ) : (
+                        <span>{t.common.na}</span>
+                      )}
                       )
                     </div>
                     <div>
@@ -347,16 +380,18 @@ export function CompareSummaryTable({
                       <BidiNum>{clubB.gameState.concededFirst}</BidiNum> ·{" "}
                       <BidiNum>{clubB.gameState.ptsAfterConcededFirst}</BidiNum>{" "}
                       {r.pointsShort} (
-                      <BidiNum>
-                        {clubB.gameState.ppmConcededFirst !== null
-                          ? formatDecimal(clubB.gameState.ppmConcededFirst, 2)
-                          : NA}
-                      </BidiNum>
+                      {clubB.gameState.ppmConcededFirst !== null ? (
+                        <BidiNum>
+                          {formatDecimal(clubB.gameState.ppmConcededFirst, 2)}
+                        </BidiNum>
+                      ) : (
+                        <span>{t.common.na}</span>
+                      )}
                       )
                     </div>
                   </div>
                 ) : (
-                  NA
+                  t.common.na
                 )}
               </td>
             </tr>
@@ -364,7 +399,7 @@ export function CompareSummaryTable({
             <tr>
               <td className="px-4 py-2.5 text-start text-xs">
                 {clubA.topPlayers.length === 0 ? (
-                  NA
+                  t.common.na
                 ) : (
                   <ul className="space-y-1">
                     {clubA.topPlayers.map((p) => (
@@ -396,7 +431,7 @@ export function CompareSummaryTable({
               </th>
               <td className="px-4 py-2.5 text-end text-xs">
                 {clubB.topPlayers.length === 0 ? (
-                  NA
+                  t.common.na
                 ) : (
                   <ul className="space-y-1">
                     {clubB.topPlayers.map((p) => (

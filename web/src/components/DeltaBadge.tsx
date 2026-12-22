@@ -1,7 +1,8 @@
 "use client";
 
 import { BidiNum } from "@/components/BidiNum";
-import { formatSignedDecimal, formatSignedInt, NA } from "@/lib/format";
+import { useLanguage } from "@/components/LanguageProvider";
+import { formatSignedDecimal, formatSignedInt } from "@/lib/format";
 
 export function DeltaBadge({
   value,
@@ -16,11 +17,17 @@ export function DeltaBadge({
   invertPolarity?: boolean;
   className?: string;
 }) {
+  const { locale, t } = useLanguage();
+
   if (value === null || value === undefined || Number.isNaN(value)) {
     return (
-      <BidiNum className={`text-xs text-[var(--text-secondary)] ${className}`.trim()}>
-        {NA}
-      </BidiNum>
+      <span
+        className={`text-xs text-[var(--text-secondary)] ${
+          locale !== "ar" ? "font-mono tabular-nums" : ""
+        } ${className}`.trim()}
+      >
+        {t.common.na}
+      </span>
     );
   }
 

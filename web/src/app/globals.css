@@ -33,8 +33,8 @@
   --color-negative: var(--data-negative);
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-arabic: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: var(--font-ibm-arabic), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace, var(--font-arabic);
 }
 
 html {
@@ -46,6 +46,26 @@ html {
 }
 
 html[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+
+select,
+option,
+optgroup,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+html[dir="rtl"],
+html[lang="ar"],
+html[dir="rtl"] body,
+html[lang="ar"] body,
+html[dir="rtl"] select,
+html[dir="rtl"] option,
+html[lang="ar"] select,
+html[lang="ar"] option {
   font-family: var(--font-arabic);
 }
 
@@ -111,8 +131,12 @@ p {
   border-collapse: separate;
   border-spacing: 0;
   inline-size: 100%;
-  min-inline-size: 44rem;
+  min-inline-size: 48rem;
   background-color: var(--bg-surface);
+}
+
+.standings-table--compact {
+  min-inline-size: 28rem;
 }
 
 .standings-table thead th {

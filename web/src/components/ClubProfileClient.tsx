@@ -8,7 +8,7 @@ import { GoalIntervalsChart } from "@/components/GoalIntervalsChart";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MatchCardView } from "@/components/MatchCardView";
 import { QfaQuotaSection } from "@/components/QfaQuotaSection";
-import { formatDecimal, getLocalizedText, NA } from "@/lib/format";
+import { formatDecimal, getLocalizedText } from "@/lib/format";
 import type {
   ClubProfile,
   LocalizedText,
@@ -71,7 +71,7 @@ export function ClubProfileClient({
                   {label}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold text-[var(--text-secondary)]">
-                  <BidiNum>{NA}</BidiNum>
+                  <span>{t.common.na}</span>
                 </dd>
               </div>
             ))}
@@ -95,6 +95,22 @@ export function ClubProfileClient({
       </div>
     );
   }
+
+  const bench = club.bench_impact;
+  const gameState = club.game_state;
+  const benchRatio =
+    bench && bench.bench_appearances > 0
+      ? bench.bench_goal_involvements / bench.bench_appearances
+      : null;
+  const ppmScoredFirst =
+    gameState && gameState.matches_scored_first > 0
+      ? gameState.points_after_scoring_first / gameState.matches_scored_first
+      : null;
+  const ppmConcededFirst =
+    gameState && gameState.matches_conceded_first > 0
+      ? gameState.points_after_conceding_first /
+        gameState.matches_conceded_first
+      : null;
 
   return (
     <div className="space-y-8">
@@ -175,11 +191,11 @@ export function ClubProfileClient({
               <BidiNum>#{club.summary.rank}</BidiNum>
               <span className="text-xs font-medium text-[var(--text-secondary)]">
                 (
-                <BidiNum>
-                  {club.summary.expected_rank !== null
-                    ? `#${club.summary.expected_rank}`
-                    : NA}
-                </BidiNum>
+                {club.summary.expected_rank !== null ? (
+                  <BidiNum>{`#${club.summary.expected_rank}`}</BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}
                 )
               </span>
             </dd>
@@ -192,7 +208,12 @@ export function ClubProfileClient({
             <dd className="mt-1 flex items-baseline gap-1.5 text-xl font-bold text-[var(--text-primary)]">
               <BidiNum>{club.summary.points}</BidiNum>
               <span className="text-sm font-medium text-[var(--accent-sand)]">
-                / <BidiNum>{formatDecimal(club.summary.xpts)}</BidiNum>
+                /{" "}
+                {club.summary.xpts !== null ? (
+                  <BidiNum>{formatDecimal(club.summary.xpts)}</BidiNum>
+                ) : (
+                  <span>{t.common.na}</span>
+                )}
               </span>
             </dd>
           </div>
@@ -202,9 +223,17 @@ export function ClubProfileClient({
               {t.club.goalsForLabel} / {t.club.xgForLabel}
             </dt>
             <dd className="mt-1 flex flex-wrap items-baseline gap-2">
-              <BidiNum className="text-lg font-bold text-[var(--text-primary)]">
-                {`${club.summary.goals_for} / ${formatDecimal(club.summary.xg_for)}`}
-              </BidiNum>
+              <span className="inline-flex items-baseline gap-1 text-lg font-bold text-[var(--text-primary)]">
+                <BidiNum>{club.summary.goals_for}</BidiNum>
+                <span className="font-normal text-[var(--text-secondary)]">/</span>
+                {club.summary.xg_for !== null ? (
+                  <BidiNum>{formatDecimal(club.summary.xg_for)}</BidiNum>
+                ) : (
+                  <span className="text-sm font-medium text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </span>
               <DeltaBadge value={club.summary.attack_goals_minus_xg} />
             </dd>
           </div>
@@ -214,9 +243,17 @@ export function ClubProfileClient({
               {t.club.goalsAgainstLabel} / {t.club.xgAgainstLabel}
             </dt>
             <dd className="mt-1 flex flex-wrap items-baseline gap-2">
-              <BidiNum className="text-lg font-bold text-[var(--text-primary)]">
-                {`${club.summary.goals_against} / ${formatDecimal(club.summary.xg_against)}`}
-              </BidiNum>
+              <span className="inline-flex items-baseline gap-1 text-lg font-bold text-[var(--text-primary)]">
+                <BidiNum>{club.summary.goals_against}</BidiNum>
+                <span className="font-normal text-[var(--text-secondary)]">/</span>
+                {club.summary.xg_against !== null ? (
+                  <BidiNum>{formatDecimal(club.summary.xg_against)}</BidiNum>
+                ) : (
+                  <span className="text-sm font-medium text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </span>
               <DeltaBadge
                 value={club.summary.defense_goals_minus_xg}
                 invertPolarity
@@ -239,6 +276,184 @@ export function ClubProfileClient({
         <div className="min-w-0 border-t border-[var(--border-subtle)] pt-8 lg:col-span-7 lg:border-t-0 lg:ps-8 lg:pt-0">
           <QfaQuotaSection quota={club.qfa_quota} rule={qfaRule} />
         </div>
+      </div>
+
+      {/* Asymmetric 5/7 Section: Bench Impact & Game State Management */}
+      <div className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-8 lg:grid-cols-12 lg:gap-0">
+        <section
+          aria-labelledby="club-bench-heading"
+          className="min-w-0 space-y-4 lg:col-span-5 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8"
+        >
+          <div>
+            <h2
+              id="club-bench-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.club.benchImpact.heading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              {t.club.benchImpact.subheading}
+            </p>
+          </div>
+
+          {!bench ? (
+            <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-6 text-center text-xs text-[var(--text-secondary)]">
+              {t.club.benchImpact.empty}
+            </div>
+          ) : (
+            <div className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-3">
+                <div className="flex items-baseline gap-2">
+                  <BidiNum className="text-3xl font-bold text-[var(--accent-maroon)]">
+                    {bench.bench_goal_involvements}
+                  </BidiNum>
+                  <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                    {t.club.benchImpact.giLabel}
+                  </span>
+                </div>
+
+                <div className="text-xs text-[var(--text-secondary)]">
+                  {t.club.benchImpact.perAppLabel}:{" "}
+                  {benchRatio !== null ? (
+                    <BidiNum className="font-semibold text-[var(--text-primary)]">
+                      {formatDecimal(benchRatio, 2)}
+                    </BidiNum>
+                  ) : (
+                    <span className="font-semibold text-[var(--text-secondary)]">
+                      {t.common.na}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <dl className="mt-3 grid grid-cols-3 gap-4 text-xs">
+                <div>
+                  <dt className="text-[var(--text-secondary)]">
+                    {t.club.benchImpact.goalsLabel}
+                  </dt>
+                  <dd className="mt-0.5 text-base font-semibold text-[var(--text-primary)]">
+                    <BidiNum>{bench.bench_goals}</BidiNum>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--text-secondary)]">
+                    {t.club.benchImpact.assistsLabel}
+                  </dt>
+                  <dd className="mt-0.5 text-base font-semibold text-[var(--text-primary)]">
+                    <BidiNum>{bench.bench_assists}</BidiNum>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--text-secondary)]">
+                    {t.club.benchImpact.appearancesLabel}
+                  </dt>
+                  <dd className="mt-0.5 text-base font-semibold text-[var(--text-primary)]">
+                    <BidiNum>{bench.bench_appearances}</BidiNum>{" "}
+                    <span className="text-[0.7rem] font-normal text-[var(--text-secondary)]">
+                      {bench.bench_appearances <= 1
+                        ? t.club.benchImpact.appsSingular
+                        : t.club.benchImpact.appsPlural}
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          )}
+        </section>
+
+        <section
+          aria-labelledby="club-gamestate-heading"
+          className="min-w-0 space-y-4 border-t border-[var(--border-subtle)] pt-8 lg:col-span-7 lg:border-t-0 lg:ps-8 lg:pt-0"
+        >
+          <div>
+            <h2
+              id="club-gamestate-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.club.gameState.heading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              {t.club.gameState.subheading}
+            </p>
+          </div>
+
+          {!gameState ? (
+            <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-6 text-center text-xs text-[var(--text-secondary)]">
+              {t.club.gameState.empty}
+            </div>
+          ) : (
+            <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              {[
+                {
+                  key: "scored_first",
+                  label: t.club.gameState.scoredFirst,
+                  matches: gameState.matches_scored_first,
+                  points: gameState.points_after_scoring_first,
+                  ppm: ppmScoredFirst,
+                  barColor: "bg-[var(--accent-maroon)]",
+                },
+                {
+                  key: "conceded_first",
+                  label: t.club.gameState.concededFirst,
+                  matches: gameState.matches_conceded_first,
+                  points: gameState.points_after_conceding_first,
+                  ppm: ppmConcededFirst,
+                  barColor: "bg-[var(--accent-sand)]",
+                },
+              ].map((row) => {
+                const barWidth =
+                  row.ppm !== null ? Math.min(100, (row.ppm / 3) * 100) : 0;
+                return (
+                  <div key={row.key} className="space-y-2 px-4 py-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3">
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        {row.label}
+                      </span>
+
+                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)]">
+                        <span>
+                          <BidiNum className="font-semibold text-[var(--text-primary)]">
+                            {row.matches}
+                          </BidiNum>{" "}
+                          {t.club.gameState.matchesLabel}
+                        </span>
+                        <span>
+                          <BidiNum className="font-semibold text-[var(--text-primary)]">
+                            {row.points}
+                          </BidiNum>{" "}
+                          {t.club.gameState.pointsLabel}
+                        </span>
+                        <span>
+                          {row.ppm !== null ? (
+                            <BidiNum className="font-semibold text-[var(--text-primary)]">
+                              {formatDecimal(row.ppm, 2)}
+                            </BidiNum>
+                          ) : (
+                            <span className="font-semibold text-[var(--text-secondary)]">
+                              {t.common.na}
+                            </span>
+                          )}{" "}
+                          {t.club.gameState.ppmLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      dir="ltr"
+                      aria-hidden="true"
+                      className="h-[3px] w-full bg-[var(--border-subtle)]"
+                    >
+                      <div
+                        className={`h-full ${row.barColor}`}
+                        style={{ width: `${barWidth}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
       </div>
 
       {/* Club Match Log */}

@@ -172,7 +172,7 @@ export function PlayersClient({
                 setMinMinutes(Number(e.target.value));
                 setVisibleLimit(INITIAL_VISIBLE);
               }}
-              className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 font-mono text-sm font-medium text-[var(--text-primary)]"
+              className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)] tabular-nums"
             >
               {MIN_MINUTES_OPTIONS.map((m) => (
                 <option key={m} value={m}>

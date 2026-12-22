@@ -103,28 +103,36 @@ export function MethodologyClient({
           {t.methodology.sections.xpts.p2}
         </p>
 
-        {/* Mathematical formulation block (LTR isolated) */}
-        <div
-          dir="ltr"
-          className="overflow-x-auto rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-4 py-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[0.8125rem]"
-        >
-          <p>
-            P(H = i, A = j) = (e^(-xG_home) · xG_home^i / i!) × (e^(-xG_away) ·
-            xG_away^j / j!)
-          </p>
-          <p className="mt-2 text-[var(--text-secondary)]">
-            P_win_home = Σ P(i &gt; j) &nbsp;|&nbsp; P_draw = Σ P(i = j)
-            &nbsp;|&nbsp; P_win_away = Σ P(i &lt; j)
-          </p>
-          <p className="mt-2 font-semibold text-[var(--accent-maroon)]">
-            xPTS_home = 3 × P_win_home + P_draw &nbsp;|&nbsp; xPTS_away = 3 ×
-            P_win_away + P_draw
-          </p>
-        </div>
+        {/* Mathematical formulation block (LTR isolated formulas, localized note) */}
+        <div className="space-y-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-4 py-4">
+          <div
+            dir="ltr"
+            className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--text-primary)] sm:text-[0.8125rem]"
+          >
+            <p>
+              P(H = i, A = j) = (e^(-xG_home) · xG_home^i / i!) × (e^(-xG_away) ·
+              xG_away^j / j!)
+            </p>
+            <p className="mt-2 text-[var(--text-secondary)]">
+              P_win_home = Σ P(i &gt; j) &nbsp;|&nbsp; P_draw = Σ P(i = j)
+              &nbsp;|&nbsp; P_win_away = Σ P(i &lt; j)
+            </p>
+          </div>
 
-        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-          {t.methodology.sections.xpts.formulaNote}
-        </p>
+          <p className="border-t border-[var(--border-subtle)] pt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            {t.methodology.sections.xpts.formulaNote}
+          </p>
+
+          <div
+            dir="ltr"
+            className="overflow-x-auto font-mono text-xs leading-relaxed font-semibold text-[var(--accent-maroon)] sm:text-[0.8125rem]"
+          >
+            <p>
+              xPTS_home = 3 × P_win_home + P_draw &nbsp;|&nbsp; xPTS_away = 3 ×
+              P_win_away + P_draw
+            </p>
+          </div>
+        </div>
 
         <div className="space-y-2 pt-2">
           <h3 className="text-sm font-semibold text-[var(--text-primary)]">

@@ -86,6 +86,7 @@ export interface Dictionary {
       sortHint: string;
       partialNote: string;
       defenseHint: string;
+      xgPendingNotice: string;
     };
     chart: {
       heading: string;
@@ -140,7 +141,9 @@ export interface Dictionary {
       ruleLabel: string;
       lineupsCoverage: string;
       peakForeign: string;
+      peakForeignCapNote: string;
       peakTalented: string;
+      peakTalentedCapNote: string;
       capSuffix: string;
       minutesShareTitle: string;
       giShareTitle: string;
@@ -158,6 +161,28 @@ export interface Dictionary {
       colAssists: string;
       colGi: string;
       colGiPct: string;
+      empty: string;
+    };
+    benchImpact: {
+      heading: string;
+      subheading: string;
+      giLabel: string;
+      goalsLabel: string;
+      assistsLabel: string;
+      appearancesLabel: string;
+      appsSingular: string;
+      appsPlural: string;
+      perAppLabel: string;
+      empty: string;
+    };
+    gameState: {
+      heading: string;
+      subheading: string;
+      scoredFirst: string;
+      concededFirst: string;
+      matchesLabel: string;
+      pointsLabel: string;
+      ppmLabel: string;
       empty: string;
     };
     matches: {
@@ -178,6 +203,7 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     switcherLabel: string;
+    roundShortPrefix: string;
     openStudio: string;
     formatLabel: string;
     formatSocial: string;
@@ -269,7 +295,9 @@ export interface Dictionary {
     };
     superSubs: {
       heading: string;
+      scopeNote: string;
       subtitle: string;
+      appsSuffixSingular: string;
       appsSuffix: string;
       goalsShort: string;
       assistsShort: string;
@@ -316,8 +344,10 @@ export interface Dictionary {
       quotaTalented: string;
       quotaLocal: string;
       benchImpact: string;
+      benchAppsSingular: string;
       benchApps: string;
       benchPerApp: string;
+      giShort: string;
       gameState: string;
       scoredFirst: string;
       concededFirst: string;
@@ -405,12 +435,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     footer: {
       architecture: "منصة ثابتة بالكامل — Python ETL ← JSON ← Next.js Static Export",
-      integrity: "تعتمد البيانات حصراً على ملفات دوري نجوم قطر 2026-2027 الخام دون أي إحصاءات مُختلَقة. تظهر القيم المفقودة بصيغة N/A.",
+      integrity: "تعتمد البيانات حصراً على ملفات دوري نجوم قطر 2026-2027 الخام دون أي إحصاءات مُختلَقة. تظهر القيم المفقودة بصيغة «غير متاح».",
       lastUpdated: "آخر تحديث",
       methodologyLink: "قراءة المنهجية",
     },
     common: {
-      na: "N/A",
+      na: "غير متاح",
       allRounds: "جميع الجولات",
       round: "الجولة",
       home: "داخل الديار",
@@ -422,7 +452,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       backToDashboard: "العودة إلى لوحة البيانات",
       readMethodology: "عرض المنهجية",
       xgAvailable: "xG متوفر",
-      xgUnavailable: "xG: N/A",
+      xgUnavailable: "xG: غير متاح",
       partialXg: "تغطية جزئية لـ xG",
       sortedBy: "تم الترتيب حسب",
       ascending: "تصاعدي",
@@ -447,13 +477,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       table: {
         heading: "جدول الترتيب المتقدم",
-        subheading: "اضغط على عنوان أي عمود لإعادة الترتيب حسب النقاط الفعلية أو xPTS أو فروق Goals - xG.",
-        caption: "جدول ترتيب أندية دوري نجوم قطر 2026-2027 ومقارنة xPTS وGoals - xG",
+        subheading: "اضغط على عنوان أي عمود لإعادة الترتيب حسب النقاط الفعلية أو xPTS أو فروق الأهداف − xG.",
+        caption: "جدول ترتيب أندية دوري نجوم قطر 2026-2027 ومقارنة xPTS وفارق الأهداف − xG",
         quickSortLabel: "فرز سريع",
         presetRealRank: "الترتيب الفعلي",
         presetXpts: "xPTS",
-        presetPtsDelta: "Pts - xPTS",
-        presetAttackDelta: "Goals - xG",
+        presetPtsDelta: "النقاط − xPTS",
+        presetAttackDelta: "الأهداف − xG",
         colRank: "الترتيب",
         colExpectedRank: "الترتيب المتوقع",
         colClub: "النادي",
@@ -462,14 +492,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         colGd: "الفارق",
         colPts: "نقاط",
         colXpts: "xPTS",
-        colPtsDelta: "Pts - xPTS",
+        colPtsDelta: "النقاط − xPTS",
         colXgPair: "xG / xGA",
-        colAttackDelta: "G - xG",
-        colDefenseDelta: "GA - xGA",
+        colAttackDelta: "الأهداف − xG",
+        colDefenseDelta: "المستقبلة − xGA",
         colForm: "الشكل",
         sortHint: "قابل للفرز",
         partialNote: "الفروق تُحسب فقط للمباريات التي تتوفر فيها بيانات xG.",
-        defenseHint: "في الدفاع (GA - xGA)، القيمة السالبة تعني استقبال أهداف أقل من المتوقع.",
+        defenseHint: "في الدفاع (المستقبلة − xGA)، القيمة السالبة تعني استقبال أهداف أقل من المتوقع.",
+        xgPendingNotice: "بيانات الأهداف المتوقعة (xG) بانتظار المزامنة — ستظهر الأعمدة المتقدمة (الترتيب المتوقع، xPTS، وفروق xG) تلقائياً فور توفرها.",
       },
       chart: {
         heading: "الأداء الفائق مقابل دون المتوقع",
@@ -507,8 +538,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       goalsAgainstLabel: "أهداف مستقبلة",
       xgForLabel: "xG هجومي",
       xgAgainstLabel: "xGA دفاعي",
-      attackDeltaLabel: "G - xG",
-      defenseDeltaLabel: "GA - xGA",
+      attackDeltaLabel: "الأهداف − xG",
+      defenseDeltaLabel: "المستقبلة − xGA",
       intervals: {
         heading: "توزيع الأهداف حسب فترات 15 دقيقة",
         subheading: "الأهداف المسجلة والمستقبلة عبر ست شرائح زمنية تشمل الوقت بدل الضائع.",
@@ -516,18 +547,20 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         goalsFor: "مسجلة",
         goalsAgainst: "مستقبلة",
         net: "الصافي",
-        empty: "لا تتوفر أحداث أهداف بتوقيت الدقائق لهذا النادي بعد (N/A).",
+        empty: "لا تتوفر أحداث أهداف بتوقيت الدقائق لهذا النادي بعد (غير متاح).",
       },
       quota: {
         heading: "مردود حصص الاتحاد القطري (5+2)",
         subheading: "توزيع الدقائق والمساهمات التهديفية (أهداف + تمريرات حاسمة) بين الأجانب والموهوبين والمحليين.",
         ruleLabel: "لائحة 2026-2027",
         lineupsCoverage: "تغطية التشكيلات",
-        peakForeign: "أقصى عدد أجانب في مباراة",
-        peakTalented: "أقصى عدد موهوبين في مباراة",
+        peakForeign: "أقصى أجانب مشاركين / مباراة (شاملاً البدلاء)",
+        peakForeignCapNote: "سقف الاتحاد القطري: 5 لاعبين في الملعب في وقت واحد",
+        peakTalented: "أقصى موهوبين مشاركين / مباراة (شاملاً البدلاء)",
+        peakTalentedCapNote: "سقف الاتحاد القطري: لاعبان (2) في الملعب في وقت واحد",
         capSuffix: "الحد الأقصى",
         minutesShareTitle: "حصة دقائق اللعب (%)",
-        giShareTitle: "حصة المساهمات التهديفية (G+A %)",
+        giShareTitle: "حصة المساهمات التهديفية (أ+ص %)",
         groupVsLocalTitle: "مجموعة الحصة (5+2) مقابل المحليين",
         foreign: "أجانب",
         talented: "موهوبون",
@@ -540,9 +573,31 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         colMinutesPct: "نسبة الدقائق",
         colGoals: "أهداف",
         colAssists: "تمريرات حاسمة",
-        colGi: "G+A",
-        colGiPct: "نسبة G+A",
-        empty: "لا تتوفر بيانات تشكيلات اللاعبين لهذا النادي بعد (N/A).",
+        colGi: "أ+ص",
+        colGiPct: "نسبة أ+ص",
+        empty: "لا تتوفر بيانات تشكيلات اللاعبين لهذا النادي بعد (غير متاح).",
+      },
+      benchImpact: {
+        heading: "أثر مقاعد البدلاء",
+        subheading: "المساهمات التهديفية للاعبين بعد الدخول من مقاعد البدلاء.",
+        giLabel: "أ+ص",
+        goalsLabel: "أهداف",
+        assistsLabel: "تمريرات حاسمة",
+        appearancesLabel: "مشاركات البدلاء",
+        appsSingular: "مشاركة بديل",
+        appsPlural: "مشاركات بديل",
+        perAppLabel: "أ+ص / مشاركة",
+        empty: "لا تتوفر بيانات لأثر مقاعد البدلاء حالياً.",
+      },
+      gameState: {
+        heading: "إدارة المباراة",
+        subheading: "النقاط المحصّلة بعد افتتاح التسجيل مقابل النقاط بعد استقبال الهدف الأول.",
+        scoredFirst: "بعد افتتاح التسجيل",
+        concededFirst: "بعد استقبال الهدف الأول",
+        matchesLabel: "مباريات",
+        pointsLabel: "نقاط",
+        ppmLabel: "ن/م",
+        empty: "لا تتوفر بيانات لإدارة المباراة حالياً.",
       },
       matches: {
         heading: "مباريات النادي",
@@ -562,6 +617,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       title: "استوديو بطاقة المباراة",
       subtitle: "صمّم وصدّر بطاقة مباراة لدوري نجوم قطر 2026-2027.",
       switcherLabel: "المباراة",
+      roundShortPrefix: "ج",
       openStudio: "بطاقة المباراة",
       formatLabel: "تنسيق التصدير",
       formatSocial: "سوشيال",
@@ -592,9 +648,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         goalsUnavailable: "تفاصيل الأهداف غير متوفرة",
         probabilitiesTitle: "احتمالات بواسون وxPTS",
         probabilitiesNote: "بواسون (xG خام)",
-        probabilitiesUnavailable: "N/A — بيانات xG غير متوفرة لهذا اللقاء",
+        probabilitiesUnavailable: "غير متاح — بيانات xG غير متوفرة لهذا اللقاء",
         quotaBandTitle: "حصة الاتحاد القطري 5+2 — الدقائق حسب الفئة",
-        quotaUnavailable: "N/A — بيانات التشكيلة غير متوفرة",
+        quotaUnavailable: "غير متاح — بيانات التشكيلة غير متوفرة",
         quotaForeign: "أجانب",
         quotaTalented: "موهوبون",
         quotaLocal: "محليون",
@@ -653,11 +709,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       superSubs: {
         heading: "أفضل البدلاء الحاسمين",
+        scopeNote: "الترتيب العام للدوري",
         subtitle: "الأهداف والتمريرات الحاسمة المسجلة بعد الدخول من مقاعد البدلاء.",
-        appsSuffix: "مشاركة بديل",
+        appsSuffixSingular: "مشاركة بديل",
+        appsSuffix: "مشاركات بديل",
         goalsShort: "أ",
         assistsShort: "ص",
-        empty: "N/A",
+        empty: "غير متاح",
       },
       loadMore: "عرض 50 لاعباً إضافياً",
       remainingLabel: "متبقي",
@@ -692,16 +750,18 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         intervalsTitle: "فترات الـ 15 دقيقة",
         intervalsAttack: "يسجل أ / يستقبل ب",
         intervalsDefense: "يسجل ب / يستقبل أ",
-        intervalsEmpty: "N/A — لا تتوفر أحداث أهداف بتوقيت",
+        intervalsEmpty: "غير متاح — لا تتوفر أحداث أهداف بتوقيت",
         qfaQuota: "حصة الاتحاد القطري 5+2",
         quotaMinutesShare: "نسبة دقائق الحصة (5+2)",
-        quotaGiShare: "نسبة G+A للحصة",
+        quotaGiShare: "نسبة أ+ص للحصة",
         quotaForeign: "أجانب",
         quotaTalented: "موهوبون",
         quotaLocal: "محليون",
         benchImpact: "أثر مقاعد البدلاء",
-        benchApps: "مشاركة بديل",
-        benchPerApp: "G+A / مشاركة",
+        benchAppsSingular: "مشاركة بديل",
+        benchApps: "مشاركات بديل",
+        benchPerApp: "أ+ص / مشاركة",
+        giShort: "أ+ص",
         gameState: "إدارة المباراة",
         scoredFirst: "سجّل أولاً",
         concededFirst: "استقبل أولاً",
@@ -737,12 +797,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           p2: "تمتد عملية الجمع الرقمي على مصفوفة نتائج كاملة لتغطية القيم المرتفعة من الأهداف المتوقعة بدقة عددية عالية.",
           formulaNote: "تُحوّل الاحتمالات إلى نقاط متوقعة وفق قاعدة 3 نقاط للفوز ونقطة واحدة للتعادل:",
           deltaBulletsTitle: "مؤشرات الفروق المشتقة",
-          bulletAttack: "G - xG (الهجوم): الفرق بين الأهداف المسجلة وxG. القيمة الموجبة تعكس كفاءة تهديفية أعلى من المتوقع.",
-          bulletDefense: "GA - xGA (الدفاع): الفرق بين الأهداف المستقبلة وxGA. القيمة السالبة تعكس أداءً دفاعياً/حراسة أفضل من المتوقع.",
-          bulletPoints: "Pts - xPTS: الفرق بين النقاط الفعلية والنقاط المتوقعة ضمن المباريات المغطاة ببيانات xG.",
+          bulletAttack: "الأهداف − xG (الهجوم): الفرق بين الأهداف المسجلة وxG. القيمة الموجبة تعكس كفاءة تهديفية أعلى من المتوقع.",
+          bulletDefense: "المستقبلة − xGA (الدفاع): الفرق بين الأهداف المستقبلة وxGA. القيمة السالبة تعكس أداءً دفاعياً/حراسة أفضل من المتوقع.",
+          bulletPoints: "النقاط − xPTS: الفرق بين النقاط الفعلية والنقاط المتوقعة ضمن المباريات المغطاة ببيانات xG.",
           missingXgTitle: "سياسة القيم المفقودة (مقارنة متكافئة)",
           missingXgBody:
-            "إذا غاب xG لأحد الفريقين أو كليهما، لا يتم استبداله بالصفر أبداً. يُعرض الحقل بصيغة N/A وتُستثنى تلك المباراة من حسابات xPTS وفروق Goals - xG بحيث تظل المقارنة عادلة ومتكافئة.",
+            "إذا غاب xG لأحد الفريقين أو كليهما، لا يتم استبداله بالصفر أبداً. يُعرض الحقل بصيغة «غير متاح» وتُستثنى تلك المباراة من حسابات xPTS وفروق الأهداف − xG بحيث تظل المقارنة عادلة ومتكافئة.",
         },
         intervals: {
           title: "2. شرائح الـ 15 دقيقة وتوقيت الأهداف",
@@ -761,12 +821,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         quota: {
           title: "3. قواعد حصص الاتحاد القطري لموسم 2026-2027 (5+2)",
           p1: "تُصنّف مشاركات اللاعبين وفق ثلاث فئات رسمية لمراقبة الاعتماد والإنتاجية داخل كل نادٍ.",
-          foreignRule: "أجانب (Foreign): بحد أقصى 5 لاعبين في المباراة الواحدة.",
+          foreignRule: "أجانب (Foreign): بحد أقصى 5 لاعبين في الملعب في وقت واحد.",
           talentedRule:
-            "موهوبون (Talented): بحد أقصى لاعبين (2) في المباراة الواحدة. ملاحظة: يشير الوسم «موهوبون U21» / U21 في صفحة اللاعبين مباشرةً إلى فئة talented الرسمية في بيانات الاتحاد القطري لعدم وجود حقل تاريخ الميلاد في الملفات الخام.",
+            "موهوبون (Talented): بحد أقصى لاعبين (2) في الملعب في وقت واحد. ملاحظة: يشير الوسم «موهوبون U21» / U21 في صفحة اللاعبين مباشرةً إلى فئة talented الرسمية في بيانات الاتحاد القطري لعدم وجود حقل تاريخ الميلاد في الملفات الخام.",
           localRule: "محليون (Local): باقي اللاعبين خارج حصة 5+2.",
           metricsNote:
-            "يُحسب عدد اللاعبين الفريدين لمن لعب أكثر من 0 دقيقة فقط. نسب الدقائق والمساهمات التهديفية (G+A) تُقسم على إجمالي النادي؛ وفي حال غياب التشكيلات تظهر القيمة N/A دون قسمة على صفر.",
+            "يُحسب عدد اللاعبين الفريدين لمن لعب أكثر من 0 دقيقة فقط. نسب الدقائق والمساهمات التهديفية (أ+ص) تُقسم على إجمالي النادي؛ وفي حال غياب التشكيلات تظهر القيمة «غير متاح» دون قسمة على صفر.",
         },
         pipeline: {
           title: "4. البنية الثابتة ونزاهة البيانات",
@@ -869,6 +929,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         sortHint: "Sortable",
         partialNote: "xPTS and Goals - xG deltas are computed strictly across matches with raw xG available.",
         defenseHint: "For defense (GA - xGA), negative values indicate conceding fewer goals than expected.",
+        xgPendingNotice: "xG data pending synchronization — advanced columns (xRk, xPTS, Pts - xPTS, G - xG, GA - xGA) will appear automatically once available.",
       },
       chart: {
         heading: "Over / Underperformance Tracker",
@@ -922,8 +983,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         subheading: "Minutes played and goal-involvement (G+A) share across Foreign, Talented, and Local players.",
         ruleLabel: "2026-2027 Rule",
         lineupsCoverage: "Lineup coverage",
-        peakForeign: "Peak foreign players / match",
-        peakTalented: "Peak talented players / match",
+        peakForeign: "Peak foreign used / match (subs incl.)",
+        peakForeignCapNote: "QFA cap: 5 on pitch simultaneously",
+        peakTalented: "Peak talented used / match (subs incl.)",
+        peakTalentedCapNote: "QFA cap: 2 on pitch simultaneously",
         capSuffix: "Cap",
         minutesShareTitle: "Minutes Share (%)",
         giShareTitle: "Goal Involvements Share (G+A %)",
@@ -943,6 +1006,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         colGiPct: "G+A %",
         empty: "No lineup appearance data is available for this club yet (N/A).",
       },
+      benchImpact: {
+        heading: "Bench Impact",
+        subheading: "Decisive contributions by players entering from the bench.",
+        giLabel: "G+A",
+        goalsLabel: "Goals",
+        assistsLabel: "Assists",
+        appearancesLabel: "Sub appearances",
+        appsSingular: "sub app",
+        appsPlural: "sub apps",
+        perAppLabel: "G+A / app",
+        empty: "No bench impact data available.",
+      },
+      gameState: {
+        heading: "Game State Management",
+        subheading: "Points earned after scoring first versus after conceding the opening goal.",
+        scoredFirst: "Scored first",
+        concededFirst: "Conceded first",
+        matchesLabel: "Matches",
+        pointsLabel: "Pts",
+        ppmLabel: "pts/m",
+        empty: "No game-state data available.",
+      },
       matches: {
         heading: "Club Match Log",
         subheading: "Fixtures, xG differentials, and timestamped goal events.",
@@ -961,6 +1046,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       title: "Studio Match Card",
       subtitle: "Export Qatar Stars League 2026-2027 match graphics in Social or Broadcast TV format.",
       switcherLabel: "Match",
+      roundShortPrefix: "R",
       openStudio: "Match Card",
       formatLabel: "Export format",
       formatSocial: "Social",
@@ -1052,7 +1138,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       superSubs: {
         heading: "Top Super-Subs",
+        scopeNote: "League-wide ranking",
         subtitle: "Goals and assists contributed after entering from the bench.",
+        appsSuffixSingular: "sub app",
         appsSuffix: "sub apps",
         goalsShort: "G",
         assistsShort: "A",
@@ -1099,8 +1187,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         quotaTalented: "Talented",
         quotaLocal: "Local",
         benchImpact: "Bench Impact",
+        benchAppsSingular: "sub app",
         benchApps: "sub apps",
         benchPerApp: "G+A / app",
+        giShort: "G+A",
         gameState: "Game State",
         scoredFirst: "Scored first",
         concededFirst: "Conceded first",
@@ -1160,9 +1250,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         quota: {
           title: "3. QFA 2026-2027 Quota Rules (5+2)",
           p1: "Squad appearances are tracked under the three official registration categories to measure reliance and output.",
-          foreignRule: "Foreign: Maximum 5 players per match.",
+          foreignRule: "Foreign: Maximum 5 players on pitch simultaneously.",
           talentedRule:
-            "Talented: Maximum 2 players per match. Note: the 'Talented U21' / U21 label on the Players page maps directly to the official QFA 'talented' category (raw files contain no birth-date field).",
+            "Talented: Maximum 2 players on pitch simultaneously. Note: the 'Talented U21' / U21 label on the Players page maps directly to the official QFA 'talented' category (raw files contain no birth-date field).",
           localRule: "Local: Domestic players outside the 5+2 quota.",
           metricsNote:
             "Unique players and appearances count only entries with minutes_played > 0. Minutes % and G+A % shares return N/A whenever club totals are 0 (no division by zero).",
@@ -1194,7 +1284,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       compare: "Comparer",
       dashboard: "Classement",
       clubProfile: "Clubs",
-      matchStudio: "Match Card",
+      matchStudio: "Fiche match",
       methodology: "Méthodologie",
       menu: "Menu",
       closeMenu: "Fermer le menu",
@@ -1234,7 +1324,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         "Classement officiel associé aux xPTS calculés par loi de Poisson à partir des xG bruts et aux écarts de finition.",
       headlineFactLabel: "Chiffre marquant",
       latestRoundHeading: "Dernière journée",
-      matchCardLink: "Match Card",
+      matchCardLink: "Fiche match",
       noRoundYet: "En attente de J1",
       leaderLabel: "Leader actuel",
       kpi: {
@@ -1245,13 +1335,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       table: {
         heading: "Classement avancé",
-        subheading: "Triez par rang réel, xPTS, écart Pts - xPTS ou différentiel offensif Goals - xG.",
-        caption: "Classement Qatar Stars League 2026-2027 comparant points réels, xPTS et Goals - xG",
+        subheading: "Triez par rang réel, xPTS, écart Pts - xPTS ou différentiel offensif Buts - xG.",
+        caption: "Classement Qatar Stars League 2026-2027 comparant points réels, xPTS et Buts - xG",
         quickSortLabel: "Vue rapide",
         presetRealRank: "Rang réel",
         presetXpts: "xPTS",
         presetPtsDelta: "Pts - xPTS",
-        presetAttackDelta: "Goals - xG",
+        presetAttackDelta: "Buts - xG",
         colRank: "Rg",
         colExpectedRank: "xRg",
         colClub: "Club",
@@ -1262,17 +1352,18 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         colXpts: "xPTS",
         colPtsDelta: "Pts - xPTS",
         colXgPair: "xG / xGA",
-        colAttackDelta: "G - xG",
+        colAttackDelta: "Buts - xG",
         colDefenseDelta: "GA - xGA",
         colForm: "Forme",
         sortHint: "Triable",
-        partialNote: "Les écarts xPTS et Goals - xG portent uniquement sur les matchs disposant de xG bruts.",
+        partialNote: "Les écarts xPTS et Buts - xG portent uniquement sur les matchs disposant de xG bruts.",
         defenseHint: "En défense (GA - xGA), une valeur négative signifie moins de buts encaissés que prévu.",
+        xgPendingNotice: "Données xG en attente de synchronisation — les colonnes avancées (xRg, xPTS, Pts - xPTS, Buts - xG, GA - xGA) s'afficheront automatiquement dès réception.",
       },
       chart: {
         heading: "Sur / Sous-performance",
         subheading: "Visualisation divergente des écarts de finition et de points par rapport aux xG bruts.",
-        modeAttack: "Goals - xG (Attaque)",
+        modeAttack: "Buts - xG (Attaque)",
         modePoints: "Pts - xPTS",
         overperforming: "Au-dessus des attentes",
         underperforming: "En dessous des attentes",
@@ -1305,7 +1396,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       goalsAgainstLabel: "Buts encaissés",
       xgForLabel: "xG offensif",
       xgAgainstLabel: "xGA défensif",
-      attackDeltaLabel: "G - xG",
+      attackDeltaLabel: "Buts - xG",
       defenseDeltaLabel: "GA - xGA",
       intervals: {
         heading: "Buts par tranches de 15 minutes",
@@ -1318,14 +1409,16 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       quota: {
         heading: "Rendement des quotas QFA (5+2)",
-        subheading: "Part des minutes et des implications décisives (G+A) entre étrangers, talentueux et locaux.",
+        subheading: "Part des minutes et des implications décisives (B+P) entre étrangers, talentueux et locaux.",
         ruleLabel: "Règle 2026-2027",
         lineupsCoverage: "Couverture des feuilles",
-        peakForeign: "Pic étrangers / match",
-        peakTalented: "Pic talentueux / match",
+        peakForeign: "Pic étrangers utilisés / match (remplacements inclus)",
+        peakForeignCapNote: "Plafond QFA : 5 simultanément sur le terrain",
+        peakTalented: "Pic talentueux utilisés / match (remplacements inclus)",
+        peakTalentedCapNote: "Plafond QFA : 2 simultanément sur le terrain",
         capSuffix: "Plafond",
         minutesShareTitle: "Part des minutes jouées (%)",
-        giShareTitle: "Part des actions décisives (G+A %)",
+        giShareTitle: "Part des actions décisives (B+P %)",
         groupVsLocalTitle: "Groupe quota (5+2) vs Locaux",
         foreign: "Étrangers",
         talented: "Talentueux",
@@ -1333,14 +1426,36 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         local: "Locaux",
         colCategory: "Catégorie",
         colUniquePlayers: "Joueurs",
-        colAppearances: "Apps",
+        colAppearances: "Matchs",
         colMinutes: "Minutes",
         colMinutesPct: "% Min",
         colGoals: "B",
         colAssists: "PD",
-        colGi: "G+A",
-        colGiPct: "% G+A",
+        colGi: "B+P",
+        colGiPct: "% B+P",
         empty: "Aucune donnée de composition disponible pour ce club (N/A).",
+      },
+      benchImpact: {
+        heading: "Impact du banc",
+        subheading: "Contributions décisives des joueurs entrés en cours de match.",
+        giLabel: "B+P",
+        goalsLabel: "Buts",
+        assistsLabel: "Passes D.",
+        appearancesLabel: "Entrées en jeu",
+        appsSingular: "entrée",
+        appsPlural: "entrées",
+        perAppLabel: "B+P / entrée",
+        empty: "Aucune donnée d'impact du banc disponible.",
+      },
+      gameState: {
+        heading: "Gestion de match",
+        subheading: "Points pris après avoir ouvert le score contre points pris après avoir concédé le 1er but.",
+        scoredFirst: "Après avoir ouvert le score",
+        concededFirst: "Après avoir concédé le 1er but",
+        matchesLabel: "Matchs",
+        pointsLabel: "Pts",
+        ppmLabel: "pts/m",
+        empty: "Aucune donnée de gestion de match disponible.",
       },
       matches: {
         heading: "Journal des matchs",
@@ -1357,10 +1472,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     matchStudio: {
       breadcrumb: "Match",
-      title: "Studio Match Card",
+      title: "Studio Fiche match",
       subtitle: "Exportez les fiches Qatar Stars League 2026-2027 au format Social ou Broadcast TV.",
       switcherLabel: "Match",
-      openStudio: "Match Card",
+      roundShortPrefix: "J",
+      openStudio: "Fiche match",
       formatLabel: "Format d'export",
       formatSocial: "Social",
       formatBroadcast: "Broadcast TV",
@@ -1450,8 +1566,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         u21: "U21",
       },
       superSubs: {
-        heading: "Top Super-Subs",
+        heading: "Meilleurs remplaçants",
+        scopeNote: "Classement global de la ligue",
         subtitle: "Buts + passes décisives des remplaçants entrés en jeu.",
+        appsSuffixSingular: "entrée",
         appsSuffix: "entrées",
         goalsShort: "B",
         assistsShort: "P",
@@ -1493,13 +1611,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         intervalsEmpty: "N/A — aucun événement de but horodaté",
         qfaQuota: "Quota QFA 5+2",
         quotaMinutesShare: "Part min. quota (5+2)",
-        quotaGiShare: "Part G+A quota",
+        quotaGiShare: "Part B+P quota",
         quotaForeign: "Étrangers",
         quotaTalented: "Talentueux",
         quotaLocal: "Locaux",
         benchImpact: "Impact du banc",
+        benchAppsSingular: "entrée",
         benchApps: "entrées",
-        benchPerApp: "G+A / entrée",
+        benchPerApp: "B+P / entrée",
+        giShort: "B+P",
         gameState: "Gestion de match",
         scoredFirst: "Ouvre le score",
         concededFirst: "Encaisse en premier",
@@ -1522,7 +1642,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       eyebrow: "Formules & Intégrité des données",
       title: "Méthodologie",
       description:
-        "Explication synthétique des points attendus (xPTS), des écarts Goals - xG, des tranches temporelles de 15 minutes et des règles QFA 2026-2027.",
+        "Explication synthétique des points attendus (xPTS), des écarts Buts - xG, des tranches temporelles de 15 minutes et des règles QFA 2026-2027.",
       liveMetaTitle: "État actuel du jeu de données",
       seasonLabel: "Saison",
       leagueLabel: "Championnat",
@@ -1535,12 +1655,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           p2: "La borne maximale de buts s'adapte dynamiquement au pic de xG du match afin que la somme des probabilités reste égale à 1.",
           formulaNote: "Conversion en points attendus (3 pts victoire, 1 pt nul) :",
           deltaBulletsTitle: "Écarts dérivés",
-          bulletAttack: "G - xG (Attaque) : buts marqués moins xG. Positif = finition supérieure aux attentes.",
+          bulletAttack: "Buts - xG (Attaque) : buts marqués moins xG. Positif = finition supérieure aux attentes.",
           bulletDefense: "GA - xGA (Défense) : buts encaissés moins xGA. Négatif = défense/gardien plus performant que prévu.",
           bulletPoints: "Pts - xPTS : points réels moins points attendus sur le périmètre couvert par les xG.",
           missingXgTitle: "Gestion des xG manquants (périmètre comparable)",
           missingXgBody:
-            "Si xg_home ou xg_away est absent, il n'est jamais remplacé par 0.0. Le champ affiche N/A et le match est exclu des cumuls xPTS et Goals - xG.",
+            "Si xg_home ou xg_away est absent, il n'est jamais remplacé par 0.0. Le champ affiche N/A et le match est exclu des cumuls xPTS et Buts - xG.",
         },
         intervals: {
           title: "2. Tranches temporelles de 15 minutes",
@@ -1559,9 +1679,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         quota: {
           title: "3. Règles de quotas QFA 2026-2027 (5+2)",
           p1: "Les apparitions sont classées selon les trois catégories officielles pour mesurer le poids sportif de chaque groupe.",
-          foreignRule: "Étrangers : maximum 5 joueurs par match.",
+          foreignRule: "Étrangers : maximum 5 joueurs simultanément sur le terrain.",
           talentedRule:
-            "Talentueux : maximum 2 joueurs par match. Note : le libellé « Talentueux U21 » / badge U21 sur la page Joueurs correspond directement à la catégorie officielle QFA talented (les fichiers bruts ne contiennent pas de date de naissance).",
+            "Talentueux : maximum 2 joueurs simultanément sur le terrain. Note : le libellé « Talentueux U21 » / badge U21 sur la page Joueurs correspond directement à la catégorie officielle QFA talented (les fichiers bruts ne contiennent pas de date de naissance).",
           localRule: "Locaux : joueurs nationaux hors quota 5+2.",
           metricsNote:
             "Les joueurs uniques et apparitions comptabilisent uniquement minutes_played > 0. Les parts (%) retournent N/A si le total du club est nul.",

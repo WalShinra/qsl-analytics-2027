@@ -2,7 +2,7 @@
 
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
-import { formatPercent, NA } from "@/lib/format";
+import { formatPercent } from "@/lib/format";
 import type {
   QfaQuotaBreakdown,
   QfaQuotaRule,
@@ -26,6 +26,7 @@ function StackedShareRow({
   talentedLabel: string;
   localLabel: string;
 }) {
+  const { locale, t } = useLanguage();
   const hasAny =
     foreignPct !== null || talentedPct !== null || localPct !== null;
 
@@ -33,16 +34,22 @@ function StackedShareRow({
     <div className="space-y-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
         <span className="font-medium text-[var(--text-primary)]">{title}</span>
-        <div className="flex items-center gap-3 text-[0.7rem] text-[var(--text-secondary)]">
+        <div className="flex flex-wrap items-center gap-3 text-[0.7rem] text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1">
             <span
               aria-hidden="true"
               className="h-2 w-2 rounded-[1px] bg-[var(--accent-maroon)]"
             />
             {foreignLabel}{" "}
-            <BidiNum className="font-semibold text-[var(--text-primary)]">
-              {formatPercent(foreignPct)}
-            </BidiNum>
+            {foreignPct !== null ? (
+              <BidiNum className="font-semibold text-[var(--text-primary)]">
+                {formatPercent(foreignPct, 1, t.common.na)}
+              </BidiNum>
+            ) : (
+              <span className="font-semibold text-[var(--text-secondary)]">
+                {t.common.na}
+              </span>
+            )}
           </span>
           <span className="inline-flex items-center gap-1">
             <span
@@ -50,9 +57,15 @@ function StackedShareRow({
               className="h-2 w-2 rounded-[1px] bg-[var(--accent-sand)]"
             />
             {talentedLabel}{" "}
-            <BidiNum className="font-semibold text-[var(--text-primary)]">
-              {formatPercent(talentedPct)}
-            </BidiNum>
+            {talentedPct !== null ? (
+              <BidiNum className="font-semibold text-[var(--text-primary)]">
+                {formatPercent(talentedPct, 1, t.common.na)}
+              </BidiNum>
+            ) : (
+              <span className="font-semibold text-[var(--text-secondary)]">
+                {t.common.na}
+              </span>
+            )}
           </span>
           <span className="inline-flex items-center gap-1">
             <span
@@ -60,16 +73,26 @@ function StackedShareRow({
               className="h-2 w-2 rounded-[1px] bg-[var(--text-secondary)]"
             />
             {localLabel}{" "}
-            <BidiNum className="font-semibold text-[var(--text-primary)]">
-              {formatPercent(localPct)}
-            </BidiNum>
+            {localPct !== null ? (
+              <BidiNum className="font-semibold text-[var(--text-primary)]">
+                {formatPercent(localPct, 1, t.common.na)}
+              </BidiNum>
+            ) : (
+              <span className="font-semibold text-[var(--text-secondary)]">
+                {t.common.na}
+              </span>
+            )}
           </span>
         </div>
       </div>
 
       {!hasAny ? (
-        <div className="flex h-2 items-center justify-end text-[0.7rem] text-[var(--text-secondary)]">
-          <BidiNum>{NA}</BidiNum>
+        <div
+          className={`flex h-2 items-center justify-end text-[0.7rem] text-[var(--text-secondary)] ${
+            locale !== "ar" ? "font-mono tabular-nums" : ""
+          }`}
+        >
+          <span>{t.common.na}</span>
         </div>
       ) : (
         <div
@@ -80,21 +103,21 @@ function StackedShareRow({
             <div
               className="h-full bg-[var(--accent-maroon)]"
               style={{ width: `${Math.min(100, Math.max(0, foreignPct))}%` }}
-              title={`${foreignLabel}: ${formatPercent(foreignPct)}`}
+              title={`${foreignLabel}: ${formatPercent(foreignPct, 1, t.common.na)}`}
             />
           ) : null}
           {talentedPct !== null && talentedPct > 0 ? (
             <div
               className="h-full bg-[var(--accent-sand)]"
               style={{ width: `${Math.min(100, Math.max(0, talentedPct))}%` }}
-              title={`${talentedLabel}: ${formatPercent(talentedPct)}`}
+              title={`${talentedLabel}: ${formatPercent(talentedPct, 1, t.common.na)}`}
             />
           ) : null}
           {localPct !== null && localPct > 0 ? (
             <div
               className="h-full bg-[var(--text-secondary)]"
               style={{ width: `${Math.min(100, Math.max(0, localPct))}%` }}
-              title={`${localLabel}: ${formatPercent(localPct)}`}
+              title={`${localLabel}: ${formatPercent(localPct, 1, t.common.na)}`}
             />
           ) : null}
         </div>
@@ -105,28 +128,46 @@ function StackedShareRow({
 
 function UsageRow({
   label,
+  capNote,
   used,
   cap,
   barColor,
 }: {
   label: string;
+  capNote?: string;
   used: number | null;
   cap: number;
   barColor: string;
 }) {
+  const { locale, t } = useLanguage();
   const pct = used !== null && cap > 0 ? Math.min(100, (used / cap) * 100) : 0;
 
   return (
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2 text-xs">
         <span className="text-[var(--text-secondary)]">{label}</span>
-        <BidiNum className="font-semibold text-[var(--text-primary)]">
-          {used !== null ? `${used} / ${cap}` : NA}
-        </BidiNum>
+        {used !== null ? (
+          <BidiNum className="shrink-0 font-semibold text-[var(--text-primary)]">
+            {`${used} / ${cap}`}
+          </BidiNum>
+        ) : (
+          <span
+            className={`shrink-0 font-semibold text-[var(--text-secondary)] ${
+              locale !== "ar" ? "font-mono tabular-nums" : ""
+            }`}
+          >
+            {t.common.na}
+          </span>
+        )}
       </div>
       <div dir="ltr" className="h-[3px] w-full bg-[var(--border-subtle)]">
         <div className={`h-full ${barColor}`} style={{ width: `${pct}%` }} />
       </div>
+      {capNote ? (
+        <p className="text-[0.6875rem] leading-snug text-[var(--text-secondary)]">
+          {capNote}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -217,12 +258,14 @@ export function QfaQuotaSection({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <UsageRow
                 label={t.club.quota.peakForeign}
+                capNote={t.club.quota.peakForeignCapNote}
                 used={quota.quota_usage.max_foreign_in_match}
                 cap={quota.quota_usage.foreign_cap}
                 barColor="bg-[var(--accent-maroon)]"
               />
               <UsageRow
                 label={t.club.quota.peakTalented}
+                capNote={t.club.quota.peakTalentedCapNote}
                 used={quota.quota_usage.max_talented_in_match}
                 cap={quota.quota_usage.talented_cap}
                 barColor="bg-[var(--accent-sand)]"
@@ -328,9 +371,17 @@ export function QfaQuotaSection({
                       <BidiNum>{row.stats.minutes_played}</BidiNum>
                     </td>
                     <td className="px-2.5 py-2.5 text-end text-[var(--text-secondary)]">
-                      <BidiNum>
-                        {formatPercent(row.stats.minutes_share_pct)}
-                      </BidiNum>
+                      {row.stats.minutes_share_pct !== null ? (
+                        <BidiNum>
+                          {formatPercent(
+                            row.stats.minutes_share_pct,
+                            1,
+                            t.common.na,
+                          )}
+                        </BidiNum>
+                      ) : (
+                        <span>{t.common.na}</span>
+                      )}
                     </td>
                     <td className="px-2 py-2.5 text-end text-[var(--text-secondary)]">
                       <BidiNum>{row.stats.goals}</BidiNum>
@@ -342,9 +393,19 @@ export function QfaQuotaSection({
                       <BidiNum>{row.stats.goal_involvements}</BidiNum>
                     </td>
                     <td className="px-3 py-2.5 text-end font-semibold text-[var(--accent-maroon)]">
-                      <BidiNum>
-                        {formatPercent(row.stats.goal_involvements_share_pct)}
-                      </BidiNum>
+                      {row.stats.goal_involvements_share_pct !== null ? (
+                        <BidiNum>
+                          {formatPercent(
+                            row.stats.goal_involvements_share_pct,
+                            1,
+                            t.common.na,
+                          )}
+                        </BidiNum>
+                      ) : (
+                        <span className="text-[var(--text-secondary)]">
+                          {t.common.na}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))}

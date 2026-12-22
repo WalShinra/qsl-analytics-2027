@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { BidiNum } from "@/components/BidiNum";
 import { CompareCanvas } from "@/components/CompareCanvas";
@@ -20,10 +20,52 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
 
   const aParam = searchParams.get("a");
   const bParam = searchParams.get("b");
+  const searchKey = `${aParam ?? ""}|${bParam ?? ""}`;
+
+  const [selectedIds, setSelectedIds] = useState<{
+    a: string | null;
+    b: string | null;
+  }>(() => {
+    const initial = resolveCompareSelection(dataset.clubs, aParam, bParam);
+    return {
+      a: initial.clubA?.club_id ?? null,
+      b: initial.clubB?.club_id ?? null,
+    };
+  });
+
+  const selectedRef = useRef(selectedIds);
+  const pendingUrlRef = useRef<string | null>(null);
+  const prevSearchKeyRef = useRef<string>(searchKey);
+
+  useEffect(() => {
+    selectedRef.current = selectedIds;
+  }, [selectedIds]);
+
+  // Sync only when URL changes externally (back/forward/direct link), never clobbering rapid local updates.
+  useEffect(() => {
+    if (prevSearchKeyRef.current === searchKey) {
+      return;
+    }
+    prevSearchKeyRef.current = searchKey;
+
+    if (pendingUrlRef.current === searchKey) {
+      pendingUrlRef.current = null;
+      return;
+    }
+
+    pendingUrlRef.current = null;
+    const resolved = resolveCompareSelection(dataset.clubs, aParam, bParam);
+    const nextState = {
+      a: resolved.clubA?.club_id ?? null,
+      b: resolved.clubB?.club_id ?? null,
+    };
+    selectedRef.current = nextState;
+    setSelectedIds(nextState);
+  }, [aParam, bParam, dataset.clubs, searchKey]);
 
   const { clubA, clubB } = useMemo(
-    () => resolveCompareSelection(dataset.clubs, aParam, bParam),
-    [dataset.clubs, aParam, bParam],
+    () => resolveCompareSelection(dataset.clubs, selectedIds.a, selectedIds.b),
+    [dataset.clubs, selectedIds.a, selectedIds.b],
   );
 
   const exportSlug =
@@ -48,17 +90,49 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
     errorMessage: t.compare.exportError,
   });
 
-  const updateSelection = (nextA: string, nextB: string) => {
+  const commitSelection = (nextA: string, nextB: string) => {
     clearExportResult();
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("a", nextA);
-    params.set("b", nextB);
+    const resolved = resolveCompareSelection(dataset.clubs, nextA, nextB);
+    const resolvedA = resolved.clubA?.club_id ?? nextA;
+    const resolvedB = resolved.clubB?.club_id ?? nextB;
+    const nextState = { a: resolvedA, b: resolvedB };
+
+    selectedRef.current = nextState;
+    setSelectedIds(nextState);
+
+    const params = new URLSearchParams(
+      typeof window !== "undefined"
+        ? window.location.search
+        : searchParams.toString(),
+    );
+    params.set("a", resolvedA);
+    params.set("b", resolvedB);
+
+    pendingUrlRef.current = `${resolvedA}|${resolvedB}`;
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  const handleSelectA = (nextA: string) => {
+    const current = resolveCompareSelection(
+      dataset.clubs,
+      selectedRef.current.a,
+      selectedRef.current.b,
+    );
+    commitSelection(nextA, current.clubB?.club_id ?? nextA);
+  };
+
+  const handleSelectB = (nextB: string) => {
+    const current = resolveCompareSelection(
+      dataset.clubs,
+      selectedRef.current.a,
+      selectedRef.current.b,
+    );
+    commitSelection(current.clubA?.club_id ?? nextB, nextB);
   };
 
   if (!clubA || !clubB) {
     return (
-      <div className="space-y-4">
+      <div className="min-w-0 max-w-full space-y-4">
         <h1 className="font-editorial text-2xl font-semibold text-[var(--text-primary)]">
           {t.compare.title}
         </h1>
@@ -74,7 +148,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
   const isPartialRound = clubA.played !== clubB.played;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 max-w-full space-y-6">
       <header className="space-y-1.5 border-b border-[var(--border-subtle)] pb-5">
         <p className="text-xs font-semibold text-[var(--accent-maroon)]">
           {t.compare.eyebrow} · {t.compare.roundsProcessedPrefix}{" "}
@@ -99,7 +173,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
           <select
             aria-label={t.compare.selectA}
             value={clubA.club_id}
-            onChange={(e) => updateSelection(e.target.value, clubB.club_id)}
+            onChange={(e) => handleSelectA(e.target.value)}
             className="min-h-10 w-full rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-primary)]"
           >
             {dataset.clubs.map((c) => (
@@ -126,7 +200,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
           <select
             aria-label={t.compare.selectB}
             value={clubB.club_id}
-            onChange={(e) => updateSelection(clubA.club_id, e.target.value)}
+            onChange={(e) => handleSelectB(e.target.value)}
             className="min-h-10 w-full rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-sand)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-primary)]"
           >
             {dataset.clubs.map((c) => (

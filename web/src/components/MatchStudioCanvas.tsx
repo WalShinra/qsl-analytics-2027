@@ -20,7 +20,6 @@ import {
   formatPercent,
   getDirection,
   getLocalizedText,
-  NA,
 } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import type {
@@ -152,7 +151,7 @@ function GoalTimelineBlock({
           textOverflow: "ellipsis",
         }}
       >
-        {g.scorer_name || NA}
+        {g.scorer_name || DICTIONARIES[locale].common.na}
       </bdi>
       {g.is_penalty ? (
         <span
@@ -813,15 +812,16 @@ export const MatchStudioCanvas = forwardRef<
             backgroundColor: STUDIO_COLORS.surface,
           }}
         >
-          <IsoNum
+          <span
             style={{
-              fontSize: "80px",
+              fontFamily: isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.mono,
+              fontSize: isArabic ? "48px" : "80px",
               fontWeight: 700,
               color: STUDIO_COLORS.muted,
             }}
           >
-            {NA}
-          </IsoNum>
+            {t.common.na}
+          </span>
           <div
             style={{
               fontFamily: displayFont,
@@ -850,9 +850,10 @@ export const MatchStudioCanvas = forwardRef<
 
   const homeName = getLocalizedText(match.home_team.name, locale);
   const awayName = getLocalizedText(match.away_team.name, locale);
+  const naLabel = t.common.na;
   const stadiumName = match.stadium
     ? getLocalizedText(match.stadium, locale)
-    : NA;
+    : naLabel;
   const statusLabel =
     match.status === "finished"
       ? t.common.finished
@@ -877,8 +878,10 @@ export const MatchStudioCanvas = forwardRef<
   const possHome = match.stats?.possession_home ?? null;
   const possAway = match.stats?.possession_away ?? null;
 
-  const scoreHomeStr = match.score.home !== null ? String(match.score.home) : NA;
-  const scoreAwayStr = match.score.away !== null ? String(match.score.away) : NA;
+  const scoreHomeStr =
+    match.score.home !== null ? String(match.score.home) : naLabel;
+  const scoreAwayStr =
+    match.score.away !== null ? String(match.score.away) : naLabel;
 
   const comparisonBars = (compact: boolean) => (
     <div style={{ display: "flex", flexDirection: "column", gap: compact ? "16px" : "20px" }}>
@@ -886,8 +889,8 @@ export const MatchStudioCanvas = forwardRef<
         label={c.xg}
         valueA={xgHome}
         valueB={xgAway}
-        displayA={xgHome !== null ? formatDecimal(xgHome, 2) : NA}
-        displayB={xgAway !== null ? formatDecimal(xgAway, 2) : NA}
+        displayA={xgHome !== null ? formatDecimal(xgHome, 2) : naLabel}
+        displayB={xgAway !== null ? formatDecimal(xgAway, 2) : naLabel}
         isArabic={isArabic}
         compact={compact}
       />
@@ -895,8 +898,8 @@ export const MatchStudioCanvas = forwardRef<
         label={c.shots}
         valueA={shotsHome}
         valueB={shotsAway}
-        displayA={shotsHome !== null ? String(shotsHome) : NA}
-        displayB={shotsAway !== null ? String(shotsAway) : NA}
+        displayA={shotsHome !== null ? String(shotsHome) : naLabel}
+        displayB={shotsAway !== null ? String(shotsAway) : naLabel}
         isArabic={isArabic}
         compact={compact}
       />
@@ -904,8 +907,8 @@ export const MatchStudioCanvas = forwardRef<
         label={c.shotsOnTarget}
         valueA={sotHome}
         valueB={sotAway}
-        displayA={sotHome !== null ? String(sotHome) : NA}
-        displayB={sotAway !== null ? String(sotAway) : NA}
+        displayA={sotHome !== null ? String(sotHome) : naLabel}
+        displayB={sotAway !== null ? String(sotAway) : naLabel}
         isArabic={isArabic}
         compact={compact}
       />
@@ -913,8 +916,8 @@ export const MatchStudioCanvas = forwardRef<
         label={c.possession}
         valueA={possHome}
         valueB={possAway}
-        displayA={possHome !== null ? formatPercent(possHome, 1) : NA}
-        displayB={possAway !== null ? formatPercent(possAway, 1) : NA}
+        displayA={possHome !== null ? formatPercent(possHome, 1) : naLabel}
+        displayB={possAway !== null ? formatPercent(possAway, 1) : naLabel}
         isArabic={isArabic}
         compact={compact}
       />
@@ -1023,18 +1026,20 @@ export const MatchStudioCanvas = forwardRef<
               </div>
 
               <div
-                dir="ltr"
                 style={{
                   display: "flex",
                   alignItems: "center",
                   gap: "18px",
-                  unicodeBidi: "isolate",
                 }}
               >
                 <IsoNum
                   style={{
-                    fontSize: "152px",
+                    fontSize: match.score.home !== null ? "152px" : isArabic ? "42px" : "72px",
                     fontWeight: 700,
+                    fontFamily:
+                      match.score.home === null && isArabic
+                        ? STUDIO_FONTS.arabic
+                        : STUDIO_FONTS.mono,
                     color: STUDIO_COLORS.ink,
                     lineHeight: 0.95,
                   }}
@@ -1053,8 +1058,12 @@ export const MatchStudioCanvas = forwardRef<
                 </IsoNum>
                 <IsoNum
                   style={{
-                    fontSize: "152px",
+                    fontSize: match.score.away !== null ? "152px" : isArabic ? "42px" : "72px",
                     fontWeight: 700,
+                    fontFamily:
+                      match.score.away === null && isArabic
+                        ? STUDIO_FONTS.arabic
+                        : STUDIO_FONTS.mono,
                     color: STUDIO_COLORS.ink,
                     lineHeight: 0.95,
                   }}
@@ -1208,18 +1217,20 @@ export const MatchStudioCanvas = forwardRef<
         </div>
 
         <div
-          dir="ltr"
           style={{
             display: "flex",
             alignItems: "center",
             gap: "14px",
-            unicodeBidi: "isolate",
           }}
         >
           <IsoNum
             style={{
-              fontSize: "136px",
+              fontSize: match.score.home !== null ? "136px" : isArabic ? "38px" : "64px",
               fontWeight: 700,
+              fontFamily:
+                match.score.home === null && isArabic
+                  ? STUDIO_FONTS.arabic
+                  : STUDIO_FONTS.mono,
               color: STUDIO_COLORS.ink,
               lineHeight: 0.95,
             }}
@@ -1238,8 +1249,12 @@ export const MatchStudioCanvas = forwardRef<
           </IsoNum>
           <IsoNum
             style={{
-              fontSize: "136px",
+              fontSize: match.score.away !== null ? "136px" : isArabic ? "38px" : "64px",
               fontWeight: 700,
+              fontFamily:
+                match.score.away === null && isArabic
+                  ? STUDIO_FONTS.arabic
+                  : STUDIO_FONTS.mono,
               color: STUDIO_COLORS.ink,
               lineHeight: 0.95,
             }}

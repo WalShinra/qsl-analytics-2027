@@ -2,20 +2,19 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { BidiNum } from "@/components/BidiNum";
+import { BidiNum, ScorePair } from "@/components/BidiNum";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { useLanguage } from "@/components/LanguageProvider";
+import { FormPips } from "@/components/studio/primitives";
 import {
   formatDecimal,
   formatSignedDecimal,
   formatSignedInt,
   getLocalizedText,
-  NA,
 } from "@/lib/format";
 import type {
   ClubStanding,
   MatchesOutput,
-  MatchResultCode,
   StandingsOutput,
 } from "@/lib/types";
 
@@ -42,37 +41,6 @@ function compareNullableNumber(
   if (a === null) return 1; // Always push missing N/A values to the bottom.
   if (b === null) return -1;
   return dir === "asc" ? a - b : b - a;
-}
-
-function FormStrip({ form }: { form: MatchResultCode[] }) {
-  if (!form.length) {
-    return (
-      <BidiNum className="text-xs text-[var(--text-secondary)]">{NA}</BidiNum>
-    );
-  }
-  return (
-    <div
-      dir="ltr"
-      className="inline-flex items-center gap-0.5 [unicode-bidi:isolate]"
-    >
-      {form.map((res, idx) => {
-        const cls =
-          res === "W"
-            ? "border-[var(--data-positive)]/40 text-[var(--data-positive)]"
-            : res === "L"
-              ? "border-[var(--data-negative)]/40 text-[var(--data-negative)]"
-              : "border-[var(--border-strong)] text-[var(--text-secondary)]";
-        return (
-          <span
-            key={idx}
-            className={`inline-flex h-4.5 w-4.5 items-center justify-center rounded-[2px] border bg-[var(--bg-surface)] font-mono text-[0.65rem] font-semibold ${cls}`}
-          >
-            {res}
-          </span>
-        );
-      })}
-    </div>
-  );
 }
 
 function SortGlyph({
@@ -113,6 +81,7 @@ export function DashboardClient({
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [sortDir, setSortDir] = useState<SortDirection>("asc");
   const [announcement, setAnnouncement] = useState("");
+  const hasXgData = standingsData.matches_with_xg > 0;
 
   const availableRounds = useMemo(() => {
     const set = new Set<number>();
@@ -250,7 +219,9 @@ export function DashboardClient({
         isPositive: standout.attack_goals_minus_xg >= 0,
         clubId: standout.club_id,
         clubName: getLocalizedText(standout.name, locale),
-        meta: `${t.dashboard.kpi.xgCoverage}: ${standingsData.matches_with_xg}/${standingsData.matches_finished}`,
+        metaLabel: t.dashboard.kpi.xgCoverage,
+        metaValue: `${standingsData.matches_with_xg}/${standingsData.matches_finished}`,
+        metaIsMono: true,
       };
     }
 
@@ -265,7 +236,9 @@ export function DashboardClient({
         isPositive: true,
         clubId: leader.club_id,
         clubName: getLocalizedText(leader.name, locale),
-        meta: `${t.dashboard.matches.xgLabel}: ${NA}`,
+        metaLabel: t.dashboard.matches.xgLabel,
+        metaValue: t.common.na,
+        metaIsMono: locale !== "ar",
       };
     }
 
@@ -276,13 +249,16 @@ export function DashboardClient({
       isPositive: false,
       clubId: null,
       clubName: null,
-      meta: `${t.dashboard.matches.xgLabel}: ${NA}`,
+      metaLabel: t.dashboard.matches.xgLabel,
+      metaValue: t.common.na,
+      metaIsMono: locale !== "ar",
     };
   }, [
     locale,
     standingsData.matches_finished,
     standingsData.matches_with_xg,
     standingsData.standings,
+    t.common.na,
     t.dashboard.headlineFactLabel,
     t.dashboard.kpi.finishedMatches,
     t.dashboard.kpi.xgCoverage,
@@ -375,7 +351,16 @@ export function DashboardClient({
             ) : null}
           </div>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            <BidiNum>{headlineFact.meta}</BidiNum>
+            {headlineFact.metaLabel}:{" "}
+            {headlineFact.metaIsMono ? (
+              <BidiNum className="font-medium text-[var(--text-primary)]">
+                {headlineFact.metaValue}
+              </BidiNum>
+            ) : (
+              <span className="font-medium text-[var(--text-secondary)]">
+                {headlineFact.metaValue}
+              </span>
+            )}
           </p>
         </aside>
       </section>
@@ -400,7 +385,7 @@ export function DashboardClient({
               </p>
             </div>
 
-            {standingsData.standings.length > 0 ? (
+            {standingsData.standings.length > 0 && hasXgData ? (
               <div
                 role="group"
                 aria-label={t.dashboard.table.quickSortLabel}
@@ -465,9 +450,13 @@ export function DashboardClient({
               <div className="mt-4 flex flex-wrap items-center gap-4 text-xs">
                 <span className="text-[var(--text-secondary)]">
                   {t.dashboard.kpi.xgCoverage}:{" "}
-                  <BidiNum className="font-semibold text-[var(--text-primary)]">
-                    {NA}
-                  </BidiNum>
+                  <span
+                    className={`font-semibold text-[var(--text-primary)] ${
+                      locale !== "ar" ? "font-mono tabular-nums" : ""
+                    }`}
+                  >
+                    {t.common.na}
+                  </span>
                 </span>
                 <Link
                   href="/methodology/"
@@ -486,13 +475,26 @@ export function DashboardClient({
                 {t.dashboard.table.sortHint}
               </span>
 
+              {!hasXgData ? (
+                <p
+                  role="note"
+                  className="border-b border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-sand)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs text-[var(--text-secondary)]"
+                >
+                  {t.dashboard.table.xgPendingNotice}
+                </p>
+              ) : null}
+
               <div
                 tabIndex={0}
                 role="region"
                 aria-labelledby="standings-table-caption"
                 className="standings-wrapper"
               >
-                <table className="standings-table text-xs sm:text-[0.8125rem]">
+                <table
+                  className={`standings-table text-xs sm:text-[0.8125rem] ${
+                    !hasXgData ? "standings-table--compact" : ""
+                  }`}
+                >
                   <caption id="standings-table-caption" className="sr-only">
                     {t.dashboard.table.caption}
                   </caption>
@@ -518,30 +520,32 @@ export function DashboardClient({
                           />
                         </button>
                       </th>
-                      <th
-                        scope="col"
-                        aria-sort={getAriaSort("expected_rank")}
-                        className="p-0 text-start"
-                      >
-                        <button
-                          type="button"
-                          aria-describedby="standings-sort-hint"
-                          onClick={() =>
-                            handleSort(
-                              "expected_rank",
-                              t.dashboard.table.colExpectedRank,
-                              "asc",
-                            )
-                          }
-                          className="flex min-h-9 w-full items-center px-2 py-2 text-start hover:text-[var(--text-primary)]"
+                      {hasXgData ? (
+                        <th
+                          scope="col"
+                          aria-sort={getAriaSort("expected_rank")}
+                          className="p-0 text-start"
                         >
-                          <span>{t.dashboard.table.colExpectedRank}</span>
-                          <SortGlyph
-                            active={sortKey === "expected_rank"}
-                            direction={sortDir}
-                          />
-                        </button>
-                      </th>
+                          <button
+                            type="button"
+                            aria-describedby="standings-sort-hint"
+                            onClick={() =>
+                              handleSort(
+                                "expected_rank",
+                                t.dashboard.table.colExpectedRank,
+                                "asc",
+                              )
+                            }
+                            className="flex min-h-9 w-full items-center px-2 py-2 text-start hover:text-[var(--text-primary)]"
+                          >
+                            <span>{t.dashboard.table.colExpectedRank}</span>
+                            <SortGlyph
+                              active={sortKey === "expected_rank"}
+                              direction={sortDir}
+                            />
+                          </button>
+                        </th>
+                      ) : null}
                       <th
                         scope="col"
                         aria-sort={getAriaSort("club")}
@@ -634,99 +638,106 @@ export function DashboardClient({
                           />
                         </button>
                       </th>
+                      {hasXgData ? (
+                        <>
+                          <th
+                            scope="col"
+                            aria-sort={getAriaSort("xpts")}
+                            className="p-0 text-end"
+                          >
+                            <button
+                              type="button"
+                              aria-describedby="standings-sort-hint"
+                              onClick={() =>
+                                handleSort("xpts", t.dashboard.table.colXpts, "desc")
+                              }
+                              className="flex min-h-9 w-full items-center justify-end px-2.5 py-2 hover:text-[var(--accent-maroon)]"
+                            >
+                              <span>{t.dashboard.table.colXpts}</span>
+                              <SortGlyph
+                                active={sortKey === "xpts"}
+                                direction={sortDir}
+                              />
+                            </button>
+                          </th>
+                          <th
+                            scope="col"
+                            aria-sort={getAriaSort("points_minus_xpts")}
+                            className="p-0 text-end"
+                          >
+                            <button
+                              type="button"
+                              aria-describedby="standings-sort-hint"
+                              onClick={() =>
+                                handleSort(
+                                  "points_minus_xpts",
+                                  t.dashboard.table.colPtsDelta,
+                                  "desc",
+                                )
+                              }
+                              className="flex min-h-9 w-full items-center justify-end px-2 py-2 whitespace-nowrap hover:text-[var(--text-primary)]"
+                            >
+                              <span>{t.dashboard.table.colPtsDelta}</span>
+                              <SortGlyph
+                                active={sortKey === "points_minus_xpts"}
+                                direction={sortDir}
+                              />
+                            </button>
+                          </th>
+                          <th
+                            scope="col"
+                            aria-sort={getAriaSort("attack_goals_minus_xg")}
+                            className="p-0 text-end"
+                          >
+                            <button
+                              type="button"
+                              aria-describedby="standings-sort-hint"
+                              onClick={() =>
+                                handleSort(
+                                  "attack_goals_minus_xg",
+                                  t.dashboard.table.colAttackDelta,
+                                  "desc",
+                                )
+                              }
+                              className="flex min-h-9 w-full items-center justify-end px-2.5 py-2 whitespace-nowrap hover:text-[var(--text-primary)]"
+                            >
+                              <span>{t.dashboard.table.colAttackDelta}</span>
+                              <SortGlyph
+                                active={sortKey === "attack_goals_minus_xg"}
+                                direction={sortDir}
+                              />
+                            </button>
+                          </th>
+                          <th
+                            scope="col"
+                            aria-sort={getAriaSort("defense_goals_minus_xg")}
+                            className="p-0 text-end"
+                          >
+                            <button
+                              type="button"
+                              aria-describedby="standings-sort-hint"
+                              onClick={() =>
+                                handleSort(
+                                  "defense_goals_minus_xg",
+                                  t.dashboard.table.colDefenseDelta,
+                                  "asc",
+                                )
+                              }
+                              className="flex min-h-9 w-full items-center justify-end px-2 py-2 whitespace-nowrap hover:text-[var(--text-primary)]"
+                            >
+                              <span>{t.dashboard.table.colDefenseDelta}</span>
+                              <SortGlyph
+                                active={sortKey === "defense_goals_minus_xg"}
+                                direction={sortDir}
+                              />
+                            </button>
+                          </th>
+                        </>
+                      ) : null}
                       <th
                         scope="col"
-                        aria-sort={getAriaSort("xpts")}
-                        className="p-0 text-end"
+                        className="px-3 py-2 text-center whitespace-nowrap"
                       >
-                        <button
-                          type="button"
-                          aria-describedby="standings-sort-hint"
-                          onClick={() =>
-                            handleSort("xpts", t.dashboard.table.colXpts, "desc")
-                          }
-                          className="flex min-h-9 w-full items-center justify-end px-2.5 py-2 hover:text-[var(--accent-maroon)]"
-                        >
-                          <span>{t.dashboard.table.colXpts}</span>
-                          <SortGlyph
-                            active={sortKey === "xpts"}
-                            direction={sortDir}
-                          />
-                        </button>
-                      </th>
-                      <th
-                        scope="col"
-                        aria-sort={getAriaSort("points_minus_xpts")}
-                        className="p-0 text-end"
-                      >
-                        <button
-                          type="button"
-                          aria-describedby="standings-sort-hint"
-                          onClick={() =>
-                            handleSort(
-                              "points_minus_xpts",
-                              t.dashboard.table.colPtsDelta,
-                              "desc",
-                            )
-                          }
-                          className="flex min-h-9 w-full items-center justify-end px-2 py-2 whitespace-nowrap hover:text-[var(--text-primary)]"
-                        >
-                          <span>{t.dashboard.table.colPtsDelta}</span>
-                          <SortGlyph
-                            active={sortKey === "points_minus_xpts"}
-                            direction={sortDir}
-                          />
-                        </button>
-                      </th>
-                      <th
-                        scope="col"
-                        aria-sort={getAriaSort("attack_goals_minus_xg")}
-                        className="p-0 text-end"
-                      >
-                        <button
-                          type="button"
-                          aria-describedby="standings-sort-hint"
-                          onClick={() =>
-                            handleSort(
-                              "attack_goals_minus_xg",
-                              t.dashboard.table.colAttackDelta,
-                              "desc",
-                            )
-                          }
-                          className="flex min-h-9 w-full items-center justify-end px-2.5 py-2 whitespace-nowrap hover:text-[var(--text-primary)]"
-                        >
-                          <span>{t.dashboard.table.colAttackDelta}</span>
-                          <SortGlyph
-                            active={sortKey === "attack_goals_minus_xg"}
-                            direction={sortDir}
-                          />
-                        </button>
-                      </th>
-                      <th
-                        scope="col"
-                        aria-sort={getAriaSort("defense_goals_minus_xg")}
-                        className="p-0 text-end"
-                      >
-                        <button
-                          type="button"
-                          aria-describedby="standings-sort-hint"
-                          onClick={() =>
-                            handleSort(
-                              "defense_goals_minus_xg",
-                              t.dashboard.table.colDefenseDelta,
-                              "asc",
-                            )
-                          }
-                          className="flex min-h-9 w-full items-center justify-end px-2 py-2 whitespace-nowrap hover:text-[var(--text-primary)]"
-                        >
-                          <span>{t.dashboard.table.colDefenseDelta}</span>
-                          <SortGlyph
-                            active={sortKey === "defense_goals_minus_xg"}
-                            direction={sortDir}
-                          />
-                        </button>
-                      </th>
-                      <th scope="col" className="px-2.5 py-2 text-center">
                         {t.dashboard.table.colForm}
                       </th>
                     </tr>
@@ -753,13 +764,23 @@ export function DashboardClient({
                           <td className="px-2.5 py-3 text-start font-semibold text-[var(--text-primary)]">
                             <BidiNum>{row.rank}</BidiNum>
                           </td>
-                          <td className="px-2 py-3 text-start text-[var(--text-secondary)]">
-                            <BidiNum>
-                              {row.expected_rank !== null
-                                ? row.expected_rank
-                                : NA}
-                            </BidiNum>
-                          </td>
+                          {hasXgData ? (
+                            <td className="px-2 py-3 text-start text-[var(--text-secondary)]">
+                              {row.expected_rank !== null ? (
+                                <BidiNum>{row.expected_rank}</BidiNum>
+                              ) : (
+                                <span
+                                  className={
+                                    locale !== "ar"
+                                      ? "font-mono tabular-nums"
+                                      : ""
+                                  }
+                                >
+                                  {t.common.na}
+                                </span>
+                              )}
+                            </td>
+                          ) : null}
                           <th
                             scope="row"
                             className="sticky-club-cell px-2.5 py-3 text-start font-semibold"
@@ -771,7 +792,9 @@ export function DashboardClient({
                               >
                                 {getLocalizedText(row.name, locale)}
                               </Link>
-                              {!row.xg_coverage_complete && row.played > 0 ? (
+                              {hasXgData &&
+                              !row.xg_coverage_complete &&
+                              row.played > 0 ? (
                                 <span
                                   title={t.common.partialXg}
                                   className="inline-flex w-fit rounded-[2px] border border-[var(--accent-sand)]/60 px-1 py-0 text-[0.625rem] font-medium text-[var(--text-secondary)]"
@@ -794,74 +817,96 @@ export function DashboardClient({
                           <td className="px-2.5 py-3 text-end font-bold text-[var(--text-primary)]">
                             <BidiNum>{row.points}</BidiNum>
                           </td>
-                          <td className="px-2.5 py-3 text-end">
-                            <div className="flex flex-col items-end gap-1">
-                              <BidiNum
-                                className={
-                                  row.xpts !== null
-                                    ? "font-semibold text-[var(--text-primary)]"
-                                    : "text-[var(--text-secondary)]"
-                                }
-                              >
-                                {formatDecimal(row.xpts)}
-                              </BidiNum>
-                              <div
-                                dir="ltr"
-                                aria-hidden="true"
-                                className="h-[3px] w-14 bg-[var(--border-subtle)]"
-                              >
-                                {row.xpts !== null ? (
+                          {hasXgData ? (
+                            <>
+                              <td className="px-2.5 py-3 text-end">
+                                <div className="flex flex-col items-end gap-1">
+                                  {row.xpts !== null ? (
+                                    <BidiNum className="font-semibold text-[var(--text-primary)]">
+                                      {formatDecimal(row.xpts)}
+                                    </BidiNum>
+                                  ) : (
+                                    <span
+                                      className={`text-xs text-[var(--text-secondary)] ${
+                                        locale !== "ar"
+                                          ? "font-mono tabular-nums"
+                                          : ""
+                                      }`}
+                                    >
+                                      {t.common.na}
+                                    </span>
+                                  )}
                                   <div
-                                    className="h-full bg-[var(--accent-sand)]"
-                                    style={{ width: `${xptsWidthPct}%` }}
-                                  />
-                                ) : null}
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-2 py-3 text-end">
-                            <DeltaBadge value={row.points_minus_xpts} />
-                          </td>
-                          <td className="px-2.5 py-3 text-end">
-                            <div className="flex flex-col items-end gap-1">
-                              <DeltaBadge value={atkVal} />
-                              <div
-                                dir="ltr"
-                                aria-hidden="true"
-                                className="relative h-[3px] w-16 bg-[var(--border-subtle)]"
-                              >
-                                <span className="absolute inset-y-[-1px] left-1/2 w-px bg-[var(--border-strong)]" />
-                                {atkVal !== null ? (
+                                    dir="ltr"
+                                    aria-hidden="true"
+                                    className="h-[3px] w-14 bg-[var(--border-subtle)]"
+                                  >
+                                    {row.xpts !== null ? (
+                                      <div
+                                        className="h-full bg-[var(--accent-sand)]"
+                                        style={{ width: `${xptsWidthPct}%` }}
+                                      />
+                                    ) : null}
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="px-2 py-3 text-end">
+                                <DeltaBadge value={row.points_minus_xpts} />
+                              </td>
+                              <td className="px-2.5 py-3 text-end">
+                                <div className="flex flex-col items-end gap-1">
+                                  <DeltaBadge value={atkVal} />
                                   <div
-                                    className={`absolute inset-y-0 ${
-                                      atkPos
-                                        ? "bg-[var(--data-positive)]"
-                                        : "bg-[var(--data-negative)]"
-                                    }`}
-                                    style={
-                                      atkPos
-                                        ? {
-                                            left: "50%",
-                                            width: `${atkHalfPct}%`,
-                                          }
-                                        : {
-                                            right: "50%",
-                                            width: `${atkHalfPct}%`,
-                                          }
-                                    }
-                                  />
-                                ) : null}
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-2 py-3 text-end">
-                            <DeltaBadge
-                              value={row.defense_goals_minus_xg}
-                              invertPolarity
-                            />
-                          </td>
-                          <td className="px-2.5 py-3 text-center">
-                            <FormStrip form={row.form} />
+                                    dir="ltr"
+                                    aria-hidden="true"
+                                    className="relative h-[3px] w-16 bg-[var(--border-subtle)]"
+                                  >
+                                    <span className="absolute inset-y-[-1px] left-1/2 w-px bg-[var(--border-strong)]" />
+                                    {atkVal !== null ? (
+                                      <div
+                                        className={`absolute inset-y-0 ${
+                                          atkPos
+                                            ? "bg-[var(--data-positive)]"
+                                            : "bg-[var(--data-negative)]"
+                                        }`}
+                                        style={
+                                          atkPos
+                                            ? {
+                                                left: "50%",
+                                                width: `${atkHalfPct}%`,
+                                              }
+                                            : {
+                                                right: "50%",
+                                                width: `${atkHalfPct}%`,
+                                              }
+                                        }
+                                      />
+                                    ) : null}
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="px-2 py-3 text-end">
+                                <DeltaBadge
+                                  value={row.defense_goals_minus_xg}
+                                  invertPolarity
+                                />
+                              </td>
+                            </>
+                          ) : null}
+                          <td className="px-3 py-3 text-center whitespace-nowrap">
+                            {row.form.length > 0 ? (
+                              <FormPips
+                                form={row.form}
+                                locale={locale}
+                                size={20}
+                                fontSize={11}
+                                gap={3}
+                              />
+                            ) : (
+                              <span className="text-xs text-[var(--text-secondary)]">
+                                {t.common.na}
+                              </span>
+                            )}
                           </td>
                         </tr>
                       );
@@ -870,10 +915,12 @@ export function DashboardClient({
                 </table>
               </div>
 
-              <div className="flex flex-col gap-1 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[0.7rem] text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between">
-                <span>{t.dashboard.table.partialNote}</span>
-                <span>{t.dashboard.table.defenseHint}</span>
-              </div>
+              {hasXgData ? (
+                <div className="flex flex-col gap-1 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[0.7rem] text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between">
+                  <span>{t.dashboard.table.partialNote}</span>
+                  <span>{t.dashboard.table.defenseHint}</span>
+                </div>
+              ) : null}
             </div>
           )}
         </section>
@@ -905,7 +952,7 @@ export function DashboardClient({
                   aria-label={t.dashboard.matches.roundFilterLabel}
                   value={selectedRound}
                   onChange={(e) => setSelectedRound(e.target.value)}
-                  className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono text-xs text-[var(--text-primary)]"
+                  className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-xs text-[var(--text-primary)] tabular-nums"
                 >
                   <option value="all">{t.common.allRounds}</option>
                   {availableRounds.map((r) => (
@@ -931,16 +978,14 @@ export function DashboardClient({
                     : match.status === "postponed"
                       ? t.common.postponed
                       : t.common.scheduled;
-                const scoreText =
-                  match.score.home !== null && match.score.away !== null
-                    ? `${match.score.home} – ${match.score.away}`
-                    : NA;
-                const xgText =
-                  match.xg.available &&
-                  match.xg.home !== null &&
-                  match.xg.away !== null
-                    ? `${formatDecimal(match.xg.home)} – ${formatDecimal(match.xg.away)}`
-                    : NA;
+                const xgHome =
+                  match.xg.available && match.xg.home !== null
+                    ? formatDecimal(match.xg.home)
+                    : null;
+                const xgAway =
+                  match.xg.available && match.xg.away !== null
+                    ? formatDecimal(match.xg.away)
+                    : null;
 
                 return (
                   <li key={match.match_id} className="px-3.5 py-3.5">
@@ -974,9 +1019,12 @@ export function DashboardClient({
                         {getLocalizedText(match.home_team.name, locale)}
                       </Link>
 
-                      <BidiNum className="px-1.5 text-sm font-bold text-[var(--text-primary)]">
-                        {scoreText}
-                      </BidiNum>
+                      <ScorePair
+                        home={match.score.home}
+                        away={match.score.away}
+                        naLabel={t.common.na}
+                        className="px-1.5 text-sm font-bold text-[var(--text-primary)]"
+                      />
 
                       <Link
                         href={`/club/${match.away_team.id}/`}
@@ -991,17 +1039,18 @@ export function DashboardClient({
                     </div>
 
                     <div className="mt-2 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                      <span>
-                        {t.dashboard.matches.xgLabel}{" "}
-                        <BidiNum
+                      <span className="inline-flex items-center gap-1">
+                        <span>{t.dashboard.matches.xgLabel}</span>
+                        <ScorePair
+                          home={xgHome}
+                          away={xgAway}
+                          naLabel={t.common.na}
                           className={
                             match.xg.available
                               ? "font-medium text-[var(--text-primary)]"
                               : "text-[var(--text-secondary)]"
                           }
-                        >
-                          {xgText}
-                        </BidiNum>
+                        />
                       </span>
 
                       <Link
