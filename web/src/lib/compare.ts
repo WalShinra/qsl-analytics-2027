@@ -1,5 +1,6 @@
 import type {
   ClubBenchImpact,
+  ClubRef,
   ClubsOutput,
   GoalIntervalBucket,
   IntervalLabel,
@@ -27,10 +28,24 @@ export interface CompareGameStateVM {
   ppmConcededFirst: number | null;
 }
 
+export interface CompareClubTacticalVM {
+  cleanSheets: number | null;
+  bigChancesPerMatch: number | null;
+  passesFinalThirdPerMatch: number | null;
+}
+
+export interface CompareClubHomeAwayVM {
+  homePpg: number | null;
+  awayPpg: number | null;
+  homePlayed: number;
+  awayPlayed: number;
+}
+
 export interface CompareClubVM {
   club_id: string;
   name: LocalizedText;
   short_name: LocalizedText | null;
+  logo_url?: string | null;
   rank: number;
   points: number;
   played: number;
@@ -44,6 +59,8 @@ export interface CompareClubVM {
   qfa: CompareQuotaShare;
   bench: ClubBenchImpact | null;
   gameState: CompareGameStateVM | null;
+  tactical: CompareClubTacticalVM;
+  homeAway: CompareClubHomeAwayVM | null;
   topPlayers: PlayerStat[];
 }
 
@@ -52,6 +69,16 @@ export interface CompareDataset {
   generatedAt: string | null;
   roundsProcessed: number;
   clubs: CompareClubVM[];
+  players?: PlayerStat[];
+}
+
+export function compareClubToRef(club: CompareClubVM): ClubRef {
+  return {
+    id: club.club_id,
+    name: club.name,
+    short_name: club.short_name,
+    logo_url: club.logo_url ?? `/logos/${club.club_id}.png`,
+  };
 }
 
 export interface IntervalMatchupRow {
@@ -119,11 +146,23 @@ export function buildCompareDataset(
     const clubPlayers = playersByClub.get(row.club_id) ?? [];
     const gs = profile?.game_state;
     const quota = profile?.qfa_quota;
+    const split = profile?.home_away_split ?? null;
+    const tac = profile?.tactical_summary ?? null;
+    const cleanSheets =
+      tac?.clean_sheets ??
+      (split ? split.home.clean_sheets + split.away.clean_sheets : null);
+    const bigChancesPerMatch =
+      tac?.big_chances_per_match ?? profile?.big_chances_per_match ?? null;
+    const passesFinalThirdPerMatch =
+      tac?.passes_final_third_per_match ??
+      profile?.passes_final_third_per_match ??
+      null;
 
     return {
       club_id: row.club_id,
       name: row.name,
-      short_name: row.short_name,
+      short_name: row.short_name ?? profile?.short_name ?? null,
+      logo_url: row.logo_url ?? profile?.logo_url ?? `/logos/${row.club_id}.png`,
       rank: row.rank,
       points: row.points,
       played: row.played,
@@ -164,16 +203,66 @@ export function buildCompareDataset(
             ),
           }
         : null,
+      tactical: {
+        cleanSheets,
+        bigChancesPerMatch,
+        passesFinalThirdPerMatch,
+      },
+      homeAway: split
+        ? {
+            homePpg: split.home.ppg,
+            awayPpg: split.away.ppg,
+            homePlayed: split.home.played,
+            awayPlayed: split.away.played,
+          }
+        : null,
       topPlayers: selectTopDecisivePlayers(clubPlayers, 2),
     };
   });
+
+  const sortedPlayers = [...players.players].sort(
+    (a, b) =>
+      b.goal_involvements - a.goal_involvements ||
+      (b.avg_rating ?? -1) - (a.avg_rating ?? -1) ||
+      b.minutes_played - a.minutes_played ||
+      a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+  );
 
   return {
     season: standings.season,
     generatedAt: standings.generated_at,
     roundsProcessed: standings.rounds_processed,
     clubs: clubVMs,
+    players: sortedPlayers,
   };
+}
+
+export function resolvePlayerCompareSelection(
+  players: readonly PlayerStat[],
+  aParam: string | null | undefined,
+  bParam: string | null | undefined,
+): { playerA: PlayerStat | null; playerB: PlayerStat | null } {
+  if (players.length === 0) {
+    return { playerA: null, playerB: null };
+  }
+  if (players.length === 1) {
+    return { playerA: players[0], playerB: null };
+  }
+
+  const byId = new Map(players.map((p) => [p.player_id, p]));
+  const defaultA = players[0];
+  const defaultB =
+    players.find((p) => p.player_id !== defaultA.player_id) ?? players[1];
+
+  const playerA = (aParam ? byId.get(aParam) : undefined) ?? defaultA;
+  let playerB = (bParam ? byId.get(bParam) : undefined) ?? defaultB;
+
+  if (playerA.player_id === playerB.player_id) {
+    playerB =
+      players.find((p) => p.player_id !== playerA.player_id) ?? defaultB;
+  }
+
+  return { playerA, playerB };
 }
 
 export function resolveCompareSelection(

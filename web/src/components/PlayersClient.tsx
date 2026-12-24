@@ -7,11 +7,13 @@ import { PlayersTable } from "@/components/PlayersTable";
 import { SuperSubsAside } from "@/components/SuperSubsAside";
 import { getLocalizedText } from "@/lib/format";
 import {
+  ADVANCED_SORT_KEYS,
   DEFAULT_PLAYERS_QUERY,
   filterAndSortPlayers,
   MIN_MINUTES_OPTIONS,
   selectSuperSubs,
   type CategoryFilter,
+  type PlayersTableView,
   type SortKey,
 } from "@/lib/players";
 import type { LocalizedText, PlayerStat } from "@/lib/types";
@@ -40,6 +42,7 @@ export function PlayersClient({
     DEFAULT_PLAYERS_QUERY.minMinutes,
   );
   const [sort, setSort] = useState<SortKey>(DEFAULT_PLAYERS_QUERY.sort);
+  const [tableView, setTableView] = useState<PlayersTableView>("summary");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [visibleLimit, setVisibleLimit] = useState<number>(INITIAL_VISIBLE);
 
@@ -79,7 +82,16 @@ export function PlayersClient({
     setClubId(DEFAULT_PLAYERS_QUERY.clubId);
     setMinMinutes(DEFAULT_PLAYERS_QUERY.minMinutes);
     setSort(DEFAULT_PLAYERS_QUERY.sort);
+    setTableView("summary");
     setSearchQuery("");
+    setVisibleLimit(INITIAL_VISIBLE);
+  };
+
+  const handleSortChange = (next: SortKey) => {
+    setSort(next);
+    if (ADVANCED_SORT_KEYS.has(next)) {
+      setTableView("advanced");
+    }
     setVisibleLimit(INITIAL_VISIBLE);
   };
 
@@ -224,10 +236,7 @@ export function PlayersClient({
               <span className="shrink-0 font-medium">{t.players.filters.sort}</span>
               <select
                 value={sort}
-                onChange={(e) => {
-                  setSort(e.target.value as SortKey);
-                  setVisibleLimit(INITIAL_VISIBLE);
-                }}
+                onChange={(e) => handleSortChange(e.target.value as SortKey)}
                 className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
               >
                 <option value="impact90">{t.players.sort.impact90}</option>
@@ -237,6 +246,11 @@ export function PlayersClient({
                 <option value="goals">{t.players.sort.goals}</option>
                 <option value="assists">{t.players.sort.assists}</option>
                 <option value="bench">{t.players.sort.bench}</option>
+                <option value="npg90">{t.players.sort.npg90}</option>
+                <option value="shotConversion">{t.players.sort.shotConversion}</option>
+                <option value="dribbles90">{t.players.sort.dribbles90}</option>
+                <option value="interceptions90">{t.players.sort.interceptions90}</option>
+                <option value="passAccuracy">{t.players.sort.passAccuracy}</option>
               </select>
             </label>
           </div>
@@ -246,37 +260,69 @@ export function PlayersClient({
       {/* Asymmetric 12-col layout: 8 (table) / 4 (Top Super-Subs aside) */}
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-0">
         <section className="min-w-0 lg:col-span-8 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8">
-          <div className="mb-2 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-            <p role="status" aria-live="polite">
-              <BidiNum className="font-semibold text-[var(--text-primary)]">
-                {filteredPlayers.length}
-              </BidiNum>{" "}
-              {filteredPlayers.length === 1
-                ? t.players.countLabelOne
-                : t.players.countLabel}
-            </p>
-            {(category !== "all" ||
-              clubId !== "all" ||
-              minMinutes !== DEFAULT_PLAYERS_QUERY.minMinutes ||
-              sort !== DEFAULT_PLAYERS_QUERY.sort ||
-              searchQuery.trim() !== "") && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
-              >
-                {t.players.resetFilters}
-              </button>
-            )}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <div className="flex flex-wrap items-center gap-3">
+              <p role="status" aria-live="polite">
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {filteredPlayers.length}
+                </BidiNum>{" "}
+                {filteredPlayers.length === 1
+                  ? t.players.countLabelOne
+                  : t.players.countLabel}
+              </p>
+              {(category !== "all" ||
+                clubId !== "all" ||
+                minMinutes !== DEFAULT_PLAYERS_QUERY.minMinutes ||
+                sort !== DEFAULT_PLAYERS_QUERY.sort ||
+                searchQuery.trim() !== "") && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+                >
+                  {t.players.resetFilters}
+                </button>
+              )}
+            </div>
+
+            {/* Compact Overview / Advanced view switcher */}
+            <div
+              role="radiogroup"
+              aria-label={t.players.views.label}
+              className="inline-flex items-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs"
+            >
+              {(
+                [
+                  { id: "summary", label: t.players.views.summary },
+                  { id: "advanced", label: t.players.views.advanced },
+                ] as const
+              ).map((opt) => {
+                const active = tableView === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setTableView(opt.id)}
+                    className={`min-h-7 rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
+                      active
+                        ? "bg-[var(--accent-maroon)] font-semibold text-white"
+                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <PlayersTable
             players={visiblePlayers}
+            view={tableView}
             sort={sort}
-            onSortChange={(next) => {
-              setSort(next);
-              setVisibleLimit(INITIAL_VISIBLE);
-            }}
+            onSortChange={handleSortChange}
             onReset={resetFilters}
           />
 

@@ -102,6 +102,25 @@ class TestClubAndStadiumRegistry:
         }
         assert set(CANONICAL_CLUBS.keys()) == expected
 
+    def test_canonical_arabic_abbreviations_match_editorial_spec(self) -> None:
+        expected_ar = {
+            "al-rayyan": "ريان",
+            "al-duhail": "دحيل",
+            "al-sadd": "السد",
+            "al-shamal": "شمال",
+            "lusail": "لوسيل",
+            "al-gharafa": "غرافة",
+            "al-wakrah": "وكرة",
+            "al-arabi": "عربي",
+            "al-ahli": "أهلي",
+            "al-shahaniya": "شحانية",
+            "qatar-sc": "قطر",
+            "al-sailiya": "سيلية",
+        }
+        actual = {cid: entry.short_ar for cid, entry in CANONICAL_CLUBS.items()}
+        assert actual == expected_ar
+        assert CANONICAL_CLUBS["al-gharafa"].name_ar == "الغرافة"
+
     @pytest.mark.parametrize(
         ("raw_name", "expected_id"),
         [

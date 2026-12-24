@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-24T13:05:08.340020Z",
+  "generated_at": "2026-12-24T13:53:19.060614Z",
   "rounds_processed": 12,
   "clubs_count": 12,
   "matches_finished": 72,
@@ -229,7 +229,7 @@
         "fr": "Al-Gharafa"
       },
       "short_name": {
-        "ar": "غرفة",
+        "ar": "غرافة",
         "en": "GHA",
         "fr": "GHA"
       },
@@ -397,7 +397,7 @@
         "fr": "Al-Shahaniya"
       },
       "short_name": {
-        "ar": "شحان",
+        "ar": "شحانية",
         "en": "SHH",
         "fr": "SHH"
       },
@@ -481,7 +481,7 @@
         "fr": "Al-Sailiya"
       },
       "short_name": {
-        "ar": "سيل",
+        "ar": "سيلية",
         "en": "SAI",
         "fr": "SAI"
       },

@@ -146,7 +146,12 @@ export function ClubProfileClient({
           <span aria-hidden="true" className="text-[var(--border-strong)]">
             /
           </span>
-          <span>{t.club.breadcrumb}</span>
+          <Link
+            href="/clubs/"
+            className="hover:text-[var(--accent-maroon)] hover:underline"
+          >
+            {t.club.breadcrumb}
+          </Link>
           <span aria-hidden="true" className="text-[var(--border-strong)]">
             /
           </span>

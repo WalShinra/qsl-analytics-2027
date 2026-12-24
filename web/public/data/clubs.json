@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-24T13:05:08.340020Z",
+  "generated_at": "2026-12-24T13:53:19.060614Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -255,7 +255,7 @@
           "match_id": "qsl-2026-27-r06-al-gharafa-al-rayyan",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -271,7 +271,7 @@
           "match_id": "qsl-2026-27-r07-al-sailiya-al-rayyan",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -319,7 +319,7 @@
           "match_id": "qsl-2026-27-r10-al-shahaniya-al-rayyan",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -556,7 +556,7 @@
           "match_id": "qsl-2026-27-r01-al-duhail-al-sailiya",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -604,7 +604,7 @@
           "match_id": "qsl-2026-27-r04-al-duhail-al-shahaniya",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -684,7 +684,7 @@
           "match_id": "qsl-2026-27-r09-al-gharafa-al-duhail",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -732,7 +732,7 @@
           "match_id": "qsl-2026-27-r12-al-sailiya-al-duhail",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -969,7 +969,7 @@
           "match_id": "qsl-2026-27-r03-al-sadd-al-gharafa",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -985,7 +985,7 @@
           "match_id": "qsl-2026-27-r04-al-sailiya-al-sadd",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -1033,7 +1033,7 @@
           "match_id": "qsl-2026-27-r07-al-shahaniya-al-sadd",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -1334,7 +1334,7 @@
           "match_id": "qsl-2026-27-r02-al-gharafa-al-shamal",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -1350,7 +1350,7 @@
           "match_id": "qsl-2026-27-r03-al-shamal-al-shahaniya",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -1446,7 +1446,7 @@
           "match_id": "qsl-2026-27-r09-al-shamal-al-sailiya",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -1747,7 +1747,7 @@
           "match_id": "qsl-2026-27-r04-al-gharafa-lusail",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -1763,7 +1763,7 @@
           "match_id": "qsl-2026-27-r05-al-shahaniya-lusail",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -1811,7 +1811,7 @@
           "match_id": "qsl-2026-27-r08-al-sailiya-lusail",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -1931,7 +1931,7 @@
         "fr": "Al-Gharafa"
       },
       "short_name": {
-        "ar": "غرفة",
+        "ar": "غرافة",
         "en": "GHA",
         "fr": "GHA"
       },
@@ -2080,7 +2080,7 @@
           "match_id": "qsl-2026-27-r01-al-gharafa-al-shahaniya",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -2240,7 +2240,7 @@
           "match_id": "qsl-2026-27-r11-al-sailiya-al-gharafa",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -2256,7 +2256,7 @@
           "match_id": "qsl-2026-27-r12-al-shahaniya-al-gharafa",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -2525,7 +2525,7 @@
           "match_id": "qsl-2026-27-r05-al-wakrah-al-gharafa",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -2589,7 +2589,7 @@
           "match_id": "qsl-2026-27-r09-al-wakrah-al-shahaniya",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -2605,7 +2605,7 @@
           "match_id": "qsl-2026-27-r10-al-wakrah-al-sailiya",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -2874,7 +2874,7 @@
           "match_id": "qsl-2026-27-r03-al-sailiya-al-arabi",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -2922,7 +2922,7 @@
           "match_id": "qsl-2026-27-r06-al-shahaniya-al-arabi",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -2986,7 +2986,7 @@
           "match_id": "qsl-2026-27-r10-al-gharafa-al-arabi",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -3287,7 +3287,7 @@
           "match_id": "qsl-2026-27-r05-al-ahli-al-sailiya",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -3319,7 +3319,7 @@
           "match_id": "qsl-2026-27-r07-al-gharafa-al-ahli",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -3335,7 +3335,7 @@
           "match_id": "qsl-2026-27-r08-al-shahaniya-al-ahli",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -3455,7 +3455,7 @@
         "fr": "Al-Shahaniya"
       },
       "short_name": {
-        "ar": "شحان",
+        "ar": "شحانية",
         "en": "SHH",
         "fr": "SHH"
       },
@@ -3604,7 +3604,7 @@
           "match_id": "qsl-2026-27-r01-al-gharafa-al-shahaniya",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -3620,7 +3620,7 @@
           "match_id": "qsl-2026-27-r02-al-shahaniya-al-sailiya",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -3780,7 +3780,7 @@
           "match_id": "qsl-2026-27-r12-al-shahaniya-al-gharafa",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -4065,7 +4065,7 @@
           "match_id": "qsl-2026-27-r06-al-sailiya-qatar-sc",
           "opponent_id": "al-sailiya",
           "opponent_short_name": {
-            "ar": "سيل",
+            "ar": "سيلية",
             "en": "SAI",
             "fr": "SAI"
           },
@@ -4097,7 +4097,7 @@
           "match_id": "qsl-2026-27-r08-al-gharafa-qatar-sc",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },
@@ -4145,7 +4145,7 @@
           "match_id": "qsl-2026-27-r11-qatar-sc-al-shahaniya",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -4217,7 +4217,7 @@
         "fr": "Al-Sailiya"
       },
       "short_name": {
-        "ar": "سيل",
+        "ar": "سيلية",
         "en": "SAI",
         "fr": "SAI"
       },
@@ -4382,7 +4382,7 @@
           "match_id": "qsl-2026-27-r02-al-shahaniya-al-sailiya",
           "opponent_id": "al-shahaniya",
           "opponent_short_name": {
-            "ar": "شحان",
+            "ar": "شحانية",
             "en": "SHH",
             "fr": "SHH"
           },
@@ -4526,7 +4526,7 @@
           "match_id": "qsl-2026-27-r11-al-sailiya-al-gharafa",
           "opponent_id": "al-gharafa",
           "opponent_short_name": {
-            "ar": "غرفة",
+            "ar": "غرافة",
             "en": "GHA",
             "fr": "GHA"
           },

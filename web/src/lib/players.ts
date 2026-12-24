@@ -1,6 +1,7 @@
 import type { PlayerCategory, PlayerStat } from "@/lib/types";
 
 export type CategoryFilter = "all" | PlayerCategory;
+export type PlayersTableView = "summary" | "advanced";
 export type SortKey =
   | "impact90"
   | "goals"
@@ -8,7 +9,20 @@ export type SortKey =
   | "bench"
   | "rating"
   | "keyPasses90"
-  | "tackles90";
+  | "tackles90"
+  | "npg90"
+  | "shotConversion"
+  | "dribbles90"
+  | "interceptions90"
+  | "passAccuracy";
+
+export const ADVANCED_SORT_KEYS: ReadonlySet<SortKey> = new Set<SortKey>([
+  "npg90",
+  "shotConversion",
+  "dribbles90",
+  "interceptions90",
+  "passAccuracy",
+]);
 
 export interface PlayersQuery {
   category: CategoryFilter;
@@ -99,6 +113,36 @@ export function comparePlayersBySort(
     case "tackles90":
       return (
         compareNullableDesc(a.tackles_per_90, b.tackles_per_90) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "npg90":
+      return (
+        compareNullableDesc(a.npg_per_90, b.npg_per_90) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "shotConversion":
+      return (
+        compareNullableDesc(a.shot_conversion_pct, b.shot_conversion_pct) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "dribbles90":
+      return (
+        compareNullableDesc(a.dribbles_won_per_90, b.dribbles_won_per_90) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "interceptions90":
+      return (
+        compareNullableDesc(a.interceptions_per_90, b.interceptions_per_90) ||
+        b.minutes_played - a.minutes_played ||
+        compareNameAsc(a, b)
+      );
+    case "passAccuracy":
+      return (
+        compareNullableDesc(a.avg_pass_accuracy, b.avg_pass_accuracy) ||
         b.minutes_played - a.minutes_played ||
         compareNameAsc(a, b)
       );

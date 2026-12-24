@@ -35,7 +35,7 @@ const KNOWN_QSL_CLUBS: Record<string, ClubBrandTheme> = {
     secondary: "#1D4ED8",
     accent: "#60A5FA",
     textOnPrimary: "#0F172A",
-    monogram: { ar: "غرفة", en: "GHA", fr: "GHA" },
+    monogram: { ar: "غرافة", en: "GHA", fr: "GHA" },
   },
   al_arabi: {
     primary: "#991B1B",
@@ -91,7 +91,7 @@ const KNOWN_QSL_CLUBS: Record<string, ClubBrandTheme> = {
     secondary: "#FFFFFF",
     accent: "#93C5FD",
     textOnPrimary: "#FFFFFF",
-    monogram: { ar: "شحان", en: "SHH", fr: "SHH" },
+    monogram: { ar: "شحانية", en: "SHH", fr: "SHH" },
   },
   lusail: {
     primary: "#8A1538",
@@ -105,7 +105,7 @@ const KNOWN_QSL_CLUBS: Record<string, ClubBrandTheme> = {
     secondary: "#0F172A",
     accent: "#7DD3FC",
     textOnPrimary: "#0F172A",
-    monogram: { ar: "سيل", en: "SAI", fr: "SAI" },
+    monogram: { ar: "سيلية", en: "SAI", fr: "SAI" },
   },
   al_markhiya: {
     primary: "#7F1D1D",

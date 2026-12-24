@@ -6,8 +6,8 @@ import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerLink } from "@/components/PlayerLink";
-import { formatDecimal, getLocalizedText } from "@/lib/format";
-import type { SortKey } from "@/lib/players";
+import { formatDecimal, formatPercent, getLocalizedText } from "@/lib/format";
+import type { PlayersTableView, SortKey } from "@/lib/players";
 import type { PlayerCategory, PlayerStat } from "@/lib/types";
 
 function CategoryBadge({
@@ -39,11 +39,13 @@ function CategoryBadge({
 
 export function PlayersTable({
   players,
+  view = "summary",
   sort,
   onSortChange,
   onReset,
 }: {
   players: PlayerStat[];
+  view?: PlayersTableView;
   sort: SortKey;
   onSortChange: (next: SortKey) => void;
   onReset: () => void;
@@ -95,7 +97,12 @@ export function PlayersTable({
   };
 
   return (
-    <div className="standings-wrapper border-y border-[var(--border-subtle)]">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={t.players.title}
+      className="standings-wrapper border-y border-[var(--border-subtle)]"
+    >
       <table className="standings-table text-sm">
         <caption className="sr-only">{t.players.title}</caption>
         <thead>
@@ -118,13 +125,37 @@ export function PlayersTable({
             >
               {t.players.columns.minutes}
             </th>
-            {sortableHeader("rating", t.players.columns.rating, "px-2")}
-            {sortableHeader("keyPasses90", t.players.columns.keyPasses90, "px-2")}
-            {sortableHeader("tackles90", t.players.columns.tackles90, "px-2")}
-            {sortableHeader("goals", t.players.columns.goals, "px-2")}
-            {sortableHeader("assists", t.players.columns.assists, "px-2")}
-            {sortableHeader("impact90", t.players.columns.impact90, "px-2")}
-            {sortableHeader("bench", t.players.columns.bench, "px-2")}
+            {view === "summary" ? (
+              <>
+                {sortableHeader("rating", t.players.columns.rating, "px-2")}
+                {sortableHeader("keyPasses90", t.players.columns.keyPasses90, "px-2")}
+                {sortableHeader("tackles90", t.players.columns.tackles90, "px-2")}
+                {sortableHeader("goals", t.players.columns.goals, "px-2")}
+                {sortableHeader("assists", t.players.columns.assists, "px-2")}
+                {sortableHeader("impact90", t.players.columns.impact90, "px-2")}
+                {sortableHeader("bench", t.players.columns.bench, "px-2")}
+              </>
+            ) : (
+              <>
+                {sortableHeader("npg90", t.players.columns.npg90, "px-2")}
+                {sortableHeader(
+                  "shotConversion",
+                  t.players.columns.shotConversion,
+                  "px-2",
+                )}
+                {sortableHeader("dribbles90", t.players.columns.dribbles90, "px-2")}
+                {sortableHeader(
+                  "interceptions90",
+                  t.players.columns.interceptions90,
+                  "px-2",
+                )}
+                {sortableHeader(
+                  "passAccuracy",
+                  t.players.columns.passAccuracy,
+                  "px-2",
+                )}
+              </>
+            )}
           </tr>
         </thead>
         <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -179,62 +210,135 @@ export function PlayersTable({
                   </span>
                 </div>
               </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
-                {player.avg_rating !== null && player.avg_rating !== undefined ? (
-                  <BidiNum className="font-semibold text-[var(--text-primary)]">
-                    {formatDecimal(player.avg_rating, 2)}
-                  </BidiNum>
-                ) : (
-                  <span className="text-xs text-[var(--text-secondary)]">
-                    {t.common.na}
-                  </span>
-                )}
-              </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
-                {player.key_passes_per_90 !== null &&
-                player.key_passes_per_90 !== undefined ? (
-                  <BidiNum>{formatDecimal(player.key_passes_per_90, 2)}</BidiNum>
-                ) : (
-                  <span className="text-xs text-[var(--text-secondary)]">
-                    {t.common.na}
-                  </span>
-                )}
-              </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
-                {player.tackles_per_90 !== null &&
-                player.tackles_per_90 !== undefined ? (
-                  <BidiNum>{formatDecimal(player.tackles_per_90, 2)}</BidiNum>
-                ) : (
-                  <span className="text-xs text-[var(--text-secondary)]">
-                    {t.common.na}
-                  </span>
-                )}
-              </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
-                <BidiNum>{player.goals}</BidiNum>
-              </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
-                <BidiNum>{player.assists}</BidiNum>
-              </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] font-semibold text-[var(--text-primary)]">
-                {player.gi_per_90 !== null && player.gi_per_90 !== undefined ? (
-                  <BidiNum className="font-semibold text-[var(--accent-maroon)]">
-                    {formatDecimal(player.gi_per_90, 2)}
-                  </BidiNum>
-                ) : (
-                  <span className="text-xs font-normal text-[var(--text-secondary)]">
-                    {t.common.na}
-                  </span>
-                )}
-              </td>
-              <td className="px-2 py-2.5 text-end text-[0.8125rem] whitespace-nowrap text-[var(--text-primary)]">
-                <BidiNum className="font-medium">
-                  {player.sub_goal_involvements}
-                </BidiNum>{" "}
-                <BidiNum className="text-xs text-[var(--text-secondary)]">
-                  {`(${player.sub_appearances})`}
-                </BidiNum>
-              </td>
+              {view === "summary" ? (
+                <>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.avg_rating !== null &&
+                    player.avg_rating !== undefined ? (
+                      <BidiNum className="font-semibold text-[var(--text-primary)]">
+                        {formatDecimal(player.avg_rating, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.key_passes_per_90 !== null &&
+                    player.key_passes_per_90 !== undefined ? (
+                      <BidiNum>
+                        {formatDecimal(player.key_passes_per_90, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.tackles_per_90 !== null &&
+                    player.tackles_per_90 !== undefined ? (
+                      <BidiNum>
+                        {formatDecimal(player.tackles_per_90, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    <BidiNum>{player.goals}</BidiNum>
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    <BidiNum>{player.assists}</BidiNum>
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] font-semibold text-[var(--text-primary)]">
+                    {player.gi_per_90 !== null &&
+                    player.gi_per_90 !== undefined ? (
+                      <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                        {formatDecimal(player.gi_per_90, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs font-normal text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] whitespace-nowrap text-[var(--text-primary)]">
+                    <BidiNum className="font-medium">
+                      {player.sub_goal_involvements}
+                    </BidiNum>{" "}
+                    <BidiNum className="text-xs text-[var(--text-secondary)]">
+                      {`(${player.sub_appearances})`}
+                    </BidiNum>
+                  </td>
+                </>
+              ) : (
+                <>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.npg_per_90 !== null &&
+                    player.npg_per_90 !== undefined ? (
+                      <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                        {formatDecimal(player.npg_per_90, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.shot_conversion_pct !== null &&
+                    player.shot_conversion_pct !== undefined ? (
+                      <BidiNum>
+                        {formatPercent(player.shot_conversion_pct, 1)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.dribbles_won_per_90 !== null &&
+                    player.dribbles_won_per_90 !== undefined ? (
+                      <BidiNum>
+                        {formatDecimal(player.dribbles_won_per_90, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.interceptions_per_90 !== null &&
+                    player.interceptions_per_90 !== undefined ? (
+                      <BidiNum>
+                        {formatDecimal(player.interceptions_per_90, 2)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-2 py-2.5 text-end text-[0.8125rem] text-[var(--text-primary)]">
+                    {player.avg_pass_accuracy !== null &&
+                    player.avg_pass_accuracy !== undefined ? (
+                      <BidiNum>
+                        {formatPercent(player.avg_pass_accuracy, 1)}
+                      </BidiNum>
+                    ) : (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        {t.common.na}
+                      </span>
+                    )}
+                  </td>
+                </>
+              )}
             </tr>
           ))}
         </tbody>

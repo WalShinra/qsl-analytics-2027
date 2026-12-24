@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { toPng } from "html-to-image";
 import { ClubProfileClient } from "@/components/ClubProfileClient";
+import { ClubsGridClient } from "@/components/ClubsGridClient";
 import { DashboardClient } from "@/components/DashboardClient";
 import {
   LanguageProvider,
@@ -405,17 +406,18 @@ describe("Dashboard edge cases", () => {
     expect(screen.queryByText("Scheduled")).not.toBeInTheDocument();
   });
 
-  it("renders strictly 5 editorial nav links and AR · EN · FR switcher in header", () => {
+  it("renders strictly 6 editorial nav links including Teams and AR · EN · FR switcher in header", () => {
     renderWithLang(<SiteHeader clubs={[]} />);
 
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const links = within(nav).getAllByRole("link");
-    expect(links).toHaveLength(5);
+    expect(links).toHaveLength(6);
     expect(links[0]).toHaveTextContent("Standings");
-    expect(links[1]).toHaveTextContent("Matches");
-    expect(links[2]).toHaveTextContent("Players");
-    expect(links[3]).toHaveTextContent("Compare");
-    expect(links[4]).toHaveTextContent("Methodology");
+    expect(links[1]).toHaveTextContent("Teams");
+    expect(links[2]).toHaveTextContent("Matches");
+    expect(links[3]).toHaveTextContent("Players");
+    expect(links[4]).toHaveTextContent("Compare");
+    expect(links[5]).toHaveTextContent("Methodology");
 
     const langGroup = screen.getByRole("group", { name: "Select language" });
     expect(within(langGroup).getByRole("button", { name: "العربية" })).toHaveTextContent("AR");
@@ -757,8 +759,8 @@ describe("MatchStudioClient", () => {
   });
 });
 
-describe("SiteHeader (5 single-line links) & Dashboard match links", () => {
-  it("renders strictly 5 navigation links with no menu burger button", () => {
+describe("SiteHeader (6 single-line links) & Dashboard match links", () => {
+  it("renders strictly 6 navigation links with no menu burger button", () => {
     renderWithLang(<SiteHeader clubs={[]} />);
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const links = within(nav).getAllByRole("link");
@@ -766,6 +768,7 @@ describe("SiteHeader (5 single-line links) & Dashboard match links", () => {
       href && href.length > 1 && href.endsWith("/") ? href.slice(0, -1) : href;
     expect(links.map((l) => normalize(l.getAttribute("href")))).toEqual([
       "/",
+      "/clubs",
       "/matches",
       "/players",
       "/compare",
@@ -1673,5 +1676,274 @@ describe("Audit fixes verification", () => {
     expect(screen.getAllByText("Clean Sheets").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("3.50")).toBeInTheDocument();
     expect(screen.getByText("68.4")).toBeInTheDocument();
+  });
+
+  it("renders ClubsGridClient with clickable club cards, sorting by xPTS and G - xG, and Arabic abbreviations", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
+    const standings = [
+      {
+        ...PARTIAL_XG_STANDINGS.standings[0],
+        club_id: "al-gharafa",
+        rank: 1,
+        expected_rank: 2,
+        xpts: 14.5,
+        attack_goals_minus_xg: -0.4,
+        name: { ar: "الغرافة", en: "Al-Gharafa", fr: "Al-Gharafa" },
+        short_name: { ar: "غرافة", en: "GHA", fr: "GHA" },
+      },
+      {
+        ...PARTIAL_XG_STANDINGS.standings[1],
+        club_id: "al-shahaniya",
+        rank: 2,
+        expected_rank: 1,
+        xpts: 18.2,
+        attack_goals_minus_xg: 2.1,
+        name: { ar: "الشحانية", en: "Al-Shahaniya", fr: "Al-Shahaniya" },
+        short_name: { ar: "شحانية", en: "SHH", fr: "SHH" },
+      },
+    ];
+    const profiles: ClubProfile[] = [
+      {
+        ...TEST_CLUB_PROFILE,
+        club_id: "al-gharafa",
+        name: standings[0].name,
+        short_name: standings[0].short_name,
+        tactical_summary: {
+          clean_sheets: 4,
+          big_chances_per_match: 2.75,
+          passes_final_third_per_match: 72.3,
+        },
+      },
+      {
+        ...TEST_CLUB_PROFILE,
+        club_id: "al-shahaniya",
+        name: standings[1].name,
+        short_name: standings[1].short_name,
+        tactical_summary: {
+          clean_sheets: 2,
+          big_chances_per_match: 1.9,
+          passes_final_third_per_match: 54.1,
+        },
+      },
+    ];
+
+    renderWithLang(<ClubsGridClient standings={standings} clubs={profiles} />);
+
+    // Default rank order: Al-Gharafa first, Arabic abbr غرافة & شحانية visible
+    expect(screen.getByText("غرافة")).toBeInTheDocument();
+    expect(screen.getByText("شحانية")).toBeInTheDocument();
+    expect(screen.queryByText("غرفة")).not.toBeInTheDocument();
+    const linksBefore = screen.getAllByRole("link");
+    expect(linksBefore[0].getAttribute("href")?.replace(/\/$/, "")).toBe(
+      "/club/al-gharafa",
+    );
+
+    // Sort by xPTS -> Al-Shahaniya moves first
+    fireEvent.click(screen.getByRole("radio", { name: "xPTS" }));
+    const linksAfter = screen.getAllByRole("link");
+    expect(linksAfter[0].getAttribute("href")?.replace(/\/$/, "")).toBe(
+      "/club/al-shahaniya",
+    );
+  });
+
+  it("switches PlayersClient between Overview and Advanced views and exposes 5 new sort metrics", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <PlayersClient
+        clubs={[
+          { club_id: "al-sadd", name: { ar: "السد", en: "Al-Sadd", fr: "Al-Sadd" } },
+        ]}
+        players={[
+          {
+            player_id: "adv1",
+            name: "Advanced Star",
+            club_id: "al-sadd",
+            club_name: { ar: "السد", en: "Al-Sadd", fr: "Al-Sadd" },
+            category: "local",
+            matches_played: 10,
+            starts: 10,
+            sub_appearances: 0,
+            minutes_played: 900,
+            goals: 8,
+            assists: 4,
+            goal_involvements: 12,
+            goals_per_90: 0.8,
+            npg_per_90: 0.7,
+            assists_per_90: 0.4,
+            gi_per_90: 1.2,
+            shot_conversion_pct: 28.6,
+            dribbles_won_per_90: 1.85,
+            interceptions_per_90: 0.9,
+            avg_pass_accuracy: 86.4,
+            sub_goals: 0,
+            sub_assists: 0,
+            sub_goal_involvements: 0,
+          },
+        ]}
+      />,
+    );
+
+    // Default Synthèse view hides advanced columns
+    expect(screen.getByRole("radio", { name: "Synthèse" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    expect(screen.queryByText("28.6%")).not.toBeInTheDocument();
+
+    // Switch to Avancé view
+    fireEvent.click(screen.getByRole("radio", { name: "Avancé" }));
+    expect(screen.getByText("0.70")).toBeInTheDocument();
+    expect(screen.getByText("28.6%")).toBeInTheDocument();
+    expect(screen.getByText("1.85")).toBeInTheDocument();
+    expect(screen.getByText("0.90")).toBeInTheDocument();
+    expect(screen.getByText("86.4%")).toBeInTheDocument();
+
+    // All 5 new sort options exist in the sort dropdown
+    const sortSelect = screen.getByLabelText("Trier");
+    expect(
+      within(sortSelect).getByRole("option", { name: "Buts hors pen. / 90" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sortSelect).getByRole("option", { name: "Conversion tirs %" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sortSelect).getByRole("option", { name: "Dribbles / 90" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sortSelect).getByRole("option", { name: "Interceptions / 90" }),
+    ).toBeInTheDocument();
+    expect(
+      within(sortSelect).getByRole("option", { name: "Précision passes %" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders logos, club tactical rows, and Player comparison mode on CompareClient with zero NaN/undefined", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const clubsOutput: ClubsOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-22T12:00:00Z",
+      qfa_quota_rule: RULE_5_2,
+      clubs_count: 2,
+      clubs: [
+        {
+          ...TEST_CLUB_PROFILE,
+          club_id: "test_alpha",
+          short_name: { ar: "ألفا", en: "ALP", fr: "ALP" },
+          tactical_summary: {
+            clean_sheets: 5,
+            big_chances_per_match: 3.25,
+            passes_final_third_per_match: 74.5,
+          },
+          home_away_split: {
+            home: { played: 6, won: 4, drawn: 1, lost: 1, points: 13, ppg: 2.17, goals_for: 12, goals_against: 5, xg_for: 11.2, xg_against: 6.1, clean_sheets: 3 },
+            away: { played: 6, won: 3, drawn: 2, lost: 1, points: 11, ppg: 1.83, goals_for: 9, goals_against: 6, xg_for: 8.5, xg_against: 7.0, clean_sheets: 2 },
+          },
+        },
+        {
+          ...TEST_CLUB_PROFILE,
+          club_id: "test_beta",
+          name: { ar: "اختبار بيتا", en: "Test Beta", fr: "Test Beta" },
+          short_name: { ar: "بيتا", en: "BET", fr: "BET" },
+          tactical_summary: {
+            clean_sheets: 2,
+            big_chances_per_match: 1.8,
+            passes_final_third_per_match: 52.0,
+          },
+          home_away_split: null,
+        },
+      ],
+    };
+    const playersOutput: PlayersOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-22T12:00:00Z",
+      players_count: 2,
+      players: [
+        {
+          player_id: "cp1",
+          name: "Alpha Forward",
+          club_id: "test_alpha",
+          club_name: clubsOutput.clubs[0].name,
+          category: "local",
+          position_group: "FWD",
+          matches_played: 10,
+          starts: 10,
+          sub_appearances: 0,
+          minutes_played: 900,
+          goals: 8,
+          assists: 4,
+          goal_involvements: 12,
+          goals_per_90: 0.8,
+          npg_per_90: 0.7,
+          assists_per_90: 0.4,
+          gi_per_90: 1.2,
+          shot_conversion_pct: 25.0,
+          dribbles_won_per_90: 1.5,
+          interceptions_per_90: 0.4,
+          avg_pass_accuracy: 81.5,
+          avg_rating: 8.1,
+          sub_goals: 0,
+          sub_assists: 0,
+          sub_goal_involvements: 0,
+        },
+        {
+          player_id: "cp2",
+          name: "Beta Midfielder",
+          club_id: "test_beta",
+          club_name: clubsOutput.clubs[1].name,
+          category: "foreign",
+          position_group: "MID",
+          matches_played: 8,
+          starts: 8,
+          sub_appearances: 0,
+          minutes_played: 720,
+          goals: 2,
+          assists: 5,
+          goal_involvements: 7,
+          goals_per_90: 0.25,
+          npg_per_90: null,
+          assists_per_90: 0.63,
+          gi_per_90: 0.88,
+          shot_conversion_pct: null,
+          dribbles_won_per_90: 2.1,
+          interceptions_per_90: 1.6,
+          avg_pass_accuracy: 89.2,
+          avg_rating: 7.6,
+          sub_goals: 0,
+          sub_assists: 0,
+          sub_goal_involvements: 0,
+        },
+      ],
+    };
+
+    const dataset = buildCompareDataset(
+      PARTIAL_XG_STANDINGS,
+      clubsOutput,
+      playersOutput,
+    );
+    const { container } = renderWithLang(<CompareClient dataset={dataset} />);
+
+    // Club mode shows club crests, new tactical rows, and Home vs Away Pts/m
+    const imgs = Array.from(container.querySelectorAll("img"));
+    expect(imgs.some((img) => img.getAttribute("src") === "/logos/test_alpha.png")).toBe(true);
+    expect(imgs.some((img) => img.getAttribute("src") === "/logos/test_beta.png")).toBe(true);
+    expect(screen.getByText("Clean Sheets")).toBeInTheDocument();
+    expect(screen.getByText("Grosses occasions / match")).toBeInTheDocument();
+    expect(screen.getByText("Passes dernier tiers / match")).toBeInTheDocument();
+    expect(screen.getByText("Domicile vs Extérieur (Pts/m)")).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/NaN|undefined/);
+
+    // Switch to Players comparison mode
+    fireEvent.click(screen.getByRole("tab", { name: "Joueurs" }));
+    expect(screen.getByText("Comparaison statistique des joueurs")).toBeInTheDocument();
+    expect(screen.getByText("Buts hors pen. / 90")).toBeInTheDocument();
+    expect(screen.getByText("Conversion tirs %")).toBeInTheDocument();
+    expect(screen.getByText("Dribbles réussis / 90")).toBeInTheDocument();
+    expect(screen.getByText("Interceptions / 90")).toBeInTheDocument();
+    expect(screen.getByText("Précision passes %")).toBeInTheDocument();
+    expect(screen.getByText("25.0%")).toBeInTheDocument();
+    expect(screen.getByText("89.2%")).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/NaN|undefined/);
   });
 });

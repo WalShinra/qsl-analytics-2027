@@ -112,7 +112,11 @@ describe("PlayerProfileClient", () => {
     expect(screen.getAllByText("ATT").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("Local QAT").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Niveau face aux attaquants/).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/calculée sur 10 indicateurs/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /calculée sur 10 indicateurs par 90 minutes : les 7 du radar, plus les passes réussies, les dribbles réussis et les interceptions/,
+      ),
+    ).toBeInTheDocument();
     expect(screen.getAllByText("Buts hors pen. / 90").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("0.92").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("34.3%").length).toBeGreaterThanOrEqual(1);

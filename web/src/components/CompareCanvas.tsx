@@ -1,6 +1,7 @@
 "use client";
 
 import React, { forwardRef } from "react";
+import { ClubCrest } from "@/components/ClubCrest";
 import {
   CanvasFooter,
   CanvasHeader,
@@ -13,8 +14,10 @@ import {
   STUDIO_FONTS,
   type ExportPresetId,
 } from "@/components/studio/tokens";
+import { getClubAbbr } from "@/lib/club-branding";
 import {
   buildIntervalRows,
+  compareClubToRef,
   getBenchRatio,
   type CompareClubVM,
 } from "@/lib/compare";
@@ -441,6 +444,10 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
 
     const nameA = getLocalizedText(clubA.name, locale);
     const nameB = getLocalizedText(clubB.name, locale);
+    const refA = compareClubToRef(clubA);
+    const refB = compareClubToRef(clubB);
+    const abbrA = getClubAbbr(refA, locale);
+    const abbrB = getClubAbbr(refB, locale);
 
     const intervalRows = buildIntervalRows(clubA, clubB);
     const hasIntervals =
@@ -802,7 +809,83 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
       lineHeight: isArabic ? 1.4 : 1.3,
     };
 
-    const matchupTitle = (titleSize: number) => (
+    const renderTacticalBlock = (
+      club: CompareClubVM,
+      alignEnd: boolean,
+      compact: boolean,
+    ) => {
+      const tac = club.tactical;
+      const ha = club.homeAway;
+      const csVal =
+        tac && tac.cleanSheets !== null && Number.isFinite(tac.cleanSheets)
+          ? String(tac.cleanSheets)
+          : t.common.na;
+      const bcVal =
+        tac &&
+        tac.bigChancesPerMatch !== null &&
+        Number.isFinite(tac.bigChancesPerMatch)
+          ? formatDecimal(tac.bigChancesPerMatch, 2)
+          : t.common.na;
+      const p3Val =
+        tac &&
+        tac.passesFinalThirdPerMatch !== null &&
+        Number.isFinite(tac.passesFinalThirdPerMatch)
+          ? formatDecimal(tac.passesFinalThirdPerMatch, 1)
+          : t.common.na;
+      const hPpg =
+        ha && ha.homePpg !== null && Number.isFinite(ha.homePpg)
+          ? formatDecimal(ha.homePpg, 2)
+          : t.common.na;
+      const aPpg =
+        ha && ha.awayPpg !== null && Number.isFinite(ha.awayPpg)
+          ? formatDecimal(ha.awayPpg, 2)
+          : t.common.na;
+
+      return (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: alignEnd ? "flex-end" : "flex-start",
+            gap: "3px",
+            fontSize: compact ? "12px" : "13.5px",
+            color: STUDIO_COLORS.muted,
+          }}
+        >
+          <div>
+            {r.cleanSheets}:{" "}
+            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+              {csVal}
+            </IsoNum>{" "}
+            · {r.bigChancesPerMatch}:{" "}
+            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+              {bcVal}
+            </IsoNum>
+          </div>
+          <div>
+            {r.passesFinalThirdPerMatch}:{" "}
+            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+              {p3Val}
+            </IsoNum>{" "}
+            · {r.homeShort}{" "}
+            <IsoNum
+              style={{
+                fontWeight: 700,
+                color: alignEnd ? STUDIO_COLORS.ink : STUDIO_COLORS.maroon,
+              }}
+            >
+              {hPpg}
+            </IsoNum>{" "}
+            / {r.awayShort}{" "}
+            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+              {aPpg}
+            </IsoNum>
+          </div>
+        </div>
+      );
+    };
+
+    const matchupTitle = (titleSize: number, crestSize: number) => (
       <div
         style={{
           display: "grid",
@@ -817,21 +900,37 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
             paddingBottom: "8px",
             textAlign: "start",
             minWidth: 0,
+            display: "flex",
+            alignItems: "center",
+            gap: "14px",
           }}
         >
-          <div
-            style={{
-              fontFamily: displayFont,
-              fontSize: `${titleSize}px`,
-              fontWeight: isArabic ? 700 : 600,
-              color: STUDIO_COLORS.ink,
-              lineHeight: 1.1,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {nameA}
+          <ClubCrest club={refA} locale={locale} size={crestSize} framed decorative />
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                fontFamily: displayFont,
+                fontSize: `${titleSize}px`,
+                fontWeight: isArabic ? 700 : 600,
+                color: STUDIO_COLORS.ink,
+                lineHeight: 1.1,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {nameA}
+            </div>
+            <div
+              style={{
+                fontSize: "13px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.muted,
+                marginTop: "2px",
+              }}
+            >
+              {abbrA}
+            </div>
           </div>
         </div>
         <span
@@ -849,22 +948,39 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
             paddingBottom: "8px",
             textAlign: "end",
             minWidth: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            gap: "14px",
           }}
         >
-          <div
-            style={{
-              fontFamily: displayFont,
-              fontSize: `${titleSize}px`,
-              fontWeight: isArabic ? 700 : 600,
-              color: STUDIO_COLORS.ink,
-              lineHeight: 1.1,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {nameB}
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                fontFamily: displayFont,
+                fontSize: `${titleSize}px`,
+                fontWeight: isArabic ? 700 : 600,
+                color: STUDIO_COLORS.ink,
+                lineHeight: 1.1,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {nameB}
+            </div>
+            <div
+              style={{
+                fontSize: "13px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.muted,
+                marginTop: "2px",
+              }}
+            >
+              {abbrB}
+            </div>
           </div>
+          <ClubCrest club={refB} locale={locale} size={crestSize} framed decorative />
         </div>
       </div>
     );
@@ -915,20 +1031,26 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
                 minWidth: 0,
               }}
             >
-              {matchupTitle(54)}
+              {matchupTitle(46, 56)}
 
               <div>
                 {mirrorRow(
                   r.rankVsXpts,
                   renderRankBlock(clubA, false, false),
                   renderRankBlock(clubB, true, false),
-                  { paddingY: 16, labelWidth: 220 },
+                  { paddingY: 12, labelWidth: 220 },
                 )}
                 {mirrorRow(
                   r.form,
-                  <FormPips form={clubA.form} locale={locale} size={30} fontSize={15} gap={8} />,
-                  <FormPips form={clubB.form} locale={locale} size={30} fontSize={15} gap={8} />,
-                  { paddingY: 16, labelWidth: 220 },
+                  <FormPips form={clubA.form} locale={locale} size={28} fontSize={14} gap={7} />,
+                  <FormPips form={clubB.form} locale={locale} size={28} fontSize={14} gap={7} />,
+                  { paddingY: 12, labelWidth: 220 },
+                )}
+                {mirrorRow(
+                  r.tacticalProfile,
+                  renderTacticalBlock(clubA, false, false),
+                  renderTacticalBlock(clubB, true, false),
+                  { paddingY: 12, labelWidth: 220 },
                 )}
               </div>
 
@@ -1119,21 +1241,27 @@ export const CompareCanvas = forwardRef<HTMLDivElement, CompareCanvasProps>(
           paddingBottom={12}
         />
 
-        {matchupTitle(46)}
+        {matchupTitle(40, 48)}
 
-        {/* Rank / xPTS + Form */}
+        {/* Rank / xPTS + Form + Tactical */}
         <div style={{ borderTop: `1px solid ${STUDIO_COLORS.border}` }}>
           {mirrorRow(
             r.rankVsXpts,
             renderRankBlock(clubA, false, true),
             renderRankBlock(clubB, true, true),
-            { paddingY: 12, labelWidth: 200, compact: true },
+            { paddingY: 10, labelWidth: 190, compact: true },
           )}
           {mirrorRow(
             r.form,
-            <FormPips form={clubA.form} locale={locale} size={26} fontSize={13} gap={6} />,
-            <FormPips form={clubB.form} locale={locale} size={26} fontSize={13} gap={6} />,
-            { paddingY: 12, labelWidth: 200, compact: true },
+            <FormPips form={clubA.form} locale={locale} size={24} fontSize={12} gap={5} />,
+            <FormPips form={clubB.form} locale={locale} size={24} fontSize={12} gap={5} />,
+            { paddingY: 10, labelWidth: 190, compact: true },
+          )}
+          {mirrorRow(
+            r.tacticalProfile,
+            renderTacticalBlock(clubA, false, true),
+            renderTacticalBlock(clubB, true, true),
+            { paddingY: 9, labelWidth: 190, compact: true },
           )}
         </div>
 

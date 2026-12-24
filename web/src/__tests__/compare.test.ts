@@ -4,6 +4,7 @@ import {
   buildIntervalRows,
   getBenchRatio,
   resolveCompareSelection,
+  resolvePlayerCompareSelection,
 } from "@/lib/compare";
 import type { ClubsOutput, PlayersOutput, StandingsOutput } from "@/lib/types";
 
@@ -318,5 +319,20 @@ describe("compare helpers", () => {
     const fallback = resolveCompareSelection(dataset.clubs, "unknown", "nope");
     expect(fallback.clubA?.club_id).toBe("club-a");
     expect(fallback.clubB?.club_id).toBe("club-b");
+  });
+
+  it("resolves player compare selection without duplicates and exposes tactical/homeAway fields", () => {
+    const dataset = buildCompareDataset(STANDINGS, CLUBS, PLAYERS);
+    expect(dataset.clubs[0].tactical.cleanSheets).toBeNull();
+    expect(dataset.clubs[0].homeAway).toBeNull();
+    expect(dataset.players?.length).toBe(3);
+
+    const same = resolvePlayerCompareSelection(dataset.players!, "a1", "a1");
+    expect(same.playerA?.player_id).toBe("a1");
+    expect(same.playerB?.player_id).toBe("a2");
+
+    const fallback = resolvePlayerCompareSelection(dataset.players!, "missing", "nope");
+    expect(fallback.playerA?.player_id).toBe("a1");
+    expect(fallback.playerB?.player_id).toBe("a2");
   });
 });

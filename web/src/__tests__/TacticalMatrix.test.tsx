@@ -71,7 +71,7 @@ const SAMPLE_CLUBS: ClubProfile[] = [
   club("al-rayyan", "RAY", "ريان", 2.1, 1.18, 50.5, 71.58),
   club("al-duhail", "DUH", "دحيل", 2.06, 0.94, 60.33, 105.42),
   club("al-sadd", "SAD", "السد", 2.6, 1.79, 57.17, 101.75),
-  club("al-sailiya", "SAI", "سيل", null, null, 39.17, 48.08),
+  club("al-sailiya", "SAI", "سيلية", null, null, 39.17, 48.08),
 ];
 
 const LEAGUE_AVG: LeagueTacticalAverages = {

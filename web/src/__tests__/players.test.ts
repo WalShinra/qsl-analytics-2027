@@ -235,4 +235,78 @@ describe("players selectors", () => {
       }).map((p) => p.player_id),
     ).toEqual(["p3"]);
   });
+
+  it("sorts by npg90, shotConversion, dribbles90, interceptions90, and passAccuracy pushing nulls last", () => {
+    const advanced = [
+      {
+        ...FIXTURE_PLAYERS[0],
+        npg_per_90: 0.4,
+        shot_conversion_pct: 18.5,
+        dribbles_won_per_90: null,
+        interceptions_per_90: 1.9,
+        avg_pass_accuracy: 88.2,
+      },
+      {
+        ...FIXTURE_PLAYERS[1],
+        npg_per_90: null,
+        shot_conversion_pct: 31.0,
+        dribbles_won_per_90: 2.4,
+        interceptions_per_90: 0.5,
+        avg_pass_accuracy: null,
+      },
+      {
+        ...FIXTURE_PLAYERS[2],
+        npg_per_90: 0.95,
+        shot_conversion_pct: null,
+        dribbles_won_per_90: 1.1,
+        interceptions_per_90: null,
+        avg_pass_accuracy: 91.4,
+      },
+    ];
+
+    expect(
+      filterAndSortPlayers(advanced, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "npg90",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3", "p1", "p2"]);
+
+    expect(
+      filterAndSortPlayers(advanced, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "shotConversion",
+      }).map((p) => p.player_id),
+    ).toEqual(["p2", "p1", "p3"]);
+
+    expect(
+      filterAndSortPlayers(advanced, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "dribbles90",
+      }).map((p) => p.player_id),
+    ).toEqual(["p2", "p3", "p1"]);
+
+    expect(
+      filterAndSortPlayers(advanced, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "interceptions90",
+      }).map((p) => p.player_id),
+    ).toEqual(["p1", "p2", "p3"]);
+
+    expect(
+      filterAndSortPlayers(advanced, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "passAccuracy",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3", "p1", "p2"]);
+  });
 });

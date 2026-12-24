@@ -9,6 +9,7 @@ export interface Dictionary {
   nav: {
     ariaLabel: string;
     standings: string;
+    teams: string;
     matches: string;
     players: string;
     compare: string;
@@ -169,6 +170,18 @@ export interface Dictionary {
     countLabelOne: string;
     empty: string;
     resetFilters: string;
+  };
+  clubsPage: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    sortLabel: string;
+    sortRank: string;
+    sortXpts: string;
+    sortGoalsMinusXg: string;
+    goalsPairLabel: string;
+    formLabel: string;
+    empty: string;
   };
   club: {
     breadcrumb: string;
@@ -396,6 +409,11 @@ export interface Dictionary {
       searchPlaceholder: string;
       clearSearch: string;
     };
+    views: {
+      label: string;
+      summary: string;
+      advanced: string;
+    };
     sort: {
       impact90: string;
       rating: string;
@@ -404,6 +422,11 @@ export interface Dictionary {
       goals: string;
       assists: string;
       bench: string;
+      npg90: string;
+      shotConversion: string;
+      dribbles90: string;
+      interceptions90: string;
+      passAccuracy: string;
     };
     columns: {
       rank: string;
@@ -418,6 +441,11 @@ export interface Dictionary {
       assists: string;
       impact90: string;
       bench: string;
+      npg90: string;
+      shotConversion: string;
+      dribbles90: string;
+      interceptions90: string;
+      passAccuracy: string;
     };
     badge: {
       qat: string;
@@ -441,10 +469,15 @@ export interface Dictionary {
   compare: {
     eyebrow: string;
     title: string;
+    modeLabel: string;
+    modeClubs: string;
+    modePlayers: string;
     roundsProcessedPrefix: string;
     roundsProcessedSuffix: string;
     selectA: string;
     selectB: string;
+    selectPlayerA: string;
+    selectPlayerB: string;
     exportPng: string;
     exporting: string;
     exportSuccess: string;
@@ -453,8 +486,11 @@ export interface Dictionary {
     downloadAgain: string;
     partialRoundNote: string;
     unavailable: string;
+    playersUnavailable: string;
     summaryHeading: string;
     summarySubheading: string;
+    playerSummaryHeading: string;
+    playerSummarySubheading: string;
     rows: {
       rankVsXpts: string;
       rankShort: string;
@@ -463,6 +499,13 @@ export interface Dictionary {
       xptsShort: string;
       deltaShort: string;
       form: string;
+      cleanSheets: string;
+      bigChancesPerMatch: string;
+      passesFinalThirdPerMatch: string;
+      homeAwayPpg: string;
+      tacticalProfile: string;
+      homeShort: string;
+      awayShort: string;
       intervalsTitle: string;
       intervalsAttack: string;
       intervalsDefense: string;
@@ -639,6 +682,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       ariaLabel: "التنقل الرئيسي",
       standings: "الترتيب",
+      teams: "الأندية",
       matches: "المباريات",
       players: "اللاعبون",
       compare: "المقارنة",
@@ -800,6 +844,18 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       countLabelOne: "مباراة",
       empty: "لا توجد مباريات مطابقة.",
       resetFilters: "إعادة الضبط",
+    },
+    clubsPage: {
+      eyebrow: "دوري بنك الدوحة لنجوم قطر",
+      title: "الأندية",
+      subtitle: "ملخص تكتيكي للأندية الاثني عشر في موسم 2026-2027 مع الترتيب والفعالية والشكل.",
+      sortLabel: "الترتيب حسب",
+      sortRank: "الترتيب",
+      sortXpts: "xPTS",
+      sortGoalsMinusXg: "الأهداف − xG",
+      goalsPairLabel: "له / عليه",
+      formLabel: "آخر 5",
+      empty: "لا توجد أندية مسجلة بعد.",
     },
     club: {
       breadcrumb: "الأندية",
@@ -1027,6 +1083,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         searchPlaceholder: "ابحث باسم اللاعب...",
         clearSearch: "مسح البحث",
       },
+      views: {
+        label: "عرض الجدول",
+        summary: "ملخص",
+        advanced: "متقدم",
+      },
       sort: {
         impact90: "التأثير / 90",
         rating: "متوسط التقييم",
@@ -1035,6 +1096,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         goals: "الأهداف",
         assists: "التمريرات",
         bench: "البدلاء",
+        npg90: "أهداف دون جزاء / 90",
+        shotConversion: "تحويل التسديدات %",
+        dribbles90: "مراوغات / 90",
+        interceptions90: "اعتراضات / 90",
+        passAccuracy: "دقة التمرير %",
       },
       columns: {
         rank: "#",
@@ -1049,6 +1115,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         assists: "صناعة",
         impact90: "تأثير / 90",
         bench: "البدلاء",
+        npg90: "أهداف دون جزاء / 90",
+        shotConversion: "تحويل التسديدات %",
+        dribbles90: "مراوغات / 90",
+        interceptions90: "اعتراضات / 90",
+        passAccuracy: "دقة التمرير %",
       },
       badge: {
         qat: "QAT",
@@ -1072,10 +1143,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     compare: {
       eyebrow: "ما قبل المباراة",
       title: "مقارنة ناديين",
+      modeLabel: "نوع المقارنة",
+      modeClubs: "الأندية",
+      modePlayers: "اللاعبون",
       roundsProcessedPrefix: "بعد",
       roundsProcessedSuffix: "جولات",
       selectA: "النادي أ",
       selectB: "النادي ب",
+      selectPlayerA: "اللاعب أ",
+      selectPlayerB: "اللاعب ب",
       exportPng: "تحميل المقارنة PNG",
       exporting: "جارٍ التصدير...",
       exportSuccess: "تم حفظ صورة المقارنة.",
@@ -1084,8 +1160,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       downloadAgain: "تنزيل مجدداً",
       partialRoundNote: "عدد المباريات مختلف",
       unavailable: "يلزم وجود ناديين على الأقل للمقارنة.",
+      playersUnavailable: "يلزم وجود لاعبين اثنين على الأقل للمقارنة.",
       summaryHeading: "ملخص المقارنة",
       summarySubheading: "أبرز الفوارق الرقمية بين الفريقين.",
+      playerSummaryHeading: "مقارنة إحصاءات اللاعبين",
+      playerSummarySubheading: "الأرقام الأساسية والمتقدمة لكل 90 دقيقة.",
       rows: {
         rankVsXpts: "الترتيب مقابل xPTS",
         rankShort: "المركز",
@@ -1094,6 +1173,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         xptsShort: "xPTS",
         deltaShort: "الفارق",
         form: "آخر 5 مباريات",
+        cleanSheets: "شباك نظيفة",
+        bigChancesPerMatch: "فرص كبيرة / مباراة",
+        passesFinalThirdPerMatch: "تمريرات الثلث الأخير / مباراة",
+        homeAwayPpg: "داخل الديار مقابل خارج الديار (ن/م)",
+        tacticalProfile: "المؤشرات التكتيكية",
+        homeShort: "أرضه",
+        awayShort: "خارج",
         intervalsTitle: "فترات 15 دقيقة",
         intervalsAttack: "يسجل أ / يستقبل ب",
         intervalsDefense: "يسجل ب / يستقبل أ",
@@ -1232,7 +1318,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "أقرب الملفات في دوري نجوم قطر",
         tabAll: "كل اللاعبين",
         tabLocalU21: "بدلاء المحليين القطريين وأمل تحت 21",
-        methodologyNote: "درجة التقارب من 0 إلى 100 بين ملفين في نفس المركز، محسوبة على {count} مؤشرات لكل 90 دقيقة.",
+        methodologyNote: "درجة التقارب من 0 إلى 100 بين ملفين في نفس المركز، محسوبة على {count} مؤشرات لكل 90 دقيقة: المؤشرات السبعة في المخطط، إضافة إلى التمريرات المكتملة والمراوغات الناجحة والاعتراضات.",
         empty: "لا توجد ملفات مشابهة محسوبة لهذا اللاعب.",
         similarityLabel: "تشابه",
       },
@@ -1281,6 +1367,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       ariaLabel: "Primary navigation",
       standings: "Standings",
+      teams: "Teams",
       matches: "Matches",
       players: "Players",
       compare: "Compare",
@@ -1442,6 +1529,18 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       countLabelOne: "match",
       empty: "No matches found.",
       resetFilters: "Reset",
+    },
+    clubsPage: {
+      eyebrow: "Doha Bank Stars League",
+      title: "Teams",
+      subtitle: "Tactical overview of all twelve clubs in 2026-2027: standings, expected points, form, and key numbers.",
+      sortLabel: "Sort by",
+      sortRank: "Standings",
+      sortXpts: "xPTS",
+      sortGoalsMinusXg: "G − xG",
+      goalsPairLabel: "GF / GA",
+      formLabel: "Last 5",
+      empty: "No clubs recorded yet.",
     },
     club: {
       breadcrumb: "Clubs",
@@ -1669,6 +1768,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         searchPlaceholder: "Search player name...",
         clearSearch: "Clear search",
       },
+      views: {
+        label: "Table view",
+        summary: "Overview",
+        advanced: "Advanced",
+      },
       sort: {
         impact90: "Impact / 90",
         rating: "Avg. rating",
@@ -1677,6 +1781,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         goals: "Goals",
         assists: "Assists",
         bench: "Bench",
+        npg90: "Non-penalty goals / 90",
+        shotConversion: "Shot conversion %",
+        dribbles90: "Dribbles / 90",
+        interceptions90: "Interceptions / 90",
+        passAccuracy: "Pass accuracy %",
       },
       columns: {
         rank: "#",
@@ -1691,6 +1800,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         assists: "A",
         impact90: "Impact / 90",
         bench: "Bench",
+        npg90: "NP Goals / 90",
+        shotConversion: "Shot conv. %",
+        dribbles90: "Dribbles / 90",
+        interceptions90: "Interceptions / 90",
+        passAccuracy: "Pass acc. %",
       },
       badge: {
         qat: "QAT",
@@ -1714,10 +1828,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     compare: {
       eyebrow: "Pre-match",
       title: "Club comparison",
+      modeLabel: "Comparison mode",
+      modeClubs: "Clubs",
+      modePlayers: "Players",
       roundsProcessedPrefix: "After",
       roundsProcessedSuffix: "rounds",
       selectA: "Club A",
       selectB: "Club B",
+      selectPlayerA: "Player A",
+      selectPlayerB: "Player B",
       exportPng: "Download comparison PNG",
       exporting: "Exporting...",
       exportSuccess: "Comparison image saved.",
@@ -1726,8 +1845,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       downloadAgain: "Download again",
       partialRoundNote: "Matches played",
       unavailable: "At least two clubs are required to compare.",
+      playersUnavailable: "At least two players are required to compare.",
       summaryHeading: "Comparison summary",
       summarySubheading: "Key numbers side by side.",
+      playerSummaryHeading: "Player statistical comparison",
+      playerSummarySubheading: "Core and advanced per-90 numbers side by side.",
       rows: {
         rankVsXpts: "Rank vs xPTS",
         rankShort: "Rk",
@@ -1736,6 +1858,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         xptsShort: "xPTS",
         deltaShort: "Pts−xPTS",
         form: "Last 5 matches",
+        cleanSheets: "Clean sheets",
+        bigChancesPerMatch: "Big chances / match",
+        passesFinalThirdPerMatch: "Final-third passes / match",
+        homeAwayPpg: "Home vs Away (Pts/m)",
+        tacticalProfile: "Tactical metrics",
+        homeShort: "Home",
+        awayShort: "Away",
         intervalsTitle: "15-min spells",
         intervalsAttack: "A scores / B concedes",
         intervalsDefense: "B scores / A concedes",
@@ -1874,7 +2003,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "Closest profiles in QSL",
         tabAll: "All players",
         tabLocalU21: "Local QAT & U21 Prospects replacements",
-        methodologyNote: "Proximity score from 0 to 100 between two same-position profiles, based on {count} per-90 metrics.",
+        methodologyNote: "Proximity score from 0 to 100 between two same-position profiles, based on {count} per-90 metrics: the 7 shown on the radar, plus completed passes, successful dribbles, and interceptions.",
         empty: "No comparable profiles calculated for this player.",
         similarityLabel: "Similarity",
       },
@@ -1923,6 +2052,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     nav: {
       ariaLabel: "Navigation principale",
       standings: "Classement",
+      teams: "Équipes",
       matches: "Matchs",
       players: "Joueurs",
       compare: "Comparateur",
@@ -2084,6 +2214,18 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       countLabelOne: "match",
       empty: "Aucun match trouvé.",
       resetFilters: "Réinitialiser",
+    },
+    clubsPage: {
+      eyebrow: "Doha Bank Stars League",
+      title: "Équipes",
+      subtitle: "Vue tactique des douze clubs de la saison 2026-2027 : classement, points attendus, forme et repères clés.",
+      sortLabel: "Trier par",
+      sortRank: "Classement",
+      sortXpts: "xPTS",
+      sortGoalsMinusXg: "Buts − xG",
+      goalsPairLabel: "BP / BC",
+      formLabel: "5 derniers",
+      empty: "Aucun club enregistré pour le moment.",
     },
     club: {
       breadcrumb: "Clubs",
@@ -2311,6 +2453,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         searchPlaceholder: "Nom du joueur...",
         clearSearch: "Effacer la recherche",
       },
+      views: {
+        label: "Vue du tableau",
+        summary: "Synthèse",
+        advanced: "Avancé",
+      },
       sort: {
         impact90: "Impact / 90",
         rating: "Note moy.",
@@ -2319,6 +2466,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         goals: "Buts",
         assists: "Passes",
         bench: "Banc",
+        npg90: "Buts hors pen. / 90",
+        shotConversion: "Conversion tirs %",
+        dribbles90: "Dribbles / 90",
+        interceptions90: "Interceptions / 90",
+        passAccuracy: "Précision passes %",
       },
       columns: {
         rank: "#",
@@ -2333,6 +2485,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         assists: "Passes D.",
         impact90: "Impact / 90",
         bench: "Banc",
+        npg90: "Buts hors pen. / 90",
+        shotConversion: "Conversion tirs %",
+        dribbles90: "Dribbles / 90",
+        interceptions90: "Interceptions / 90",
+        passAccuracy: "Précision passes %",
       },
       badge: {
         qat: "QAT",
@@ -2356,10 +2513,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     compare: {
       eyebrow: "Avant-match",
       title: "Comparateur",
+      modeLabel: "Type de comparaison",
+      modeClubs: "Clubs",
+      modePlayers: "Joueurs",
       roundsProcessedPrefix: "Après",
       roundsProcessedSuffix: "journées",
       selectA: "Club A",
       selectB: "Club B",
+      selectPlayerA: "Joueur A",
+      selectPlayerB: "Joueur B",
       exportPng: "Télécharger la comparaison PNG",
       exporting: "Export...",
       exportSuccess: "Comparaison enregistrée.",
@@ -2368,8 +2530,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       downloadAgain: "Télécharger à nouveau",
       partialRoundNote: "Matchs joués",
       unavailable: "Deux clubs minimum sont requis pour comparer.",
+      playersUnavailable: "Deux joueurs minimum sont requis pour comparer.",
       summaryHeading: "Synthèse",
       summarySubheading: "Les chiffres clés face à face.",
+      playerSummaryHeading: "Comparaison statistique des joueurs",
+      playerSummarySubheading: "Indicateurs clés et avancés par 90 minutes face à face.",
       rows: {
         rankVsXpts: "Classement vs xPTS",
         rankShort: "Rg",
@@ -2378,6 +2543,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         xptsShort: "xPTS",
         deltaShort: "Pts−xPTS",
         form: "5 derniers matchs",
+        cleanSheets: "Clean Sheets",
+        bigChancesPerMatch: "Grosses occasions / match",
+        passesFinalThirdPerMatch: "Passes dernier tiers / match",
+        homeAwayPpg: "Domicile vs Extérieur (Pts/m)",
+        tacticalProfile: "Repères tactiques",
+        homeShort: "Dom.",
+        awayShort: "Ext.",
         intervalsTitle: "Tranches de 15 min",
         intervalsAttack: "A marque / B encaisse",
         intervalsDefense: "B marque / A encaisse",
@@ -2516,7 +2688,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "Profils les plus proches en QSL",
         tabAll: "Tous les joueurs",
         tabLocalU21: "Remplaçants Locaux QAT & Espoirs U21",
-        methodologyNote: "Proximité de 0 à 100 entre deux profils du même poste, calculée sur {count} indicateurs par 90 minutes.",
+        methodologyNote: "Proximité de 0 à 100 entre deux profils du même poste, calculée sur {count} indicateurs par 90 minutes : les 7 du radar, plus les passes réussies, les dribbles réussis et les interceptions.",
         empty: "Aucun profil comparable calculé pour ce joueur.",
         similarityLabel: "Similarité",
       },

@@ -3,11 +3,14 @@
 import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerLink } from "@/components/PlayerLink";
 import { FormPips } from "@/components/studio/primitives";
+import { getClubAbbr } from "@/lib/club-branding";
 import {
   buildIntervalRows,
+  compareClubToRef,
   getBenchRatio,
   type CompareClubVM,
 } from "@/lib/compare";
@@ -56,12 +59,26 @@ export function CompareSummaryTable({
   const r = t.compare.rows;
   const nameA = getLocalizedText(clubA.name, locale);
   const nameB = getLocalizedText(clubB.name, locale);
+  const refA = compareClubToRef(clubA);
+  const refB = compareClubToRef(clubB);
+  const abbrA = getClubAbbr(refA, locale);
+  const abbrB = getClubAbbr(refB, locale);
   const intervalRows = buildIntervalRows(clubA, clubB);
   const hasIntervals =
     clubA.goal_events_matches_available > 0 ||
     clubB.goal_events_matches_available > 0;
   const ratioA = getBenchRatio(clubA.bench);
   const ratioB = getBenchRatio(clubB.bench);
+
+  const fmtNum = (val: number | null | undefined, decimals: number) =>
+    val !== null && val !== undefined && Number.isFinite(val)
+      ? formatDecimal(val, decimals)
+      : null;
+
+  const fmtInt = (val: number | null | undefined) =>
+    val !== null && val !== undefined && Number.isFinite(val)
+      ? String(val)
+      : null;
 
   return (
     <section
@@ -88,9 +105,13 @@ export function CompareSummaryTable({
               <th scope="col" className="px-4 py-2.5 text-start font-semibold">
                 <Link
                   href={`/club/${clubA.club_id}/`}
-                  className="text-[var(--accent-maroon)] underline decoration-[var(--accent-maroon)]/40 underline-offset-4 transition-colors hover:decoration-[#8A1538]"
+                  className="inline-flex items-center gap-2 text-[var(--accent-maroon)] underline decoration-[var(--accent-maroon)]/40 underline-offset-4 transition-colors hover:decoration-[#8A1538]"
                 >
-                  {nameA}
+                  <ClubCrest club={refA} locale={locale} size={22} framed={false} decorative />
+                  <span>{nameA}</span>
+                  <span className="font-mono text-[0.6875rem] font-normal text-[var(--text-secondary)]">
+                    {abbrA}
+                  </span>
                 </Link>
               </th>
               <th scope="col" className="px-4 py-2.5 text-center font-medium">
@@ -99,9 +120,13 @@ export function CompareSummaryTable({
               <th scope="col" className="px-4 py-2.5 text-end font-semibold">
                 <Link
                   href={`/club/${clubB.club_id}/`}
-                  className="text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                  className="inline-flex items-center justify-end gap-2 text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                 >
-                  {nameB}
+                  <span className="font-mono text-[0.6875rem] font-normal text-[var(--text-secondary)]">
+                    {abbrB}
+                  </span>
+                  <span>{nameB}</span>
+                  <ClubCrest club={refB} locale={locale} size={22} framed={false} decorative />
                 </Link>
               </th>
             </tr>
@@ -207,6 +232,180 @@ export function CompareSummaryTable({
                   fontSize={12}
                   gap={4}
                 />
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {fmtInt(clubA.tactical?.cleanSheets) !== null ? (
+                  <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                    {fmtInt(clubA.tactical?.cleanSheets)!}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.cleanSheets}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {fmtInt(clubB.tactical?.cleanSheets) !== null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {fmtInt(clubB.tactical?.cleanSheets)!}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {fmtNum(clubA.tactical?.bigChancesPerMatch, 2) !== null ? (
+                  <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                    {fmtNum(clubA.tactical?.bigChancesPerMatch, 2)!}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.bigChancesPerMatch}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {fmtNum(clubB.tactical?.bigChancesPerMatch, 2) !== null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {fmtNum(clubB.tactical?.bigChancesPerMatch, 2)!}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {fmtNum(clubA.tactical?.passesFinalThirdPerMatch, 1) !==
+                null ? (
+                  <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                    {fmtNum(clubA.tactical?.passesFinalThirdPerMatch, 1)!}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.passesFinalThirdPerMatch}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {fmtNum(clubB.tactical?.passesFinalThirdPerMatch, 1) !==
+                null ? (
+                  <BidiNum className="font-semibold text-[var(--text-primary)]">
+                    {fmtNum(clubB.tactical?.passesFinalThirdPerMatch, 1)!}
+                  </BidiNum>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+            </tr>
+
+            <tr>
+              <td className="px-4 py-2.5 text-start text-xs">
+                {clubA.homeAway ? (
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span>
+                      {r.homeShort}{" "}
+                      {fmtNum(clubA.homeAway.homePpg, 2) !== null ? (
+                        <BidiNum className="font-semibold text-[var(--accent-maroon)]">
+                          {fmtNum(clubA.homeAway.homePpg, 2)!}
+                        </BidiNum>
+                      ) : (
+                        <span className="text-[var(--text-secondary)]">
+                          {t.common.na}
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-[var(--border-strong)]">·</span>
+                    <span>
+                      {r.awayShort}{" "}
+                      {fmtNum(clubA.homeAway.awayPpg, 2) !== null ? (
+                        <BidiNum className="font-semibold text-[var(--text-primary)]">
+                          {fmtNum(clubA.homeAway.awayPpg, 2)!}
+                        </BidiNum>
+                      ) : (
+                        <span className="text-[var(--text-secondary)]">
+                          {t.common.na}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
+              <th
+                scope="row"
+                className="px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)]"
+              >
+                {r.homeAwayPpg}
+              </th>
+              <td className="px-4 py-2.5 text-end text-xs">
+                {clubB.homeAway ? (
+                  <div className="flex flex-wrap items-baseline justify-end gap-x-2 gap-y-0.5">
+                    <span>
+                      {r.homeShort}{" "}
+                      {fmtNum(clubB.homeAway.homePpg, 2) !== null ? (
+                        <BidiNum className="font-semibold text-[var(--text-primary)]">
+                          {fmtNum(clubB.homeAway.homePpg, 2)!}
+                        </BidiNum>
+                      ) : (
+                        <span className="text-[var(--text-secondary)]">
+                          {t.common.na}
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-[var(--border-strong)]">·</span>
+                    <span>
+                      {r.awayShort}{" "}
+                      {fmtNum(clubB.homeAway.awayPpg, 2) !== null ? (
+                        <BidiNum className="font-semibold text-[var(--text-primary)]">
+                          {fmtNum(clubB.homeAway.awayPpg, 2)!}
+                        </BidiNum>
+                      ) : (
+                        <span className="text-[var(--text-secondary)]">
+                          {t.common.na}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                ) : (
+                  <span className="text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
               </td>
             </tr>
 
@@ -472,19 +671,39 @@ export function CompareSummaryTable({
             <thead>
               <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]">
                 <th scope="col" className="px-3 py-2 text-start font-semibold">
-                  {nameA} {t.club.intervals.goalsFor}
+                  <span className="inline-flex items-center gap-1.5">
+                    <ClubCrest club={refA} locale={locale} size={16} framed={false} decorative />
+                    <span>
+                      {abbrA} {t.club.intervals.goalsFor}
+                    </span>
+                  </span>
                 </th>
                 <th scope="col" className="px-3 py-2 text-start font-semibold">
-                  {nameB} {t.club.intervals.goalsAgainst}
+                  <span className="inline-flex items-center gap-1.5">
+                    <ClubCrest club={refB} locale={locale} size={16} framed={false} decorative />
+                    <span>
+                      {abbrB} {t.club.intervals.goalsAgainst}
+                    </span>
+                  </span>
                 </th>
                 <th scope="col" className="px-3 py-2 text-center font-semibold">
                   {r.intervalsTitle}
                 </th>
                 <th scope="col" className="px-3 py-2 text-end font-semibold">
-                  {nameB} {t.club.intervals.goalsFor}
+                  <span className="inline-flex items-center justify-end gap-1.5">
+                    <span>
+                      {abbrB} {t.club.intervals.goalsFor}
+                    </span>
+                    <ClubCrest club={refB} locale={locale} size={16} framed={false} decorative />
+                  </span>
                 </th>
                 <th scope="col" className="px-3 py-2 text-end font-semibold">
-                  {nameA} {t.club.intervals.goalsAgainst}
+                  <span className="inline-flex items-center justify-end gap-1.5">
+                    <span>
+                      {abbrA} {t.club.intervals.goalsAgainst}
+                    </span>
+                    <ClubCrest club={refA} locale={locale} size={16} framed={false} decorative />
+                  </span>
                 </th>
               </tr>
             </thead>

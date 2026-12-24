@@ -47,6 +47,14 @@ export function SiteHeader({
       active: normalizedPath === "/",
     },
     {
+      href: "/clubs/",
+      label: t.nav.teams,
+      active:
+        normalizedPath === "/clubs" ||
+        normalizedPath.startsWith("/clubs/") ||
+        normalizedPath.startsWith("/club/"),
+    },
+    {
       href: "/matches/",
       label: t.nav.matches,
       active:
@@ -58,7 +66,9 @@ export function SiteHeader({
       href: "/players/",
       label: t.nav.players,
       active:
-        normalizedPath === "/players" || normalizedPath.startsWith("/players/"),
+        normalizedPath === "/players" ||
+        normalizedPath.startsWith("/players/") ||
+        normalizedPath.startsWith("/player/"),
     },
     {
       href: "/compare/",
