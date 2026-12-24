@@ -803,8 +803,149 @@ class TestScores365Collector:
 
         assert by_name["Rodrigo Moreno"].key_passes is None
         assert by_name["Rodrigo Moreno"].tackles is None
+        assert by_name["Rodrigo Moreno"].shots is None
+        assert by_name["Rodrigo Moreno"].passes_completed is None
+        assert by_name["Rodrigo Moreno"].dribbles_won is None
+        assert by_name["Rodrigo Moreno"].interceptions is None
         assert by_name["Young Pro"].key_passes == 0
         assert by_name["Young Pro"].tackles == 0
+        assert by_name["Young Pro"].shots == 0
+        assert by_name["Young Pro"].passes_completed == 0
+        assert by_name["Young Pro"].dribbles_won == 0
+        assert by_name["Young Pro"].interceptions == 0
+
+    def test_extracts_position_group_and_scouting_stats_without_sub_misclassification(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        game = routes[f"{base}/game/?gameId=4894478"]["game"]
+
+        # Home starter: explicit position dict + full scouting stats including fraction formats.
+        home_member = game["homeCompetitor"]["lineups"]["members"][0]
+        home_member["position"] = {"id": 4, "name": "Attacker"}
+        home_member["yardFormation"] = {"line": 4, "fieldPosition": 11, "fieldSide": 50}
+        home_member["stats"].extend(
+            [
+                {"type": 3, "name": "Total Shots", "value": "5"},
+                {"type": 19, "name": "Passes Completed", "value": "12/15 (80%)"},
+                {"type": 54, "name": "Successful Dribbles", "value": "2/3 (67%)"},
+                {"type": 41, "name": "Interceptions", "value": "1"},
+            ]
+        )
+
+        # Away substitute: NO position object, yardFormation.line=5 (must NOT become FWD).
+        away_member = game["awayCompetitor"]["lineups"]["members"][0]
+        away_member["status"] = 2
+        away_member["position"] = None
+        away_member["yardFormation"] = {"line": 5, "fieldPosition": 13}
+
+        # Add a home starter defender without position object -> fallback to yardFormation.line=2 -> DEF.
+        game["members"].append({"id": 90010, "name": "Line Defender"})
+        game["homeCompetitor"]["lineups"]["members"].append(
+            {
+                "id": 90010,
+                "status": 1,
+                "nationalId": 2,
+                "ranking": 6.9,
+                "yardFormation": {"line": 2, "fieldPosition": 3, "fieldSide": 33},
+                "stats": [{"type": 30, "value": "90'"}],
+            }
+        )
+
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        by_name = {p.name: p for p in res.matches[0].players}
+
+        rodrigo = by_name["Rodrigo Moreno"]
+        assert rodrigo.position_group == "FWD"
+        assert rodrigo.shots == 5
+        assert rodrigo.passes_completed == 12
+        assert rodrigo.dribbles_won == 2
+        assert rodrigo.interceptions == 1
+
+        # Sub with line=5 and no position metadata must stay None.
+        assert by_name["Young Pro"].position_group is None
+
+        # Starter with line=2 and no position metadata falls back cleanly to DEF.
+        defender = by_name["Line Defender"]
+        assert defender.position_group == "DEF"
+        assert defender.shots == 0
+        assert defender.passes_completed == 0
+        assert defender.dribbles_won == 0
+        assert defender.interceptions == 0
+
+
+class TestLocalLogosAndFetcher:
+    def test_canonical_clubs_default_to_local_logo_path(self) -> None:
+        for cid in CANONICAL_CLUBS:
+            club = resolve_club(cid)
+            assert club.logo_url == f"/logos/{cid}.png"
+
+        unknown = resolve_club("Al-Markhiya Sports Club")
+        assert unknown.logo_url is None
+
+    def test_fetch_logos_downloads_once_and_skips_on_rerun(self, tmp_path: Path) -> None:
+        from pipeline.fetch_logos import PNG_SIGNATURE, fetch_club_logos
+
+        fake_png = PNG_SIGNATURE + (b"\x00" * 200)
+        standings_rows = [
+            {
+                "competitor": {
+                    "id": 1000 + idx,
+                    "name": entry.name_en,
+                    "imageVersion": idx + 1,
+                }
+            }
+            for idx, entry in enumerate(CANONICAL_CLUBS.values())
+        ]
+
+        class _FakeResp:
+            def __init__(self, status_code: int, payload: Any = None, content: bytes = b"") -> None:
+                self.status_code = status_code
+                self._payload = payload
+                self.content = content
+
+            def json(self) -> Any:
+                return self._payload
+
+        class _FakeSession:
+            def __init__(self) -> None:
+                self.urls: list[str] = []
+
+            def get(self, url: str, headers: Any = None, timeout: int = 20) -> _FakeResp:
+                self.urls.append(url)
+                if "/standings/" in url:
+                    return _FakeResp(200, payload={"standings": [{"rows": standings_rows}]})
+                if "imagecache.365scores.com" in url:
+                    return _FakeResp(200, content=fake_png)
+                return _FakeResp(404)
+
+            def close(self) -> None:
+                pass
+
+        # 1st run: downloads all 12 PNGs.
+        s1 = _FakeSession()
+        res1 = fetch_club_logos(output_dir=tmp_path, session=s1, delay=0.0)
+        assert len(res1) == 12
+        assert all(v == "downloaded" for v in res1.values())
+        for cid in CANONICAL_CLUBS:
+            path = tmp_path / f"{cid}.png"
+            assert path.is_file()
+            assert path.read_bytes().startswith(PNG_SIGNATURE)
+
+        # 2nd run without force: ZERO HTTP calls (idempotent).
+        s2 = _FakeSession()
+        res2 = fetch_club_logos(output_dir=tmp_path, session=s2, delay=0.0)
+        assert len(res2) == 12
+        assert all(v == "skipped" for v in res2.values())
+        assert s2.urls == []
+
+        # 3rd run with force=True: re-downloads all 12.
+        s3 = _FakeSession()
+        res3 = fetch_club_logos(output_dir=tmp_path, session=s3, delay=0.0, force=True)
+        assert all(v == "downloaded" for v in res3.values())
+        assert sum(1 for u in s3.urls if "imagecache.365scores.com" in u) == 12
 
 
 # ---------------------------------------------------------------------------

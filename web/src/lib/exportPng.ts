@@ -5,6 +5,7 @@ export const EXPORT_PRESETS = {
   social: { width: 1080, height: 1350 },
   broadcast: { width: 1920, height: 1080 },
   lineup: { width: 1080, height: 1350 },
+  matrix: { width: 1200, height: 900 },
 } as const;
 
 export type ExportPresetId = keyof typeof EXPORT_PRESETS;
@@ -35,7 +36,7 @@ export interface StudioFontFamilies {
 const fontEmbedCache = new Map<Locale, string>();
 
 export function buildExportFilename(params: {
-  kind: "match" | "compare";
+  kind: "match" | "compare" | "matrix";
   slug: string;
   preset: ExportPresetId;
   locale: Locale;
@@ -175,6 +176,58 @@ export function clearFontEmbedCache(): void {
   fontEmbedCache.clear();
 }
 
+export async function waitForImages(
+  node: HTMLElement,
+  timeoutMs = 2000,
+): Promise<void> {
+  if (typeof node?.querySelectorAll !== "function") {
+    return;
+  }
+  const images = Array.from(node.querySelectorAll("img"));
+  if (images.length === 0) {
+    return;
+  }
+  // In jsdom, <img> never initiates network loads or emits load/error events.
+  if (
+    typeof navigator !== "undefined" &&
+    /jsdom/i.test(navigator.userAgent)
+  ) {
+    return;
+  }
+
+  const waitOne = (img: HTMLImageElement) =>
+    new Promise<void>((resolve) => {
+      if (img.complete) {
+        if (typeof img.decode === "function" && img.naturalWidth > 0) {
+          img.decode().then(() => resolve(), () => resolve());
+        } else {
+          resolve();
+        }
+        return;
+      }
+      const onDone = () => {
+        img.removeEventListener("load", onDone);
+        img.removeEventListener("error", onDone);
+        resolve();
+      };
+      img.addEventListener("load", onDone, { once: true });
+      img.addEventListener("error", onDone, { once: true });
+    });
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, timeoutMs);
+  });
+
+  try {
+    await Promise.race([Promise.allSettled(images.map(waitOne)), timeout]);
+  } finally {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+    }
+  }
+}
+
 export async function exportNodeToPng(
   node: HTMLElement,
   options: ExportPngOptions,
@@ -189,6 +242,7 @@ export async function exportNodeToPng(
   const { width, height } = EXPORT_PRESETS[preset];
 
   await ensureFontsReady(locale);
+  await waitForImages(node);
   await waitForAnimationFrames(2);
 
   const fontEmbedCSS = await getCachedFontEmbedCss(node, locale);

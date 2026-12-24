@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-22T21:11:06.309025Z",
+  "generated_at": "2026-12-24T11:50:32.588536Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -10,6 +10,13 @@
   },
   "clubs_count": 12,
   "xg_source": "model",
+  "league_averages": {
+    "xg_for_per_match": 1.82,
+    "xg_against_per_match": 1.82,
+    "avg_possession": 50.0,
+    "passes_final_third_per_match": 73.85,
+    "big_chances_per_match": 2.71
+  },
   "clubs": [
     {
       "club_id": "al-rayyan",
@@ -23,6 +30,13 @@
         "en": "RAY",
         "fr": "RAY"
       },
+      "logo_url": "/logos/al-rayyan.png",
+      "own_goals_for": 1,
+      "xg_for_per_match": 2.1,
+      "xg_against_per_match": 1.18,
+      "avg_possession": 50.5,
+      "passes_final_third_per_match": 71.58,
+      "big_chances_per_match": 3.58,
       "summary": {
         "rank": 1,
         "expected_rank": 2,
@@ -168,6 +182,13 @@
         "en": "DUH",
         "fr": "DUH"
       },
+      "logo_url": "/logos/al-duhail.png",
+      "own_goals_for": 2,
+      "xg_for_per_match": 2.06,
+      "xg_against_per_match": 0.94,
+      "avg_possession": 60.33,
+      "passes_final_third_per_match": 105.42,
+      "big_chances_per_match": 2.83,
       "summary": {
         "rank": 2,
         "expected_rank": 1,
@@ -313,6 +334,13 @@
         "en": "SAD",
         "fr": "SAD"
       },
+      "logo_url": "/logos/al-sadd.png",
+      "own_goals_for": 0,
+      "xg_for_per_match": 2.6,
+      "xg_against_per_match": 1.79,
+      "avg_possession": 57.17,
+      "passes_final_third_per_match": 101.75,
+      "big_chances_per_match": 4.83,
       "summary": {
         "rank": 3,
         "expected_rank": 3,
@@ -458,6 +486,13 @@
         "en": "SHM",
         "fr": "SHM"
       },
+      "logo_url": "/logos/al-shamal.png",
+      "own_goals_for": 1,
+      "xg_for_per_match": 1.99,
+      "xg_against_per_match": 1.7,
+      "avg_possession": 54.67,
+      "passes_final_third_per_match": 75.08,
+      "big_chances_per_match": 3.42,
       "summary": {
         "rank": 4,
         "expected_rank": 5,
@@ -603,6 +638,13 @@
         "en": "LUS",
         "fr": "LUS"
       },
+      "logo_url": "/logos/lusail.png",
+      "own_goals_for": 0,
+      "xg_for_per_match": 1.39,
+      "xg_against_per_match": 1.77,
+      "avg_possession": 47.58,
+      "passes_final_third_per_match": 52.42,
+      "big_chances_per_match": 2.0,
       "summary": {
         "rank": 5,
         "expected_rank": 9,
@@ -748,6 +790,13 @@
         "en": "GHA",
         "fr": "GHA"
       },
+      "logo_url": "/logos/al-gharafa.png",
+      "own_goals_for": 0,
+      "xg_for_per_match": 1.83,
+      "xg_against_per_match": 2.03,
+      "avg_possession": 50.25,
+      "passes_final_third_per_match": 80.5,
+      "big_chances_per_match": 2.33,
       "summary": {
         "rank": 6,
         "expected_rank": 7,
@@ -893,6 +942,13 @@
         "en": "WAK",
         "fr": "WAK"
       },
+      "logo_url": "/logos/al-wakrah.png",
+      "own_goals_for": 1,
+      "xg_for_per_match": 1.82,
+      "xg_against_per_match": 1.72,
+      "avg_possession": 49.58,
+      "passes_final_third_per_match": 84.67,
+      "big_chances_per_match": 2.42,
       "summary": {
         "rank": 7,
         "expected_rank": 6,
@@ -1038,6 +1094,13 @@
         "en": "ARA",
         "fr": "ARA"
       },
+      "logo_url": "/logos/al-arabi.png",
+      "own_goals_for": 1,
+      "xg_for_per_match": 1.75,
+      "xg_against_per_match": 1.52,
+      "avg_possession": 53.08,
+      "passes_final_third_per_match": 67.83,
+      "big_chances_per_match": 2.33,
       "summary": {
         "rank": 8,
         "expected_rank": 4,
@@ -1183,6 +1246,13 @@
         "en": "AHL",
         "fr": "AHL"
       },
+      "logo_url": "/logos/al-ahli.png",
+      "own_goals_for": 1,
+      "xg_for_per_match": 1.96,
+      "xg_against_per_match": 2.22,
+      "avg_possession": 52.0,
+      "passes_final_third_per_match": 89.75,
+      "big_chances_per_match": 2.92,
       "summary": {
         "rank": 9,
         "expected_rank": 8,
@@ -1328,6 +1398,13 @@
         "en": "SHH",
         "fr": "SHH"
       },
+      "logo_url": "/logos/al-shahaniya.png",
+      "own_goals_for": 1,
+      "xg_for_per_match": 1.66,
+      "xg_against_per_match": 2.23,
+      "avg_possession": 43.92,
+      "passes_final_third_per_match": 53.58,
+      "big_chances_per_match": 2.25,
       "summary": {
         "rank": 10,
         "expected_rank": 10,
@@ -1473,6 +1550,13 @@
         "en": "QSC",
         "fr": "QSC"
       },
+      "logo_url": "/logos/qatar-sc.png",
+      "own_goals_for": 0,
+      "xg_for_per_match": 1.64,
+      "xg_against_per_match": 2.37,
+      "avg_possession": 41.75,
+      "passes_final_third_per_match": 55.5,
+      "big_chances_per_match": 2.5,
       "summary": {
         "rank": 11,
         "expected_rank": 11,
@@ -1618,6 +1702,13 @@
         "en": "SAI",
         "fr": "SAI"
       },
+      "logo_url": "/logos/al-sailiya.png",
+      "own_goals_for": 0,
+      "xg_for_per_match": 1.02,
+      "xg_against_per_match": 2.35,
+      "avg_possession": 39.17,
+      "passes_final_third_per_match": 48.08,
+      "big_chances_per_match": 1.17,
       "summary": {
         "rank": 12,
         "expected_rank": 12,

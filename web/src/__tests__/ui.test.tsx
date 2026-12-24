@@ -466,8 +466,11 @@ describe("ClubProfileClient edge cases", () => {
     expect(screen.getByText("Quota 5+2")).toBeInTheDocument();
     expect(screen.getAllByText("70.0%").length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("75.0%").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("2 / 5")).toBeInTheDocument();
+    // Foreign row shows raw count without "/ 5" and includes nationality note.
+    expect(screen.queryByText("2 / 5")).not.toBeInTheDocument();
+    expect(screen.getAllByText("2").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
+    expect(screen.getByText(/sporting nationality/i)).toBeInTheDocument();
   });
 
   it("renders honest unavailable view when club slug is missing", () => {
@@ -874,7 +877,7 @@ describe("PlayersClient & CompareClient", () => {
     expect(screen.getByText("Top Super-Subs")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("radio", { name: "Talented U21" }));
-    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+players$/);
+    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+player$/);
   });
 
   it("renders CompareClient with partial-round notice, N/A for missing xPTS, and exports PNG", async () => {
@@ -1264,7 +1267,7 @@ describe("Audit fixes verification", () => {
 
     expect(screen.getByTestId("pitch-player-h9").innerHTML).toContain("#8A1538");
     expect(screen.getByText("Local QAT")).toBeInTheDocument();
-    expect(screen.getByText("Talentueux U21")).toBeInTheDocument();
+    expect(screen.getByText("Espoirs U21")).toBeInTheDocument();
     expect(screen.getByText("Étranger")).toBeInTheDocument();
     expect(screen.getByText("Meilleure note")).toBeInTheDocument();
     expect(
@@ -1349,7 +1352,7 @@ describe("Audit fixes verification", () => {
 
     // Switch to Round 1 -> 1 match
     fireEvent.change(screen.getByLabelText("Round"), { target: { value: "1" } });
-    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+matches$/);
+    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+match$/);
   });
 
   it("filters players by search input and shows Espoirs U21 in French", () => {
@@ -1405,7 +1408,7 @@ describe("Audit fixes verification", () => {
     expect(screen.getByRole("radio", { name: "Espoirs U21" })).toBeInTheDocument();
     const searchInput = screen.getByRole("searchbox");
     fireEvent.change(searchInput, { target: { value: "alex" } });
-    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+joueurs$/);
+    expect(screen.getByRole("status")).toHaveTextContent(/^1\s+joueur$/);
     expect(screen.getByText("Álex Collado")).toBeInTheDocument();
     expect(screen.queryByText("Karim Test")).not.toBeInTheDocument();
   });
@@ -1436,8 +1439,12 @@ describe("Audit fixes verification", () => {
     );
 
     expect(screen.getByText("Pic de titulaires étrangers")).toBeInTheDocument();
-    expect(screen.getByText("5 / 5")).toBeInTheDocument();
+    expect(screen.queryByText("5 / 5")).not.toBeInTheDocument();
+    expect(screen.getAllByText("5").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
+    expect(
+      screen.getByText(/nationalité sportive : les résidents QFA/),
+    ).toBeInTheDocument();
     expect(
       screen.getAllByText("Total utilisés sur un match (entrants inclus)").length,
     ).toBe(2);
@@ -1504,9 +1511,77 @@ describe("Audit fixes verification", () => {
     );
 
     expect(screen.getByText("Effectif")).toBeInTheDocument();
-    expect(screen.getByText("Midfielder QAT")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Midfielder QAT" }).getAttribute("href")).toMatch(
+      /^\/player\/sq1\/?$/,
+    );
     expect(screen.getByText("7.45")).toBeInTheDocument();
     expect(screen.getByText("2.10")).toBeInTheDocument();
     expect(screen.getByText("1.80")).toBeInTheDocument();
+  });
+
+  it("removes / 5 on foreign quota row, adds nationality note, and shows CSC note only when own_goals_for > 0", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const { rerender } = renderWithLang(
+      <ClubProfileClient
+        club={{ ...TEST_CLUB_PROFILE, own_goals_for: 2 }}
+        allClubs={[{ club_id: "test_alpha", name: TEST_CLUB_PROFILE.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+      />,
+    );
+
+    expect(screen.getByText(/Dont 2 CSC adverses/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/nationalité sportive : les résidents QFA/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\/ 5/)).not.toBeInTheDocument();
+
+    rerender(
+      <LanguageProvider>
+        <ClubProfileClient
+          club={{ ...TEST_CLUB_PROFILE, own_goals_for: 0 }}
+          allClubs={[{ club_id: "test_alpha", name: TEST_CLUB_PROFILE.name }]}
+          qfaRule={RULE_5_2}
+          clubMatches={[]}
+        />
+      </LanguageProvider>,
+    );
+    expect(screen.queryByText(/CSC adverse/)).not.toBeInTheDocument();
+  });
+
+  it("uses singular '1 joueur' on /players and renders clickable player links", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    renderWithLang(
+      <PlayersClient
+        clubs={[{ club_id: "al-sadd", name: { ar: "السد", en: "Al-Sadd", fr: "Al-Sadd" } }]}
+        players={[
+          {
+            player_id: "p10",
+            name: "Single Player",
+            club_id: "al-sadd",
+            club_name: { ar: "السد", en: "Al-Sadd", fr: "Al-Sadd" },
+            category: "local",
+            matches_played: 5,
+            starts: 5,
+            sub_appearances: 0,
+            minutes_played: 450,
+            goals: 3,
+            assists: 1,
+            goal_involvements: 4,
+            goals_per_90: 0.6,
+            assists_per_90: 0.2,
+            gi_per_90: 0.8,
+            sub_goals: 0,
+            sub_assists: 0,
+            sub_goal_involvements: 0,
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent("1 joueur");
+    expect(screen.getByRole("link", { name: "Single Player" }).getAttribute("href")).toMatch(
+      /^\/player\/p10\/?$/,
+    );
   });
 });

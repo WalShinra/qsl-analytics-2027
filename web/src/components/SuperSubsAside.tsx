@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PlayerLink } from "@/components/PlayerLink";
 import { getLocalizedText } from "@/lib/format";
 import type { PlayerStat } from "@/lib/types";
 
@@ -37,9 +38,11 @@ export function SuperSubsAside({ players }: { players: PlayerStat[] }) {
               className="flex items-baseline justify-between gap-3 py-2.5"
             >
               <div className="min-w-0">
-                <bdi className="block truncate text-sm font-semibold text-[var(--text-primary)]">
-                  {p.name}
-                </bdi>
+                <PlayerLink
+                  playerId={p.player_id}
+                  name={p.name}
+                  className="block truncate text-sm font-semibold text-[var(--text-primary)]"
+                />
                 <span className="text-xs text-[var(--text-secondary)]">
                   <Link
                     href={`/club/${p.club_id}/`}

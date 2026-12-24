@@ -129,19 +129,23 @@ function StackedShareRow({
 function UsageRow({
   label,
   capNote,
+  extraNote,
   totalUsedLabel,
   used,
   totalUsed,
   cap,
   barColor,
+  showCap = true,
 }: {
   label: string;
   capNote?: string;
+  extraNote?: string;
   totalUsedLabel?: string;
   used: number | null;
   totalUsed?: number | null;
   cap: number;
   barColor: string;
+  showCap?: boolean;
 }) {
   const { locale, t } = useLanguage();
   const pct = used !== null && cap > 0 ? Math.min(100, (used / cap) * 100) : 0;
@@ -152,7 +156,7 @@ function UsageRow({
         <span className="text-[var(--text-secondary)]">{label}</span>
         {used !== null ? (
           <BidiNum className="shrink-0 font-semibold text-[var(--text-primary)]">
-            {`${used} / ${cap}`}
+            {showCap ? `${used} / ${cap}` : String(used)}
           </BidiNum>
         ) : (
           <span
@@ -164,12 +168,19 @@ function UsageRow({
           </span>
         )}
       </div>
-      <div dir="ltr" className="h-[3px] w-full bg-[var(--border-subtle)]">
-        <div className={`h-full ${barColor}`} style={{ width: `${pct}%` }} />
-      </div>
+      {showCap ? (
+        <div dir="ltr" className="h-[3px] w-full bg-[var(--border-subtle)]">
+          <div className={`h-full ${barColor}`} style={{ width: `${pct}%` }} />
+        </div>
+      ) : null}
       {capNote ? (
         <p className="text-[0.6875rem] leading-snug text-[var(--text-secondary)]">
           {capNote}
+        </p>
+      ) : null}
+      {extraNote ? (
+        <p className="text-[0.6875rem] leading-snug text-[var(--text-secondary)]">
+          {extraNote}
         </p>
       ) : null}
       {totalUsedLabel ? (
@@ -275,6 +286,7 @@ export function QfaQuotaSection({
               <UsageRow
                 label={t.club.quota.peakForeign}
                 capNote={t.club.quota.peakForeignCapNote}
+                extraNote={t.club.quota.foreignEstimateNote}
                 totalUsedLabel={t.club.quota.totalUsedInMatch}
                 used={
                   quota.quota_usage.max_foreign_starters_in_match ??
@@ -283,6 +295,7 @@ export function QfaQuotaSection({
                 totalUsed={quota.quota_usage.max_foreign_in_match}
                 cap={quota.quota_usage.foreign_cap}
                 barColor="bg-[var(--accent-maroon)]"
+                showCap={false}
               />
               <UsageRow
                 label={t.club.quota.peakTalented}

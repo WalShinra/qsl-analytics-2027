@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-22T21:11:06.309025Z",
+  "generated_at": "2026-12-24T11:50:32.588536Z",
   "matches_count": 72,
   "xg_source": "model",
   "matches": [
@@ -29,7 +29,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -45,7 +45,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 2,
@@ -472,7 +472,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "away_team": {
         "id": "lusail",
@@ -488,7 +488,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 1,
@@ -861,7 +861,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-shahaniya",
@@ -877,7 +877,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "score": {
         "home": 2,
@@ -1290,7 +1290,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "away_team": {
         "id": "al-shamal",
@@ -1306,7 +1306,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "score": {
         "home": 2,
@@ -1733,7 +1733,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "al-sailiya",
@@ -1749,7 +1749,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "score": {
         "home": 2,
@@ -2148,7 +2148,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "al-ahli",
@@ -2164,7 +2164,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "score": {
         "home": 3,
@@ -2591,7 +2591,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-shamal",
@@ -2607,7 +2607,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "score": {
         "home": 1,
@@ -3034,7 +3034,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -3050,7 +3050,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 1,
@@ -3463,7 +3463,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "lusail",
@@ -3479,7 +3479,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 3,
@@ -3934,7 +3934,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "away_team": {
         "id": "al-sadd",
@@ -3950,7 +3950,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "score": {
         "home": 2,
@@ -4433,7 +4433,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -4449,7 +4449,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 1,
@@ -4848,7 +4848,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-sailiya",
@@ -4864,7 +4864,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "score": {
         "home": 3,
@@ -5036,7 +5036,7 @@
               "jersey_number": 5,
               "position_line": 2,
               "field_side": 33,
-              "rating": 6.2,
+              "rating": 6.3,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -5048,7 +5048,7 @@
               "jersey_number": 22,
               "position_line": 2,
               "field_side": 66,
-              "rating": 7.0,
+              "rating": 7.1,
               "goals": 1,
               "assists": 0,
               "minutes_played": 90
@@ -5120,7 +5120,7 @@
               "jersey_number": 10,
               "position_line": 4,
               "field_side": 25,
-              "rating": 9.4,
+              "rating": 9.5,
               "goals": 1,
               "assists": 2,
               "minutes_played": 88
@@ -5161,7 +5161,7 @@
               "jersey_number": 14,
               "position_line": 2,
               "field_side": 0,
-              "rating": 5.0,
+              "rating": 5.1,
               "goals": 0,
               "assists": 0,
               "minutes_played": 45
@@ -5305,7 +5305,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -5321,7 +5321,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 1,
@@ -5706,7 +5706,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -5722,7 +5722,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 0,
@@ -6121,7 +6121,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "al-shahaniya",
@@ -6137,7 +6137,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "score": {
         "home": 4,
@@ -6592,7 +6592,7 @@
         },
         "primary_color": "#7f97ab",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "away_team": {
         "id": "al-wakrah",
@@ -6608,7 +6608,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "score": {
         "home": 4,
@@ -7035,7 +7035,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "away_team": {
         "id": "al-duhail",
@@ -7051,7 +7051,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "score": {
         "home": 1,
@@ -7450,7 +7450,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "al-gharafa",
@@ -7466,7 +7466,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "score": {
         "home": 4,
@@ -7907,7 +7907,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "al-wakrah",
@@ -7923,7 +7923,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "score": {
         "home": 1,
@@ -8322,7 +8322,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "al-sadd",
@@ -8338,7 +8338,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "score": {
         "home": 3,
@@ -8835,7 +8835,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "lusail",
@@ -8851,7 +8851,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 0,
@@ -9221,7 +9221,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "away_team": {
         "id": "al-ahli",
@@ -9237,7 +9237,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "score": {
         "home": 3,
@@ -9650,7 +9650,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -9666,7 +9666,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 0,
@@ -10036,7 +10036,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "al-shahaniya",
@@ -10052,7 +10052,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "score": {
         "home": 1,
@@ -10170,7 +10170,7 @@
               "jersey_number": 30,
               "position_line": 2,
               "field_side": 0,
-              "rating": 6.2,
+              "rating": 6.3,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10194,7 +10194,7 @@
               "jersey_number": 3,
               "position_line": 2,
               "field_side": 66,
-              "rating": 6.4,
+              "rating": 6.5,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10206,7 +10206,7 @@
               "jersey_number": 22,
               "position_line": 2,
               "field_side": 100,
-              "rating": 6.5,
+              "rating": 6.6,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10230,7 +10230,7 @@
               "jersey_number": 23,
               "position_line": 3,
               "field_side": 80,
-              "rating": 6.5,
+              "rating": 6.6,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10295,7 +10295,7 @@
               "jersey_number": 99,
               "position_line": 1,
               "field_side": 50,
-              "rating": 6.7,
+              "rating": 6.8,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10331,7 +10331,7 @@
               "jersey_number": 31,
               "position_line": 2,
               "field_side": 66,
-              "rating": 6.4,
+              "rating": 6.5,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10355,7 +10355,7 @@
               "jersey_number": 11,
               "position_line": 3,
               "field_side": 0,
-              "rating": 7.4,
+              "rating": 7.5,
               "goals": 1,
               "assists": 0,
               "minutes_played": 85
@@ -10403,7 +10403,7 @@
               "jersey_number": 10,
               "position_line": 4,
               "field_side": 25,
-              "rating": 7.2,
+              "rating": 7.3,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -10451,7 +10451,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "al-duhail",
@@ -10467,7 +10467,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "score": {
         "home": 0,
@@ -10894,7 +10894,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-gharafa",
@@ -10910,7 +10910,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "score": {
         "home": 3,
@@ -11351,7 +11351,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -11367,7 +11367,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 0,
@@ -11780,7 +11780,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -11796,7 +11796,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 2,
@@ -12237,7 +12237,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "lusail",
@@ -12253,7 +12253,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 1,
@@ -12638,7 +12638,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "al-sailiya",
@@ -12654,7 +12654,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "score": {
         "home": 5,
@@ -13095,7 +13095,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "al-wakrah",
@@ -13111,7 +13111,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "score": {
         "home": 0,
@@ -13524,7 +13524,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -13540,7 +13540,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 0,
@@ -13899,7 +13899,7 @@
               "jersey_number": 17,
               "position_line": 3,
               "field_side": 20,
-              "rating": 7.9,
+              "rating": 8.0,
               "goals": 1,
               "assists": 0,
               "minutes_played": 77
@@ -13995,7 +13995,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -14011,7 +14011,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 2,
@@ -14438,7 +14438,7 @@
         },
         "primary_color": "#7f97ab",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "away_team": {
         "id": "al-shamal",
@@ -14454,7 +14454,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "score": {
         "home": 0,
@@ -14824,7 +14824,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "al-duhail",
@@ -14840,7 +14840,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "score": {
         "home": 2,
@@ -15281,7 +15281,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -15297,7 +15297,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 0,
@@ -15667,7 +15667,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-sadd",
@@ -15683,7 +15683,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "score": {
         "home": 0,
@@ -16110,7 +16110,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-ahli",
@@ -16126,7 +16126,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "score": {
         "home": 2,
@@ -16553,7 +16553,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -16569,7 +16569,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 2,
@@ -16878,7 +16878,7 @@
               "jersey_number": 4,
               "position_line": 2,
               "field_side": 33,
-              "rating": 8.1,
+              "rating": 8.2,
               "goals": 0,
               "assists": 1,
               "minutes_played": 90
@@ -16890,7 +16890,7 @@
               "jersey_number": 40,
               "position_line": 2,
               "field_side": 66,
-              "rating": 6.2,
+              "rating": 6.3,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -16926,7 +16926,7 @@
               "jersey_number": 24,
               "position_line": 3,
               "field_side": 33,
-              "rating": 6.5,
+              "rating": 6.6,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -16938,7 +16938,7 @@
               "jersey_number": 21,
               "position_line": 3,
               "field_side": 66,
-              "rating": 6.9,
+              "rating": 7.0,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -16974,7 +16974,7 @@
               "jersey_number": 6,
               "position_line": 4,
               "field_side": 75,
-              "rating": 7.8,
+              "rating": 7.9,
               "goals": 1,
               "assists": 0,
               "minutes_played": 90
@@ -17010,7 +17010,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -17026,7 +17026,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 1,
@@ -17495,7 +17495,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -17511,7 +17511,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 3,
@@ -17952,7 +17952,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "lusail",
@@ -17968,7 +17968,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 3,
@@ -18395,7 +18395,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-ahli",
@@ -18411,7 +18411,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "score": {
         "home": 1,
@@ -18824,7 +18824,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -18840,7 +18840,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 2,
@@ -19239,7 +19239,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "al-shamal",
@@ -19255,7 +19255,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "score": {
         "home": 4,
@@ -19696,7 +19696,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "lusail",
@@ -19712,7 +19712,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 1,
@@ -20125,7 +20125,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -20141,7 +20141,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 0,
@@ -20511,7 +20511,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "al-wakrah",
@@ -20527,7 +20527,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "score": {
         "home": 3,
@@ -20954,7 +20954,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "away_team": {
         "id": "al-ahli",
@@ -20970,7 +20970,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "score": {
         "home": 2,
@@ -21397,7 +21397,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-shahaniya",
@@ -21413,7 +21413,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "score": {
         "home": 0,
@@ -21533,7 +21533,7 @@
               "jersey_number": 99,
               "position_line": 1,
               "field_side": 50,
-              "rating": 4.8,
+              "rating": 4.9,
               "goals": 0,
               "assists": 0,
               "minutes_played": 45
@@ -21754,7 +21754,7 @@
               "jersey_number": 88,
               "position_line": 3,
               "field_side": 66,
-              "rating": 6.4,
+              "rating": 6.5,
               "goals": 0,
               "assists": 0,
               "minutes_played": 90
@@ -21826,7 +21826,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "al-sailiya",
@@ -21842,7 +21842,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "score": {
         "home": 5,
@@ -22283,7 +22283,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-duhail",
@@ -22299,7 +22299,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "score": {
         "home": 1,
@@ -22712,7 +22712,7 @@
         },
         "primary_color": "#7f97ab",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -22728,7 +22728,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 3,
@@ -23169,7 +23169,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -23185,7 +23185,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 3,
@@ -23655,7 +23655,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "al-shamal",
@@ -23671,7 +23671,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "score": {
         "home": 1,
@@ -24070,7 +24070,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -24086,7 +24086,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "score": {
         "home": 1,
@@ -24499,7 +24499,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "lusail",
@@ -24515,7 +24515,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "score": {
         "home": 3,
@@ -24956,7 +24956,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -24972,7 +24972,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 3,
@@ -25413,7 +25413,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-sailiya",
@@ -25429,7 +25429,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "score": {
         "home": 2,
@@ -25870,7 +25870,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -25886,7 +25886,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 3,
@@ -26369,7 +26369,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "al-gharafa",
@@ -26385,7 +26385,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "score": {
         "home": 0,
@@ -26784,7 +26784,7 @@
         },
         "primary_color": "#7f97ab",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -26800,7 +26800,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 2,
@@ -27199,7 +27199,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-sadd",
@@ -27215,7 +27215,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "score": {
         "home": 1,
@@ -27600,7 +27600,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "al-duhail",
@@ -27616,7 +27616,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "score": {
         "home": 1,
@@ -28029,7 +28029,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -28045,7 +28045,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 2,
@@ -28472,7 +28472,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "away_team": {
         "id": "al-shahaniya",
@@ -28488,7 +28488,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "score": {
         "home": 2,
@@ -28915,7 +28915,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -28931,7 +28931,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "score": {
         "home": 1,
@@ -29316,7 +29316,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "al-sadd",
@@ -29332,7 +29332,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "score": {
         "home": 2,
@@ -29759,7 +29759,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-gharafa",
@@ -29775,7 +29775,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "score": {
         "home": 3,
@@ -30216,7 +30216,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "away_team": {
         "id": "al-duhail",
@@ -30232,7 +30232,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "score": {
         "home": 1,
@@ -30645,7 +30645,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "away_team": {
         "id": "al-wakrah",
@@ -30661,7 +30661,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "score": {
         "home": 0,
@@ -31031,7 +31031,7 @@
         },
         "primary_color": "#7f97ab",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -31047,7 +31047,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "score": {
         "home": 1,

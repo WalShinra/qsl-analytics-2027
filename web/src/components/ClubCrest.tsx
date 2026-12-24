@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { getClubMonogram, resolveClubBrand } from "@/lib/club-branding";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  getClubAbbr,
+  getClubLogoSrc,
+  resolveClubBrand,
+} from "@/lib/club-branding";
 import type { ClubRef, Locale } from "@/lib/types";
 
 export function ClubCrest({
@@ -9,22 +13,44 @@ export function ClubCrest({
   locale,
   size = 88,
   fallbackSide = "home",
+  framed = true,
+  abbr = false,
+  abbrSize,
+  abbrColor = "#181414",
 }: {
   club: ClubRef;
   locale: Locale;
   size?: number;
   fallbackSide?: "home" | "away";
+  framed?: boolean;
+  abbr?: false | "below" | "end";
+  abbrSize?: number;
+  abbrColor?: string;
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const logoSrc = getClubLogoSrc(club);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      setFailedSrc(logoSrc);
+    }
+  }, [logoSrc]);
+
   const brand = resolveClubBrand(club, fallbackSide);
-  const monogram = getClubMonogram(club, locale);
+  const monogram = getClubAbbr(club, locale);
   const isArabic = locale === "ar";
   const fontFamily = isArabic
     ? "var(--font-ibm-arabic), 'IBM Plex Sans Arabic', sans-serif"
     : "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif";
+  const computedAbbrSize =
+    abbrSize ?? Math.min(20, Math.max(10, Math.round(size * 0.32)));
+  const clubLabel = club.name[locale] || club.name.en;
+  const showFallback = failedSrc === logoSrc;
 
-  if (club.logo_url && !imgFailed) {
-    return (
+  const visual = !showFallback ? (
+    framed ? (
       <div
         style={{
           width: `${size}px`,
@@ -41,34 +67,51 @@ export function ClubCrest({
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={club.logo_url}
-          alt={club.name[locale] || club.name.en}
-          crossOrigin="anonymous"
-          onError={() => setImgFailed(true)}
+          ref={imgRef}
+          src={logoSrc}
+          alt={clubLabel}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          width={size}
+          height={size}
+          onError={() => setFailedSrc(logoSrc)}
           style={{
             width: "82%",
             height: "82%",
             objectFit: "contain",
+            display: "block",
           }}
         />
       </div>
-    );
-  }
-
-  const fontSize =
-    monogram.length >= 4
-      ? Math.round(size * 0.23)
-      : monogram.length === 3
-        ? Math.round(size * 0.27)
-        : Math.round(size * 0.31);
-
-  return (
+    ) : (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img
+        ref={imgRef}
+        src={logoSrc}
+        alt={clubLabel}
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        width={size}
+        height={size}
+        onError={() => setFailedSrc(logoSrc)}
+        style={{
+          width: `${size}px`,
+          height: `${size}px`,
+          objectFit: "contain",
+          display: "block",
+          flexShrink: 0,
+        }}
+      />
+    )
+  ) : (
     <svg
       width={size}
       height={size}
       viewBox="0 0 100 100"
       role="img"
-      aria-label={club.name[locale] || club.name.en}
+      aria-label={clubLabel}
       style={{ display: "block", flexShrink: 0 }}
     >
       {/* Outer shield */}
@@ -92,23 +135,69 @@ export function ClubCrest({
         opacity="0.88"
       />
       {/* Top crown bar */}
-      <rect x="34" y="21" width="32" height="5" rx="2.5" fill={brand.secondary} opacity="0.85" />
-      {/* Monogram */}
-      <text
-        x="50"
-        y={isArabic ? "56" : "57"}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fill={brand.textOnPrimary}
+      <rect
+        x="34"
+        y="21"
+        width="32"
+        height="5"
+        rx="2.5"
+        fill={brand.secondary}
+        opacity="0.85"
+      />
+      {/* Monogram omitted when abbr is rendered externally so it is never duplicated */}
+      {!abbr ? (
+        <text
+          x="50"
+          y={isArabic ? "56" : "57"}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          fill={brand.textOnPrimary}
+          style={{
+            fontFamily,
+            fontSize: `${
+              monogram.length >= 4
+                ? Math.round(size * 0.23)
+                : monogram.length === 3
+                  ? Math.round(size * 0.27)
+                  : Math.round(size * 0.31)
+            }px`,
+            fontWeight: 700,
+            letterSpacing: isArabic ? "0px" : "0.04em",
+          }}
+        >
+          {monogram}
+        </text>
+      ) : null}
+    </svg>
+  );
+
+  if (!abbr) {
+    return visual;
+  }
+
+  return (
+    <span
+      className={
+        abbr === "below"
+          ? "inline-flex shrink-0 flex-col items-center gap-[2px]"
+          : "inline-flex shrink-0 items-center gap-1.5"
+      }
+    >
+      {visual}
+      <span
         style={{
           fontFamily,
-          fontSize: `${fontSize}px`,
-          fontWeight: 700,
+          fontSize: `${computedAbbrSize}px`,
+          fontWeight: 600,
+          lineHeight: 1.05,
           letterSpacing: isArabic ? "0px" : "0.04em",
+          color: abbrColor,
+          whiteSpace: "nowrap",
+          textAlign: "center",
         }}
       >
         {monogram}
-      </text>
-    </svg>
+      </span>
+    </span>
   );
 }

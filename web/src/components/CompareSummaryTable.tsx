@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PlayerLink } from "@/components/PlayerLink";
 import { FormPips } from "@/components/studio/primitives";
 import {
   buildIntervalRows,
@@ -407,9 +408,11 @@ export function CompareSummaryTable({
                         key={`sum-a-${p.player_id}`}
                         className="flex flex-wrap items-center gap-1.5"
                       >
-                        <bdi className="font-semibold text-[var(--text-primary)]">
-                          {p.name}
-                        </bdi>
+                        <PlayerLink
+                          playerId={p.player_id}
+                          name={p.name}
+                          className="font-semibold text-[var(--text-primary)]"
+                        />
                         <InlineBadge
                           category={p.category}
                           qatLabel={t.players.badge.qat}
@@ -439,9 +442,11 @@ export function CompareSummaryTable({
                         key={`sum-b-${p.player_id}`}
                         className="flex flex-wrap items-center justify-end gap-1.5"
                       >
-                        <bdi className="font-semibold text-[var(--text-primary)]">
-                          {p.name}
-                        </bdi>
+                        <PlayerLink
+                          playerId={p.player_id}
+                          name={p.name}
+                          className="font-semibold text-[var(--text-primary)]"
+                        />
                         <InlineBadge
                           category={p.category}
                           qatLabel={t.players.badge.qat}

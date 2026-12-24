@@ -27,7 +27,7 @@
         },
         "primary_color": "#006600",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-ahli.png"
       },
       "away_team": {
         "id": "al-shamal",
@@ -43,7 +43,7 @@
         },
         "primary_color": "#CC0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shamal.png"
       },
       "home_goals": 1,
       "away_goals": 1,
@@ -110,9 +110,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 17,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "76799040",
@@ -128,9 +133,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 16,
+          "dribbles_won": 1,
+          "interceptions": 2
         },
         {
           "player_id": "67771755",
@@ -146,9 +156,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 28,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "49569405",
@@ -164,9 +179,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 34,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "67874330",
@@ -182,9 +202,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 1,
+          "passes_completed": 22,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "169621",
@@ -200,9 +225,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 1,
+          "passes_completed": 17,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "6235435",
@@ -218,9 +248,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 33,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 1,
+          "passes_completed": 41,
+          "dribbles_won": 0,
+          "interceptions": 3
         },
         {
           "player_id": "415833",
@@ -236,9 +271,14 @@
           "position_line": 3,
           "field_position": 8,
           "field_side": 66,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 3,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 33,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "76789209",
@@ -254,9 +294,14 @@
           "position_line": 3,
           "field_position": 9,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 2,
           "tackles": 1,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 0,
+          "passes_completed": 17,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "66591746",
@@ -272,9 +317,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 25,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 2,
+          "passes_completed": 20,
+          "dribbles_won": 3,
+          "interceptions": 1
         },
         {
           "player_id": "3219504",
@@ -290,9 +340,14 @@
           "position_line": 4,
           "field_position": 11,
           "field_side": 75,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 3,
+          "passes_completed": 12,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66405901",
@@ -308,9 +363,14 @@
           "position_line": 4,
           "field_position": 15,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "223921",
@@ -326,9 +386,14 @@
           "position_line": 4,
           "field_position": 12,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 7,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "67696734",
@@ -344,9 +409,14 @@
           "position_line": 4,
           "field_position": 18,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 0,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66406069",
@@ -362,9 +432,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 15,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "353680",
@@ -380,9 +455,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 27,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "349020",
@@ -398,9 +478,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 54,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "6441779",
@@ -416,9 +501,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 51,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "6525780",
@@ -434,9 +524,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 1,
+          "passes_completed": 21,
+          "dribbles_won": 2,
+          "interceptions": 2
         },
         {
           "player_id": "273282",
@@ -452,9 +547,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 20,
+          "position_group": "MID",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 71,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "70868419",
@@ -470,9 +570,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 80,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 68,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "66405894",
@@ -488,9 +593,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 2,
+          "passes_completed": 25,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "3161651",
@@ -506,9 +616,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 5,
+          "passes_completed": 33,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "331904",
@@ -524,9 +639,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 5,
           "tackles": 3,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 4,
+          "passes_completed": 35,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "376789",
@@ -542,9 +662,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 5,
+          "passes_completed": 16,
+          "dribbles_won": 2,
+          "interceptions": 0
         },
         {
           "player_id": "681251",
@@ -560,9 +685,14 @@
           "position_line": 5,
           "field_position": 15,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 9,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66406085",
@@ -578,9 +708,14 @@
           "position_line": 5,
           "field_position": 22,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 22,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66391260",
@@ -596,9 +731,14 @@
           "position_line": 5,
           "field_position": 21,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 2,
+          "passes_completed": 6,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "1397816",
@@ -614,9 +754,14 @@
           "position_line": 5,
           "field_position": 16,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 1,
+          "passes_completed": 3,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "472865",
@@ -632,9 +777,14 @@
           "position_line": 5,
           "field_position": 14,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 15,
+          "dribbles_won": 0,
+          "interceptions": 0
         }
       ]
     },
@@ -662,7 +812,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#1E293B",
-        "logo_url": null
+        "logo_url": "/logos/al-duhail.png"
       },
       "away_team": {
         "id": "qatar-sc",
@@ -678,7 +828,7 @@
         },
         "primary_color": "#FFFF00",
         "secondary_color": "#111827",
-        "logo_url": null
+        "logo_url": "/logos/qatar-sc.png"
       },
       "home_goals": 1,
       "away_goals": 2,
@@ -757,9 +907,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 13,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "681245",
@@ -775,9 +930,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 2,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 6,
+          "passes_completed": 38,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "71327986",
@@ -793,9 +953,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 65,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "51234002",
@@ -811,9 +976,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 2,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 3,
+          "passes_completed": 65,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "539531",
@@ -829,9 +999,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 2,
+          "passes_completed": 38,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "378938",
@@ -847,9 +1022,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 20,
+          "position_group": "MID",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 2,
+          "passes_completed": 38,
+          "dribbles_won": 0,
+          "interceptions": 6
         },
         {
           "player_id": "287032",
@@ -865,9 +1045,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 80,
+          "position_group": "MID",
           "key_passes": 5,
           "tackles": 0,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 1,
+          "passes_completed": 69,
+          "dribbles_won": 2,
+          "interceptions": 1
         },
         {
           "player_id": "63129054",
@@ -883,9 +1068,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 2,
+          "passes_completed": 25,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "64055964",
@@ -901,9 +1091,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 4,
+          "passes_completed": 21,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "375133",
@@ -919,9 +1114,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 6,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 3,
+          "passes_completed": 37,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "892128",
@@ -937,9 +1137,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 7
+          "duels_won": 7,
+          "shots": 7,
+          "passes_completed": 5,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "681229",
@@ -955,9 +1160,14 @@
           "position_line": 5,
           "field_position": 13,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 10,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "65156672",
@@ -973,9 +1183,14 @@
           "position_line": 5,
           "field_position": 18,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 0,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "355144",
@@ -991,9 +1206,14 @@
           "position_line": 5,
           "field_position": 12,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 23,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "72047541",
@@ -1009,9 +1229,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 16,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "10347029",
@@ -1027,9 +1252,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 8,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "67739799",
@@ -1045,9 +1275,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 3,
+          "passes_completed": 14,
+          "dribbles_won": 1,
+          "interceptions": 3
         },
         {
           "player_id": "77150627",
@@ -1063,9 +1298,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 2,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 0,
+          "passes_completed": 7,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "8433788",
@@ -1081,9 +1321,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 5,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "938131",
@@ -1099,9 +1344,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 17,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "2579143",
@@ -1117,9 +1367,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 1,
+          "passes_completed": 22,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "50461096",
@@ -1135,9 +1390,14 @@
           "position_line": 3,
           "field_position": 8,
           "field_side": 66,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 1,
+          "passes_completed": 6,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "895212",
@@ -1153,9 +1413,14 @@
           "position_line": 3,
           "field_position": 9,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "3800395",
@@ -1171,9 +1436,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 25,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 2,
-          "duels_won": 11
+          "duels_won": 11,
+          "shots": 2,
+          "passes_completed": 21,
+          "dribbles_won": 3,
+          "interceptions": 0
         },
         {
           "player_id": "77693907",
@@ -1189,9 +1459,14 @@
           "position_line": 4,
           "field_position": 11,
           "field_side": 75,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 9,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "75400764",
@@ -1207,9 +1482,14 @@
           "position_line": 4,
           "field_position": 20,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 1,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66405900",
@@ -1225,9 +1505,14 @@
           "position_line": 4,
           "field_position": 18,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 2,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "76842",
@@ -1243,9 +1528,14 @@
           "position_line": 4,
           "field_position": 12,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "10347030",
@@ -1261,9 +1551,14 @@
           "position_line": 4,
           "field_position": 16,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 0,
+          "dribbles_won": 0,
+          "interceptions": 0
         }
       ]
     },
@@ -1291,7 +1586,7 @@
         },
         "primary_color": "#FFFFFF",
         "secondary_color": "#18181B",
-        "logo_url": null
+        "logo_url": "/logos/al-sadd.png"
       },
       "away_team": {
         "id": "lusail",
@@ -1307,7 +1602,7 @@
         },
         "primary_color": "#c7d0d8",
         "secondary_color": "#B8935A",
-        "logo_url": null
+        "logo_url": "/logos/lusail.png"
       },
       "home_goals": 3,
       "away_goals": 2,
@@ -1410,9 +1705,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 17,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "2346710",
@@ -1428,9 +1728,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 4,
-          "duels_won": 11
+          "duels_won": 11,
+          "shots": 1,
+          "passes_completed": 31,
+          "dribbles_won": 2,
+          "interceptions": 2
         },
         {
           "player_id": "329832",
@@ -1446,9 +1751,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 1,
+          "passes_completed": 71,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "67865822",
@@ -1464,9 +1774,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 55,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "63037150",
@@ -1482,9 +1797,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 27,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "39433433",
@@ -1500,9 +1820,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 20,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 29,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "173983",
@@ -1518,9 +1843,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 80,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 3,
+          "passes_completed": 50,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "613844",
@@ -1536,9 +1866,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 3,
+          "passes_completed": 35,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "10120332",
@@ -1554,9 +1889,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 50,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 20,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "56162394",
@@ -1572,9 +1912,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 24,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "8433790",
@@ -1590,9 +1935,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 11,
+          "dribbles_won": 2,
+          "interceptions": 1
         },
         {
           "player_id": "15496954",
@@ -1608,9 +1958,14 @@
           "position_line": 5,
           "field_position": 18,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 9,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "6568127",
@@ -1626,9 +1981,14 @@
           "position_line": 5,
           "field_position": 16,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66391261",
@@ -1644,9 +2004,14 @@
           "position_line": 5,
           "field_position": 20,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 7,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "681242",
@@ -1662,9 +2027,14 @@
           "position_line": 5,
           "field_position": 14,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 7,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "71346953",
@@ -1680,9 +2050,14 @@
           "position_line": 5,
           "field_position": 23,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 3,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "71899224",
@@ -1698,9 +2073,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 25,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "41063742",
@@ -1716,9 +2096,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 4,
-          "duels_won": 9
+          "duels_won": 9,
+          "shots": 0,
+          "passes_completed": 26,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "47750680",
@@ -1734,9 +2119,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 1,
+          "passes_completed": 44,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "8050353",
@@ -1752,9 +2142,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 1,
+          "passes_completed": 51,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "78275553",
@@ -1770,9 +2165,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 3,
           "tackles": 2,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 1,
+          "passes_completed": 28,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "480874",
@@ -1788,9 +2188,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 50,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 3,
+          "passes_completed": 45,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "78275557",
@@ -1806,9 +2211,14 @@
           "position_line": 4,
           "field_position": 7,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 3,
-          "duels_won": 9
+          "duels_won": 9,
+          "shots": 1,
+          "passes_completed": 20,
+          "dribbles_won": 3,
+          "interceptions": 0
         },
         {
           "player_id": "12515163",
@@ -1824,9 +2234,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 33,
+          "position_group": "MID",
           "key_passes": 4,
           "tackles": 1,
-          "duels_won": 8
+          "duels_won": 8,
+          "shots": 2,
+          "passes_completed": 33,
+          "dribbles_won": 2,
+          "interceptions": 0
         },
         {
           "player_id": "51879478",
@@ -1842,9 +2257,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 66,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 21,
+          "dribbles_won": 0,
+          "interceptions": 4
         },
         {
           "player_id": "50926064",
@@ -1860,9 +2280,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 10,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "72994",
@@ -1878,9 +2303,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 2,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 5,
+          "passes_completed": 15,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "78275555",
@@ -1896,9 +2326,14 @@
           "position_line": 5,
           "field_position": 21,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 9,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "60228866",
@@ -1914,9 +2349,14 @@
           "position_line": 5,
           "field_position": 14,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 2,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "8433795",
@@ -1932,9 +2372,14 @@
           "position_line": 5,
           "field_position": 13,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 3,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "76170718",
@@ -1950,9 +2395,14 @@
           "position_line": 5,
           "field_position": 19,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 1,
+          "dribbles_won": 0,
+          "interceptions": 0
         }
       ]
     },
@@ -1980,7 +2430,7 @@
         },
         "primary_color": "#E0CB05",
         "secondary_color": "#1D4ED8",
-        "logo_url": null
+        "logo_url": "/logos/al-gharafa.png"
       },
       "away_team": {
         "id": "al-arabi",
@@ -1996,7 +2446,7 @@
         },
         "primary_color": "#FF0000",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-arabi.png"
       },
       "home_goals": 3,
       "away_goals": 2,
@@ -2099,9 +2549,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 12,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "1765553",
@@ -2117,9 +2572,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 25,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 21,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "356709",
@@ -2135,9 +2595,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 50,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 1,
+          "passes_completed": 43,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "67752387",
@@ -2153,9 +2618,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 75,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 1,
+          "passes_completed": 30,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "62966733",
@@ -2171,9 +2641,14 @@
           "position_line": 3,
           "field_position": 5,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 42,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "46866788",
@@ -2189,9 +2664,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 33,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 8
+          "duels_won": 8,
+          "shots": 4,
+          "passes_completed": 35,
+          "dribbles_won": 2,
+          "interceptions": 2
         },
         {
           "player_id": "66528866",
@@ -2207,9 +2687,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 7
+          "duels_won": 7,
+          "shots": 2,
+          "passes_completed": 29,
+          "dribbles_won": 2,
+          "interceptions": 0
         },
         {
           "player_id": "6152292",
@@ -2225,9 +2710,14 @@
           "position_line": 3,
           "field_position": 8,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 4,
           "tackles": 3,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 1,
+          "passes_completed": 23,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "97262",
@@ -2243,9 +2733,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 8,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 4,
+          "passes_completed": 34,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "64870140",
@@ -2261,9 +2756,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 3,
+          "passes_completed": 10,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "982966",
@@ -2279,9 +2779,14 @@
           "position_line": 4,
           "field_position": 11,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 1,
+          "passes_completed": 22,
+          "dribbles_won": 1,
+          "interceptions": 2
         },
         {
           "player_id": "3217507",
@@ -2297,9 +2802,14 @@
           "position_line": 4,
           "field_position": 14,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 0,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "1206575",
@@ -2315,9 +2825,14 @@
           "position_line": 4,
           "field_position": 12,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 4,
+          "passes_completed": 13,
+          "dribbles_won": 3,
+          "interceptions": 0
         },
         {
           "player_id": "70880219",
@@ -2333,9 +2848,14 @@
           "position_line": 4,
           "field_position": 18,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 1,
+          "passes_completed": 1,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66398966",
@@ -2351,9 +2871,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 29,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "48083616",
@@ -2369,9 +2894,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 3,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 24,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "75519715",
@@ -2387,9 +2917,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 25,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66222999",
@@ -2405,9 +2940,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 8
+          "duels_won": 8,
+          "shots": 0,
+          "passes_completed": 45,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "66499958",
@@ -2423,9 +2963,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 22,
+          "dribbles_won": 1,
+          "interceptions": 3
         },
         {
           "player_id": "29828294",
@@ -2441,9 +2986,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 3,
+          "passes_completed": 29,
+          "dribbles_won": 2,
+          "interceptions": 0
         },
         {
           "player_id": "333316",
@@ -2459,9 +3009,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 33,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 45,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "70918990",
@@ -2477,9 +3032,14 @@
           "position_line": 3,
           "field_position": 8,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 18,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "280286",
@@ -2495,9 +3055,14 @@
           "position_line": 3,
           "field_position": 9,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 4,
+          "passes_completed": 32,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "67757772",
@@ -2513,9 +3078,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 25,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 1,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "95490",
@@ -2531,9 +3101,14 @@
           "position_line": 4,
           "field_position": 11,
           "field_side": 75,
+          "position_group": "FWD",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 8
+          "duels_won": 8,
+          "shots": 1,
+          "passes_completed": 22,
+          "dribbles_won": 2,
+          "interceptions": 0
         },
         {
           "player_id": "354181",
@@ -2549,9 +3124,14 @@
           "position_line": 4,
           "field_position": 12,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 1,
+          "passes_completed": 21,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "67846817",
@@ -2567,9 +3147,14 @@
           "position_line": 4,
           "field_position": 19,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "1383831",
@@ -2585,9 +3170,14 @@
           "position_line": 4,
           "field_position": 16,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 3,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "481827",
@@ -2603,9 +3193,14 @@
           "position_line": 4,
           "field_position": 14,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 1,
+          "passes_completed": 20,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "70959684",
@@ -2621,9 +3216,14 @@
           "position_line": 4,
           "field_position": 21,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 8,
+          "dribbles_won": 0,
+          "interceptions": 1
         }
       ]
     },
@@ -2651,7 +3251,7 @@
         },
         "primary_color": "#FBFF00",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-wakrah.png"
       },
       "away_team": {
         "id": "al-sailiya",
@@ -2667,7 +3267,7 @@
         },
         "primary_color": "#000066",
         "secondary_color": "#0F172A",
-        "logo_url": null
+        "logo_url": "/logos/al-sailiya.png"
       },
       "home_goals": 2,
       "away_goals": 3,
@@ -2770,9 +3370,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 18,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "6452640",
@@ -2788,9 +3393,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 29,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "416177",
@@ -2806,9 +3416,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 51,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "67895619",
@@ -2824,9 +3439,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 21,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66405899",
@@ -2842,9 +3462,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 0,
+          "passes_completed": 18,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "3055840",
@@ -2860,9 +3485,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 20,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 3,
-          "duels_won": 9
+          "duels_won": 9,
+          "shots": 3,
+          "passes_completed": 42,
+          "dribbles_won": 2,
+          "interceptions": 3
         },
         {
           "player_id": "70867636",
@@ -2878,9 +3508,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 80,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 7
+          "duels_won": 7,
+          "shots": 0,
+          "passes_completed": 42,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "66641438",
@@ -2896,9 +3531,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 0,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 2,
+          "passes_completed": 39,
+          "dribbles_won": 3,
+          "interceptions": 0
         },
         {
           "player_id": "138546",
@@ -2914,9 +3554,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 50,
+          "position_group": "MID",
           "key_passes": 5,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 2,
+          "passes_completed": 43,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "51439302",
@@ -2932,9 +3577,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 2,
+          "passes_completed": 10,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "72478439",
@@ -2950,9 +3600,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 3,
           "tackles": 2,
-          "duels_won": 7
+          "duels_won": 7,
+          "shots": 1,
+          "passes_completed": 10,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "3403493",
@@ -2968,9 +3623,14 @@
           "position_line": 5,
           "field_position": 17,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 18,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "426536",
@@ -2986,9 +3646,14 @@
           "position_line": 5,
           "field_position": 12,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 8,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "5548320",
@@ -3004,9 +3669,14 @@
           "position_line": 5,
           "field_position": 18,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 3,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "829574",
@@ -3022,9 +3692,14 @@
           "position_line": 5,
           "field_position": 13,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 1,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "75401106",
@@ -3040,9 +3715,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 16,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66391262",
@@ -3058,9 +3738,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 25,
+          "dribbles_won": 0,
+          "interceptions": 5
         },
         {
           "player_id": "2557783",
@@ -3076,9 +3761,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 1,
+          "passes_completed": 29,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "50575197",
@@ -3094,9 +3784,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 19,
+          "dribbles_won": 0,
+          "interceptions": 4
         },
         {
           "player_id": "66398938",
@@ -3112,9 +3807,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 7,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "71166654",
@@ -3130,9 +3830,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 20,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 1,
+          "passes_completed": 28,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "500031",
@@ -3148,9 +3853,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 80,
+          "position_group": "MID",
           "key_passes": 3,
           "tackles": 1,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 1,
+          "passes_completed": 44,
+          "dribbles_won": 3,
+          "interceptions": 3
         },
         {
           "player_id": "526756",
@@ -3166,9 +3876,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 3,
+          "passes_completed": 16,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "17496903",
@@ -3184,9 +3899,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 50,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 0
+          "duels_won": 0,
+          "shots": 0,
+          "passes_completed": 2,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "44727777",
@@ -3202,9 +3922,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 1,
+          "passes_completed": 13,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "169681",
@@ -3220,9 +3945,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 9
+          "duels_won": 9,
+          "shots": 7,
+          "passes_completed": 20,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "67686860",
@@ -3238,9 +3968,14 @@
           "position_line": 5,
           "field_position": 20,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 3,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66399147",
@@ -3256,9 +3991,14 @@
           "position_line": 5,
           "field_position": 17,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 1,
+          "passes_completed": 15,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "53069005",
@@ -3274,9 +4014,14 @@
           "position_line": 5,
           "field_position": 14,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 0,
+          "passes_completed": 6,
+          "dribbles_won": 2,
+          "interceptions": 0
         },
         {
           "player_id": "77648028",
@@ -3292,9 +4037,14 @@
           "position_line": 5,
           "field_position": 23,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 4,
+          "dribbles_won": 0,
+          "interceptions": 1
         }
       ]
     },
@@ -3322,7 +4072,7 @@
         },
         "primary_color": "#0000FF",
         "secondary_color": "#FFFFFF",
-        "logo_url": null
+        "logo_url": "/logos/al-shahaniya.png"
       },
       "away_team": {
         "id": "al-rayyan",
@@ -3338,7 +4088,7 @@
         },
         "primary_color": "#F40101",
         "secondary_color": "#0A0A0A",
-        "logo_url": null
+        "logo_url": "/logos/al-rayyan.png"
       },
       "home_goals": 3,
       "away_goals": 5,
@@ -3477,9 +4227,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 17,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66398963",
@@ -3495,9 +4250,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 19,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "3509038",
@@ -3513,9 +4273,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 35,
+          "dribbles_won": 1,
+          "interceptions": 3
         },
         {
           "player_id": "343397",
@@ -3531,9 +4296,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 2,
           "tackles": 1,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 1,
+          "passes_completed": 49,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "5009580",
@@ -3549,9 +4319,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 24,
+          "dribbles_won": 0,
+          "interceptions": 4
         },
         {
           "player_id": "62289546",
@@ -3567,9 +4342,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 20,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 9
+          "duels_won": 9,
+          "shots": 2,
+          "passes_completed": 47,
+          "dribbles_won": 2,
+          "interceptions": 1
         },
         {
           "player_id": "56480104",
@@ -3585,9 +4365,14 @@
           "position_line": 3,
           "field_position": 7,
           "field_side": 80,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 2,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 13,
+          "dribbles_won": 1,
+          "interceptions": 2
         },
         {
           "player_id": "70840862",
@@ -3603,9 +4388,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 4,
+          "passes_completed": 13,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "3071293",
@@ -3621,9 +4411,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 50,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 8
+          "duels_won": 8,
+          "shots": 4,
+          "passes_completed": 41,
+          "dribbles_won": 5,
+          "interceptions": 1
         },
         {
           "player_id": "62986601",
@@ -3639,9 +4434,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 3,
+          "passes_completed": 19,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "59364649",
@@ -3657,9 +4457,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 6
+          "duels_won": 6,
+          "shots": 1,
+          "passes_completed": 9,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "324775",
@@ -3675,9 +4480,14 @@
           "position_line": 5,
           "field_position": 12,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 23,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "6438695",
@@ -3693,9 +4503,14 @@
           "position_line": 5,
           "field_position": 15,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 1,
+          "passes_completed": 3,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66469086",
@@ -3711,9 +4526,14 @@
           "position_line": 5,
           "field_position": 21,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 2,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "47319920",
@@ -3729,9 +4549,14 @@
           "position_line": 5,
           "field_position": 16,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 2,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "50461093",
@@ -3747,9 +4572,14 @@
           "position_line": 1,
           "field_position": 1,
           "field_side": 50,
+          "position_group": "GK",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 18,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "8433792",
@@ -3765,9 +4595,14 @@
           "position_line": 2,
           "field_position": 2,
           "field_side": 0,
+          "position_group": "DEF",
           "key_passes": 4,
           "tackles": 1,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 51,
+          "dribbles_won": 0,
+          "interceptions": 2
         },
         {
           "player_id": "2713882",
@@ -3783,9 +4618,14 @@
           "position_line": 2,
           "field_position": 3,
           "field_side": 33,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 67,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "63029050",
@@ -3801,9 +4641,14 @@
           "position_line": 2,
           "field_position": 4,
           "field_side": 66,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 41,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "50461094",
@@ -3819,9 +4664,14 @@
           "position_line": 2,
           "field_position": 5,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 1,
+          "passes_completed": 45,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "71037298",
@@ -3837,9 +4687,14 @@
           "position_line": 3,
           "field_position": 6,
           "field_side": 50,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 1,
-          "duels_won": 5
+          "duels_won": 5,
+          "shots": 0,
+          "passes_completed": 47,
+          "dribbles_won": 0,
+          "interceptions": 1
         },
         {
           "player_id": "612126",
@@ -3855,9 +4710,14 @@
           "position_line": 4,
           "field_position": 7,
           "field_side": 0,
+          "position_group": "FWD",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 7,
+          "passes_completed": 19,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "506158",
@@ -3873,9 +4733,14 @@
           "position_line": 4,
           "field_position": 8,
           "field_side": 33,
+          "position_group": "MID",
           "key_passes": 3,
           "tackles": 1,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 0,
+          "passes_completed": 29,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "3097248",
@@ -3891,9 +4756,14 @@
           "position_line": 4,
           "field_position": 9,
           "field_side": 66,
+          "position_group": "MID",
           "key_passes": 2,
           "tackles": 0,
-          "duels_won": 2
+          "duels_won": 2,
+          "shots": 1,
+          "passes_completed": 38,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "50554203",
@@ -3909,9 +4779,14 @@
           "position_line": 4,
           "field_position": 10,
           "field_side": 100,
+          "position_group": "MID",
           "key_passes": 4,
           "tackles": 1,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 8,
+          "passes_completed": 27,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "317938",
@@ -3927,9 +4802,14 @@
           "position_line": 5,
           "field_position": 11,
           "field_side": 50,
+          "position_group": "FWD",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 4
+          "duels_won": 4,
+          "shots": 6,
+          "passes_completed": 27,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "64932188",
@@ -3945,9 +4825,14 @@
           "position_line": 5,
           "field_position": 17,
           "field_side": null,
+          "position_group": "FWD",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 2,
+          "passes_completed": 8,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "71052059",
@@ -3963,9 +4848,14 @@
           "position_line": 5,
           "field_position": 22,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 3,
           "tackles": 0,
-          "duels_won": 1
+          "duels_won": 1,
+          "shots": 0,
+          "passes_completed": 8,
+          "dribbles_won": 1,
+          "interceptions": 1
         },
         {
           "player_id": "454341",
@@ -3981,9 +4871,14 @@
           "position_line": 5,
           "field_position": 12,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 1,
           "tackles": 0,
-          "duels_won": 3
+          "duels_won": 3,
+          "shots": 0,
+          "passes_completed": 42,
+          "dribbles_won": 1,
+          "interceptions": 0
         },
         {
           "player_id": "65438064",
@@ -3999,9 +4894,14 @@
           "position_line": 5,
           "field_position": 18,
           "field_side": null,
+          "position_group": "MID",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 2,
+          "passes_completed": 5,
+          "dribbles_won": 0,
+          "interceptions": 0
         },
         {
           "player_id": "66399101",
@@ -4017,9 +4917,14 @@
           "position_line": 5,
           "field_position": 19,
           "field_side": null,
+          "position_group": "DEF",
           "key_passes": 0,
           "tackles": 0,
-          "duels_won": null
+          "duels_won": null,
+          "shots": 0,
+          "passes_completed": 5,
+          "dribbles_won": 0,
+          "interceptions": 0
         }
       ]
     }

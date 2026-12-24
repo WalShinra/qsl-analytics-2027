@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-22T21:11:06.309025Z",
+  "generated_at": "2026-12-24T11:50:32.588536Z",
   "rounds_processed": 12,
   "clubs_count": 12,
   "matches_finished": 72,
@@ -23,6 +23,7 @@
         "en": "RAY",
         "fr": "RAY"
       },
+      "logo_url": "/logos/al-rayyan.png",
       "played": 12,
       "won": 8,
       "drawn": 4,
@@ -64,6 +65,7 @@
         "en": "DUH",
         "fr": "DUH"
       },
+      "logo_url": "/logos/al-duhail.png",
       "played": 12,
       "won": 8,
       "drawn": 3,
@@ -105,6 +107,7 @@
         "en": "SAD",
         "fr": "SAD"
       },
+      "logo_url": "/logos/al-sadd.png",
       "played": 12,
       "won": 7,
       "drawn": 1,
@@ -146,6 +149,7 @@
         "en": "SHM",
         "fr": "SHM"
       },
+      "logo_url": "/logos/al-shamal.png",
       "played": 12,
       "won": 4,
       "drawn": 5,
@@ -187,6 +191,7 @@
         "en": "LUS",
         "fr": "LUS"
       },
+      "logo_url": "/logos/lusail.png",
       "played": 12,
       "won": 4,
       "drawn": 3,
@@ -228,6 +233,7 @@
         "en": "GHA",
         "fr": "GHA"
       },
+      "logo_url": "/logos/al-gharafa.png",
       "played": 12,
       "won": 4,
       "drawn": 3,
@@ -269,6 +275,7 @@
         "en": "WAK",
         "fr": "WAK"
       },
+      "logo_url": "/logos/al-wakrah.png",
       "played": 12,
       "won": 4,
       "drawn": 3,
@@ -310,6 +317,7 @@
         "en": "ARA",
         "fr": "ARA"
       },
+      "logo_url": "/logos/al-arabi.png",
       "played": 12,
       "won": 3,
       "drawn": 5,
@@ -351,6 +359,7 @@
         "en": "AHL",
         "fr": "AHL"
       },
+      "logo_url": "/logos/al-ahli.png",
       "played": 12,
       "won": 3,
       "drawn": 5,
@@ -392,6 +401,7 @@
         "en": "SHH",
         "fr": "SHH"
       },
+      "logo_url": "/logos/al-shahaniya.png",
       "played": 12,
       "won": 4,
       "drawn": 2,
@@ -433,6 +443,7 @@
         "en": "QSC",
         "fr": "QSC"
       },
+      "logo_url": "/logos/qatar-sc.png",
       "played": 12,
       "won": 2,
       "drawn": 5,
@@ -474,6 +485,7 @@
         "en": "SAI",
         "fr": "SAI"
       },
+      "logo_url": "/logos/al-sailiya.png",
       "played": 12,
       "won": 1,
       "drawn": 1,

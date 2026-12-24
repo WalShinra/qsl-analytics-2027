@@ -152,4 +152,26 @@ describe("exportPng", () => {
       }),
     ).rejects.toThrow("canvas fail");
   });
+
+  it("builds deterministic matrix filenames and supports 1200x900 matrix preset", async () => {
+    const { buildExportFilename, waitForImages } = await import("@/lib/exportPng");
+    expect(
+      buildExportFilename({
+        kind: "matrix",
+        slug: "efficiency",
+        preset: "matrix",
+        locale: "fr",
+      }),
+    ).toBe("qsl-matrix-efficiency-matrix-fr.png");
+
+    const node = document.createElement("div");
+    await expect(waitForImages(node, 50)).resolves.toBeUndefined();
+    const res = await exportNodeToPng(node, {
+      preset: "matrix",
+      filename: "qsl-matrix-efficiency-matrix-fr.png",
+      locale: "fr",
+    });
+    expect(res.width).toBe(1200);
+    expect(res.height).toBe(900);
+  });
 });

@@ -16,7 +16,9 @@ from pipeline.analytics import (
     build_matches,
     build_players,
     build_standings,
+    compute_percentile_rank,
     compute_poisson_match_probabilities,
+    cosine_similarity_pct,
     estimate_team_xg,
     format_display_minute,
     get_time_interval,
@@ -1551,3 +1553,285 @@ class TestMatchLineups:
         assert lu_empty is not None and lu_empty.available is False
         assert lu_empty.home is None and lu_empty.away is None
         assert lu_empty.best_rating_player_ids == []
+
+
+# ---------------------------------------------------------------------------
+# 9. Tactical matrix (clubs.json) & own_goals_for
+# ---------------------------------------------------------------------------
+
+
+class TestTacticalMatrixAndOwnGoals:
+    def test_per_match_averages_league_averages_own_goals_and_logo_url(self) -> None:
+        c1 = ClubRef(
+            id="al_alpha",
+            name=LocalizedText(ar="ألفا", en="Alpha", fr="Alpha"),
+            logo_url="/logos/al_alpha.png",
+        )
+        c2 = ClubRef(
+            id="al_beta",
+            name=LocalizedText(ar="بيتا", en="Beta", fr="Beta"),
+            logo_url="/logos/al_beta.png",
+        )
+        c3 = ClubRef(
+            id="al_gamma",
+            name=LocalizedText(ar="غاما", en="Gamma", fr="Gamma"),
+            logo_url="/logos/al_gamma.png",
+        )
+
+        # Match 1: c1 vs c2 (full stats, plus 1 own goal benefiting c1).
+        m1 = MatchInput(
+            match_id="tm1",
+            round_number=1,
+            kickoff_utc=FIXED_TS,
+            home_team=c1,
+            away_team=c2,
+            home_goals=2,
+            away_goals=1,
+            xg_home=2.0,
+            xg_away=1.0,
+            possession_home=60.0,
+            possession_away=40.0,
+            passes_final_third_home=80,
+            passes_final_third_away=40,
+            big_chances_home=4,
+            big_chances_away=2,
+            goals=[
+                GoalEvent(minute=10, team_id=c1.id, is_own_goal=True),
+                GoalEvent(minute=50, team_id=c1.id),
+                GoalEvent(minute=75, team_id=c2.id),
+            ],
+        )
+        # Match 2: c1 vs c3 (no xG, no tactical stats -> must NOT dilute c1 averages or turn c3 into 0.0).
+        m2 = MatchInput(
+            match_id="tm2",
+            round_number=2,
+            kickoff_utc=FIXED_TS,
+            home_team=c1,
+            away_team=c3,
+            home_goals=1,
+            away_goals=0,
+            xg_home=None,
+            xg_away=None,
+        )
+
+        rounds = [
+            RoundFile(round_number=1, matches=[m1]),
+            RoundFile(round_number=2, matches=[m2]),
+        ]
+        st = build_standings(rounds, generated_at=FIXED_TS)
+        cl = build_clubs(rounds, standings=st, generated_at=FIXED_TS)
+
+        st_by_id = {r.club_id: r for r in st.standings}
+        assert st_by_id[c1.id].logo_url == "/logos/al_alpha.png"
+
+        by_id = {c.club_id: c for c in cl.clubs}
+        p1, p2, p3 = by_id[c1.id], by_id[c2.id], by_id[c3.id]
+
+        assert p1.logo_url == "/logos/al_alpha.png"
+        assert p1.own_goals_for == 1
+        assert p1.xg_for_per_match == 2.0
+        assert p1.xg_against_per_match == 1.0
+        assert p1.avg_possession == 60.0
+        assert p1.passes_final_third_per_match == 80.0
+        assert p1.big_chances_per_match == 4.0
+
+        assert p2.own_goals_for == 0
+        assert p2.xg_for_per_match == 1.0
+        assert p2.xg_against_per_match == 2.0
+        assert p2.avg_possession == 40.0
+        assert p2.passes_final_third_per_match == 40.0
+        assert p2.big_chances_per_match == 2.0
+
+        assert p3.own_goals_for == 0
+        assert p3.xg_for_per_match is None
+        assert p3.xg_against_per_match is None
+        assert p3.avg_possession is None
+        assert p3.passes_final_third_per_match is None
+        assert p3.big_chances_per_match is None
+
+        assert cl.league_averages is not None
+        assert cl.league_averages.xg_for_per_match == 1.5
+        assert cl.league_averages.xg_against_per_match == 1.5
+        assert cl.league_averages.avg_possession == 50.0
+        assert cl.league_averages.passes_final_third_per_match == 60.0
+        assert cl.league_averages.big_chances_per_match == 3.0
+
+
+# ---------------------------------------------------------------------------
+# 10. Scouting engine: percentiles & cosine similarity
+# ---------------------------------------------------------------------------
+
+
+class TestScoutingEngine:
+    def test_percentile_rank_helpers(self) -> None:
+        cohort = [1.0, 2.0, 3.0, 4.0, 5.0]
+        assert compute_percentile_rank(1.0, cohort) == 0
+        assert compute_percentile_rank(3.0, cohort) == 50
+        assert compute_percentile_rank(5.0, cohort) == 99
+        # Single value & all-equal cohorts return 50.
+        assert compute_percentile_rank(7.5, [7.5]) == 50
+        assert compute_percentile_rank(2.0, [2.0, 2.0, 2.0]) == 50
+        # Ties take mid-rank.
+        tied = [1.0, 2.0, 2.0, 5.0]
+        assert compute_percentile_rank(2.0, tied) == int(round(((1 + 0.5) / 3) * 99))
+
+    def test_cosine_similarity_pct_helpers(self) -> None:
+        assert cosine_similarity_pct([1.0, 2.0, -1.0], [2.0, 4.0, -2.0]) == 100.0
+        assert cosine_similarity_pct([1.0, 0.0], [0.0, 1.0]) == 50.0
+        assert cosine_similarity_pct([1.0, -2.0], [-1.0, 2.0]) == 0.0
+        assert cosine_similarity_pct([0.0, 0.0], [0.0, 0.0]) == 100.0
+        assert cosine_similarity_pct([0.0, 0.0], [1.0, 2.0]) == 50.0
+
+    def test_build_players_percentiles_similarity_and_local_u21_filter(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+
+        def _make_player(
+            pid: str,
+            name: str,
+            cat: PlayerCategory,
+            pos: str,
+            *,
+            minutes: int = 90,
+            goals: int = 0,
+            assists: int = 0,
+            kp: int = 0,
+            shots: int = 0,
+            tackles: int = 0,
+            rating: float = 7.0,
+            duels: int = 4,
+            passes: int = 30,
+            dribbles: int = 1,
+            interceptions: int = 1,
+            team: ClubRef = c1,
+        ) -> PlayerAppearance:
+            return PlayerAppearance(
+                player_id=pid,
+                name=name,
+                team_id=team.id,
+                category=cat,
+                position_group=pos,  # type: ignore[arg-type]
+                minutes_played=minutes,
+                started=True,
+                goals=goals,
+                assists=assists,
+                key_passes=kp,
+                shots=shots,
+                tackles=tackles,
+                rating=rating,
+                duels_won=duels,
+                passes_completed=passes,
+                dribbles_won=dribbles,
+                interceptions=interceptions,
+            )
+
+        # Build 2 rounds of 90 minutes each (180 min total for regulars).
+        star_specs = [
+            # Foreign star attacker (high goals, high shots, low tackles)
+            ("fwd_foreign_star", "Foreign Star", PlayerCategory.FOREIGN, "FWD", 2, 1, 3, 5, 0, 8.2, 5, 25, 4, 0),
+            # Near-identical talented replacement (should rank #1 in similar_local_u21)
+            ("fwd_talented_clone", "U21 Clone", PlayerCategory.TALENTED, "FWD", 2, 1, 3, 5, 0, 8.1, 5, 24, 4, 0),
+            # 6 more FWDs to verify top-5 capping
+            ("fwd_local_a", "Local Fwd A", PlayerCategory.LOCAL, "FWD", 1, 0, 1, 3, 1, 7.2, 4, 22, 2, 0),
+            ("fwd_local_b", "Local Fwd B", PlayerCategory.LOCAL, "FWD", 0, 0, 0, 1, 3, 6.5, 6, 15, 0, 2),
+            ("fwd_foreign_b", "Foreign Fwd B", PlayerCategory.FOREIGN, "FWD", 0, 1, 1, 2, 2, 6.8, 3, 18, 1, 1),
+            ("fwd_foreign_c", "Foreign Fwd C", PlayerCategory.FOREIGN, "FWD", 1, 1, 2, 3, 1, 7.5, 4, 20, 2, 0),
+            ("fwd_local_c", "Local Fwd C", PlayerCategory.LOCAL, "FWD", 0, 0, 1, 2, 2, 6.6, 3, 19, 1, 1),
+            ("fwd_talented_b", "U21 Fwd B", PlayerCategory.TALENTED, "FWD", 0, 0, 0, 1, 4, 6.3, 7, 14, 0, 2),
+            # Goalkeepers (percentiles only, NO similarity lists)
+            ("gk_1", "Keeper 1", PlayerCategory.LOCAL, "GK", 0, 0, 0, 0, 0, 7.6, 1, 28, 0, 0),
+            ("gk_2", "Keeper 2", PlayerCategory.FOREIGN, "GK", 0, 0, 0, 0, 0, 6.8, 0, 22, 0, 0),
+        ]
+
+        r1_players = []
+        r2_players = []
+        for idx, spec in enumerate(star_specs):
+            pid, name, cat, pos, g, a, kp, sh, tk, rat, dl, ps, dr, ic = spec
+            team = c1 if idx % 2 == 0 else c2
+            r1_players.append(
+                _make_player(
+                    pid, name, cat, pos, minutes=90, goals=g, assists=a,
+                    kp=kp, shots=sh, tackles=tk, rating=rat, duels=dl,
+                    passes=ps, dribbles=dr, interceptions=ic, team=team,
+                )
+            )
+            r2_players.append(
+                _make_player(
+                    pid, name, cat, pos, minutes=90, goals=g, assists=a,
+                    kp=kp, shots=sh, tackles=tk, rating=rat, duels=dl,
+                    passes=ps, dribbles=dr, interceptions=ic, team=team,
+                )
+            )
+
+        # Add a <180 min FWD (90 min only) -> excluded from percentiles & similarity.
+        r1_players.append(
+            _make_player(
+                "fwd_short", "Short Cameo", PlayerCategory.LOCAL, "FWD",
+                minutes=90, goals=5, shots=8, rating=9.0, team=c1,
+            )
+        )
+
+        # Add a player switching MID (120 min) -> FWD (60 min): season position_group must be MID.
+        r1_players.append(
+            _make_player("multi_pos", "Utility Man", PlayerCategory.LOCAL, "MID", minutes=90, team=c2)
+        )
+        r2_players.append(
+            _make_player("multi_pos", "Utility Man", PlayerCategory.LOCAL, "MID", minutes=30, team=c2)
+        )
+        r1_players.append(
+            _make_player("mid_peer", "Mid Peer", PlayerCategory.LOCAL, "MID", minutes=90, team=c1)
+        )
+        r2_players.append(
+            _make_player("mid_peer", "Mid Peer", PlayerCategory.LOCAL, "MID", minutes=90, team=c1)
+        )
+
+        # Round 3 adds 60 min as FWD to multi_pos (total 120 MID vs 60 FWD -> MID).
+        r3_players = [
+            _make_player("multi_pos", "Utility Man", PlayerCategory.LOCAL, "FWD", minutes=60, team=c2),
+        ]
+
+        rounds = [
+            RoundFile(round_number=1, matches=[_base_match("s1", 1, c1, c2, players=r1_players, day=1)]),
+            RoundFile(round_number=2, matches=[_base_match("s2", 2, c1, c2, players=r2_players, day=8)]),
+            RoundFile(round_number=3, matches=[_base_match("s3", 3, c1, c2, players=r3_players, day=15)]),
+        ]
+        out = build_players(rounds, generated_at=FIXED_TS)
+        by_id = {p.player_id: p for p in out.players}
+
+        # <180 min excluded from scouting outputs
+        short = by_id["fwd_short"]
+        assert short.minutes_played == 90
+        assert short.percentiles is None
+        assert short.similar_all == []
+        assert short.similar_local_u21 == []
+
+        # Goalkeeper gets percentiles, no outfield similarity
+        gk1 = by_id["gk_1"]
+        assert gk1.position_group == "GK"
+        assert gk1.percentiles is not None
+        assert gk1.percentiles.avg_rating == 99
+        assert gk1.similar_all == []
+        assert gk1.similar_local_u21 == []
+
+        # Multi-position player resolved to MID by minutes-weighted mode
+        assert by_id["multi_pos"].position_group == "MID"
+
+        # Foreign star checks
+        star = by_id["fwd_foreign_star"]
+        assert star.position_group == "FWD"
+        assert star.percentiles is not None
+        assert star.percentiles.avg_rating == 99
+        assert star.percentiles.shots_per_90 is not None
+        assert star.percentiles.shots_per_90 >= 90
+        assert len(star.similar_all) == 5
+        assert all(m.player_id != star.player_id for m in star.similar_all)
+        assert star.similar_all[0].player_id == "fwd_talented_clone"
+        assert star.similar_all[0].similarity_pct >= 99.0
+
+        assert len(star.similar_local_u21) == 5
+        assert star.similar_local_u21[0].player_id == "fwd_talented_clone"
+        assert all(
+            m.category in (PlayerCategory.LOCAL, PlayerCategory.TALENTED)
+            for m in star.similar_local_u21
+        )
+        assert all(m.player_id != star.player_id for m in star.similar_local_u21)
+        assert all(0.0 <= m.similarity_pct <= 100.0 for m in star.similar_all)

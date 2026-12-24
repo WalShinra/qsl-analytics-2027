@@ -86,12 +86,19 @@ const KNOWN_QSL_CLUBS: Record<string, ClubBrandTheme> = {
     textOnPrimary: "#FFFFFF",
     monogram: { ar: "خور", en: "KHR", fr: "KHR" },
   },
-  al_shahania: {
+  al_shahaniya: {
     primary: "#1D4ED8",
     secondary: "#FFFFFF",
     accent: "#93C5FD",
     textOnPrimary: "#FFFFFF",
     monogram: { ar: "شحان", en: "SHH", fr: "SHH" },
+  },
+  lusail: {
+    primary: "#8A1538",
+    secondary: "#F8FAFC",
+    accent: "#B8935A",
+    textOnPrimary: "#FFFFFF",
+    monogram: { ar: "لوسيل", en: "LUS", fr: "LUS" },
   },
   al_sailiya: {
     primary: "#0EA5E9",
@@ -163,6 +170,17 @@ function buildInitials(name: string, locale: Locale): string {
     return `${words[0][0]}${words[1][0]}${words[1][1] ?? ""}`.toUpperCase().slice(0, 3);
   }
   return cleaned.replace(/[^A-Za-z0-9]/g, "").slice(0, 3).toUpperCase() || "QSL";
+}
+
+export function getClubLogoSrc(club: ClubRef): string {
+  if (club.logo_url && club.logo_url.trim().length > 0) {
+    return club.logo_url;
+  }
+  return `/logos/${club.id}.png`;
+}
+
+export function getClubAbbr(club: ClubRef, locale: Locale): string {
+  return getClubMonogram(club, locale);
 }
 
 export function getClubMonogram(club: ClubRef, locale: Locale): string {

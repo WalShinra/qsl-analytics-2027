@@ -17,16 +17,18 @@ export function useExportPng({
   successMessage,
   errorMessage,
   backgroundColor = "#FAF8F5",
+  initialPreset = "social",
 }: {
-  kind: "match" | "compare";
+  kind: "match" | "compare" | "matrix";
   slug: string;
   locale: Locale;
   exportingMessage: string;
   successMessage: string;
   errorMessage: string;
   backgroundColor?: string;
+  initialPreset?: ExportPresetId;
 }) {
-  const [preset, setPresetState] = useState<ExportPresetId>("social");
+  const [preset, setPresetState] = useState<ExportPresetId>(initialPreset);
   const [isExporting, setIsExporting] = useState(false);
   const [exportStatus, setExportStatus] = useState("");
   const [exportError, setExportError] = useState<string | null>(null);

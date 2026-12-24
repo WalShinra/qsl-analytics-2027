@@ -6,6 +6,7 @@ import { BidiNum, ScorePair } from "@/components/BidiNum";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { useLanguage } from "@/components/LanguageProvider";
 import { FormPips } from "@/components/studio/primitives";
+import { TacticalMatrix } from "@/components/TacticalMatrix";
 import {
   formatDecimal,
   formatSignedDecimal,
@@ -13,6 +14,7 @@ import {
   getLocalizedText,
 } from "@/lib/format";
 import type {
+  ClubsOutput,
   ClubStanding,
   MatchesOutput,
   StandingsOutput,
@@ -73,9 +75,11 @@ function SortGlyph({
 export function DashboardClient({
   standingsData,
   matchesData,
+  clubsData,
 }: {
   standingsData: StandingsOutput;
   matchesData: MatchesOutput;
+  clubsData?: ClubsOutput;
 }) {
   const { locale, t } = useLanguage();
   const [sortKey, setSortKey] = useState<SortKey>("rank");
@@ -965,6 +969,14 @@ export function DashboardClient({
             </div>
           )}
         </section>
+
+        {clubsData ? (
+          <TacticalMatrix
+            clubs={clubsData.clubs}
+            leagueAverages={clubsData.league_averages ?? null}
+            roundsProcessed={standingsData.rounds_processed}
+          />
+        ) : null}
 
         {/* Latest Round Matches (below table, 3-col editorial hairline grid) */}
         <aside

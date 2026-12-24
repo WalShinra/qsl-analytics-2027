@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Literal, Optional
+from typing import Literal, Optional, Sequence
 
 from pipeline.schemas import (
     AggregateXgSource,
@@ -18,6 +18,7 @@ from pipeline.schemas import (
     ClubSummary,
     EnrichedGoalEvent,
     GoalIntervalBucket,
+    LeagueTacticalAverages,
     LocalizedText,
     MatchCard,
     MatchesOutput,
@@ -35,14 +36,17 @@ from pipeline.schemas import (
     MatchXgStats,
     PlayerAppearance,
     PlayerCategory,
+    PlayerPercentiles,
     PlayerSeasonStats,
     PlayersOutput,
+    PositionGroup,
     QfaQuotaBreakdown,
     QfaQuotaRule,
     QuotaGroupStats,
     QuotaGroupVsLocal,
     QuotaUsageStats,
     RoundFile,
+    SimilarPlayerMatch,
     StandingsOutput,
 )
 
@@ -58,6 +62,31 @@ TIME_INTERVALS: tuple[IntervalLabel, ...] = (
 
 QFA_MAX_FOREIGN = 5
 QFA_MAX_TALENTED = 2
+
+SCOUTING_MIN_MINUTES = 180
+PERCENTILE_AXES: tuple[str, ...] = (
+    "goals_per_90",
+    "assists_per_90",
+    "key_passes_per_90",
+    "shots_per_90",
+    "tackles_per_90",
+    "avg_rating",
+    "duels_won_per_90",
+)
+SIMILARITY_AXES: tuple[str, ...] = (
+    "goals_per_90",
+    "assists_per_90",
+    "key_passes_per_90",
+    "shots_per_90",
+    "tackles_per_90",
+    "avg_rating",
+    "duels_won_per_90",
+    "passes_completed_per_90",
+    "dribbles_won_per_90",
+    "interceptions_per_90",
+)
+OUTFIELD_POSITIONS: tuple[PositionGroup, ...] = ("DEF", "MID", "FWD")
+_POSITION_TIE_ORDER: dict[PositionGroup, int] = {"GK": 0, "DEF": 1, "MID": 2, "FWD": 3}
 
 # Calibrated shot-based xG fallback weights (used only when provider xG is absent)
 XG_WEIGHT_PENALTY = 0.76
@@ -417,6 +446,7 @@ def build_standings(
                 club_id=cid,
                 name=acc.club.name,
                 short_name=acc.club.short_name,
+                logo_url=acc.club.logo_url,
                 played=acc.played,
                 won=acc.won,
                 drawn=acc.drawn,
@@ -523,6 +553,16 @@ class _ClubDetailAcc:
     points_after_scoring_first: int = 0
     matches_conceded_first: int = 0
     points_after_conceding_first: int = 0
+    own_goals_for: int = 0
+    xg_for_sum: float = 0.0
+    xg_against_sum: float = 0.0
+    xg_matches: int = 0
+    possession_sum: float = 0.0
+    possession_matches: int = 0
+    passes_final_third_sum: int = 0
+    passes_final_third_matches: int = 0
+    big_chances_sum: int = 0
+    big_chances_matches: int = 0
 
 
 def build_clubs(
@@ -564,6 +604,39 @@ def build_clubs(
                 else:
                     away_detail.goals_for_by_interval[interval] += 1
                     home_detail.goals_against_by_interval[interval] += 1
+                if goal.is_own_goal:
+                    details[goal.team_id].own_goals_for += 1
+
+        # Tactical matrix per-match accumulators
+        xg_h, xg_a, _ = resolve_match_xg(match)
+        if xg_h is not None and xg_a is not None:
+            home_detail.xg_for_sum += xg_h
+            home_detail.xg_against_sum += xg_a
+            home_detail.xg_matches += 1
+            away_detail.xg_for_sum += xg_a
+            away_detail.xg_against_sum += xg_h
+            away_detail.xg_matches += 1
+
+        if match.possession_home is not None:
+            home_detail.possession_sum += match.possession_home
+            home_detail.possession_matches += 1
+        if match.possession_away is not None:
+            away_detail.possession_sum += match.possession_away
+            away_detail.possession_matches += 1
+
+        if match.passes_final_third_home is not None:
+            home_detail.passes_final_third_sum += match.passes_final_third_home
+            home_detail.passes_final_third_matches += 1
+        if match.passes_final_third_away is not None:
+            away_detail.passes_final_third_sum += match.passes_final_third_away
+            away_detail.passes_final_third_matches += 1
+
+        if match.big_chances_home is not None:
+            home_detail.big_chances_sum += match.big_chances_home
+            home_detail.big_chances_matches += 1
+        if match.big_chances_away is not None:
+            away_detail.big_chances_sum += match.big_chances_away
+            away_detail.big_chances_matches += 1
 
         if match.goals:
             sorted_goals = sorted(match.goals, key=lambda g: (g.minute, g.extra_minute or 0))
@@ -665,6 +738,29 @@ def build_clubs(
                 club_id=row.club_id,
                 name=acc.club.name,
                 short_name=acc.club.short_name,
+                logo_url=acc.club.logo_url,
+                own_goals_for=acc.own_goals_for,
+                xg_for_per_match=(
+                    _round2(acc.xg_for_sum / acc.xg_matches) if acc.xg_matches > 0 else None
+                ),
+                xg_against_per_match=(
+                    _round2(acc.xg_against_sum / acc.xg_matches) if acc.xg_matches > 0 else None
+                ),
+                avg_possession=(
+                    _round2(acc.possession_sum / acc.possession_matches)
+                    if acc.possession_matches > 0
+                    else None
+                ),
+                passes_final_third_per_match=(
+                    _round2(acc.passes_final_third_sum / acc.passes_final_third_matches)
+                    if acc.passes_final_third_matches > 0
+                    else None
+                ),
+                big_chances_per_match=(
+                    _round2(acc.big_chances_sum / acc.big_chances_matches)
+                    if acc.big_chances_matches > 0
+                    else None
+                ),
                 summary=ClubSummary(
                     rank=row.rank,
                     expected_rank=row.expected_rank,
@@ -718,6 +814,24 @@ def build_clubs(
             )
         )
 
+    def _mean_attr(attr: str) -> Optional[float]:
+        vals = [getattr(c, attr) for c in clubs_list if getattr(c, attr) is not None]
+        if not vals:
+            return None
+        return _round2(sum(vals) / len(vals))
+
+    league_averages = (
+        LeagueTacticalAverages(
+            xg_for_per_match=_mean_attr("xg_for_per_match"),
+            xg_against_per_match=_mean_attr("xg_against_per_match"),
+            avg_possession=_mean_attr("avg_possession"),
+            passes_final_third_per_match=_mean_attr("passes_final_third_per_match"),
+            big_chances_per_match=_mean_attr("big_chances_per_match"),
+        )
+        if clubs_list
+        else None
+    )
+
     return ClubsOutput(
         season=season,
         league=league,
@@ -730,6 +844,7 @@ def build_clubs(
         ),
         clubs_count=len(clubs_list),
         xg_source=standings.xg_source,
+        league_averages=league_averages,
         clubs=clubs_list,
     )
 
@@ -973,6 +1088,136 @@ def build_match_lineups(match: MatchInput) -> MatchLineups:
     )
 
 
+def compute_percentile_rank(value: float, cohort_values: Sequence[float]) -> int:
+    """Compute an inclusive mid-rank percentile scaled cleanly to ``0..99``."""
+    n = len(cohort_values)
+    if n <= 1:
+        return 50
+    less = sum(1 for v in cohort_values if v < value)
+    equal = sum(1 for v in cohort_values if v == value)
+    if equal == n:
+        return 50
+    pct = (less + 0.5 * (equal - 1)) / (n - 1)
+    return min(99, max(0, int(round(pct * 99))))
+
+
+def cosine_similarity_pct(vec_a: Sequence[float], vec_b: Sequence[float]) -> float:
+    """Map cosine similarity in ``[-1, 1]`` to a ``0.0..100.0`` percentage."""
+    dot = 0.0
+    sq_a = 0.0
+    sq_b = 0.0
+    for a, b in zip(vec_a, vec_b):
+        dot += a * b
+        sq_a += a * a
+        sq_b += b * b
+    norm_a = math.sqrt(sq_a)
+    norm_b = math.sqrt(sq_b)
+    if norm_a < 1e-9 and norm_b < 1e-9:
+        cos = 1.0
+    elif norm_a < 1e-9 or norm_b < 1e-9:
+        cos = 0.0
+    else:
+        cos = max(-1.0, min(1.0, dot / (norm_a * norm_b)))
+    return round(((cos + 1.0) / 2.0) * 100.0, 1)
+
+
+def _enrich_players_scouting(
+    players: list[PlayerSeasonStats],
+    *,
+    min_minutes: int = SCOUTING_MIN_MINUTES,
+) -> None:
+    """Compute positional percentiles (0-99) and z-score cosine similarity matches in place."""
+    cohorts: dict[PositionGroup, list[PlayerSeasonStats]] = {}
+    for player in players:
+        if player.minutes_played >= min_minutes and player.position_group is not None:
+            cohorts.setdefault(player.position_group, []).append(player)
+
+    for pos_group, cohort in cohorts.items():
+        # 1. Positional percentiles (including GK for available axes)
+        axis_values: dict[str, list[float]] = {}
+        for axis in PERCENTILE_AXES:
+            axis_values[axis] = [
+                float(v) for p in cohort if (v := getattr(p, axis)) is not None
+            ]
+
+        for player in cohort:
+            pct_kwargs: dict[str, int] = {}
+            for axis in PERCENTILE_AXES:
+                raw_val = getattr(player, axis)
+                if raw_val is not None:
+                    pct_kwargs[axis] = compute_percentile_rank(float(raw_val), axis_values[axis])
+            if pct_kwargs:
+                player.percentiles = PlayerPercentiles(**pct_kwargs)
+
+        # 2. Cosine similarity on z-score normalized vectors (outfield positions only)
+        if pos_group not in OUTFIELD_POSITIONS or len(cohort) < 2:
+            continue
+
+        active_axes: list[tuple[str, float, float]] = []
+        for axis in SIMILARITY_AXES:
+            vals = [float(v) for p in cohort if (v := getattr(p, axis)) is not None]
+            if len(vals) < 2:
+                continue
+            mean = sum(vals) / len(vals)
+            var = sum((v - mean) ** 2 for v in vals) / len(vals)
+            std = math.sqrt(var)
+            active_axes.append((axis, mean, std))
+
+        if not active_axes:
+            continue
+
+        vectors: dict[tuple[str, str], list[float]] = {}
+        for player in cohort:
+            vec: list[float] = []
+            for axis, mean, std in active_axes:
+                raw_val = getattr(player, axis)
+                if raw_val is None or std < 1e-9:
+                    vec.append(0.0)
+                else:
+                    vec.append((float(raw_val) - mean) / std)
+            vectors[(player.club_id, player.player_id)] = vec
+
+        for player in cohort:
+            p_vec = vectors[(player.club_id, player.player_id)]
+            scored: list[tuple[float, PlayerSeasonStats]] = []
+            for candidate in cohort:
+                if candidate.player_id == player.player_id:
+                    continue
+                c_vec = vectors[(candidate.club_id, candidate.player_id)]
+                sim_pct = cosine_similarity_pct(p_vec, c_vec)
+                scored.append((sim_pct, candidate))
+
+            scored.sort(
+                key=lambda item: (
+                    -item[0],
+                    -item[1].minutes_played,
+                    item[1].player_id,
+                    item[1].club_id,
+                )
+            )
+            player.similar_all = [
+                SimilarPlayerMatch(
+                    player_id=c.player_id,
+                    name=c.name,
+                    club_id=c.club_id,
+                    category=c.category,
+                    similarity_pct=sim_pct,
+                )
+                for sim_pct, c in scored[:5]
+            ]
+            player.similar_local_u21 = [
+                SimilarPlayerMatch(
+                    player_id=c.player_id,
+                    name=c.name,
+                    club_id=c.club_id,
+                    category=c.category,
+                    similarity_pct=sim_pct,
+                )
+                for sim_pct, c in scored
+                if c.category in (PlayerCategory.LOCAL, PlayerCategory.TALENTED)
+            ][:5]
+
+
 @dataclass
 class _PlayerSeasonAcc:
     player_id: str
@@ -996,6 +1241,23 @@ class _PlayerSeasonAcc:
     tackles: int = 0
     tackles_minutes: int = 0
     has_tackles: bool = False
+    shots: int = 0
+    shots_minutes: int = 0
+    has_shots: bool = False
+    passes_completed: int = 0
+    passes_completed_minutes: int = 0
+    has_passes_completed: bool = False
+    dribbles_won: int = 0
+    dribbles_won_minutes: int = 0
+    has_dribbles_won: bool = False
+    interceptions: int = 0
+    interceptions_minutes: int = 0
+    has_interceptions: bool = False
+    duels_won: int = 0
+    duels_won_minutes: int = 0
+    has_duels_won: bool = False
+    position_minutes: dict[PositionGroup, int] = field(default_factory=dict)
+    position_apps: dict[PositionGroup, int] = field(default_factory=dict)
 
 
 def build_players(
@@ -1040,6 +1302,13 @@ def build_players(
             acc.minutes_played += player.minutes_played
             acc.goals += player.goals
             acc.assists += player.assists
+            if player.position_group is not None:
+                acc.position_minutes[player.position_group] = (
+                    acc.position_minutes.get(player.position_group, 0) + player.minutes_played
+                )
+                acc.position_apps[player.position_group] = (
+                    acc.position_apps.get(player.position_group, 0) + 1
+                )
             if player.rating is not None:
                 acc.rating_sum += player.rating
                 acc.rating_count += 1
@@ -1051,6 +1320,26 @@ def build_players(
                 acc.tackles += player.tackles
                 acc.tackles_minutes += player.minutes_played
                 acc.has_tackles = True
+            if player.shots is not None:
+                acc.shots += player.shots
+                acc.shots_minutes += player.minutes_played
+                acc.has_shots = True
+            if player.passes_completed is not None:
+                acc.passes_completed += player.passes_completed
+                acc.passes_completed_minutes += player.minutes_played
+                acc.has_passes_completed = True
+            if player.dribbles_won is not None:
+                acc.dribbles_won += player.dribbles_won
+                acc.dribbles_won_minutes += player.minutes_played
+                acc.has_dribbles_won = True
+            if player.interceptions is not None:
+                acc.interceptions += player.interceptions
+                acc.interceptions_minutes += player.minutes_played
+                acc.has_interceptions = True
+            if player.duels_won is not None:
+                acc.duels_won += player.duels_won
+                acc.duels_won_minutes += player.minutes_played
+                acc.has_duels_won = True
             if player.started:
                 acc.starts += 1
             else:
@@ -1065,6 +1354,17 @@ def build_players(
         avg_rating = (
             round(acc.rating_sum / acc.rating_count, 2) if acc.rating_count > 0 else None
         )
+        position_group: Optional[PositionGroup] = None
+        if acc.position_minutes:
+            position_group = max(
+                acc.position_minutes.keys(),
+                key=lambda pos: (
+                    acc.position_minutes[pos],
+                    acc.position_apps[pos],
+                    -_POSITION_TIE_ORDER[pos],
+                ),
+            )
+
         if acc.minutes_played >= 90:
             goals_per_90 = round(acc.goals * 90.0 / acc.minutes_played, 2)
             assists_per_90 = round(acc.assists * 90.0 / acc.minutes_played, 2)
@@ -1079,12 +1379,42 @@ def build_players(
                 if acc.has_tackles and acc.tackles_minutes >= 90
                 else None
             )
+            shots_per_90 = (
+                round(acc.shots * 90.0 / acc.shots_minutes, 2)
+                if acc.has_shots and acc.shots_minutes >= 90
+                else None
+            )
+            passes_completed_per_90 = (
+                round(acc.passes_completed * 90.0 / acc.passes_completed_minutes, 2)
+                if acc.has_passes_completed and acc.passes_completed_minutes >= 90
+                else None
+            )
+            dribbles_won_per_90 = (
+                round(acc.dribbles_won * 90.0 / acc.dribbles_won_minutes, 2)
+                if acc.has_dribbles_won and acc.dribbles_won_minutes >= 90
+                else None
+            )
+            interceptions_per_90 = (
+                round(acc.interceptions * 90.0 / acc.interceptions_minutes, 2)
+                if acc.has_interceptions and acc.interceptions_minutes >= 90
+                else None
+            )
+            duels_won_per_90 = (
+                round(acc.duels_won * 90.0 / acc.duels_won_minutes, 2)
+                if acc.has_duels_won and acc.duels_won_minutes >= 90
+                else None
+            )
         else:
             goals_per_90 = None
             assists_per_90 = None
             gi_per_90 = None
             key_passes_per_90 = None
             tackles_per_90 = None
+            shots_per_90 = None
+            passes_completed_per_90 = None
+            dribbles_won_per_90 = None
+            interceptions_per_90 = None
+            duels_won_per_90 = None
 
         players_list.append(
             PlayerSeasonStats(
@@ -1093,6 +1423,7 @@ def build_players(
                 club_id=acc.club_id,
                 club_name=acc.club_name,
                 category=acc.category,
+                position_group=position_group,
                 matches_played=acc.matches_played,
                 starts=acc.starts,
                 sub_appearances=acc.sub_appearances,
@@ -1109,8 +1440,15 @@ def build_players(
                 avg_rating=avg_rating,
                 key_passes_per_90=key_passes_per_90,
                 tackles_per_90=tackles_per_90,
+                shots_per_90=shots_per_90,
+                passes_completed_per_90=passes_completed_per_90,
+                dribbles_won_per_90=dribbles_won_per_90,
+                interceptions_per_90=interceptions_per_90,
+                duels_won_per_90=duels_won_per_90,
             )
         )
+
+    _enrich_players_scouting(players_list)
 
     players_list.sort(
         key=lambda p: (

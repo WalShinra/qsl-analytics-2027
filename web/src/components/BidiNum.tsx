@@ -3,13 +3,16 @@ import React from "react";
 export function BidiNum({
   children,
   className = "",
+  style,
 }: {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   return (
     <span
       dir="ltr"
+      style={style}
       className={`bidi-num inline-block ${className}`.trim()}
     >
       {children}

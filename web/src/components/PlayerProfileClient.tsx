@@ -1,0 +1,447 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { BidiNum } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
+import { useLanguage } from "@/components/LanguageProvider";
+import { PizzaChart } from "@/components/PizzaChart";
+import { PlayerLink } from "@/components/PlayerLink";
+import { formatDecimal, formatPercent, getLocalizedText } from "@/lib/format";
+import {
+  buildPizzaSlices,
+  getScoutingState,
+  resolvePositionGroup,
+  selectSimilarPlayers,
+  type SimilarTab,
+} from "@/lib/player-profile";
+import type { ClubRef, PlayerCategory, PlayerStat, PositionGroup } from "@/lib/types";
+
+export interface SimilarPlayerLookupEntry {
+  club: ClubRef;
+  position_group: PositionGroup | null;
+  avg_rating: number | null;
+}
+
+function CategoryPill({
+  category,
+  label,
+}: {
+  category: PlayerCategory;
+  label: string;
+}) {
+  if (category === "local") {
+    return (
+      <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#8A1538] px-1.5 py-0.5 text-[0.6875rem] font-semibold text-[#8A1538]">
+        {label}
+      </span>
+    );
+  }
+  if (category === "talented") {
+    return (
+      <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#B8935A] bg-[#FAF8F5] px-1.5 py-0.5 text-[0.6875rem] font-semibold text-[#181414]">
+        {label}
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[var(--border-strong)] px-1.5 py-0.5 text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+      {label}
+    </span>
+  );
+}
+
+export function PlayerProfileClient({
+  player,
+  club,
+  cohortSize,
+  similarLookup,
+}: {
+  player: PlayerStat | null;
+  club: ClubRef | null;
+  cohortSize: number;
+  similarLookup: Record<string, SimilarPlayerLookupEntry>;
+}) {
+  const { locale, t } = useLanguage();
+  const [similarTab, setSimilarTab] = useState<SimilarTab>("all");
+
+  if (!player || !club) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-6">
+        <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-secondary)]">
+          <Link
+            href="/players/"
+            className="font-medium text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+          >
+            {t.player.backToPlayers}
+          </Link>
+        </nav>
+
+        <section className="rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] p-6 sm:p-8">
+          <h1 className="font-editorial text-2xl font-semibold text-[var(--text-primary)]">
+            {t.player.unavailableTitle}
+          </h1>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            {t.player.unavailableBody}
+          </p>
+          <div className="mt-5 border-t border-[var(--border-subtle)] pt-4 text-xs">
+            <Link
+              href="/players/"
+              className="font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+            >
+              {t.player.backToPlayers}
+            </Link>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const posGroup = resolvePositionGroup(player.position_group);
+  const scoutingState = getScoutingState(player);
+  const slices = buildPizzaSlices(player);
+  const similarRows = selectSimilarPlayers(player, similarTab);
+  const positionPluralLabel = posGroup ? t.player.positionPlural[posGroup] : "";
+  const pizzaHeading = posGroup
+    ? `${t.player.pizza.headingPrefix} ${positionPluralLabel}`
+    : t.player.pizza.headingPrefix;
+  const pizzaSubheading = t.player.pizza.subheading.replace(
+    "{count}",
+    String(cohortSize),
+  );
+
+  const rawOnlyRows =
+    scoutingState === "gk"
+      ? [
+          { label: t.player.matchesLabel, value: String(player.matches_played) },
+          { label: t.player.startsLabel, value: String(player.starts) },
+          { label: t.player.minutesLabel, value: String(player.minutes_played) },
+          {
+            label: t.player.ratingLabel,
+            value:
+              player.avg_rating !== null && player.avg_rating !== undefined
+                ? formatDecimal(player.avg_rating, 2)
+                : null,
+          },
+        ]
+      : slices.map((s) => ({
+          label: t.player.pizza.axes[s.key],
+          value: s.rawValue !== null ? formatDecimal(s.rawValue, s.decimals) : null,
+        }));
+
+  return (
+    <div className="space-y-8">
+      {/* Breadcrumb */}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]"
+      >
+        <Link
+          href="/players/"
+          className="hover:text-[var(--accent-maroon)] hover:underline"
+        >
+          {t.player.breadcrumbPlayers}
+        </Link>
+        <span aria-hidden="true" className="text-[var(--border-strong)]">
+          /
+        </span>
+        <span className="font-semibold text-[var(--text-primary)]">
+          <bdi>{player.name}</bdi>
+        </span>
+      </nav>
+
+      {/* Editorial Player Header */}
+      <header className="space-y-5 border-b border-[var(--border-subtle)] pb-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <h1
+              className="font-editorial font-semibold text-[var(--text-primary)]"
+              style={{
+                fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)",
+                lineHeight: 1.12,
+              }}
+            >
+              <bdi>{player.name}</bdi>
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-sm">
+              <Link
+                href={`/club/${club.id}/`}
+                className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)] transition-colors hover:text-[#8A1538] hover:underline underline-offset-4"
+              >
+                <ClubCrest club={club} locale={locale} size={28} />
+                <span>{getLocalizedText(club.name, locale)}</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Horizontal 4-item ledger (no KPI cards) */}
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-4">
+          <div>
+            <dt className="text-[0.6875rem] font-medium tracking-wide text-[var(--text-secondary)] uppercase">
+              {t.player.positionLabel}
+            </dt>
+            <dd className="mt-1 font-mono text-base font-bold text-[var(--text-primary)]">
+              {posGroup ? t.player.positions[posGroup] : t.common.na}
+            </dd>
+          </div>
+
+          <div>
+            <dt className="text-[0.6875rem] font-medium tracking-wide text-[var(--text-secondary)] uppercase">
+              {t.player.categoryLabel}
+            </dt>
+            <dd className="mt-1.5">
+              <CategoryPill
+                category={player.category}
+                label={t.player.categories[player.category]}
+              />
+            </dd>
+          </div>
+
+          <div>
+            <dt className="text-[0.6875rem] font-medium tracking-wide text-[var(--text-secondary)] uppercase">
+              {t.player.minutesLabel}
+            </dt>
+            <dd className="mt-1 flex items-baseline gap-2">
+              <BidiNum className="text-lg font-bold text-[var(--text-primary)]">
+                {player.minutes_played}
+              </BidiNum>
+              <span className="text-xs text-[var(--text-secondary)]">
+                <BidiNum>{player.matches_played}</BidiNum>{" "}
+                {t.player.matchesLabel}
+              </span>
+            </dd>
+          </div>
+
+          <div>
+            <dt className="text-[0.6875rem] font-medium tracking-wide text-[var(--text-secondary)] uppercase">
+              {t.player.ratingLabel}
+            </dt>
+            <dd className="mt-1 text-lg font-bold">
+              {player.avg_rating !== null && player.avg_rating !== undefined ? (
+                <BidiNum className="text-[var(--accent-maroon)]">
+                  {formatDecimal(player.avg_rating, 2)}
+                </BidiNum>
+              ) : (
+                <span className="text-sm font-semibold text-[var(--text-secondary)]">
+                  {t.common.na}
+                </span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </header>
+
+      {/* Asymmetric 12-col layout: Left 5 (Pizza Chart) | Right 7 (Similarity Engine) */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+        {/* Left column (5 cols) */}
+        <section
+          aria-labelledby="pizza-heading"
+          className="min-w-0 space-y-4 lg:col-span-5 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8"
+        >
+          <div className="space-y-1">
+            <h2
+              id="pizza-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {pizzaHeading}
+            </h2>
+            {scoutingState === "ready" ? (
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                {pizzaSubheading}
+              </p>
+            ) : null}
+          </div>
+
+          {scoutingState === "ready" ? (
+            <PizzaChart slices={slices} ariaLabel={pizzaHeading} />
+          ) : (
+            <div className="space-y-4">
+              <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {scoutingState === "gk"
+                  ? t.player.pizza.gkNotice
+                  : t.player.pizza.lowMinutesNotice}
+              </div>
+
+              <div className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <table className="w-full border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[0.6875rem] font-semibold text-[var(--text-secondary)]">
+                      <th scope="col" className="px-3 py-2 text-start">
+                        {t.player.pizza.metricCol}
+                      </th>
+                      <th scope="col" className="px-3 py-2 text-end">
+                        {t.player.pizza.per90Col}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {rawOnlyRows.map((row) => (
+                      <tr key={row.label}>
+                        <th
+                          scope="row"
+                          className="px-3 py-2 text-start font-medium text-[var(--text-primary)]"
+                        >
+                          {row.label}
+                        </th>
+                        <td className="px-3 py-2 text-end">
+                          {row.value !== null ? (
+                            <BidiNum className="font-semibold text-[var(--text-primary)]">
+                              {row.value}
+                            </BidiNum>
+                          ) : (
+                            <span className="text-[var(--text-secondary)]">
+                              {t.common.na}
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Right column (7 cols): Similarity Engine */}
+        <section
+          aria-labelledby="similar-heading"
+          className="min-w-0 space-y-4 border-t border-[var(--border-subtle)] pt-8 lg:col-span-7 lg:border-t-0 lg:ps-8 lg:pt-0"
+        >
+          <div className="space-y-1">
+            <h2
+              id="similar-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.player.similar.heading}
+            </h2>
+          </div>
+
+          {/* Tab bar */}
+          <div
+            role="tablist"
+            aria-label={t.player.similar.heading}
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[var(--border-subtle)] text-xs sm:text-sm"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={similarTab === "all"}
+              onClick={() => setSimilarTab("all")}
+              className={`min-h-10 border-b-2 pb-1.5 transition-colors ${
+                similarTab === "all"
+                  ? "border-[var(--accent-maroon)] font-semibold text-[var(--text-primary)]"
+                  : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {t.player.similar.tabAll}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={similarTab === "local_u21"}
+              onClick={() => setSimilarTab("local_u21")}
+              className={`min-h-10 border-b-2 pb-1.5 transition-colors ${
+                similarTab === "local_u21"
+                  ? "border-[var(--accent-maroon)] font-semibold text-[var(--text-primary)]"
+                  : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              {t.player.similar.tabLocalU21}
+            </button>
+          </div>
+
+          {similarRows.length === 0 ? (
+            <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
+              {t.player.similar.empty}
+            </div>
+          ) : (
+            <ol
+              role="tabpanel"
+              className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+            >
+              {similarRows.map((sim, idx) => {
+                const lookup = similarLookup[sim.player_id];
+                const simClub: ClubRef = lookup?.club ?? {
+                  id: sim.club_id,
+                  name: { ar: sim.club_id, en: sim.club_id, fr: sim.club_id },
+                  short_name: null,
+                  logo_url: `/logos/${sim.club_id}.png`,
+                };
+                const simPos = resolvePositionGroup(lookup?.position_group);
+                const pctWidth = Math.max(0, Math.min(100, sim.similarity_pct));
+
+                return (
+                  <li
+                    key={`${similarTab}-${sim.player_id}`}
+                    className="grid grid-cols-[1.5rem_auto_1fr_auto] items-center gap-3 px-4 py-3.5 sm:grid-cols-[1.75rem_auto_1fr_8.5rem]"
+                  >
+                    <BidiNum className="text-xs font-semibold text-[var(--text-secondary)]">
+                      {idx + 1}
+                    </BidiNum>
+
+                    <Link
+                      href={`/club/${simClub.id}/`}
+                      aria-label={getLocalizedText(simClub.name, locale)}
+                      className="shrink-0"
+                    >
+                      <ClubCrest
+                        club={simClub}
+                        locale={locale}
+                        size={28}
+                        framed={false}
+                        abbr="below"
+                        abbrSize={10}
+                      />
+                    </Link>
+
+                    <div className="min-w-0">
+                      <PlayerLink
+                        playerId={sim.player_id}
+                        name={sim.name}
+                        className="block truncate text-sm font-semibold text-[var(--text-primary)]"
+                      />
+                      <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[0.6875rem] text-[var(--text-secondary)]">
+                        {simPos ? (
+                          <span className="font-mono font-semibold text-[var(--text-primary)]">
+                            {t.player.positions[simPos]}
+                          </span>
+                        ) : null}
+                        <CategoryPill
+                          category={sim.category}
+                          label={t.player.categories[sim.category]}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-end gap-1.5">
+                      <BidiNum className="text-xs font-bold text-[var(--accent-maroon)]">
+                        {formatPercent(sim.similarity_pct, 1)}
+                      </BidiNum>
+                      <div
+                        dir="ltr"
+                        aria-hidden="true"
+                        className="h-[3px] w-16 bg-[var(--border-subtle)] sm:w-full"
+                      >
+                        <div
+                          className="h-full bg-[var(--accent-maroon)]"
+                          style={{ width: `${pctWidth}%` }}
+                        />
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+
+          <p className="text-[0.6875rem] leading-relaxed text-[var(--text-secondary)]">
+            {t.player.similar.methodologyNote}
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PlayerLink } from "@/components/PlayerLink";
 import { formatDecimal, getLocalizedText } from "@/lib/format";
 import type { SortKey } from "@/lib/players";
 import type { PlayerCategory, PlayerStat } from "@/lib/types";
@@ -136,9 +137,11 @@ export function PlayersTable({
                 className="sticky-club-cell max-w-[13rem] px-2.5 py-2.5 text-start font-normal"
               >
                 <div className="flex items-center gap-1.5">
-                  <bdi className="truncate text-sm font-semibold text-[var(--text-primary)]">
-                    {player.name}
-                  </bdi>
+                  <PlayerLink
+                    playerId={player.player_id}
+                    name={player.name}
+                    className="truncate text-sm font-semibold text-[var(--text-primary)]"
+                  />
                   <CategoryBadge
                     category={player.category}
                     qatLabel={t.players.badge.qat}

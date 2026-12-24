@@ -79,4 +79,11 @@ describe("Editorial copy style guard", () => {
       "تحليلات دوري نجوم قطر · موسم 2026-2027",
     );
   });
+
+  it("unifies Espoirs U21 across French copy with zero Talentueux occurrences", () => {
+    const violations = collectLeafEntries(DICTIONARIES.fr).filter(({ value }) =>
+      /alentueu/i.test(value),
+    );
+    expect(violations).toEqual([]);
+  });
 });

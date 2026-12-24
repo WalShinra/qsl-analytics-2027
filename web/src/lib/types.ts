@@ -34,6 +34,7 @@ export interface ClubStanding {
   club_id: string;
   name: LocalizedText;
   short_name: LocalizedText | null;
+  logo_url?: string | null;
   played: number;
   won: number;
   drawn: number;
@@ -149,6 +150,25 @@ export interface ClubGameState {
 }
 
 export type PlayerCategory = "local" | "foreign" | "talented";
+export type PositionGroup = "GK" | "DEF" | "MID" | "FWD";
+
+export interface PlayerPercentiles {
+  goals_per_90?: number | null;
+  assists_per_90?: number | null;
+  key_passes_per_90?: number | null;
+  shots_per_90?: number | null;
+  tackles_per_90?: number | null;
+  avg_rating?: number | null;
+  duels_won_per_90?: number | null;
+}
+
+export interface SimilarPlayerMatch {
+  player_id: string;
+  name: string;
+  club_id: string;
+  category: PlayerCategory;
+  similarity_pct: number;
+}
 
 export interface PlayerStat {
   player_id: string;
@@ -156,6 +176,7 @@ export interface PlayerStat {
   club_id: string;
   club_name: LocalizedText;
   category: PlayerCategory;
+  position_group?: PositionGroup | null;
   matches_played: number;
   starts: number;
   sub_appearances: number;
@@ -172,6 +193,14 @@ export interface PlayerStat {
   avg_rating?: number | null;
   key_passes_per_90?: number | null;
   tackles_per_90?: number | null;
+  shots_per_90?: number | null;
+  passes_completed_per_90?: number | null;
+  dribbles_won_per_90?: number | null;
+  interceptions_per_90?: number | null;
+  duels_won_per_90?: number | null;
+  percentiles?: PlayerPercentiles | null;
+  similar_all?: SimilarPlayerMatch[];
+  similar_local_u21?: SimilarPlayerMatch[];
 }
 
 export interface PlayersOutput {
@@ -182,10 +211,25 @@ export interface PlayersOutput {
   players: PlayerStat[];
 }
 
+export interface LeagueTacticalAverages {
+  xg_for_per_match: number | null;
+  xg_against_per_match: number | null;
+  avg_possession: number | null;
+  passes_final_third_per_match: number | null;
+  big_chances_per_match: number | null;
+}
+
 export interface ClubProfile {
   club_id: string;
   name: LocalizedText;
   short_name: LocalizedText | null;
+  logo_url?: string | null;
+  own_goals_for?: number;
+  xg_for_per_match?: number | null;
+  xg_against_per_match?: number | null;
+  avg_possession?: number | null;
+  passes_final_third_per_match?: number | null;
+  big_chances_per_match?: number | null;
   summary: ClubSummary;
   goal_events_matches_available: number;
   goal_intervals: GoalIntervalBucket[];
@@ -201,6 +245,7 @@ export interface ClubsOutput {
   qfa_quota_rule: QfaQuotaRule;
   clubs_count: number;
   xg_source?: AggregateXgSource | null;
+  league_averages?: LeagueTacticalAverages | null;
   clubs: ClubProfile[];
 }
 

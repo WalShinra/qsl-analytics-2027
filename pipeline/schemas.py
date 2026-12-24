@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 MatchXgSource = Literal["provider", "model"]
 AggregateXgSource = Literal["provider", "model", "mixed"]
+PositionGroup = Literal["GK", "DEF", "MID", "FWD"]
 
 
 # ---------------------------------------------------------------------------
@@ -73,9 +74,14 @@ class PlayerAppearance(BaseModel):
     position_line: Optional[int] = Field(default=None, ge=0)
     field_position: Optional[int] = Field(default=None, ge=0)
     field_side: Optional[int] = Field(default=None, ge=0, le=100)
+    position_group: Optional[PositionGroup] = None
     key_passes: Optional[int] = Field(default=None, ge=0)
     tackles: Optional[int] = Field(default=None, ge=0)
     duels_won: Optional[int] = Field(default=None, ge=0)
+    shots: Optional[int] = Field(default=None, ge=0)
+    passes_completed: Optional[int] = Field(default=None, ge=0)
+    dribbles_won: Optional[int] = Field(default=None, ge=0)
+    interceptions: Optional[int] = Field(default=None, ge=0)
 
 
 class MatchStatus(str, Enum):
@@ -245,6 +251,7 @@ class ClubStanding(BaseModel):
     club_id: str
     name: LocalizedText
     short_name: Optional[LocalizedText] = None
+    logo_url: Optional[str] = None
     played: int
     won: int
     drawn: int
@@ -355,10 +362,25 @@ class ClubGameState(BaseModel):
     points_after_conceding_first: int = 0
 
 
+class LeagueTacticalAverages(BaseModel):
+    xg_for_per_match: Optional[float] = None
+    xg_against_per_match: Optional[float] = None
+    avg_possession: Optional[float] = None
+    passes_final_third_per_match: Optional[float] = None
+    big_chances_per_match: Optional[float] = None
+
+
 class ClubProfile(BaseModel):
     club_id: str
     name: LocalizedText
     short_name: Optional[LocalizedText] = None
+    logo_url: Optional[str] = None
+    own_goals_for: int = 0
+    xg_for_per_match: Optional[float] = None
+    xg_against_per_match: Optional[float] = None
+    avg_possession: Optional[float] = None
+    passes_final_third_per_match: Optional[float] = None
+    big_chances_per_match: Optional[float] = None
     summary: ClubSummary
     goal_events_matches_available: int
     goal_intervals: list[GoalIntervalBucket]
@@ -374,6 +396,7 @@ class ClubsOutput(BaseModel):
     qfa_quota_rule: QfaQuotaRule
     clubs_count: int
     xg_source: Optional[AggregateXgSource] = None
+    league_averages: Optional[LeagueTacticalAverages] = None
     clubs: list[ClubProfile] = Field(default_factory=list)
 
 
@@ -505,12 +528,31 @@ class MatchesOutput(BaseModel):
     matches: list[MatchCard] = Field(default_factory=list)
 
 
+class PlayerPercentiles(BaseModel):
+    goals_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    assists_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    key_passes_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    shots_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    tackles_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    avg_rating: Optional[int] = Field(default=None, ge=0, le=99)
+    duels_won_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+
+
+class SimilarPlayerMatch(BaseModel):
+    player_id: str
+    name: str
+    club_id: str
+    category: PlayerCategory
+    similarity_pct: float = Field(ge=0.0, le=100.0)
+
+
 class PlayerSeasonStats(BaseModel):
     player_id: str
     name: str
     club_id: str
     club_name: LocalizedText
     category: PlayerCategory
+    position_group: Optional[PositionGroup] = None
     matches_played: int
     starts: int
     sub_appearances: int
@@ -527,6 +569,14 @@ class PlayerSeasonStats(BaseModel):
     avg_rating: Optional[float] = None
     key_passes_per_90: Optional[float] = None
     tackles_per_90: Optional[float] = None
+    shots_per_90: Optional[float] = None
+    passes_completed_per_90: Optional[float] = None
+    dribbles_won_per_90: Optional[float] = None
+    interceptions_per_90: Optional[float] = None
+    duels_won_per_90: Optional[float] = None
+    percentiles: Optional[PlayerPercentiles] = None
+    similar_all: list[SimilarPlayerMatch] = Field(default_factory=list)
+    similar_local_u21: list[SimilarPlayerMatch] = Field(default_factory=list)
 
 
 class PlayersOutput(BaseModel):

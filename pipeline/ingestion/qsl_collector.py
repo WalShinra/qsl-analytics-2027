@@ -32,6 +32,7 @@ from pipeline.schemas import (
     MatchStatus,
     PlayerAppearance,
     PlayerCategory,
+    PositionGroup,
 )
 
 logger = logging.getLogger(__name__)
@@ -1041,6 +1042,66 @@ class SofascoreQSLCollector(LeagueDataSource):
         return players
 
 
+def _map_position_group(raw_pos: Any) -> Optional[PositionGroup]:
+    id_map: dict[int, PositionGroup] = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
+    if isinstance(raw_pos, dict):
+        pos_id = _parse_int(raw_pos.get("id"))
+        if pos_id in id_map:
+            return id_map[pos_id]
+        name = raw_pos.get("name")
+        if isinstance(name, str):
+            return _map_position_group(name)
+        return None
+    if isinstance(raw_pos, int) and not isinstance(raw_pos, bool):
+        return id_map.get(raw_pos)
+    if isinstance(raw_pos, str):
+        low = raw_pos.strip().lower()
+        if not low:
+            return None
+        if "goal" in low or low in {"gk", "goalkeeper"}:
+            return "GK"
+        if "def" in low or "back" in low:
+            return "DEF"
+        if "mid" in low:
+            return "MID"
+        if any(tok in low for tok in ("att", "forw", "fwd", "strik", "wing")):
+            return "FWD"
+    return None
+
+
+def _resolve_position_group(
+    lu_member: dict[str, Any],
+    top_member: dict[str, Any],
+    squad_ath: Optional[dict[str, Any]],
+    *,
+    started: bool,
+    position_line: Optional[int],
+    max_starter_line: Optional[int],
+) -> Optional[PositionGroup]:
+    for candidate in (
+        lu_member.get("position"),
+        top_member.get("position"),
+        (squad_ath or {}).get("position"),
+        (squad_ath or {}).get("formationPosition"),
+    ):
+        mapped = _map_position_group(candidate)
+        if mapped is not None:
+            return mapped
+
+    # 365Scores assigns yardFormation.line=5 to all substitutes regardless of role,
+    # so only derive position_group from yardFormation for starters.
+    if started and position_line is not None:
+        if position_line == 1:
+            return "GK"
+        if position_line == 2:
+            return "DEF"
+        if max_starter_line is not None and max_starter_line >= 4 and position_line == max_starter_line:
+            return "FWD"
+        if position_line >= 3:
+            return "MID"
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Secondary adapter: 365Scores (live verified HTTP 200; xG only if present)
 # ---------------------------------------------------------------------------
@@ -1604,7 +1665,15 @@ class Scores365QSLCollector(LeagueDataSource):
             ("awayCompetitor", away_comp_id, away_id),
         ):
             lineups = (detail_game.get(side_key) or {}).get("lineups") or {}
-            for lu_member in lineups.get("members") or []:
+            lu_members = lineups.get("members") or []
+            starter_lines = [
+                _parse_nonneg_int((m.get("yardFormation") or {}).get("line"))
+                for m in lu_members
+                if int(m.get("status") or 0) == 1 and isinstance(m.get("yardFormation"), dict)
+            ]
+            max_starter_line = max((ln for ln in starter_lines if ln is not None), default=None)
+
+            for lu_member in lu_members:
                 raw_mid = _parse_int(lu_member.get("id"))
                 if raw_mid is None:
                     continue
@@ -1630,6 +1699,10 @@ class Scores365QSLCollector(LeagueDataSource):
                 stat_assists = 0
                 stat_key_passes: Optional[int] = None
                 stat_tackles: Optional[int] = None
+                stat_shots: Optional[int] = None
+                stat_passes_completed: Optional[int] = None
+                stat_dribbles_won: Optional[int] = None
+                stat_interceptions: Optional[int] = None
                 stat_duels_direct: Optional[int] = None
                 stat_ground_duels: Optional[int] = None
                 stat_aerial_duels: Optional[int] = None
@@ -1645,8 +1718,20 @@ class Scores365QSLCollector(LeagueDataSource):
                         stat_goals = max(_parse_int(st.get("value")) or 0, 0)
                     elif st_type == 26:
                         stat_assists = max(_parse_int(st.get("value")) or 0, 0)
+                    elif st_type == 3 or st_name in {"total shots", "shots"}:
+                        stat_shots = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 19 or st_name in {"passes completed", "accurate passes"}:
+                        stat_passes_completed = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 41 or st_name == "interceptions":
+                        stat_interceptions = _parse_nonneg_int(st.get("value"))
                     elif st_type == 46 or st_name == "key passes":
                         stat_key_passes = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 54 or st_name in {
+                        "successful dribbles",
+                        "dribbles won",
+                        "dribbles completed",
+                    }:
+                        stat_dribbles_won = _parse_nonneg_int(st.get("value"))
                     elif st_type in (39, 51) or st_name in {"tackles won", "tackles"}:
                         stat_tackles = _parse_nonneg_int(st.get("value"))
                     elif st_type == 150 or st_name == "duels won":
@@ -1673,6 +1758,14 @@ class Scores365QSLCollector(LeagueDataSource):
                         stat_key_passes = 0
                     if stat_tackles is None:
                         stat_tackles = 0
+                    if stat_shots is None:
+                        stat_shots = 0
+                    if stat_passes_completed is None:
+                        stat_passes_completed = 0
+                    if stat_dribbles_won is None:
+                        stat_dribbles_won = 0
+                    if stat_interceptions is None:
+                        stat_interceptions = 0
 
                 athlete_id = _parse_int(top_member.get("athleteId"))
                 squad_ath = self._lookup_squad_athlete(
@@ -1700,6 +1793,15 @@ class Scores365QSLCollector(LeagueDataSource):
                     field_position = _parse_nonneg_int(yf.get("fieldPosition"))
                     raw_side = _parse_int(yf.get("fieldSide"))
                     field_side = raw_side if raw_side is not None and 0 <= raw_side <= 100 else None
+
+                position_group = _resolve_position_group(
+                    lu_member,
+                    top_member,
+                    squad_ath,
+                    started=started,
+                    position_line=position_line,
+                    max_starter_line=max_starter_line,
+                )
 
                 nat_id = _parse_int(lu_member.get("nationalId"))
                 if nat_id is None and squad_ath is not None:
@@ -1731,9 +1833,14 @@ class Scores365QSLCollector(LeagueDataSource):
                         position_line=position_line,
                         field_position=field_position,
                         field_side=field_side,
+                        position_group=position_group,
                         key_passes=stat_key_passes,
                         tackles=stat_tackles,
                         duels_won=stat_duels_won,
+                        shots=stat_shots,
+                        passes_completed=stat_passes_completed,
+                        dribbles_won=stat_dribbles_won,
+                        interceptions=stat_interceptions,
                     )
                 )
 

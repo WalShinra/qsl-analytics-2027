@@ -113,6 +113,48 @@ export interface Dictionary {
       hint: string;
       action: string;
     };
+    matrix: {
+      heading: string;
+      subheading: string;
+      modeGroupLabel: string;
+      modeEfficiency: string;
+      modeEfficiencyFull: string;
+      modeStyle: string;
+      modeStyleFull: string;
+      exportPng: string;
+      exporting: string;
+      exportSuccess: string;
+      exportError: string;
+      leagueAverage: string;
+      howToRead: string;
+      readEfficiency: string;
+      readStyle: string;
+      hoverPrompt: string;
+      vsAvg: string;
+      unavailableClubs: string;
+      emptyState: string;
+      tableToggle: string;
+      colClub: string;
+      colX: string;
+      colY: string;
+      openClubAria: string;
+      xEfficiency: string;
+      yEfficiency: string;
+      xStyle: string;
+      yStyle: string;
+      efficiencyQuadrants: {
+        qTopRight: string;
+        qTopLeft: string;
+        qBottomRight: string;
+        qBottomLeft: string;
+      };
+      styleQuadrants: {
+        qTopRight: string;
+        qTopLeft: string;
+        qBottomRight: string;
+        qBottomLeft: string;
+      };
+    };
   };
   matchesPage: {
     eyebrow: string;
@@ -124,6 +166,7 @@ export interface Dictionary {
     prevRound: string;
     nextRound: string;
     countLabel: string;
+    countLabelOne: string;
     empty: string;
     resetFilters: string;
   };
@@ -140,6 +183,8 @@ export interface Dictionary {
     xgAgainstLabel: string;
     attackDeltaLabel: string;
     defenseDeltaLabel: string;
+    ownGoalsNoteOne: string;
+    ownGoalsNote: string;
     intervals: {
       heading: string;
       subheading: string;
@@ -156,6 +201,7 @@ export interface Dictionary {
       lineupsCoverage: string;
       peakForeign: string;
       peakForeignCapNote: string;
+      foreignEstimateNote: string;
       peakTalented: string;
       peakTalentedCapNote: string;
       totalUsedInMatch: string;
@@ -306,6 +352,7 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     countLabel: string;
+    countLabelOne: string;
     filters: {
       categoryLabel: string;
       all: string;
@@ -463,6 +510,61 @@ export interface Dictionary {
       };
     };
   };
+  player: {
+    breadcrumbPlayers: string;
+    backToPlayers: string;
+    unavailableTitle: string;
+    unavailableBody: string;
+    positionLabel: string;
+    categoryLabel: string;
+    minutesLabel: string;
+    ratingLabel: string;
+    matchesLabel: string;
+    startsLabel: string;
+    positions: {
+      FWD: string;
+      MID: string;
+      DEF: string;
+      GK: string;
+    };
+    positionPlural: {
+      FWD: string;
+      MID: string;
+      DEF: string;
+      GK: string;
+    };
+    categories: {
+      local: string;
+      talented: string;
+      foreign: string;
+    };
+    pizza: {
+      headingPrefix: string;
+      subheading: string;
+      lowMinutesNotice: string;
+      gkNotice: string;
+      metricCol: string;
+      per90Col: string;
+      percentileCol: string;
+      axes: {
+        goals_per_90: string;
+        shots_per_90: string;
+        key_passes_per_90: string;
+        assists_per_90: string;
+        avg_rating: string;
+        duels_won_per_90: string;
+        tackles_per_90: string;
+      };
+    };
+    similar: {
+      heading: string;
+      tabAll: string;
+      tabLocalU21: string;
+      methodologyNote: string;
+      empty: string;
+      similarityLabel: string;
+    };
+  };
 }
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -580,6 +682,48 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         hint: "يمكنك الاطلاع على قواعد الحساب في صفحة المنهجية.",
         action: "عرض المنهجية",
       },
+      matrix: {
+        heading: "المصفوفة التكتيكية للدوري",
+        subheading: "قراءة مقارنة للأداء الهجومي والدفاعي وأسلوب اللعب لكل نادٍ.",
+        modeGroupLabel: "وضع المصفوفة التكتيكية",
+        modeEfficiency: "الفعالية",
+        modeEfficiencyFull: "الفعالية · xG المصنوع مقابل xGA المستقبل / المباراة",
+        modeStyle: "أسلوب اللعب",
+        modeStyleFull: "أسلوب اللعب · الاستحواذ % مقابل التمريرات في الثلث الأخير / المباراة",
+        exportPng: "تصدير PNG",
+        exporting: "جاري التصدير...",
+        exportSuccess: "تم حفظ صورة المصفوفة.",
+        exportError: "تعذر تصدير الصورة. حاول مجدداً.",
+        leagueAverage: "متوسط الدوري",
+        howToRead: "كيفية القراءة",
+        readEfficiency: "المحور العمودي معكوس: كلما ارتفع النادي قلّ ما يستقبله من xGA. اليمين يعكس صناعة فرص أعلى.",
+        readStyle: "يعرض هذا الوضع نسبة الاستحواذ مقابل عدد التمريرات في الثلث الأخير في كل مباراة.",
+        hoverPrompt: "مرّر المؤشر أو حدّد نادياً لعرض أرقامه ومقارنتها بمتوسط الدوري.",
+        vsAvg: "مقابل المتوسط",
+        unavailableClubs: "بيانات غير متاحة",
+        emptyState: "لا تتوفر بيانات كافية لرسم المصفوفة حالياً.",
+        tableToggle: "القيم حسب النادي",
+        colClub: "النادي",
+        colX: "المحور الأفقي",
+        colY: "المحور العمودي",
+        openClubAria: "{club}: {xLabel} {xVal}، {yLabel} {yVal}",
+        xEfficiency: "xG المصنوع / المباراة",
+        yEfficiency: "xGA المستقبل / المباراة (الأفضل في الأعلى)",
+        xStyle: "الاستحواذ %",
+        yStyle: "تمريرات الثلث الأخير / المباراة",
+        efficiencyQuadrants: {
+          qTopRight: "فرق متكاملة",
+          qTopLeft: "تنظيم دفاعي صلب",
+          qBottomRight: "هجومية ومكشوفة",
+          qBottomLeft: "في صعوبة",
+        },
+        styleQuadrants: {
+          qTopRight: "سيطرة وكثافة",
+          qTopLeft: "لعب مباشر",
+          qBottomRight: "استحواذ حذر",
+          qBottomLeft: "كتلة منخفضة",
+        },
+      },
     },
     matchesPage: {
       eyebrow: "دوري بنك الدوحة لنجوم قطر",
@@ -591,6 +735,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       prevRound: "الجولة السابقة",
       nextRound: "الجولة التالية",
       countLabel: "مباريات",
+      countLabelOne: "مباراة",
       empty: "لا توجد مباريات مطابقة.",
       resetFilters: "إعادة الضبط",
     },
@@ -607,6 +752,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgAgainstLabel: "xGA",
       attackDeltaLabel: "الأهداف − xG",
       defenseDeltaLabel: "المستقبلة − xGA",
+      ownGoalsNoteOne: "منها هدف عكسي واحد للخصم",
+      ownGoalsNote: "منها {count} أهداف عكسية للخصم",
       intervals: {
         heading: "الأهداف حسب فترات 15 دقيقة",
         subheading: "الأهداف المسجلة والمستقبلة عبر شوطَي المباراة.",
@@ -623,6 +770,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         lineupsCoverage: "مباريات بتشكيلة",
         peakForeign: "أقصى أجانب أساسيين في مباراة",
         peakForeignCapNote: "الحد الأقصى 5 لاعبين في الملعب في الوقت ذاته",
+        foreignEstimateNote: "التصنيف حسب الجنسية الرياضية وقد يشمل المقيمين المسجلين لدى الاتحاد القطري.",
         peakTalented: "أقصى موهوبين أساسيين في مباراة",
         peakTalentedCapNote: "الحد الأقصى لاعبان في الملعب في الوقت ذاته",
         totalUsedInMatch: "إجمالي المستخدمين في مباراة (مع البدلاء)",
@@ -773,6 +921,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       title: "إحصاءات اللاعبين",
       subtitle: "مقارنة المحترفين والمحليين والموهوبين U21. الحد الافتراضي 180 دقيقة.",
       countLabel: "لاعب",
+      countLabelOne: "لاعب",
       filters: {
         categoryLabel: "الفئة",
         all: "الكل",
@@ -942,6 +1091,61 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         },
       },
     },
+    player: {
+      breadcrumbPlayers: "اللاعبون",
+      backToPlayers: "العودة إلى قائمة اللاعبين",
+      unavailableTitle: "بطاقة اللاعب غير متاحة",
+      unavailableBody: "لا توجد بيانات مسجلة لهذا اللاعب في الموسم الحالي.",
+      positionLabel: "المركز",
+      categoryLabel: "الفئة",
+      minutesLabel: "الدقائق",
+      ratingLabel: "متوسط التقييم",
+      matchesLabel: "مباريات",
+      startsLabel: "أساسي",
+      positions: {
+        FWD: "مهاجم",
+        MID: "وسط",
+        DEF: "مدافع",
+        GK: "حارس",
+      },
+      positionPlural: {
+        FWD: "المهاجمين",
+        MID: "لاعبي الوسط",
+        DEF: "المدافعين",
+        GK: "الحراس",
+      },
+      categories: {
+        local: "محلي قطري",
+        talented: "أمل تحت 21",
+        foreign: "أجنبي",
+      },
+      pizza: {
+        headingPrefix: "المستوى مقارنة مع",
+        subheading: "لاعبو نفس المركز الذين لعبوا 180 دقيقة على الأقل (العدد: {count}). 99 هو الأعلى في الدوري بهذا المركز.",
+        lowMinutesNotice: "أقل من 180 دقيقة لعب: لا تُحسب الرتب المئوية لهذا اللاعب.",
+        gkNotice: "مخطط الشرائح غير محسوب لحراس المرمى لأن المؤشرات السبعة مخصصة للاعبي الميدان.",
+        metricCol: "المؤشر",
+        per90Col: "القيمة",
+        percentileCol: "الرتبة",
+        axes: {
+          goals_per_90: "أهداف / 90",
+          shots_per_90: "تسديدات / 90",
+          key_passes_per_90: "تمريرات مفتاحية / 90",
+          assists_per_90: "صناعة / 90",
+          avg_rating: "متوسط التقييم",
+          duels_won_per_90: "ثنائيات رابحة / 90",
+          tackles_per_90: "افتكاكات / 90",
+        },
+      },
+      similar: {
+        heading: "أقرب الملفات في دوري نجوم قطر",
+        tabAll: "كل اللاعبين",
+        tabLocalU21: "بدلاء المحليين القطريين وأمل تحت 21",
+        methodologyNote: "درجة التقارب من 0 إلى 100 بين ملفين في نفس المركز، محسوبة على عشرة مؤشرات لكل 90 دقيقة.",
+        empty: "لا توجد ملفات مشابهة محسوبة لهذا اللاعب.",
+        similarityLabel: "تشابه",
+      },
+    },
   },
 
   en: {
@@ -1058,6 +1262,48 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         hint: "See the methodology page for how metrics are calculated.",
         action: "Read methodology",
       },
+      matrix: {
+        heading: "League tactical matrix",
+        subheading: "Attacking, defensive, and playing-style profile for every club.",
+        modeGroupLabel: "Tactical matrix mode",
+        modeEfficiency: "Efficiency",
+        modeEfficiencyFull: "Efficiency · xG created vs xGA conceded / match",
+        modeStyle: "Playing style",
+        modeStyleFull: "Playing style · Possession % vs final-third passes / match",
+        exportPng: "Export PNG",
+        exporting: "Exporting...",
+        exportSuccess: "Matrix image saved.",
+        exportError: "Export failed. Please try again.",
+        leagueAverage: "League average",
+        howToRead: "How to read",
+        readEfficiency: "The vertical axis is inverted: the higher a club sits, the less xGA it concedes. Further right means more chances created.",
+        readStyle: "This view compares average possession share with final-third passes per match.",
+        hoverPrompt: "Hover or focus a club crest to inspect its numbers against the league average.",
+        vsAvg: "vs avg",
+        unavailableClubs: "Data unavailable",
+        emptyState: "Not enough tactical data to draw the matrix yet.",
+        tableToggle: "Values by club",
+        colClub: "Club",
+        colX: "Horizontal axis",
+        colY: "Vertical axis",
+        openClubAria: "{club}: {xLabel} {xVal}, {yLabel} {yVal}",
+        xEfficiency: "xG created / match",
+        yEfficiency: "xGA conceded / match (best at top)",
+        xStyle: "Possession %",
+        yStyle: "Final-third passes / match",
+        efficiencyQuadrants: {
+          qTopRight: "Complete teams",
+          qTopLeft: "Solid blocks",
+          qBottomRight: "Open and attacking",
+          qBottomLeft: "Struggling",
+        },
+        styleQuadrants: {
+          qTopRight: "Control and volume",
+          qTopLeft: "Direct play",
+          qBottomRight: "Cautious possession",
+          qBottomLeft: "Low block",
+        },
+      },
     },
     matchesPage: {
       eyebrow: "Doha Bank Stars League",
@@ -1069,6 +1315,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       prevRound: "Previous round",
       nextRound: "Next round",
       countLabel: "matches",
+      countLabelOne: "match",
       empty: "No matches found.",
       resetFilters: "Reset",
     },
@@ -1085,6 +1332,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgAgainstLabel: "xGA",
       attackDeltaLabel: "G − xG",
       defenseDeltaLabel: "GA − xGA",
+      ownGoalsNoteOne: "Incl. 1 opposition own goal",
+      ownGoalsNote: "Incl. {count} opposition own goals",
       intervals: {
         heading: "Goals by 15-minute spell",
         subheading: "Goals scored and conceded across each part of the match.",
@@ -1101,6 +1350,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         lineupsCoverage: "Matches with lineups",
         peakForeign: "Peak foreign starters",
         peakForeignCapNote: "QFA cap: 5 on pitch at once",
+        foreignEstimateNote: "Based on sporting nationality: QFA residents may be included.",
         peakTalented: "Peak talented U21 starters",
         peakTalentedCapNote: "QFA cap: 2 on pitch at once",
         totalUsedInMatch: "Total used in a match (incl. subs)",
@@ -1251,6 +1501,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       title: "Player radar",
       subtitle: "Compare local QAT, U21, and foreign players. Default filter: 180 minutes.",
       countLabel: "players",
+      countLabelOne: "player",
       filters: {
         categoryLabel: "Group",
         all: "All",
@@ -1420,6 +1671,61 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         },
       },
     },
+    player: {
+      breadcrumbPlayers: "Players",
+      backToPlayers: "Back to players",
+      unavailableTitle: "Player profile unavailable",
+      unavailableBody: "No recorded data is available for this player in the current season.",
+      positionLabel: "Position",
+      categoryLabel: "Group",
+      minutesLabel: "Minutes",
+      ratingLabel: "Average rating",
+      matchesLabel: "matches",
+      startsLabel: "starts",
+      positions: {
+        FWD: "FWD",
+        MID: "MID",
+        DEF: "DEF",
+        GK: "GK",
+      },
+      positionPlural: {
+        FWD: "forwards",
+        MID: "midfielders",
+        DEF: "defenders",
+        GK: "goalkeepers",
+      },
+      categories: {
+        local: "Local QAT",
+        talented: "U21 Prospect",
+        foreign: "Foreign",
+      },
+      pizza: {
+        headingPrefix: "Level vs QSL",
+        subheading: "Same-position players with at least 180 minutes (N = {count}). 99 is best in the league at this position.",
+        lowMinutesNotice: "Fewer than 180 minutes played: percentiles are not calculated for this player.",
+        gkNotice: "The pizza chart is not calculated for goalkeepers because these seven metrics describe outfield roles.",
+        metricCol: "Metric",
+        per90Col: "Value",
+        percentileCol: "Percentile",
+        axes: {
+          goals_per_90: "Goals / 90",
+          shots_per_90: "Shots / 90",
+          key_passes_per_90: "Key passes / 90",
+          assists_per_90: "Assists / 90",
+          avg_rating: "Avg rating",
+          duels_won_per_90: "Duels won / 90",
+          tackles_per_90: "Tackles / 90",
+        },
+      },
+      similar: {
+        heading: "Closest profiles in QSL",
+        tabAll: "All players",
+        tabLocalU21: "Local QAT & U21 Prospects replacements",
+        methodologyNote: "Proximity score from 0 to 100 between two same-position profiles, based on ten per-90 metrics.",
+        empty: "No comparable profiles calculated for this player.",
+        similarityLabel: "Similarity",
+      },
+    },
   },
 
   fr: {
@@ -1536,6 +1842,48 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         hint: "Consultez la méthodologie pour le détail des calculs.",
         action: "Voir la méthodologie",
       },
+      matrix: {
+        heading: "Matrice tactique de la ligue",
+        subheading: "Profil offensif, défensif et style de jeu des douze clubs.",
+        modeGroupLabel: "Mode de la matrice tactique",
+        modeEfficiency: "Efficacité",
+        modeEfficiencyFull: "Efficacité · xG créés vs xGA concédés / match",
+        modeStyle: "Style de jeu",
+        modeStyleFull: "Style de jeu · Possession % vs passes dernier tiers / match",
+        exportPng: "Exporter PNG",
+        exporting: "Export...",
+        exportSuccess: "Image de la matrice enregistrée.",
+        exportError: "Échec de l'export. Réessayez.",
+        leagueAverage: "Moyenne ligue",
+        howToRead: "Comment lire",
+        readEfficiency: "L'axe vertical est inversé : plus un club est haut, moins il concède d'xGA. Plus il est à droite, plus il crée d'occasions.",
+        readStyle: "Ce mode compare la possession moyenne aux passes dans le dernier tiers par match.",
+        hoverPrompt: "Survolez ou sélectionnez un écusson pour afficher ses valeurs et son écart à la moyenne.",
+        vsAvg: "vs moy.",
+        unavailableClubs: "Données indisponibles",
+        emptyState: "Pas encore assez de données pour tracer la matrice.",
+        tableToggle: "Valeurs par club",
+        colClub: "Club",
+        colX: "Axe horizontal",
+        colY: "Axe vertical",
+        openClubAria: "{club} : {xLabel} {xVal}, {yLabel} {yVal}",
+        xEfficiency: "xG créés / match",
+        yEfficiency: "xGA concédés / match (meilleurs en haut)",
+        xStyle: "Possession %",
+        yStyle: "Passes dernier tiers / match",
+        efficiencyQuadrants: {
+          qTopRight: "Équipes complètes",
+          qTopLeft: "Blocs solides",
+          qBottomRight: "Offensives et exposées",
+          qBottomLeft: "En difficulté",
+        },
+        styleQuadrants: {
+          qTopRight: "Maîtrise et volume",
+          qTopLeft: "Jeu direct",
+          qBottomRight: "Possession prudente",
+          qBottomLeft: "Bloc bas",
+        },
+      },
     },
     matchesPage: {
       eyebrow: "Doha Bank Stars League",
@@ -1547,6 +1895,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       prevRound: "Journée précédente",
       nextRound: "Journée suivante",
       countLabel: "matchs",
+      countLabelOne: "match",
       empty: "Aucun match trouvé.",
       resetFilters: "Réinitialiser",
     },
@@ -1563,6 +1912,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgAgainstLabel: "xGA",
       attackDeltaLabel: "Buts − xG",
       defenseDeltaLabel: "BC − xGA",
+      ownGoalsNoteOne: "Dont 1 CSC adverse",
+      ownGoalsNote: "Dont {count} CSC adverses",
       intervals: {
         heading: "Buts par tranches de 15 minutes",
         subheading: "Buts marqués et encaissés au fil du match.",
@@ -1579,6 +1930,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         lineupsCoverage: "Matchs avec compo",
         peakForeign: "Pic de titulaires étrangers",
         peakForeignCapNote: "Plafond QFA : 5 simultanément sur le terrain",
+        foreignEstimateNote: "Classement établi selon la nationalité sportive : les résidents QFA peuvent y figurer.",
         peakTalented: "Pic de titulaires espoirs U21",
         peakTalentedCapNote: "Plafond QFA : 2 simultanément sur le terrain",
         totalUsedInMatch: "Total utilisés sur un match (entrants inclus)",
@@ -1587,7 +1939,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         giShareTitle: "Part des actions décisives",
         groupVsLocalTitle: "Quota 5+2 face aux locaux",
         foreign: "Étrangers",
-        talented: "Talentueux",
+        talented: "Espoirs U21",
         quotaGroup: "Quota 5+2",
         local: "Locaux",
         colCategory: "Catégorie",
@@ -1694,7 +2046,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         quotaBandTitle: "Minutes quota QFA 5+2",
         quotaUnavailable: "Compositions indisponibles",
         quotaForeign: "Étrangers",
-        quotaTalented: "Talentueux",
+        quotaTalented: "Espoirs U21",
         quotaLocal: "Locaux",
         kickoff: "Coup d'envoi",
         stadium: "Stade",
@@ -1711,7 +2063,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "Compositions",
         subheading: "Onze de départ et notes du match.",
         legendLocal: "Local QAT",
-        legendTalented: "Talentueux U21",
+        legendTalented: "Espoirs U21",
         legendForeign: "Étranger",
         legendBestRating: "Meilleure note",
         unavailable: "Compositions indisponibles.",
@@ -1729,6 +2081,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       title: "Radar joueurs",
       subtitle: "Comparez locaux QAT, U21 et étrangers. Seuil par défaut : 180 minutes.",
       countLabel: "joueurs",
+      countLabelOne: "joueur",
       filters: {
         categoryLabel: "Catégorie",
         all: "Tous",
@@ -1818,7 +2171,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         quotaMinutesShare: "Part min. quota",
         quotaGiShare: "Part B+P quota",
         quotaForeign: "Étrangers",
-        quotaTalented: "Talentueux",
+        quotaTalented: "Espoirs U21",
         quotaLocal: "Locaux",
         benchImpact: "Impact du banc",
         benchAppsSingular: "entrée",
@@ -1889,13 +2242,68 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         },
         quota: {
           title: "3. Règle QFA 5+2",
-          p1: "Chaque club peut aligner 5 étrangers et 2 joueurs talentueux U21 en même temps sur le terrain.",
+          p1: "Chaque club peut aligner 5 étrangers et 2 Espoirs U21 en même temps sur le terrain.",
           foreignRule: "Maximum 5 joueurs en même temps sur le terrain.",
           talentedRule: "Maximum 2 joueurs en même temps sur le terrain.",
           localRule: "Joueurs nationaux hors quota 5+2.",
           metricsNote:
             "Seuls les joueurs ayant joué au moins une minute comptent. Les parts affichent N/A si le total est nul.",
         },
+      },
+    },
+    player: {
+      breadcrumbPlayers: "Joueurs",
+      backToPlayers: "Retour aux joueurs",
+      unavailableTitle: "Fiche joueur indisponible",
+      unavailableBody: "Aucune donnée enregistrée pour ce joueur sur la saison en cours.",
+      positionLabel: "Poste",
+      categoryLabel: "Catégorie",
+      minutesLabel: "Minutes",
+      ratingLabel: "Note moyenne",
+      matchesLabel: "matchs",
+      startsLabel: "titul.",
+      positions: {
+        FWD: "ATT",
+        MID: "MIL",
+        DEF: "DEF",
+        GK: "GAR",
+      },
+      positionPlural: {
+        FWD: "attaquants",
+        MID: "milieux",
+        DEF: "défenseurs",
+        GK: "gardiens",
+      },
+      categories: {
+        local: "Local QAT",
+        talented: "Espoirs U21",
+        foreign: "Étranger",
+      },
+      pizza: {
+        headingPrefix: "Niveau face aux",
+        subheading: "Joueurs du même poste ayant joué au moins 180 minutes (N = {count}). 99 est le meilleur niveau de la ligue à ce poste.",
+        lowMinutesNotice: "Moins de 180 minutes jouées : les rangs ne sont pas calculés.",
+        gkNotice: "Le profil en pizza n'est pas calculé pour les gardiens.",
+        metricCol: "Indicateur",
+        per90Col: "Valeur",
+        percentileCol: "Rang",
+        axes: {
+          goals_per_90: "Buts / 90",
+          shots_per_90: "Tirs / 90",
+          key_passes_per_90: "Passes clés / 90",
+          assists_per_90: "Passes D. / 90",
+          avg_rating: "Note moyenne",
+          duels_won_per_90: "Duels gagnés / 90",
+          tackles_per_90: "Tacles / 90",
+        },
+      },
+      similar: {
+        heading: "Profils les plus proches en QSL",
+        tabAll: "Tous les joueurs",
+        tabLocalU21: "Remplaçants Locaux QAT & Espoirs U21",
+        methodologyNote: "Proximité de 0 à 100 entre deux profils du même poste, calculée sur dix indicateurs par 90 minutes.",
+        empty: "Aucun profil comparable calculé pour ce joueur.",
+        similarityLabel: "Similarité",
       },
     },
   },

@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BidiNum } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { GoalIntervalsChart } from "@/components/GoalIntervalsChart";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MatchCardView } from "@/components/MatchCardView";
+import { PlayerLink } from "@/components/PlayerLink";
 import { QfaQuotaSection } from "@/components/QfaQuotaSection";
 import { formatDecimal, getLocalizedText } from "@/lib/format";
 import type {
@@ -162,19 +164,31 @@ export function ClubProfileClient({
       {/* Editorial Club Masthead + Horizontal Ledger Summary */}
       <section className="space-y-5 border-b border-[var(--border-subtle)] pb-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold text-[var(--accent-maroon)]">
-              {t.brand.title} · <BidiNum>{t.brand.seasonBadge}</BidiNum>
-            </p>
-            <h1
-              className="font-editorial mt-1 font-semibold text-[var(--text-primary)]"
-              style={{
-                fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)",
-                lineHeight: 1.12,
+          <div className="flex items-center gap-3">
+            <ClubCrest
+              club={{
+                id: club.club_id,
+                name: club.name,
+                short_name: club.short_name,
+                logo_url: club.logo_url ?? null,
               }}
-            >
-              {getLocalizedText(club.name, locale)}
-            </h1>
+              locale={locale}
+              size={48}
+            />
+            <div>
+              <p className="text-xs font-semibold text-[var(--accent-maroon)]">
+                {t.brand.title} · <BidiNum>{t.brand.seasonBadge}</BidiNum>
+              </p>
+              <h1
+                className="font-editorial mt-0.5 font-semibold text-[var(--text-primary)]"
+                style={{
+                  fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)",
+                  lineHeight: 1.12,
+                }}
+              >
+                {getLocalizedText(club.name, locale)}
+              </h1>
+            </div>
           </div>
 
           <p className="text-xs text-[var(--text-secondary)]">
@@ -239,6 +253,16 @@ export function ClubProfileClient({
               </span>
               <DeltaBadge value={club.summary.attack_goals_minus_xg} />
             </dd>
+            {club.own_goals_for && club.own_goals_for > 0 ? (
+              <p className="mt-1 text-[0.6875rem] text-[var(--text-secondary)]">
+                {club.own_goals_for === 1
+                  ? t.club.ownGoalsNoteOne
+                  : t.club.ownGoalsNote.replace(
+                      "{count}",
+                      String(club.own_goals_for),
+                    )}
+              </p>
+            ) : null}
           </div>
 
           <div>
@@ -525,9 +549,11 @@ export function ClubProfileClient({
                       <tr key={p.player_id}>
                         <th scope="row" className="px-3 py-2.5 text-start font-normal">
                           <div className="flex items-center gap-2">
-                            <bdi className="text-sm font-semibold text-[var(--text-primary)]">
-                              {p.name}
-                            </bdi>
+                            <PlayerLink
+                              playerId={p.player_id}
+                              name={p.name}
+                              className="text-sm font-semibold text-[var(--text-primary)]"
+                            />
                             {p.category === "local" ? (
                               <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#8A1538] px-1.5 py-px font-mono text-[0.6875rem] leading-4 font-semibold text-[#8A1538]">
                                 {t.players.badge.qat}

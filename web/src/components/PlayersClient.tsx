@@ -251,7 +251,9 @@ export function PlayersClient({
               <BidiNum className="font-semibold text-[var(--text-primary)]">
                 {filteredPlayers.length}
               </BidiNum>{" "}
-              {t.players.countLabel}
+              {filteredPlayers.length === 1
+                ? t.players.countLabelOne
+                : t.players.countLabel}
             </p>
             {(category !== "all" ||
               clubId !== "all" ||

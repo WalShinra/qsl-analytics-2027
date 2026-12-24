@@ -203,7 +203,9 @@ export function MatchesClient({
               <BidiNum className="font-semibold text-[var(--text-primary)]">
                 {filteredMatches.length}
               </BidiNum>{" "}
-              {t.matchesPage.countLabel}
+              {filteredMatches.length === 1
+                ? t.matchesPage.countLabelOne
+                : t.matchesPage.countLabel}
             </p>
             {hasActiveFilter ? (
               <button

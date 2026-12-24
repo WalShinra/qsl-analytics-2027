@@ -43,7 +43,7 @@ class ClubEntry:
             short_name=LocalizedText(ar=self.short_ar, en=self.short_en, fr=self.short_fr),
             primary_color=primary_color or self.primary_color,
             secondary_color=secondary_color or self.secondary_color,
-            logo_url=logo_url,
+            logo_url=logo_url if logo_url is not None else f"/logos/{self.id}.png",
         )
 
 

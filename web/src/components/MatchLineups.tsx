@@ -225,7 +225,7 @@ export function MatchLineups({ match }: { match: MatchCard }) {
           </div>
 
           {outcome ? (
-            <div className="space-y-2.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+            <div className="space-y-3 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5">
               <div dir="ltr" className="flex h-2 w-full gap-0.5 bg-[var(--border-subtle)]">
                 <div
                   className="h-full bg-[var(--accent-maroon)]"
@@ -241,12 +241,12 @@ export function MatchLineups({ match }: { match: MatchCard }) {
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="grid grid-cols-3 gap-4 text-xs">
                 <div className="text-start">
                   <p className="text-[0.6875rem] text-[var(--text-secondary)]">
                     {c.winProb} ({c.homeTag})
                   </p>
-                  <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+                  <div className="mt-1 flex flex-col items-start gap-0.5">
                     <BidiNum className="text-sm font-bold text-[var(--accent-maroon)]">
                       {formatPercent(outcome.win_prob_home * 100, 1)}
                     </BidiNum>
@@ -263,7 +263,7 @@ export function MatchLineups({ match }: { match: MatchCard }) {
                   <p className="text-[0.6875rem] text-[var(--text-secondary)]">
                     {c.drawProb}
                   </p>
-                  <BidiNum className="mt-0.5 inline-block text-sm font-bold text-[var(--text-primary)]">
+                  <BidiNum className="mt-1 inline-block text-sm font-bold text-[var(--text-primary)]">
                     {formatPercent(outcome.draw_prob * 100, 1)}
                   </BidiNum>
                 </div>
@@ -272,16 +272,16 @@ export function MatchLineups({ match }: { match: MatchCard }) {
                   <p className="text-[0.6875rem] text-[var(--text-secondary)]">
                     {c.winProb} ({c.awayTag})
                   </p>
-                  <div className="mt-0.5 flex flex-wrap items-baseline justify-end gap-x-2">
+                  <div className="mt-1 flex flex-col items-end gap-0.5">
+                    <BidiNum className="text-sm font-bold text-[var(--text-primary)]">
+                      {formatPercent(outcome.win_prob_away * 100, 1)}
+                    </BidiNum>
                     <span className="text-[0.6875rem] text-[var(--text-secondary)]">
                       {c.xpts}{" "}
                       <BidiNum className="font-semibold text-[var(--text-primary)]">
                         {formatDecimal(outcome.xpts_away, 2)}
                       </BidiNum>
                     </span>
-                    <BidiNum className="text-sm font-bold text-[var(--text-primary)]">
-                      {formatPercent(outcome.win_prob_away * 100, 1)}
-                    </BidiNum>
                   </div>
                 </div>
               </div>
