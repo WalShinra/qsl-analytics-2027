@@ -246,6 +246,35 @@ export interface Dictionary {
       ppmLabel: string;
       empty: string;
     };
+    xgTrend: {
+      heading: string;
+      subheading: string;
+      xgLabel: string;
+      xgaLabel: string;
+      roundPrefix: string;
+      hoverPrompt: string;
+      chartAria: string;
+      empty: string;
+    };
+    homeAway: {
+      heading: string;
+      subheading: string;
+      home: string;
+      away: string;
+      colVenue: string;
+      colPlayed: string;
+      colPpg: string;
+      colGoals: string;
+      colXg: string;
+      colXga: string;
+      colCleanSheets: string;
+      empty: string;
+    };
+    keyMetrics: {
+      cleanSheets: string;
+      bigChancesPerMatch: string;
+      passesFinalThirdPerMatch: string;
+    };
     squad: {
       heading: string;
       subheading: string;
@@ -564,6 +593,39 @@ export interface Dictionary {
       empty: string;
       similarityLabel: string;
     };
+    detailedStats: {
+      heading: string;
+      npgPer90: string;
+      shotConversionPct: string;
+      dribblesWonPer90: string;
+      interceptionsPer90: string;
+      passAccuracyPct: string;
+    };
+    ratingTrend: {
+      heading: string;
+      subheading: string;
+      averageLabel: string;
+      roundPrefix: string;
+      minutesShort: string;
+      hoverPrompt: string;
+      chartAria: string;
+      empty: string;
+    };
+    cardExport: {
+      button: string;
+      exporting: string;
+      success: string;
+      error: string;
+      previewTitle: string;
+      downloadAgain: string;
+      eyebrow: string;
+      keyStatsHeading: string;
+      similarHeading: string;
+      goalsShort: string;
+      assistsShort: string;
+      giPer90: string;
+      keyPassesPer90: string;
+    };
   };
 }
 
@@ -814,6 +876,35 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         pointsLabel: "نقاط",
         ppmLabel: "ن/م",
         empty: "لا تتوفر بيانات لإدارة المباراة.",
+      },
+      xgTrend: {
+        heading: "تطور xG مقابل xGA عبر الجولات",
+        subheading: "جودة الفرص المصنوعة والمستقبلة من الجولة الأولى حتى الأخيرة.",
+        xgLabel: "xG مصنوع",
+        xgaLabel: "xGA مستقبل",
+        roundPrefix: "ج",
+        hoverPrompt: "مرر المؤشر أو اختر جولة لعرض تفاصيل اللقاء.",
+        chartAria: "مخطط تطور xG مقابل xGA حسب الجولة",
+        empty: "لا تتوفر بيانات xG كافية لرسم المنحنى.",
+      },
+      homeAway: {
+        heading: "داخل الديار مقابل خارج الديار",
+        subheading: "مقارنة النتائج والفرص بين ملعب النادي وخارجه.",
+        home: "داخل الديار",
+        away: "خارج الديار",
+        colVenue: "الملعب",
+        colPlayed: "لعب",
+        colPpg: "ن/م",
+        colGoals: "الأهداف",
+        colXg: "xG",
+        colXga: "xGA",
+        colCleanSheets: "شباك نظيفة",
+        empty: "لا تتوفر بيانات مقارنة بين الأرض والخارج.",
+      },
+      keyMetrics: {
+        cleanSheets: "شباك نظيفة",
+        bigChancesPerMatch: "فرص كبيرة / مباراة",
+        passesFinalThirdPerMatch: "تمريرات الثلث الأخير / مباراة",
       },
       squad: {
         heading: "التشكيلة",
@@ -1141,9 +1232,42 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "أقرب الملفات في دوري نجوم قطر",
         tabAll: "كل اللاعبين",
         tabLocalU21: "بدلاء المحليين القطريين وأمل تحت 21",
-        methodologyNote: "درجة التقارب من 0 إلى 100 بين ملفين في نفس المركز، محسوبة على عشرة مؤشرات لكل 90 دقيقة.",
+        methodologyNote: "درجة التقارب من 0 إلى 100 بين ملفين في نفس المركز، محسوبة على {count} مؤشرات لكل 90 دقيقة.",
         empty: "لا توجد ملفات مشابهة محسوبة لهذا اللاعب.",
         similarityLabel: "تشابه",
+      },
+      detailedStats: {
+        heading: "إحصاءات مفصلة",
+        npgPer90: "أهداف دون جزاء / 90",
+        shotConversionPct: "نسبة تحويل التسديدات %",
+        dribblesWonPer90: "مراوغات ناجحة / 90",
+        interceptionsPer90: "اعتراضات / 90",
+        passAccuracyPct: "دقة التمرير %",
+      },
+      ratingTrend: {
+        heading: "استقرار التقييمات حسب الجولة",
+        subheading: "تقييم اللاعب في كل مباراة مقارنة بمتوسطه الموسمي.",
+        averageLabel: "المتوسط",
+        roundPrefix: "ج",
+        minutesShort: "د",
+        hoverPrompt: "مرر المؤشر أو اختر جولة لعرض التقييم والدقائق.",
+        chartAria: "مخطط استقرار تقييم اللاعب عبر الجولات",
+        empty: "لا تتوفر تقييمات كافية لرسم منحنى الجولات.",
+      },
+      cardExport: {
+        button: "تصدير بطاقة اللاعب PNG",
+        exporting: "جارٍ التصدير...",
+        success: "تم حفظ بطاقة اللاعب.",
+        error: "تعذّر تصدير البطاقة. حاول مجدداً.",
+        previewTitle: "البطاقة جاهزة",
+        downloadAgain: "تنزيل مجدداً",
+        eyebrow: "بطاقة كشاف · دوري بنك الدوحة 2026-2027",
+        keyStatsHeading: "أرقام بارزة",
+        similarHeading: "أقرب 3 ملفات في الدوري",
+        goalsShort: "الأهداف",
+        assistsShort: "الصناعة",
+        giPer90: "أ+ص / 90",
+        keyPassesPer90: "تمريرات مفتاحية / 90",
       },
     },
   },
@@ -1394,6 +1518,35 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         pointsLabel: "Pts",
         ppmLabel: "pts/m",
         empty: "No game-state data available.",
+      },
+      xgTrend: {
+        heading: "xG vs xGA by round",
+        subheading: "Match-by-match chances created and conceded across the season.",
+        xgLabel: "xG for",
+        xgaLabel: "xGA against",
+        roundPrefix: "R",
+        hoverPrompt: "Hover or select a round to inspect match values.",
+        chartAria: "Round-by-round xG vs xGA trend chart",
+        empty: "Not enough xG match data to draw the trend.",
+      },
+      homeAway: {
+        heading: "Home vs Away",
+        subheading: "Points, goals, expected goals, and clean sheets by venue.",
+        home: "Home",
+        away: "Away",
+        colVenue: "Venue",
+        colPlayed: "MP",
+        colPpg: "Pts/m",
+        colGoals: "Goals",
+        colXg: "xG",
+        colXga: "xGA",
+        colCleanSheets: "CS",
+        empty: "No home and away breakdown available.",
+      },
+      keyMetrics: {
+        cleanSheets: "Clean sheets",
+        bigChancesPerMatch: "Big chances / match",
+        passesFinalThirdPerMatch: "Final-third passes / match",
       },
       squad: {
         heading: "Squad",
@@ -1721,9 +1874,42 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "Closest profiles in QSL",
         tabAll: "All players",
         tabLocalU21: "Local QAT & U21 Prospects replacements",
-        methodologyNote: "Proximity score from 0 to 100 between two same-position profiles, based on ten per-90 metrics.",
+        methodologyNote: "Proximity score from 0 to 100 between two same-position profiles, based on {count} per-90 metrics.",
         empty: "No comparable profiles calculated for this player.",
         similarityLabel: "Similarity",
+      },
+      detailedStats: {
+        heading: "Detailed stats",
+        npgPer90: "Non-penalty goals / 90",
+        shotConversionPct: "Shot conversion %",
+        dribblesWonPer90: "Dribbles won / 90",
+        interceptionsPer90: "Interceptions / 90",
+        passAccuracyPct: "Pass accuracy %",
+      },
+      ratingTrend: {
+        heading: "Match ratings by round",
+        subheading: "Round-by-round match ratings set against the season average.",
+        averageLabel: "Average",
+        roundPrefix: "R",
+        minutesShort: "min",
+        hoverPrompt: "Hover or select a round to inspect rating and minutes.",
+        chartAria: "Player match ratings trend chart",
+        empty: "No match ratings available to plot.",
+      },
+      cardExport: {
+        button: "Export Player Card PNG",
+        exporting: "Exporting...",
+        success: "Player card saved.",
+        error: "Export failed. Please try again.",
+        previewTitle: "Card ready",
+        downloadAgain: "Download again",
+        eyebrow: "SCOUTING CARD · DOHA BANK STARS LEAGUE · 2026-2027",
+        keyStatsHeading: "Key numbers",
+        similarHeading: "Top 3 similar profiles",
+        goalsShort: "Goals",
+        assistsShort: "Assists",
+        giPer90: "G+A / 90",
+        keyPassesPer90: "Key passes / 90",
       },
     },
   },
@@ -1974,6 +2160,35 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         pointsLabel: "Pts",
         ppmLabel: "pts/m",
         empty: "Aucune donnée disponible.",
+      },
+      xgTrend: {
+        heading: "Évolution xG vs xGA par journée",
+        subheading: "Occasions créées et concédées au fil de la saison.",
+        xgLabel: "xG créés",
+        xgaLabel: "xGA concédés",
+        roundPrefix: "J",
+        hoverPrompt: "Survolez ou sélectionnez une journée pour voir le détail du match.",
+        chartAria: "Courbe d'évolution xG contre xGA par journée",
+        empty: "Pas assez de matchs avec xG pour tracer la courbe.",
+      },
+      homeAway: {
+        heading: "Domicile vs Extérieur",
+        subheading: "Bilan comptable, buts, xG et clean sheets selon le lieu.",
+        home: "Domicile",
+        away: "Extérieur",
+        colVenue: "Lieu",
+        colPlayed: "MJ",
+        colPpg: "Pts/m",
+        colGoals: "Buts",
+        colXg: "xG",
+        colXga: "xGA",
+        colCleanSheets: "Clean Sheets",
+        empty: "Aucune répartition domicile / extérieur disponible.",
+      },
+      keyMetrics: {
+        cleanSheets: "Clean Sheets",
+        bigChancesPerMatch: "Grosses occasions / match",
+        passesFinalThirdPerMatch: "Passes dernier tiers / match",
       },
       squad: {
         heading: "Effectif",
@@ -2301,9 +2516,42 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         heading: "Profils les plus proches en QSL",
         tabAll: "Tous les joueurs",
         tabLocalU21: "Remplaçants Locaux QAT & Espoirs U21",
-        methodologyNote: "Proximité de 0 à 100 entre deux profils du même poste, calculée sur dix indicateurs par 90 minutes.",
+        methodologyNote: "Proximité de 0 à 100 entre deux profils du même poste, calculée sur {count} indicateurs par 90 minutes.",
         empty: "Aucun profil comparable calculé pour ce joueur.",
         similarityLabel: "Similarité",
+      },
+      detailedStats: {
+        heading: "Statistiques détaillées",
+        npgPer90: "Buts hors pen. / 90",
+        shotConversionPct: "Conversion tirs %",
+        dribblesWonPer90: "Dribbles réussis / 90",
+        interceptionsPer90: "Interceptions / 90",
+        passAccuracyPct: "Précision passes %",
+      },
+      ratingTrend: {
+        heading: "Régularité des notes par journée",
+        subheading: "Évolution des notes par match face à la moyenne du joueur.",
+        averageLabel: "Moyenne",
+        roundPrefix: "J",
+        minutesShort: "min",
+        hoverPrompt: "Survolez ou sélectionnez une journée pour afficher la note et les minutes.",
+        chartAria: "Graphique de régularité des notes par journée",
+        empty: "Aucune note par journée disponible pour ce joueur.",
+      },
+      cardExport: {
+        button: "Exporter Carte Joueur PNG",
+        exporting: "Export...",
+        success: "Carte joueur enregistrée.",
+        error: "Échec de l'export. Réessayez.",
+        previewTitle: "Carte prête",
+        downloadAgain: "Télécharger à nouveau",
+        eyebrow: "FICHE SCOUTING · DOHA BANK STARS LEAGUE · 2026-2027",
+        keyStatsHeading: "Chiffres clés",
+        similarHeading: "Top 3 profils similaires",
+        goalsShort: "Buts",
+        assistsShort: "Passes D.",
+        giPer90: "B+P / 90",
+        keyPassesPer90: "Passes clés / 90",
       },
     },
   },

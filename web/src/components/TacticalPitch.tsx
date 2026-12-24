@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ClubCrest } from "@/components/ClubCrest";
 import { STUDIO_COLORS, STUDIO_FONTS } from "@/components/studio/tokens";
 import { formatDecimal, getLocalizedText } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
@@ -331,16 +332,13 @@ export function TacticalPitch({
             minWidth: 0,
           }}
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "9999px",
-              backgroundColor: STUDIO_COLORS.paper,
-              border: `2px solid ${STUDIO_COLORS.ink}`,
-              flexShrink: 0,
-            }}
+          <ClubCrest
+            club={awayTeam}
+            locale={locale}
+            size={exportMode ? 28 : 22}
+            framed={false}
+            fallbackSide="away"
+            decorative
           />
           <span
             style={{
@@ -512,16 +510,13 @@ export function TacticalPitch({
             minWidth: 0,
           }}
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "9999px",
-              backgroundColor: STUDIO_COLORS.surface,
-              border: `2px solid ${STUDIO_COLORS.maroon}`,
-              flexShrink: 0,
-            }}
+          <ClubCrest
+            club={homeTeam}
+            locale={locale}
+            size={exportMode ? 28 : 22}
+            framed={false}
+            fallbackSide="home"
+            decorative
           />
           <span
             style={{

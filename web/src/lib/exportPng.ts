@@ -6,6 +6,7 @@ export const EXPORT_PRESETS = {
   broadcast: { width: 1920, height: 1080 },
   lineup: { width: 1080, height: 1350 },
   matrix: { width: 1200, height: 900 },
+  player: { width: 1080, height: 1350 },
 } as const;
 
 export type ExportPresetId = keyof typeof EXPORT_PRESETS;
@@ -36,7 +37,7 @@ export interface StudioFontFamilies {
 const fontEmbedCache = new Map<Locale, string>();
 
 export function buildExportFilename(params: {
-  kind: "match" | "compare" | "matrix";
+  kind: "match" | "compare" | "matrix" | "player";
   slug: string;
   preset: ExportPresetId;
   locale: Locale;

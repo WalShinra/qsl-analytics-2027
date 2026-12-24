@@ -7,6 +7,9 @@ import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PizzaChart } from "@/components/PizzaChart";
 import { PlayerLink } from "@/components/PlayerLink";
+import { PlayerRatingTrendChart } from "@/components/PlayerRatingTrendChart";
+import { PlayerCardCanvas } from "@/components/studio/PlayerCardCanvas";
+import { useExportPng } from "@/components/studio/useExportPng";
 import { formatDecimal, formatPercent, getLocalizedText } from "@/lib/format";
 import {
   buildPizzaSlices,
@@ -56,14 +59,35 @@ export function PlayerProfileClient({
   club,
   cohortSize,
   similarLookup,
+  similarityMetricsCount = null,
+  clubLookup = {},
 }: {
   player: PlayerStat | null;
   club: ClubRef | null;
   cohortSize: number;
   similarLookup: Record<string, SimilarPlayerLookupEntry>;
+  similarityMetricsCount?: number | null;
+  clubLookup?: Record<string, ClubRef>;
 }) {
   const { locale, t } = useLanguage();
   const [similarTab, setSimilarTab] = useState<SimilarTab>("all");
+
+  const {
+    isExporting,
+    exportStatus,
+    exportError,
+    exportedResult,
+    canvasRef,
+    handleExport,
+  } = useExportPng({
+    kind: "player",
+    slug: player ? `${player.player_id}-${player.name}` : "unavailable",
+    locale,
+    initialPreset: "player",
+    exportingMessage: t.player.cardExport.exporting,
+    successMessage: t.player.cardExport.success,
+    errorMessage: t.player.cardExport.error,
+  });
 
   if (!player || !club) {
     return (
@@ -109,6 +133,54 @@ export function PlayerProfileClient({
     "{count}",
     String(cohortSize),
   );
+  const similarityMethodologyNote = t.player.similar.methodologyNote.replace(
+    "{count}",
+    similarityMetricsCount !== null && similarityMetricsCount !== undefined
+      ? String(similarityMetricsCount)
+      : t.common.na,
+  );
+
+  const detailedMetricRows: Array<{ label: string; value: string | null }> = [
+    {
+      label: t.player.detailedStats.npgPer90,
+      value:
+        player.npg_per_90 !== null && player.npg_per_90 !== undefined
+          ? formatDecimal(player.npg_per_90, 2)
+          : null,
+    },
+    {
+      label: t.player.detailedStats.shotConversionPct,
+      value:
+        player.shot_conversion_pct !== null &&
+        player.shot_conversion_pct !== undefined
+          ? formatPercent(player.shot_conversion_pct, 1)
+          : null,
+    },
+    {
+      label: t.player.detailedStats.dribblesWonPer90,
+      value:
+        player.dribbles_won_per_90 !== null &&
+        player.dribbles_won_per_90 !== undefined
+          ? formatDecimal(player.dribbles_won_per_90, 2)
+          : null,
+    },
+    {
+      label: t.player.detailedStats.interceptionsPer90,
+      value:
+        player.interceptions_per_90 !== null &&
+        player.interceptions_per_90 !== undefined
+          ? formatDecimal(player.interceptions_per_90, 2)
+          : null,
+    },
+    {
+      label: t.player.detailedStats.passAccuracyPct,
+      value:
+        player.avg_pass_accuracy !== null &&
+        player.avg_pass_accuracy !== undefined
+          ? formatPercent(player.avg_pass_accuracy, 1)
+          : null,
+    },
+  ];
 
   const rawOnlyRows =
     scoutingState === "gk"
@@ -169,12 +241,67 @@ export function PlayerProfileClient({
                 href={`/club/${club.id}/`}
                 className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)] transition-colors hover:text-[#8A1538] hover:underline underline-offset-4"
               >
-                <ClubCrest club={club} locale={locale} size={28} />
+                <ClubCrest club={club} locale={locale} size={28} decorative />
                 <span>{getLocalizedText(club.name, locale)}</span>
               </Link>
             </div>
           </div>
+
+          <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
+            <button
+              type="button"
+              disabled={isExporting}
+              onClick={handleExport}
+              className="min-h-9 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isExporting
+                ? t.player.cardExport.exporting
+                : t.player.cardExport.button}
+            </button>
+            <div role="status" aria-live="polite" className="sr-only-live">
+              {exportStatus}
+            </div>
+            {exportError ? (
+              <p className="text-xs font-medium text-[var(--data-negative)]">
+                {exportError}
+              </p>
+            ) : null}
+          </div>
         </div>
+
+        {exportedResult ? (
+          <div
+            data-testid="export-verification-banner"
+            className="flex flex-col gap-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--data-positive)] bg-[var(--bg-surface)] p-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="min-w-0 text-xs">
+              <p className="font-semibold text-[var(--data-positive)]">
+                {t.player.cardExport.previewTitle}
+              </p>
+              <p className="mt-0.5 text-[var(--text-secondary)]">
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {`${exportedResult.filename} · ${exportedResult.width}×${exportedResult.height}`}
+                </BidiNum>
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                data-testid="exported-png-preview"
+                src={exportedResult.dataUrl}
+                alt={`${player.name} (${exportedResult.width}×${exportedResult.height})`}
+                className="h-16 w-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] object-contain"
+              />
+              <a
+                href={exportedResult.dataUrl}
+                download={exportedResult.filename}
+                className="inline-flex min-h-8 shrink-0 items-center rounded-[2px] border border-[var(--accent-maroon)] px-3 py-1 text-xs font-semibold text-[var(--accent-maroon)] hover:bg-[var(--accent-maroon)] hover:text-white"
+              >
+                {t.player.cardExport.downloadAgain}
+              </a>
+            </div>
+          </div>
+        ) : null}
 
         {/* Horizontal 4-item ledger (no KPI cards) */}
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-4">
@@ -438,9 +565,91 @@ export function PlayerProfileClient({
           )}
 
           <p className="text-[0.6875rem] leading-relaxed text-[var(--text-secondary)]">
-            {t.player.similar.methodologyNote}
+            {similarityMethodologyNote}
           </p>
         </section>
+      </div>
+
+      {/* Asymmetric 7/5 Band: Round-by-round Rating Consistency | Detailed Stats */}
+      <div className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-8 lg:grid-cols-12 lg:gap-0">
+        <div className="min-w-0 lg:col-span-7 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8">
+          <PlayerRatingTrendChart
+            history={player.rating_history ?? []}
+            avgRating={player.avg_rating ?? null}
+            clubLookup={clubLookup}
+          />
+        </div>
+
+        <section
+          aria-labelledby="player-detailed-stats-heading"
+          className="min-w-0 space-y-3 border-t border-[var(--border-subtle)] pt-8 lg:col-span-5 lg:border-t-0 lg:ps-8 lg:pt-0"
+        >
+          <h2
+            id="player-detailed-stats-heading"
+            className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+          >
+            {t.player.detailedStats.heading}
+          </h2>
+
+          <div className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <table className="w-full border-collapse text-xs sm:text-[0.8125rem]">
+              <thead>
+                <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[0.6875rem] font-semibold text-[var(--text-secondary)]">
+                  <th scope="col" className="px-3 py-2 text-start">
+                    {t.player.pizza.metricCol}
+                  </th>
+                  <th scope="col" className="px-3 py-2 text-end">
+                    {t.player.pizza.per90Col}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {detailedMetricRows.map((row) => (
+                  <tr key={row.label}>
+                    <th
+                      scope="row"
+                      className="px-3 py-2.5 text-start font-medium text-[var(--text-primary)]"
+                    >
+                      {row.label}
+                    </th>
+                    <td className="px-3 py-2.5 text-end">
+                      {row.value !== null ? (
+                        <BidiNum className="font-semibold text-[var(--text-primary)]">
+                          {row.value}
+                        </BidiNum>
+                      ) : (
+                        <span className="text-[var(--text-secondary)]">
+                          {t.common.na}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      {/* Off-screen 1080x1350 Scouting Card PNG export canvas */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          left: "-99999px",
+          top: 0,
+          pointerEvents: "none",
+          zIndex: -1,
+        }}
+      >
+        <PlayerCardCanvas
+          ref={canvasRef}
+          player={player}
+          club={club}
+          locale={locale}
+          cohortSize={cohortSize}
+          similarLookup={similarLookup}
+        />
       </div>
     </div>
   );

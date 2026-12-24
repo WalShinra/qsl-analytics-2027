@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BidiNum, ScorePair } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import {
   formatDateTime,
@@ -72,13 +73,23 @@ export function MatchCardView({
         {/* Teams + Score */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-1">
           <span
-            className={`truncate text-start text-sm ${
+            className={`inline-flex min-w-0 items-center gap-2 text-start text-sm ${
               match.score.winner === "home"
                 ? "font-semibold text-[var(--text-primary)]"
                 : "font-medium text-[var(--text-secondary)]"
             }`}
           >
-            {getLocalizedText(match.home_team.name, locale)}
+            <ClubCrest
+              club={match.home_team}
+              locale={locale}
+              size={22}
+              framed={false}
+              fallbackSide="home"
+              decorative
+            />
+            <span className="truncate">
+              {getLocalizedText(match.home_team.name, locale)}
+            </span>
           </span>
 
           <div className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-center text-sm font-bold text-[var(--text-primary)] transition-colors group-hover:border-[#8A1538]/40">
@@ -90,13 +101,23 @@ export function MatchCardView({
           </div>
 
           <span
-            className={`truncate text-end text-sm ${
+            className={`inline-flex min-w-0 items-center justify-end gap-2 text-end text-sm ${
               match.score.winner === "away"
                 ? "font-semibold text-[var(--text-primary)]"
                 : "font-medium text-[var(--text-secondary)]"
             }`}
           >
-            {getLocalizedText(match.away_team.name, locale)}
+            <span className="truncate">
+              {getLocalizedText(match.away_team.name, locale)}
+            </span>
+            <ClubCrest
+              club={match.away_team}
+              locale={locale}
+              size={22}
+              framed={false}
+              fallbackSide="away"
+              decorative
+            />
           </span>
         </div>
 

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerLink } from "@/components/PlayerLink";
 import { formatDecimal, getLocalizedText } from "@/lib/format";
@@ -150,9 +151,23 @@ export function PlayersTable({
                 </div>
                 <Link
                   href={`/club/${player.club_id}/`}
-                  className="inline-block max-w-full truncate text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                  className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                 >
-                  {getLocalizedText(player.club_name, locale)}
+                  <ClubCrest
+                    club={{
+                      id: player.club_id,
+                      name: player.club_name,
+                      short_name: null,
+                      logo_url: `/logos/${player.club_id}.png`,
+                    }}
+                    locale={locale}
+                    size={16}
+                    framed={false}
+                    decorative
+                  />
+                  <span className="truncate">
+                    {getLocalizedText(player.club_name, locale)}
+                  </span>
                 </Link>
               </th>
               <td className="px-2 py-2.5 text-end text-[0.8125rem] whitespace-nowrap text-[var(--text-primary)]">

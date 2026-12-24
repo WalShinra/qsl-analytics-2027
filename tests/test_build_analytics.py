@@ -11,6 +11,7 @@ import pytest
 from pydantic import ValidationError
 
 from pipeline.analytics import (
+    SIMILARITY_AXES,
     TIME_INTERVALS,
     build_clubs,
     build_matches,
@@ -36,6 +37,7 @@ from pipeline.schemas import (
     MatchStatus,
     PlayerAppearance,
     PlayerCategory,
+    PlayerSeasonStats,
     PlayersOutput,
     RoundFile,
     StandingsOutput,
@@ -1835,3 +1837,416 @@ class TestScoutingEngine:
         )
         assert all(m.player_id != star.player_id for m in star.similar_local_u21)
         assert all(0.0 <= m.similarity_pct <= 100.0 for m in star.similar_all)
+        assert out.similarity_metrics_count == len(SIMILARITY_AXES)
+
+
+# ---------------------------------------------------------------------------
+# 11. Club match_trend, home_away_split, tactical_summary & Player deep stats
+# ---------------------------------------------------------------------------
+
+
+class TestClubTrendSplitAndTacticalSummary:
+    def test_match_trend_ordering_home_away_split_and_tactical_summary(self) -> None:
+        c1 = ClubRef(
+            id="al-sadd",
+            name=LocalizedText(ar="السد", en="Al-Sadd", fr="Al-Sadd"),
+            short_name=LocalizedText(ar="سد", en="SAD", fr="SAD"),
+        )
+        c2 = ClubRef(
+            id="al-duhail",
+            name=LocalizedText(ar="الدحيل", en="Al-Duhail", fr="Al-Duhail"),
+            short_name=LocalizedText(ar="دحيل", en="DUH", fr="DUH"),
+        )
+        # c3 deliberately omits short_name to verify fallback to name.
+        c3 = _club("al-rayyan", "الريان", "Al-Rayyan", "Al-Rayyan")
+
+        # Round 1: c1 (home) beats c2 2-0 with full xG & tactical stats (clean sheet for c1).
+        m1 = MatchInput(
+            match_id="r1_c1_c2",
+            round_number=1,
+            kickoff_utc=datetime(2026, 9, 1, 17, 0, tzinfo=timezone.utc),
+            home_team=c1,
+            away_team=c2,
+            home_goals=2,
+            away_goals=0,
+            xg_home=2.15,
+            xg_away=0.65,
+            possession_home=62.0,
+            possession_away=38.0,
+            big_chances_home=4,
+            big_chances_away=1,
+            big_chances_missed_home=2,
+            big_chances_missed_away=1,
+            passes_final_third_home=80,
+            passes_final_third_away=44,
+        )
+        # Round 2: c2 (home) draws c1 1-1 with NO xG and NO big_chances_missed (c1 away).
+        m2 = MatchInput(
+            match_id="r2_c2_c1",
+            round_number=2,
+            kickoff_utc=datetime(2026, 9, 8, 17, 0, tzinfo=timezone.utc),
+            home_team=c2,
+            away_team=c1,
+            home_goals=1,
+            away_goals=1,
+            xg_home=None,
+            xg_away=None,
+            possession_home=48.0,
+            possession_away=52.0,
+            big_chances_home=2,
+            big_chances_away=2,
+            passes_final_third_home=50,
+            passes_final_third_away=60,
+        )
+        # Round 3: c3 (home) beats c1 2-1 with xG & big_chances_missed (c1 away loss).
+        m3 = MatchInput(
+            match_id="r3_c3_c1",
+            round_number=3,
+            kickoff_utc=datetime(2026, 9, 15, 17, 0, tzinfo=timezone.utc),
+            home_team=c3,
+            away_team=c1,
+            home_goals=2,
+            away_goals=1,
+            xg_home=1.80,
+            xg_away=1.20,
+            possession_home=45.0,
+            possession_away=55.0,
+            big_chances_home=3,
+            big_chances_away=3,
+            big_chances_missed_home=1,
+            big_chances_missed_away=4,
+            passes_final_third_home=55,
+            passes_final_third_away=70,
+        )
+        # Round 4: scheduled match (must be excluded from match_trend and home_away_split).
+        m4 = _base_match(
+            "r4_sched",
+            4,
+            c1,
+            c3,
+            home_goals=None,
+            away_goals=None,
+            xg_home=None,
+            xg_away=None,
+            status=MatchStatus.SCHEDULED,
+            day=22,
+        )
+
+        # Pass rounds intentionally out of order (3, 4, 1, 2) to verify numeric round sorting.
+        clubs = build_clubs(
+            [
+                RoundFile(round_number=3, matches=[m3]),
+                RoundFile(round_number=4, matches=[m4]),
+                RoundFile(round_number=1, matches=[m1]),
+                RoundFile(round_number=2, matches=[m2]),
+            ],
+            generated_at=FIXED_TS,
+        )
+        by_id = {c.club_id: c for c in clubs.clubs}
+
+        # c1 match_trend: J1 (home win), J2 (away draw, null xG), J3 (away loss)
+        p1 = by_id[c1.id]
+        assert [pt.round_number for pt in p1.match_trend] == [1, 2, 3]
+        assert [pt.match_id for pt in p1.match_trend] == ["r1_c1_c2", "r2_c2_c1", "r3_c3_c1"]
+
+        pt1, pt2, pt3 = p1.match_trend
+        assert pt1.opponent_id == c2.id
+        assert pt1.opponent_short_name == c2.short_name
+        assert pt1.is_home is True
+        assert (pt1.goals_for, pt1.goals_against, pt1.points) == (2, 0, 3)
+        assert (pt1.xg_for, pt1.xg_against) == (2.15, 0.65)
+
+        assert pt2.opponent_id == c2.id
+        assert pt2.is_home is False
+        assert (pt2.goals_for, pt2.goals_against, pt2.points) == (1, 1, 1)
+        assert pt2.xg_for is None and pt2.xg_against is None
+
+        assert pt3.opponent_id == c3.id
+        assert pt3.opponent_short_name == c3.name  # fallback when short_name is None
+        assert pt3.is_home is False
+        assert (pt3.goals_for, pt3.goals_against, pt3.points) == (1, 2, 0)
+        assert (pt3.xg_for, pt3.xg_against) == (1.20, 1.80)
+
+        # c1 home_away_split
+        assert p1.home_away_split.home.played == 1
+        assert p1.home_away_split.home.won == 1
+        assert p1.home_away_split.home.drawn == 0
+        assert p1.home_away_split.home.lost == 0
+        assert p1.home_away_split.home.points == 3
+        assert p1.home_away_split.home.ppg == 3.0
+        assert p1.home_away_split.home.goals_for == 2
+        assert p1.home_away_split.home.goals_against == 0
+        assert p1.home_away_split.home.xg_for == 2.15
+        assert p1.home_away_split.home.xg_against == 0.65
+        assert p1.home_away_split.home.clean_sheets == 1
+
+        assert p1.home_away_split.away.played == 2
+        assert p1.home_away_split.away.won == 0
+        assert p1.home_away_split.away.drawn == 1
+        assert p1.home_away_split.away.lost == 1
+        assert p1.home_away_split.away.points == 1
+        assert p1.home_away_split.away.ppg == 0.5
+        assert p1.home_away_split.away.goals_for == 2
+        assert p1.home_away_split.away.goals_against == 3
+        assert p1.home_away_split.away.xg_for == 1.2
+        assert p1.home_away_split.away.xg_against == 1.8
+        assert p1.home_away_split.away.clean_sheets == 0
+
+        # c1 tactical_summary
+        assert p1.tactical_summary.clean_sheets == 1
+        assert p1.tactical_summary.big_chances_per_match == 3.0  # (4+2+3)/3
+        assert p1.tactical_summary.big_chances_missed_per_match == 3.0  # (2+4)/2 (m2 omitted)
+        assert p1.tactical_summary.passes_final_third_per_match == 70.0  # (80+60+70)/3
+        assert p1.tactical_summary.avg_possession == 56.33  # (62+52+55)/3
+
+        # c2 home split had ONLY m2 (no xG) -> xg_for & xg_against must be None, ppg=1.0
+        p2 = by_id[c2.id]
+        assert p2.home_away_split.home.played == 1
+        assert p2.home_away_split.home.ppg == 1.0
+        assert p2.home_away_split.home.xg_for is None
+        assert p2.home_away_split.home.xg_against is None
+        assert p2.home_away_split.away.played == 1
+        assert p2.home_away_split.away.xg_for == 0.65
+
+        # c3 never played away -> away.ppg, xg_for, xg_against must be None
+        p3 = by_id[c3.id]
+        assert p3.home_away_split.home.played == 1
+        assert p3.home_away_split.away.played == 0
+        assert p3.home_away_split.away.ppg is None
+        assert p3.home_away_split.away.xg_for is None
+        assert p3.home_away_split.away.xg_against is None
+        assert p3.home_away_split.away.clean_sheets == 0
+
+    def test_club_profile_backward_compatible_without_trend_split_tactical(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        clubs = build_clubs(
+            [RoundFile(round_number=1, matches=[_base_match("m1", 1, c1, c2)])],
+            generated_at=FIXED_TS,
+        )
+        legacy = clubs.clubs[0].model_dump(mode="json")
+        legacy.pop("match_trend")
+        legacy.pop("home_away_split")
+        legacy.pop("tactical_summary")
+
+        parsed = ClubProfile.model_validate_json(json.dumps(legacy))
+        assert parsed.match_trend == []
+        assert parsed.home_away_split.home.played == 0
+        assert parsed.home_away_split.away.played == 0
+        assert parsed.tactical_summary.clean_sheets == 0
+
+
+class TestPlayerDeepAnalytics:
+    def test_npg_per_90_shot_conversion_pass_accuracy_and_rating_history(self) -> None:
+        c1, c2, c3 = TWELVE_CLUBS[0], TWELVE_CLUBS[1], TWELVE_CLUBS[2]
+
+        # Round 1: Striker scores 2 goals (1 penalty by scorer_id + 1 open play), 5 shots, rating 8.1, pass_acc 84.0
+        # Sub plays 45 min, scores 1 penalty (by scorer_name fallback), 2 shots, rating 7.0, pass_acc 90.0
+        m1 = _base_match(
+            "m1",
+            1,
+            c1,
+            c2,
+            home_goals=3,
+            away_goals=0,
+            goals=[
+                GoalEvent(minute=12, team_id=c1.id, scorer_id="p_st", scorer_name="Striker", is_penalty=True),
+                GoalEvent(minute=40, team_id=c1.id, scorer_id="p_st", scorer_name="Striker", is_penalty=False),
+                GoalEvent(minute=75, team_id=c1.id, scorer_id=None, scorer_name="Short Sub", is_penalty=True),
+            ],
+            players=[
+                PlayerAppearance(
+                    player_id="p_st",
+                    name="Striker",
+                    team_id=c1.id,
+                    category=PlayerCategory.FOREIGN,
+                    minutes_played=90,
+                    started=True,
+                    goals=2,
+                    shots=5,
+                    rating=8.1,
+                    pass_accuracy=84.0,
+                    dribbles_won=3,
+                    interceptions=1,
+                ),
+                PlayerAppearance(
+                    player_id="p_sub",
+                    name="Short Sub",
+                    team_id=c1.id,
+                    category=PlayerCategory.TALENTED,
+                    minutes_played=45,
+                    started=False,
+                    goals=1,
+                    shots=2,
+                    rating=7.0,
+                    pass_accuracy=90.0,
+                ),
+                PlayerAppearance(
+                    player_id="p_zero_shots",
+                    name="No Shots",
+                    team_id=c2.id,
+                    category=PlayerCategory.LOCAL,
+                    minutes_played=90,
+                    started=True,
+                    goals=0,
+                    shots=0,
+                    rating=None,
+                    pass_accuracy=None,
+                ),
+            ],
+            day=1,
+        )
+
+        # Round 2: Striker plays away at c3, 90 min, scores 2 penalties (both pen -> 0 NPG), 3 shots, rating None, pass_acc 92.0
+        m2 = _base_match(
+            "m2",
+            2,
+            c3,
+            c1,
+            home_goals=0,
+            away_goals=2,
+            goals=[
+                GoalEvent(minute=20, team_id=c1.id, scorer_id="p_st", scorer_name="Striker", is_penalty=True),
+                GoalEvent(minute=65, team_id=c1.id, scorer_id="p_st", scorer_name="Striker", is_penalty=True),
+            ],
+            players=[
+                PlayerAppearance(
+                    player_id="p_st",
+                    name="Striker",
+                    team_id=c1.id,
+                    category=PlayerCategory.FOREIGN,
+                    minutes_played=90,
+                    started=True,
+                    goals=2,
+                    shots=3,
+                    rating=None,  # omitted rating -> must NOT appear in rating_history
+                    pass_accuracy=92.0,
+                    dribbles_won=1,
+                    interceptions=3,
+                ),
+            ],
+            day=8,
+        )
+
+        # Round 3: Striker plays at home vs c3, 60 min, 1 open-play goal, 2 shots, rating 7.5, pass_acc None
+        m3 = _base_match(
+            "m3",
+            3,
+            c1,
+            c3,
+            home_goals=1,
+            away_goals=0,
+            goals=[
+                GoalEvent(minute=30, team_id=c1.id, scorer_id="p_st", scorer_name="Striker", is_penalty=False),
+            ],
+            players=[
+                PlayerAppearance(
+                    player_id="p_st",
+                    name="Striker",
+                    team_id=c1.id,
+                    category=PlayerCategory.FOREIGN,
+                    minutes_played=60,
+                    started=True,
+                    goals=1,
+                    shots=2,
+                    rating=7.5,
+                    pass_accuracy=None,
+                    dribbles_won=2,
+                    interceptions=0,
+                ),
+            ],
+            day=15,
+        )
+
+        # Pass rounds out of order (3, 1, 2) to verify rating_history sorts by round_number.
+        out = build_players(
+            [
+                RoundFile(round_number=3, matches=[m3]),
+                RoundFile(round_number=1, matches=[m1]),
+                RoundFile(round_number=2, matches=[m2]),
+            ],
+            generated_at=FIXED_TS,
+        )
+        assert out.similarity_metrics_count == len(SIMILARITY_AXES)
+        by_id = {p.player_id: p for p in out.players}
+
+        st = by_id["p_st"]
+        # Total goals = 5 (2 + 2 + 1), penalties = 3 (1 + 2 + 0) -> NPG = 2, minutes = 240
+        assert st.goals == 5
+        assert st.non_penalty_goals == 2
+        assert st.npg_per_90 == round(2 * 90.0 / 240, 2)  # 0.75
+        # Shots = 5 + 3 + 2 = 10 -> 100 * 5 / 10 = 50.0%
+        assert st.shot_conversion_pct == 50.0
+        # Pass accuracy available in R1 (84.0) & R2 (92.0) -> avg = 88.0
+        assert st.avg_pass_accuracy == 88.0
+        assert st.dribbles_won_per_90 == round(6 * 90.0 / 240, 2)
+        assert st.interceptions_per_90 == round(4 * 90.0 / 240, 2)
+        # rating_history: R1 (8.1 vs c2, 90 min) and R3 (7.5 vs c3, 60 min); R2 excluded because rating is None
+        assert [(h.round_number, h.match_id, h.opponent_id, h.rating, h.minutes_played) for h in st.rating_history] == [
+            (1, "m1", c2.id, 8.1, 90),
+            (3, "m3", c3.id, 7.5, 60),
+        ]
+
+        sub = by_id["p_sub"]
+        assert sub.goals == 1
+        assert sub.non_penalty_goals == 0
+        assert sub.npg_per_90 is None  # < 90 minutes
+        assert sub.shot_conversion_pct == 50.0  # 100 * 1 / 2
+        assert sub.avg_pass_accuracy == 90.0
+        assert len(sub.rating_history) == 1
+        assert sub.rating_history[0].round_number == 1
+
+        no_shots = by_id["p_zero_shots"]
+        assert no_shots.shot_conversion_pct is None
+        assert no_shots.avg_pass_accuracy is None
+        assert no_shots.rating_history == []
+
+    def test_player_schemas_backward_compatible_without_new_fields(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        out = build_players(
+            [
+                RoundFile(
+                    round_number=1,
+                    matches=[
+                        _base_match(
+                            "m1",
+                            1,
+                            c1,
+                            c2,
+                            players=[
+                                PlayerAppearance(
+                                    player_id="p1",
+                                    name="Legacy Player",
+                                    team_id=c1.id,
+                                    category=PlayerCategory.LOCAL,
+                                    minutes_played=90,
+                                    started=True,
+                                    goals=1,
+                                )
+                            ],
+                        )
+                    ],
+                )
+            ],
+            generated_at=FIXED_TS,
+        )
+        legacy_out = out.model_dump(mode="json")
+        legacy_out.pop("similarity_metrics_count")
+        legacy_player = legacy_out["players"][0]
+        for key in (
+            "non_penalty_goals",
+            "npg_per_90",
+            "shot_conversion_pct",
+            "avg_pass_accuracy",
+            "rating_history",
+        ):
+            legacy_player.pop(key)
+
+        parsed_player = PlayerSeasonStats.model_validate_json(json.dumps(legacy_player))
+        assert parsed_player.non_penalty_goals == 0
+        assert parsed_player.npg_per_90 is None
+        assert parsed_player.shot_conversion_pct is None
+        assert parsed_player.avg_pass_accuracy is None
+        assert parsed_player.rating_history == []
+
+        parsed_out = PlayersOutput.model_validate_json(json.dumps(legacy_out))
+        assert parsed_out.similarity_metrics_count == 0

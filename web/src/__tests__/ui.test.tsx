@@ -1584,4 +1584,94 @@ describe("Audit fixes verification", () => {
       /^\/player\/p10\/?$/,
     );
   });
+
+  it("renders local /logos/<club_id>.png crests across Dashboard, TacticalPitch, PlayersTable, and ClubProfileClient enrichments", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const { container } = renderWithLang(
+      <DashboardClient
+        standingsData={PARTIAL_XG_STANDINGS}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+    const imgs = Array.from(container.querySelectorAll("img"));
+    expect(imgs.some((img) => img.getAttribute("src") === "/logos/test_alpha.png")).toBe(true);
+    expect(imgs.some((img) => img.getAttribute("src") === "/logos/test_beta.png")).toBe(true);
+
+    cleanup();
+    const enrichedClub: ClubProfile = {
+      ...TEST_CLUB_PROFILE,
+      match_trend: [
+        {
+          round_number: 1,
+          match_id: "tm_1",
+          opponent_id: "test_beta",
+          opponent_short_name: { ar: "بيتا", en: "BET", fr: "BET" },
+          is_home: true,
+          goals_for: 2,
+          goals_against: 1,
+          xg_for: 1.85,
+          xg_against: 0.72,
+          points: 3,
+        },
+        {
+          round_number: 2,
+          match_id: "tm_2",
+          opponent_id: "test_beta",
+          opponent_short_name: { ar: "بيتا", en: "BET", fr: "BET" },
+          is_home: false,
+          goals_for: 1,
+          goals_against: 0,
+          xg_for: 1.4,
+          xg_against: 0.9,
+          points: 3,
+        },
+      ],
+      home_away_split: {
+        home: {
+          played: 1,
+          won: 1,
+          drawn: 0,
+          lost: 0,
+          points: 3,
+          ppg: 3.0,
+          goals_for: 2,
+          goals_against: 1,
+          xg_for: 1.85,
+          xg_against: 0.72,
+          clean_sheets: 0,
+        },
+        away: {
+          played: 1,
+          won: 1,
+          drawn: 0,
+          lost: 0,
+          points: 3,
+          ppg: 3.0,
+          goals_for: 1,
+          goals_against: 0,
+          xg_for: 1.4,
+          xg_against: 0.9,
+          clean_sheets: 1,
+        },
+      },
+      tactical_summary: {
+        clean_sheets: 1,
+        big_chances_per_match: 3.5,
+        passes_final_third_per_match: 68.4,
+      },
+    };
+    renderWithLang(
+      <ClubProfileClient
+        club={enrichedClub}
+        allClubs={[{ club_id: "test_alpha", name: enrichedClub.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+      />,
+    );
+    expect(screen.getByText("Évolution xG vs xGA par journée")).toBeInTheDocument();
+    expect(screen.getByText("Domicile vs Extérieur")).toBeInTheDocument();
+    expect(screen.getAllByText("Clean Sheets").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("3.50")).toBeInTheDocument();
+    expect(screen.getByText("68.4")).toBeInTheDocument();
+  });
 });

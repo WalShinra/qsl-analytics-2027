@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerLink } from "@/components/PlayerLink";
 import { getLocalizedText } from "@/lib/format";
@@ -43,17 +44,32 @@ export function SuperSubsAside({ players }: { players: PlayerStat[] }) {
                   name={p.name}
                   className="block truncate text-sm font-semibold text-[var(--text-primary)]"
                 />
-                <span className="text-xs text-[var(--text-secondary)]">
+                <span className="mt-0.5 inline-flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-secondary)]">
                   <Link
                     href={`/club/${p.club_id}/`}
-                    className="hover:text-[var(--accent-maroon)] hover:underline"
+                    className="inline-flex items-center gap-1.5 hover:text-[var(--accent-maroon)] hover:underline"
                   >
-                    {getLocalizedText(p.club_name, locale)}
-                  </Link>{" "}
-                  · <BidiNum>{p.sub_appearances}</BidiNum>{" "}
-                  {p.sub_appearances <= 1
-                    ? t.players.superSubs.appsSuffixSingular
-                    : t.players.superSubs.appsSuffix}
+                    <ClubCrest
+                      club={{
+                        id: p.club_id,
+                        name: p.club_name,
+                        short_name: null,
+                        logo_url: `/logos/${p.club_id}.png`,
+                      }}
+                      locale={locale}
+                      size={16}
+                      framed={false}
+                      decorative
+                    />
+                    <span>{getLocalizedText(p.club_name, locale)}</span>
+                  </Link>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    <BidiNum>{p.sub_appearances}</BidiNum>{" "}
+                    {p.sub_appearances <= 1
+                      ? t.players.superSubs.appsSuffixSingular
+                      : t.players.superSubs.appsSuffix}
+                  </span>
                 </span>
               </div>
 

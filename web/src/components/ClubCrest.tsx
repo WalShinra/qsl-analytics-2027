@@ -17,6 +17,7 @@ export function ClubCrest({
   abbr = false,
   abbrSize,
   abbrColor = "#181414",
+  decorative = false,
 }: {
   club: ClubRef;
   locale: Locale;
@@ -26,6 +27,7 @@ export function ClubCrest({
   abbr?: false | "below" | "end";
   abbrSize?: number;
   abbrColor?: string;
+  decorative?: boolean;
 }) {
   const logoSrc = getClubLogoSrc(club);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -69,7 +71,8 @@ export function ClubCrest({
         <img
           ref={imgRef}
           src={logoSrc}
-          alt={clubLabel}
+          alt={decorative ? "" : clubLabel}
+          aria-hidden={decorative || undefined}
           loading="eager"
           decoding="async"
           draggable={false}
@@ -89,7 +92,8 @@ export function ClubCrest({
       <img
         ref={imgRef}
         src={logoSrc}
-        alt={clubLabel}
+        alt={decorative ? "" : clubLabel}
+        aria-hidden={decorative || undefined}
         loading="eager"
         decoding="async"
         draggable={false}
@@ -110,8 +114,9 @@ export function ClubCrest({
       width={size}
       height={size}
       viewBox="0 0 100 100"
-      role="img"
-      aria-label={clubLabel}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : clubLabel}
+      aria-hidden={decorative || undefined}
       style={{ display: "block", flexShrink: 0 }}
     >
       {/* Outer shield */}

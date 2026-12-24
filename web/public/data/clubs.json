@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-24T11:50:32.588536Z",
+  "generated_at": "2026-12-24T13:05:08.340020Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -168,6 +168,235 @@
         "points_after_scoring_first": 26,
         "matches_conceded_first": 0,
         "points_after_conceding_first": 0
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-rayyan-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 0,
+          "xg_for": 1.89,
+          "xg_against": 0.48,
+          "points": 3
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-wakrah-al-rayyan",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 1.8,
+          "xg_against": 1.95,
+          "points": 3
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-rayyan-al-duhail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 0.84,
+          "xg_against": 0.69,
+          "points": 1
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-rayyan-al-ahli",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 0,
+          "xg_for": 2.22,
+          "xg_against": 0.51,
+          "points": 3
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-qatar-sc-al-rayyan",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 0,
+          "xg_for": 1.83,
+          "xg_against": 1.77,
+          "points": 3
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-gharafa-al-rayyan",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 2.4,
+          "xg_against": 0.36,
+          "points": 1
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-sailiya-al-rayyan",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 6,
+          "goals_against": 1,
+          "xg_for": 4.41,
+          "xg_against": 0.39,
+          "points": 3
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-arabi-al-rayyan",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 1.17,
+          "xg_against": 0.75,
+          "points": 1
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-sadd-al-rayyan",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 4,
+          "goals_against": 3,
+          "xg_for": 1.68,
+          "xg_against": 2.07,
+          "points": 3
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-shahaniya-al-rayyan",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 5,
+          "goals_against": 3,
+          "xg_for": 3.31,
+          "xg_against": 2.11,
+          "points": 3
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-shamal-al-rayyan",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 1.35,
+          "xg_against": 2.17,
+          "points": 1
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-lusail-al-rayyan",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 2.35,
+          "xg_against": 0.9,
+          "points": 3
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 3,
+          "won": 2,
+          "drawn": 1,
+          "lost": 0,
+          "points": 7,
+          "ppg": 2.33,
+          "goals_for": 5,
+          "goals_against": 1,
+          "xg_for": 4.95,
+          "xg_against": 1.68,
+          "clean_sheets": 2
+        },
+        "away": {
+          "played": 9,
+          "won": 6,
+          "drawn": 3,
+          "lost": 0,
+          "points": 21,
+          "ppg": 2.33,
+          "goals_for": 24,
+          "goals_against": 11,
+          "xg_for": 20.3,
+          "xg_against": 12.47,
+          "clean_sheets": 3
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 5,
+        "big_chances_per_match": 3.58,
+        "big_chances_missed_per_match": 1.67,
+        "passes_final_third_per_match": 71.58,
+        "avg_possession": 50.5
       }
     },
     {
@@ -320,6 +549,235 @@
         "points_after_scoring_first": 16,
         "matches_conceded_first": 6,
         "points_after_conceding_first": 11
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-duhail-al-sailiya",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 0,
+          "xg_for": 1.74,
+          "xg_against": 0.3,
+          "points": 3
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-duhail-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 0.81,
+          "xg_against": 1.05,
+          "points": 1
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-rayyan-al-duhail",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 0.69,
+          "xg_against": 0.84,
+          "points": 1
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-duhail-al-shahaniya",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 0.99,
+          "xg_against": 0.42,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-shamal-al-duhail",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 4,
+          "goals_against": 0,
+          "xg_for": 2.73,
+          "xg_against": 0.54,
+          "points": 3
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-sadd-al-duhail",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 2.97,
+          "xg_against": 2.16,
+          "points": 3
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-duhail-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 1,
+          "xg_for": 3.12,
+          "xg_against": 1.44,
+          "points": 3
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-duhail-al-wakrah",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 1,
+          "xg_for": 2.22,
+          "xg_against": 1.92,
+          "points": 3
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-gharafa-al-duhail",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 0.9,
+          "xg_against": 0.96,
+          "points": 3
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-duhail-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 2.46,
+          "xg_against": 1.26,
+          "points": 0
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-ahli-al-duhail",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 2.55,
+          "xg_against": 0.15,
+          "points": 3
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-sailiya-al-duhail",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 3.51,
+          "xg_against": 0.3,
+          "points": 3
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 6,
+          "won": 3,
+          "drawn": 2,
+          "lost": 1,
+          "points": 11,
+          "ppg": 1.83,
+          "goals_for": 11,
+          "goals_against": 6,
+          "xg_for": 11.34,
+          "xg_against": 6.39,
+          "clean_sheets": 1
+        },
+        "away": {
+          "played": 6,
+          "won": 5,
+          "drawn": 1,
+          "lost": 0,
+          "points": 16,
+          "ppg": 2.67,
+          "goals_for": 14,
+          "goals_against": 6,
+          "xg_for": 13.35,
+          "xg_against": 4.95,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 2,
+        "big_chances_per_match": 2.83,
+        "big_chances_missed_per_match": 2.22,
+        "passes_final_third_per_match": 105.42,
+        "avg_possession": 60.33
       }
     },
     {
@@ -472,6 +930,235 @@
         "points_after_scoring_first": 18,
         "matches_conceded_first": 6,
         "points_after_conceding_first": 4
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-sadd-al-ahli",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 1,
+          "xg_for": 3.18,
+          "xg_against": 2.86,
+          "points": 3
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-qatar-sc-al-sadd",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": false,
+          "goals_for": 6,
+          "goals_against": 2,
+          "xg_for": 4.26,
+          "xg_against": 1.72,
+          "points": 3
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-sadd-al-gharafa",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": true,
+          "goals_for": 4,
+          "goals_against": 1,
+          "xg_for": 3.12,
+          "xg_against": 1.5,
+          "points": 3
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-sailiya-al-sadd",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 6,
+          "goals_against": 3,
+          "xg_for": 3.22,
+          "xg_against": 1.62,
+          "points": 3
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-sadd-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 2.55,
+          "xg_against": 1.23,
+          "points": 0
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-sadd-al-duhail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 2.16,
+          "xg_against": 2.97,
+          "points": 0
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-shahaniya-al-sadd",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 4,
+          "goals_against": 0,
+          "xg_for": 2.4,
+          "xg_against": 0.45,
+          "points": 3
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-sadd-al-shamal",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": true,
+          "goals_for": 4,
+          "goals_against": 1,
+          "xg_for": 2.13,
+          "xg_against": 3.01,
+          "points": 3
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-sadd-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 4,
+          "xg_for": 2.07,
+          "xg_against": 1.68,
+          "points": 0
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-sadd-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 2.17,
+          "xg_against": 1.59,
+          "points": 3
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-wakrah-al-sadd",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 1,
+          "xg_for": 0.87,
+          "xg_against": 1.14,
+          "points": 0
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-ahli-al-sadd",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 3.12,
+          "xg_against": 1.71,
+          "points": 1
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 7,
+          "won": 4,
+          "drawn": 0,
+          "lost": 3,
+          "points": 12,
+          "ppg": 1.71,
+          "goals_for": 21,
+          "goals_against": 15,
+          "xg_for": 17.38,
+          "xg_against": 14.84,
+          "clean_sheets": 0
+        },
+        "away": {
+          "played": 5,
+          "won": 3,
+          "drawn": 1,
+          "lost": 1,
+          "points": 10,
+          "ppg": 2.0,
+          "goals_for": 18,
+          "goals_against": 8,
+          "xg_for": 13.87,
+          "xg_against": 6.64,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 1,
+        "big_chances_per_match": 4.83,
+        "big_chances_missed_per_match": 2.5,
+        "passes_final_third_per_match": 101.75,
+        "avg_possession": 57.17
       }
     },
     {
@@ -624,6 +1311,235 @@
         "points_after_scoring_first": 10,
         "matches_conceded_first": 7,
         "points_after_conceding_first": 6
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-arabi-al-shamal",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 0.3,
+          "xg_against": 2.01,
+          "points": 1
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-gharafa-al-shamal",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 1,
+          "xg_for": 2.01,
+          "xg_against": 1.41,
+          "points": 3
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-shamal-al-shahaniya",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": true,
+          "goals_for": 4,
+          "goals_against": 2,
+          "xg_for": 3.06,
+          "xg_against": 2.11,
+          "points": 3
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-shamal-al-wakrah",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 1.71,
+          "xg_against": 1.83,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-shamal-al-duhail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 4,
+          "xg_for": 0.54,
+          "xg_against": 2.73,
+          "points": 0
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-lusail-al-shamal",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 0.9,
+          "xg_against": 0.87,
+          "points": 1
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-shamal-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 3.01,
+          "xg_against": 1.26,
+          "points": 0
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-sadd-al-shamal",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 4,
+          "xg_for": 3.01,
+          "xg_against": 2.13,
+          "points": 0
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-shamal-al-sailiya",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": true,
+          "goals_for": 5,
+          "goals_against": 0,
+          "xg_for": 2.29,
+          "xg_against": 1.2,
+          "points": 3
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-ahli-al-shamal",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 3.7,
+          "xg_against": 1.78,
+          "points": 1
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-shamal-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.17,
+          "xg_against": 1.35,
+          "points": 1
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-shamal-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 0,
+          "xg_for": 1.17,
+          "xg_against": 1.71,
+          "points": 3
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 7,
+          "won": 3,
+          "drawn": 2,
+          "lost": 2,
+          "points": 11,
+          "ppg": 1.57,
+          "goals_for": 15,
+          "goals_against": 12,
+          "xg_for": 13.95,
+          "xg_against": 12.19,
+          "clean_sheets": 2
+        },
+        "away": {
+          "played": 5,
+          "won": 1,
+          "drawn": 3,
+          "lost": 1,
+          "points": 6,
+          "ppg": 1.2,
+          "goals_for": 7,
+          "goals_against": 8,
+          "xg_for": 9.92,
+          "xg_against": 8.2,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 3,
+        "big_chances_per_match": 3.42,
+        "big_chances_missed_per_match": 2.45,
+        "passes_final_third_per_match": 75.08,
+        "avg_possession": 54.67
       }
     },
     {
@@ -776,6 +1692,235 @@
         "points_after_scoring_first": 9,
         "matches_conceded_first": 6,
         "points_after_conceding_first": 4
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-rayyan-lusail",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 1,
+          "xg_for": 0.48,
+          "xg_against": 1.89,
+          "points": 0
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-ahli-lusail",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 3,
+          "xg_for": 2.47,
+          "xg_against": 2.48,
+          "points": 1
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-lusail-al-wakrah",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": true,
+          "goals_for": 4,
+          "goals_against": 0,
+          "xg_for": 2.02,
+          "xg_against": 1.11,
+          "points": 3
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-gharafa-lusail",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 0.84,
+          "xg_against": 1.38,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-shahaniya-lusail",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 1,
+          "xg_for": 1.02,
+          "xg_against": 1.02,
+          "points": 0
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-lusail-al-shamal",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 0.87,
+          "xg_against": 0.9,
+          "points": 1
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-duhail-lusail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 3,
+          "xg_for": 1.44,
+          "xg_against": 3.12,
+          "points": 0
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-sailiya-lusail",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 1.41,
+          "xg_against": 1.05,
+          "points": 3
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-lusail-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 1.99,
+          "xg_against": 2.05,
+          "points": 3
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-sadd-lusail",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 1.59,
+          "xg_against": 2.17,
+          "points": 0
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-lusail-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 0,
+          "xg_for": 1.62,
+          "xg_against": 1.71,
+          "points": 3
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-lusail-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 0.9,
+          "xg_against": 2.35,
+          "points": 0
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 5,
+          "won": 3,
+          "drawn": 1,
+          "lost": 1,
+          "points": 10,
+          "ppg": 2.0,
+          "goals_for": 10,
+          "goals_against": 4,
+          "xg_for": 7.4,
+          "xg_against": 8.12,
+          "clean_sheets": 3
+        },
+        "away": {
+          "played": 7,
+          "won": 1,
+          "drawn": 2,
+          "lost": 4,
+          "points": 5,
+          "ppg": 0.71,
+          "goals_for": 8,
+          "goals_against": 12,
+          "xg_for": 9.25,
+          "xg_against": 13.11,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 4,
+        "big_chances_per_match": 2.0,
+        "big_chances_missed_per_match": 0.91,
+        "passes_final_third_per_match": 52.42,
+        "avg_possession": 47.58
       }
     },
     {
@@ -928,6 +2073,235 @@
         "points_after_scoring_first": 10,
         "matches_conceded_first": 3,
         "points_after_conceding_first": 3
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-gharafa-al-shahaniya",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 1.89,
+          "xg_against": 2.17,
+          "points": 3
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-gharafa-al-shamal",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 3,
+          "xg_for": 1.41,
+          "xg_against": 2.01,
+          "points": 0
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-sadd-al-gharafa",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 4,
+          "xg_for": 1.5,
+          "xg_against": 3.12,
+          "points": 0
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-gharafa-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 1.38,
+          "xg_against": 0.84,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-wakrah-al-gharafa",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 2.62,
+          "xg_against": 1.95,
+          "points": 0
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-gharafa-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 0.36,
+          "xg_against": 2.4,
+          "points": 1
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-gharafa-al-ahli",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.55,
+          "xg_against": 3.42,
+          "points": 1
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-gharafa-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 0,
+          "xg_for": 1.56,
+          "xg_against": 2.55,
+          "points": 3
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-gharafa-al-duhail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 0.96,
+          "xg_against": 0.9,
+          "points": 0
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-gharafa-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 2.92,
+          "xg_against": 1.44,
+          "points": 3
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-sailiya-al-gharafa",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 0,
+          "xg_for": 2.34,
+          "xg_against": 1.29,
+          "points": 3
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-shahaniya-al-gharafa",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 2.43,
+          "xg_against": 2.28,
+          "points": 0
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 8,
+          "won": 3,
+          "drawn": 3,
+          "lost": 2,
+          "points": 12,
+          "ppg": 1.5,
+          "goals_for": 11,
+          "goals_against": 10,
+          "xg_for": 13.03,
+          "xg_against": 15.73,
+          "clean_sheets": 3
+        },
+        "away": {
+          "played": 4,
+          "won": 1,
+          "drawn": 0,
+          "lost": 3,
+          "points": 3,
+          "ppg": 0.75,
+          "goals_for": 7,
+          "goals_against": 10,
+          "xg_for": 8.89,
+          "xg_against": 8.64,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 4,
+        "big_chances_per_match": 2.33,
+        "big_chances_missed_per_match": 1.45,
+        "passes_final_third_per_match": 80.5,
+        "avg_possession": 50.25
       }
     },
     {
@@ -1080,6 +2454,235 @@
         "points_after_scoring_first": 9,
         "matches_conceded_first": 8,
         "points_after_conceding_first": 5
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-wakrah-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.41,
+          "xg_against": 2.46,
+          "points": 1
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-wakrah-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 1.95,
+          "xg_against": 1.8,
+          "points": 0
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-lusail-al-wakrah",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 4,
+          "xg_for": 1.11,
+          "xg_against": 2.02,
+          "points": 0
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-shamal-al-wakrah",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 1.83,
+          "xg_against": 1.71,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-wakrah-al-gharafa",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 1.95,
+          "xg_against": 2.62,
+          "points": 3
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-ahli-al-wakrah",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 0,
+          "xg_for": 1.75,
+          "xg_against": 0.96,
+          "points": 3
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-wakrah-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 2.52,
+          "xg_against": 1.41,
+          "points": 3
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-duhail-al-wakrah",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 3,
+          "xg_for": 1.92,
+          "xg_against": 2.22,
+          "points": 0
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-wakrah-al-shahaniya",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 3,
+          "xg_for": 1.59,
+          "xg_against": 1.86,
+          "points": 0
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-wakrah-al-sailiya",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 1.59,
+          "xg_against": 1.71,
+          "points": 0
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-wakrah-al-sadd",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 0,
+          "xg_for": 1.14,
+          "xg_against": 0.87,
+          "points": 3
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-qatar-sc-al-wakrah",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 2.13,
+          "xg_against": 1.02,
+          "points": 1
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 7,
+          "won": 3,
+          "drawn": 1,
+          "lost": 3,
+          "points": 10,
+          "ppg": 1.43,
+          "goals_for": 12,
+          "goals_against": 14,
+          "xg_for": 13.15,
+          "xg_against": 12.73,
+          "clean_sheets": 1
+        },
+        "away": {
+          "played": 5,
+          "won": 1,
+          "drawn": 2,
+          "lost": 2,
+          "points": 5,
+          "ppg": 1.0,
+          "goals_for": 5,
+          "goals_against": 8,
+          "xg_for": 8.74,
+          "xg_against": 7.93,
+          "clean_sheets": 2
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 3,
+        "big_chances_per_match": 2.42,
+        "big_chances_missed_per_match": 1.8,
+        "passes_final_third_per_match": 84.67,
+        "avg_possession": 49.58
       }
     },
     {
@@ -1232,6 +2835,235 @@
         "points_after_scoring_first": 11,
         "matches_conceded_first": 3,
         "points_after_conceding_first": 1
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-arabi-al-shamal",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.01,
+          "xg_against": 0.3,
+          "points": 1
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-duhail-al-arabi",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 1.05,
+          "xg_against": 0.81,
+          "points": 1
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-sailiya-al-arabi",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 0,
+          "xg_for": 1.77,
+          "xg_against": 0.6,
+          "points": 3
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-arabi-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 1.89,
+          "xg_against": 1.26,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-sadd-al-arabi",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 1.23,
+          "xg_against": 2.55,
+          "points": 3
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-shahaniya-al-arabi",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 6,
+          "goals_against": 0,
+          "xg_for": 3.49,
+          "xg_against": 1.41,
+          "points": 3
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-wakrah-al-arabi",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 1.41,
+          "xg_against": 2.52,
+          "points": 0
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-arabi-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 0.75,
+          "xg_against": 1.17,
+          "points": 1
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-arabi-al-ahli",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.55,
+          "xg_against": 1.89,
+          "points": 1
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-gharafa-al-arabi",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 1.44,
+          "xg_against": 2.92,
+          "points": 0
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-lusail-al-arabi",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 2,
+          "xg_for": 1.71,
+          "xg_against": 1.62,
+          "points": 0
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-shamal-al-arabi",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 1,
+          "xg_for": 1.71,
+          "xg_against": 1.17,
+          "points": 0
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 4,
+          "won": 0,
+          "drawn": 4,
+          "lost": 0,
+          "points": 4,
+          "ppg": 1.0,
+          "goals_for": 4,
+          "goals_against": 4,
+          "xg_for": 7.2,
+          "xg_against": 4.62,
+          "clean_sheets": 2
+        },
+        "away": {
+          "played": 8,
+          "won": 3,
+          "drawn": 1,
+          "lost": 4,
+          "points": 10,
+          "ppg": 1.25,
+          "goals_for": 16,
+          "goals_against": 12,
+          "xg_for": 13.81,
+          "xg_against": 13.6,
+          "clean_sheets": 2
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 4,
+        "big_chances_per_match": 2.33,
+        "big_chances_missed_per_match": 1.5,
+        "passes_final_third_per_match": 67.83,
+        "avg_possession": 53.08
       }
     },
     {
@@ -1384,6 +3216,235 @@
         "points_after_scoring_first": 12,
         "matches_conceded_first": 5,
         "points_after_conceding_first": 2
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-sadd-al-ahli",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 3,
+          "xg_for": 2.86,
+          "xg_against": 3.18,
+          "points": 0
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-ahli-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 3,
+          "xg_for": 2.48,
+          "xg_against": 2.47,
+          "points": 1
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-ahli-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 0,
+          "xg_for": 2.97,
+          "xg_against": 0.66,
+          "points": 3
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-rayyan-al-ahli",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 3,
+          "xg_for": 0.51,
+          "xg_against": 2.22,
+          "points": 0
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-ahli-al-sailiya",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": true,
+          "goals_for": 5,
+          "goals_against": 0,
+          "xg_for": 1.98,
+          "xg_against": 1.05,
+          "points": 3
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-ahli-al-wakrah",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 3,
+          "xg_for": 0.96,
+          "xg_against": 1.75,
+          "points": 0
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-gharafa-al-ahli",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 3.42,
+          "xg_against": 2.55,
+          "points": 1
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-shahaniya-al-ahli",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 2.76,
+          "xg_against": 0.87,
+          "points": 3
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-arabi-al-ahli",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 1.89,
+          "xg_against": 2.55,
+          "points": 1
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-ahli-al-shamal",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 1.78,
+          "xg_against": 3.7,
+          "points": 1
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-ahli-al-duhail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 0.15,
+          "xg_against": 2.55,
+          "points": 0
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-ahli-al-sadd",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 1.71,
+          "xg_against": 3.12,
+          "points": 1
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 7,
+          "won": 2,
+          "drawn": 3,
+          "lost": 2,
+          "points": 9,
+          "ppg": 1.29,
+          "goals_for": 13,
+          "goals_against": 11,
+          "xg_for": 12.03,
+          "xg_against": 15.3,
+          "clean_sheets": 2
+        },
+        "away": {
+          "played": 5,
+          "won": 1,
+          "drawn": 2,
+          "lost": 2,
+          "points": 5,
+          "ppg": 1.0,
+          "goals_for": 7,
+          "goals_against": 11,
+          "xg_for": 11.44,
+          "xg_against": 11.37,
+          "clean_sheets": 0
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 2,
+        "big_chances_per_match": 2.92,
+        "big_chances_missed_per_match": 1.91,
+        "passes_final_third_per_match": 89.75,
+        "avg_possession": 52.0
       }
     },
     {
@@ -1536,6 +3597,235 @@
         "points_after_scoring_first": 10,
         "matches_conceded_first": 8,
         "points_after_conceding_first": 4
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-gharafa-al-shahaniya",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 2.17,
+          "xg_against": 1.89,
+          "points": 0
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-shahaniya-al-sailiya",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 2.68,
+          "xg_against": 1.32,
+          "points": 3
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-shamal-al-shahaniya",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 4,
+          "xg_for": 2.11,
+          "xg_against": 3.06,
+          "points": 0
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-duhail-al-shahaniya",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": false,
+          "goals_for": 1,
+          "goals_against": 1,
+          "xg_for": 0.42,
+          "xg_against": 0.99,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-shahaniya-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 0,
+          "xg_for": 1.02,
+          "xg_against": 1.02,
+          "points": 3
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-shahaniya-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 6,
+          "xg_for": 1.41,
+          "xg_against": 3.49,
+          "points": 0
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-shahaniya-al-sadd",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 4,
+          "xg_for": 0.45,
+          "xg_against": 2.4,
+          "points": 0
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-shahaniya-al-ahli",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 0.87,
+          "xg_against": 2.76,
+          "points": 0
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-wakrah-al-shahaniya",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 0,
+          "xg_for": 1.86,
+          "xg_against": 1.59,
+          "points": 3
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-shahaniya-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 5,
+          "xg_for": 2.11,
+          "xg_against": 3.31,
+          "points": 0
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-qatar-sc-al-shahaniya",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.53,
+          "xg_against": 2.46,
+          "points": 1
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-shahaniya-al-gharafa",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 2.28,
+          "xg_against": 2.43,
+          "points": 3
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 7,
+          "won": 3,
+          "drawn": 0,
+          "lost": 4,
+          "points": 9,
+          "ppg": 1.29,
+          "goals_for": 11,
+          "goals_against": 21,
+          "xg_for": 10.82,
+          "xg_against": 16.73,
+          "clean_sheets": 1
+        },
+        "away": {
+          "played": 5,
+          "won": 1,
+          "drawn": 2,
+          "lost": 2,
+          "points": 5,
+          "ppg": 1.0,
+          "goals_for": 9,
+          "goals_against": 9,
+          "xg_for": 9.09,
+          "xg_against": 9.99,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 2,
+        "big_chances_per_match": 2.25,
+        "big_chances_missed_per_match": 1.0,
+        "passes_final_third_per_match": 53.58,
+        "avg_possession": 43.92
       }
     },
     {
@@ -1688,6 +3978,235 @@
         "points_after_scoring_first": 9,
         "matches_conceded_first": 5,
         "points_after_conceding_first": 0
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-wakrah-qatar-sc",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.46,
+          "xg_against": 2.41,
+          "points": 1
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-qatar-sc-al-sadd",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 6,
+          "xg_for": 1.72,
+          "xg_against": 4.26,
+          "points": 0
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-ahli-qatar-sc",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 1,
+          "xg_for": 0.66,
+          "xg_against": 2.97,
+          "points": 0
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-arabi-qatar-sc",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 1.26,
+          "xg_against": 1.89,
+          "points": 1
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-qatar-sc-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 3,
+          "xg_for": 1.77,
+          "xg_against": 1.83,
+          "points": 0
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-sailiya-qatar-sc",
+          "opponent_id": "al-sailiya",
+          "opponent_short_name": {
+            "ar": "سيل",
+            "en": "SAI",
+            "fr": "SAI"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 1.23,
+          "xg_against": 1.44,
+          "points": 1
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-shamal-qatar-sc",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 1.26,
+          "xg_against": 3.01,
+          "points": 3
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-gharafa-qatar-sc",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 2,
+          "xg_for": 2.55,
+          "xg_against": 1.56,
+          "points": 0
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-lusail-qatar-sc",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 2.05,
+          "xg_against": 1.99,
+          "points": 0
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-duhail-qatar-sc",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 1,
+          "xg_for": 1.26,
+          "xg_against": 2.46,
+          "points": 3
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-qatar-sc-al-shahaniya",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 2.46,
+          "xg_against": 2.53,
+          "points": 1
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-qatar-sc-al-wakrah",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 0,
+          "xg_for": 1.02,
+          "xg_against": 2.13,
+          "points": 1
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 4,
+          "won": 0,
+          "drawn": 2,
+          "lost": 2,
+          "points": 2,
+          "ppg": 0.5,
+          "goals_for": 4,
+          "goals_against": 11,
+          "xg_for": 6.97,
+          "xg_against": 10.75,
+          "clean_sheets": 1
+        },
+        "away": {
+          "played": 8,
+          "won": 2,
+          "drawn": 3,
+          "lost": 3,
+          "points": 9,
+          "ppg": 1.12,
+          "goals_for": 11,
+          "goals_against": 13,
+          "xg_for": 12.73,
+          "xg_against": 17.73,
+          "clean_sheets": 1
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 2,
+        "big_chances_per_match": 2.5,
+        "big_chances_missed_per_match": 1.58,
+        "passes_final_third_per_match": 55.5,
+        "avg_possession": 41.75
       }
     },
     {
@@ -1840,6 +4359,235 @@
         "points_after_scoring_first": 3,
         "matches_conceded_first": 9,
         "points_after_conceding_first": 1
+      },
+      "match_trend": [
+        {
+          "round_number": 1,
+          "match_id": "qsl-2026-27-r01-al-duhail-al-sailiya",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 2,
+          "xg_for": 0.3,
+          "xg_against": 1.74,
+          "points": 0
+        },
+        {
+          "round_number": 2,
+          "match_id": "qsl-2026-27-r02-al-shahaniya-al-sailiya",
+          "opponent_id": "al-shahaniya",
+          "opponent_short_name": {
+            "ar": "شحان",
+            "en": "SHH",
+            "fr": "SHH"
+          },
+          "is_home": false,
+          "goals_for": 2,
+          "goals_against": 3,
+          "xg_for": 1.32,
+          "xg_against": 2.68,
+          "points": 0
+        },
+        {
+          "round_number": 3,
+          "match_id": "qsl-2026-27-r03-al-sailiya-al-arabi",
+          "opponent_id": "al-arabi",
+          "opponent_short_name": {
+            "ar": "عربي",
+            "en": "ARA",
+            "fr": "ARA"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 2,
+          "xg_for": 0.6,
+          "xg_against": 1.77,
+          "points": 0
+        },
+        {
+          "round_number": 4,
+          "match_id": "qsl-2026-27-r04-al-sailiya-al-sadd",
+          "opponent_id": "al-sadd",
+          "opponent_short_name": {
+            "ar": "السد",
+            "en": "SAD",
+            "fr": "SAD"
+          },
+          "is_home": true,
+          "goals_for": 3,
+          "goals_against": 6,
+          "xg_for": 1.62,
+          "xg_against": 3.22,
+          "points": 0
+        },
+        {
+          "round_number": 5,
+          "match_id": "qsl-2026-27-r05-al-ahli-al-sailiya",
+          "opponent_id": "al-ahli",
+          "opponent_short_name": {
+            "ar": "أهلي",
+            "en": "AHL",
+            "fr": "AHL"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 5,
+          "xg_for": 1.05,
+          "xg_against": 1.98,
+          "points": 0
+        },
+        {
+          "round_number": 6,
+          "match_id": "qsl-2026-27-r06-al-sailiya-qatar-sc",
+          "opponent_id": "qatar-sc",
+          "opponent_short_name": {
+            "ar": "قطر",
+            "en": "QSC",
+            "fr": "QSC"
+          },
+          "is_home": true,
+          "goals_for": 2,
+          "goals_against": 2,
+          "xg_for": 1.44,
+          "xg_against": 1.23,
+          "points": 1
+        },
+        {
+          "round_number": 7,
+          "match_id": "qsl-2026-27-r07-al-sailiya-al-rayyan",
+          "opponent_id": "al-rayyan",
+          "opponent_short_name": {
+            "ar": "ريان",
+            "en": "RAY",
+            "fr": "RAY"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 6,
+          "xg_for": 0.39,
+          "xg_against": 4.41,
+          "points": 0
+        },
+        {
+          "round_number": 8,
+          "match_id": "qsl-2026-27-r08-al-sailiya-lusail",
+          "opponent_id": "lusail",
+          "opponent_short_name": {
+            "ar": "لوسيل",
+            "en": "LUS",
+            "fr": "LUS"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 1.05,
+          "xg_against": 1.41,
+          "points": 0
+        },
+        {
+          "round_number": 9,
+          "match_id": "qsl-2026-27-r09-al-shamal-al-sailiya",
+          "opponent_id": "al-shamal",
+          "opponent_short_name": {
+            "ar": "شمال",
+            "en": "SHM",
+            "fr": "SHM"
+          },
+          "is_home": false,
+          "goals_for": 0,
+          "goals_against": 5,
+          "xg_for": 1.2,
+          "xg_against": 2.29,
+          "points": 0
+        },
+        {
+          "round_number": 10,
+          "match_id": "qsl-2026-27-r10-al-wakrah-al-sailiya",
+          "opponent_id": "al-wakrah",
+          "opponent_short_name": {
+            "ar": "وكرة",
+            "en": "WAK",
+            "fr": "WAK"
+          },
+          "is_home": false,
+          "goals_for": 3,
+          "goals_against": 2,
+          "xg_for": 1.71,
+          "xg_against": 1.59,
+          "points": 3
+        },
+        {
+          "round_number": 11,
+          "match_id": "qsl-2026-27-r11-al-sailiya-al-gharafa",
+          "opponent_id": "al-gharafa",
+          "opponent_short_name": {
+            "ar": "غرفة",
+            "en": "GHA",
+            "fr": "GHA"
+          },
+          "is_home": true,
+          "goals_for": 0,
+          "goals_against": 2,
+          "xg_for": 1.29,
+          "xg_against": 2.34,
+          "points": 0
+        },
+        {
+          "round_number": 12,
+          "match_id": "qsl-2026-27-r12-al-sailiya-al-duhail",
+          "opponent_id": "al-duhail",
+          "opponent_short_name": {
+            "ar": "دحيل",
+            "en": "DUH",
+            "fr": "DUH"
+          },
+          "is_home": true,
+          "goals_for": 1,
+          "goals_against": 2,
+          "xg_for": 0.3,
+          "xg_against": 3.51,
+          "points": 0
+        }
+      ],
+      "home_away_split": {
+        "home": {
+          "played": 7,
+          "won": 0,
+          "drawn": 1,
+          "lost": 6,
+          "points": 1,
+          "ppg": 0.14,
+          "goals_for": 8,
+          "goals_against": 22,
+          "xg_for": 6.69,
+          "xg_against": 17.89,
+          "clean_sheets": 0
+        },
+        "away": {
+          "played": 5,
+          "won": 1,
+          "drawn": 0,
+          "lost": 4,
+          "points": 3,
+          "ppg": 0.6,
+          "goals_for": 5,
+          "goals_against": 17,
+          "xg_for": 5.58,
+          "xg_against": 10.28,
+          "clean_sheets": 0
+        }
+      },
+      "tactical_summary": {
+        "clean_sheets": 0,
+        "big_chances_per_match": 1.17,
+        "big_chances_missed_per_match": 0.83,
+        "passes_final_third_per_match": 48.08,
+        "avg_possession": 39.17
       }
     }
   ]

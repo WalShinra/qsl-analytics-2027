@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { BidiNum, ScorePair } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { TacticalPitch } from "@/components/TacticalPitch";
 import {
@@ -10,15 +11,25 @@ import {
   formatPercent,
   getLocalizedText,
 } from "@/lib/format";
-import type { EnrichedGoalEvent, MatchCard, MatchTeamQuotaSummary } from "@/lib/types";
+import type {
+  ClubRef,
+  EnrichedGoalEvent,
+  Locale,
+  MatchCard,
+  MatchTeamQuotaSummary,
+} from "@/lib/types";
 
 function CompactQuotaRow({
+  club,
+  locale,
   teamLabel,
   summary,
   foreignLabel,
   talentedLabel,
   localLabel,
 }: {
+  club: ClubRef;
+  locale: Locale;
   teamLabel: string;
   summary: MatchTeamQuotaSummary;
   foreignLabel: string;
@@ -32,9 +43,10 @@ function CompactQuotaRow({
   const lPct = total > 0 ? (summary.local_minutes / total) * 100 : 0;
 
   return (
-    <div className="grid grid-cols-[minmax(4.5rem,auto)_1fr_auto] items-center gap-3 text-xs">
-      <span className="truncate font-semibold text-[var(--text-primary)]">
-        {teamLabel}
+    <div className="grid grid-cols-[minmax(5.5rem,auto)_1fr_auto] items-center gap-3 text-xs">
+      <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+        <ClubCrest club={club} locale={locale} size={16} framed={false} decorative />
+        <span className="truncate">{teamLabel}</span>
       </span>
 
       <div
@@ -152,22 +164,32 @@ export function MatchLineups({ match }: { match: MatchCard }) {
       <div className="min-w-0 space-y-5 lg:col-span-7 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8">
         {/* Compact Score & xG Header Strip */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
-          <div className="min-w-0 text-start">
-            <Link
-              href={`/club/${match.home_team.id}/`}
-              className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-            >
-              {homeName}
-            </Link>
-            <p className="mt-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
-              {c.homeTag}
-              {match.formation_home ? (
-                <>
-                  {" "}
-                  · <BidiNum>{match.formation_home}</BidiNum>
-                </>
-              ) : null}
-            </p>
+          <div className="flex min-w-0 items-center gap-2.5 text-start">
+            <ClubCrest
+              club={match.home_team}
+              locale={locale}
+              size={32}
+              framed={false}
+              fallbackSide="home"
+              decorative
+            />
+            <div className="min-w-0">
+              <Link
+                href={`/club/${match.home_team.id}/`}
+                className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+              >
+                {homeName}
+              </Link>
+              <p className="mt-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
+                {c.homeTag}
+                {match.formation_home ? (
+                  <>
+                    {" "}
+                    · <BidiNum>{match.formation_home}</BidiNum>
+                  </>
+                ) : null}
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col items-center gap-1">
@@ -192,21 +214,31 @@ export function MatchLineups({ match }: { match: MatchCard }) {
             </div>
           </div>
 
-          <div className="min-w-0 text-end">
-            <Link
-              href={`/club/${match.away_team.id}/`}
-              className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-            >
-              {awayName}
-            </Link>
-            <p className="mt-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
-              {match.formation_away ? (
-                <>
-                  <BidiNum>{match.formation_away}</BidiNum> ·{" "}
-                </>
-              ) : null}
-              {c.awayTag}
-            </p>
+          <div className="flex min-w-0 items-center justify-end gap-2.5 text-end">
+            <div className="min-w-0">
+              <Link
+                href={`/club/${match.away_team.id}/`}
+                className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+              >
+                {awayName}
+              </Link>
+              <p className="mt-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
+                {match.formation_away ? (
+                  <>
+                    <BidiNum>{match.formation_away}</BidiNum> ·{" "}
+                  </>
+                ) : null}
+                {c.awayTag}
+              </p>
+            </div>
+            <ClubCrest
+              club={match.away_team}
+              locale={locale}
+              size={32}
+              framed={false}
+              fallbackSide="away"
+              decorative
+            />
           </div>
         </div>
 
@@ -300,13 +332,33 @@ export function MatchLineups({ match }: { match: MatchCard }) {
             <thead>
               <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[0.7rem] text-[var(--text-secondary)]">
                 <th scope="col" className="px-3 py-2 text-start font-semibold">
-                  {homeShort}
+                  <span className="inline-flex items-center gap-1.5">
+                    <ClubCrest
+                      club={match.home_team}
+                      locale={locale}
+                      size={16}
+                      framed={false}
+                      fallbackSide="home"
+                      decorative
+                    />
+                    <span>{homeShort}</span>
+                  </span>
                 </th>
                 <th scope="col" className="px-2 py-2 text-center font-medium">
                   {t.matchStudio.dataSummaryHeading}
                 </th>
                 <th scope="col" className="px-3 py-2 text-end font-semibold">
-                  {awayShort}
+                  <span className="inline-flex items-center justify-end gap-1.5">
+                    <span>{awayShort}</span>
+                    <ClubCrest
+                      club={match.away_team}
+                      locale={locale}
+                      size={16}
+                      framed={false}
+                      fallbackSide="away"
+                      decorative
+                    />
+                  </span>
                 </th>
               </tr>
             </thead>
@@ -503,6 +555,8 @@ export function MatchLineups({ match }: { match: MatchCard }) {
           {quota.available && quota.home && quota.away ? (
             <div className="space-y-2.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
               <CompactQuotaRow
+                club={match.home_team}
+                locale={locale}
                 teamLabel={homeShort}
                 summary={quota.home}
                 foreignLabel={c.quotaForeign}
@@ -510,6 +564,8 @@ export function MatchLineups({ match }: { match: MatchCard }) {
                 localLabel={c.quotaLocal}
               />
               <CompactQuotaRow
+                club={match.away_team}
+                locale={locale}
                 teamLabel={awayShort}
                 summary={quota.away}
                 foreignLabel={c.quotaForeign}

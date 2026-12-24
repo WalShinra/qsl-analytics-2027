@@ -23,6 +23,7 @@ import {
 } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import type {
+  ClubRef,
   EnrichedGoalEvent,
   Locale,
   MatchCard,
@@ -536,9 +537,13 @@ function ProbabilitiesBlock({
 }
 
 function QuotaTeamRow({
+  club,
+  locale,
   teamLabel,
   summary,
 }: {
+  club: ClubRef;
+  locale: Locale;
   teamLabel: string;
   summary: MatchTeamQuotaSummary;
 }) {
@@ -554,22 +559,38 @@ function QuotaTeamRow({
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "120px 1fr 220px",
+        gridTemplateColumns: "145px 1fr 220px",
         alignItems: "center",
         gap: "14px",
       }}
     >
       <span
         style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "8px",
           fontSize: "16px",
           fontWeight: 700,
           color: STUDIO_COLORS.ink,
-          whiteSpace: "nowrap",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
+          minWidth: 0,
         }}
       >
-        {teamLabel}
+        <ClubCrest
+          club={club}
+          locale={locale}
+          size={20}
+          framed={false}
+          decorative
+        />
+        <span
+          style={{
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {teamLabel}
+        </span>
       </span>
 
       <div
@@ -724,8 +745,18 @@ function QuotaBand({
             backgroundColor: STUDIO_COLORS.surface,
           }}
         >
-          <QuotaTeamRow teamLabel={homeShort} summary={q.home} />
-          <QuotaTeamRow teamLabel={awayShort} summary={q.away} />
+          <QuotaTeamRow
+            club={match.home_team}
+            locale={locale}
+            teamLabel={homeShort}
+            summary={q.home}
+          />
+          <QuotaTeamRow
+            club={match.away_team}
+            locale={locale}
+            teamLabel={awayShort}
+            summary={q.away}
+          />
         </div>
       ) : (
         <div

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
+import { ClubXgTrendChart } from "@/components/ClubXgTrendChart";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { GoalIntervalsChart } from "@/components/GoalIntervalsChart";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -103,6 +104,17 @@ export function ClubProfileClient({
 
   const bench = club.bench_impact;
   const gameState = club.game_state;
+  const split = club.home_away_split ?? null;
+  const tacSummary = club.tactical_summary ?? null;
+  const totalCleanSheets =
+    tacSummary?.clean_sheets ??
+    (split ? split.home.clean_sheets + split.away.clean_sheets : null);
+  const bigChancesPerMatch =
+    tacSummary?.big_chances_per_match ?? club.big_chances_per_match ?? null;
+  const passesFinalThirdPerMatch =
+    tacSummary?.passes_final_third_per_match ??
+    club.passes_final_third_per_match ??
+    null;
   const benchRatio =
     bench && bench.bench_appearances > 0
       ? bench.bench_goal_involvements / bench.bench_appearances
@@ -290,8 +302,166 @@ export function ClubProfileClient({
         </dl>
       </section>
 
-      {/* Asymmetric 2-Column Magazine Layout: Goal Intervals (5) | QFA 5+2 Quota (7) */}
+      {/* Asymmetric 7/5 Section: Round-by-round xG vs xGA Trend | Home vs Away + Key Indicators */}
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+        <div className="min-w-0 lg:col-span-7 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8">
+          <ClubXgTrendChart trend={club.match_trend ?? []} />
+        </div>
+
+        <section
+          aria-labelledby="club-homeaway-heading"
+          className="min-w-0 space-y-4 border-t border-[var(--border-subtle)] pt-8 lg:col-span-5 lg:border-t-0 lg:ps-8 lg:pt-0"
+        >
+          <div>
+            <h2
+              id="club-homeaway-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.club.homeAway.heading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              {t.club.homeAway.subheading}
+            </p>
+          </div>
+
+          {!split ? (
+            <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-6 text-center text-xs text-[var(--text-secondary)]">
+              {t.club.homeAway.empty} · {t.common.na}
+            </div>
+          ) : (
+            <div className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <table className="w-full min-w-[20rem] border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[0.6875rem] font-semibold text-[var(--text-secondary)]">
+                    <th scope="col" className="px-2.5 py-2 text-start">
+                      {t.club.homeAway.colVenue}
+                    </th>
+                    <th scope="col" className="px-2 py-2 text-end whitespace-nowrap">
+                      {t.club.homeAway.colPlayed}
+                    </th>
+                    <th scope="col" className="px-2 py-2 text-end whitespace-nowrap">
+                      {t.club.homeAway.colPpg}
+                    </th>
+                    <th scope="col" className="px-2 py-2 text-end whitespace-nowrap">
+                      {t.club.homeAway.colGoals}
+                    </th>
+                    <th scope="col" className="px-2 py-2 text-end whitespace-nowrap">
+                      {t.club.homeAway.colXg}
+                    </th>
+                    <th scope="col" className="px-2 py-2 text-end whitespace-nowrap">
+                      {t.club.homeAway.colXga}
+                    </th>
+                    <th scope="col" className="px-2.5 py-2 text-end whitespace-nowrap">
+                      {t.club.homeAway.colCleanSheets}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)]">
+                  {[
+                    { key: "home", label: t.club.homeAway.home, stats: split.home },
+                    { key: "away", label: t.club.homeAway.away, stats: split.away },
+                  ].map(({ key, label, stats }) => (
+                    <tr key={key}>
+                      <th
+                        scope="row"
+                        className="px-2.5 py-2.5 text-start font-semibold text-[var(--text-primary)] whitespace-nowrap"
+                      >
+                        {label}
+                      </th>
+                      <td className="px-2 py-2.5 text-end text-[var(--text-secondary)]">
+                        <BidiNum>{stats.played}</BidiNum>
+                      </td>
+                      <td className="px-2 py-2.5 text-end font-semibold text-[var(--accent-maroon)]">
+                        {stats.ppg !== null && stats.ppg !== undefined ? (
+                          <BidiNum>{formatDecimal(stats.ppg, 2)}</BidiNum>
+                        ) : (
+                          <span className="font-normal text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2 py-2.5 text-end whitespace-nowrap text-[var(--text-primary)]">
+                        <BidiNum>{`${stats.goals_for}–${stats.goals_against}`}</BidiNum>
+                      </td>
+                      <td className="px-2 py-2.5 text-end text-[var(--text-primary)]">
+                        {stats.xg_for !== null && stats.xg_for !== undefined ? (
+                          <BidiNum>{formatDecimal(stats.xg_for, 2)}</BidiNum>
+                        ) : (
+                          <span className="text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2 py-2.5 text-end text-[var(--text-primary)]">
+                        {stats.xg_against !== null &&
+                        stats.xg_against !== undefined ? (
+                          <BidiNum>{formatDecimal(stats.xg_against, 2)}</BidiNum>
+                        ) : (
+                          <span className="text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2.5 py-2.5 text-end font-semibold text-[var(--text-primary)]">
+                        <BidiNum>{stats.clean_sheets}</BidiNum>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* Compact single-row key indicators */}
+          <dl className="grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-4">
+            <div>
+              <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                {t.club.keyMetrics.cleanSheets}
+              </dt>
+              <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                {totalCleanSheets !== null ? (
+                  <BidiNum>{totalCleanSheets}</BidiNum>
+                ) : (
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                {t.club.keyMetrics.bigChancesPerMatch}
+              </dt>
+              <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                {bigChancesPerMatch !== null ? (
+                  <BidiNum>{formatDecimal(bigChancesPerMatch, 2)}</BidiNum>
+                ) : (
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                {t.club.keyMetrics.passesFinalThirdPerMatch}
+              </dt>
+              <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                {passesFinalThirdPerMatch !== null ? (
+                  <BidiNum>{formatDecimal(passesFinalThirdPerMatch, 1)}</BidiNum>
+                ) : (
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      {/* Asymmetric 2-Column Magazine Layout: Goal Intervals (5) | QFA 5+2 Quota (7) */}
+      <div className="grid grid-cols-1 gap-10 border-t border-[var(--border-subtle)] pt-8 lg:grid-cols-12 lg:gap-0">
         <div className="min-w-0 lg:col-span-5 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8">
           <GoalIntervalsChart
             intervals={club.goal_intervals}
@@ -552,7 +722,7 @@ export function ClubProfileClient({
                             <PlayerLink
                               playerId={p.player_id}
                               name={p.name}
-                              className="text-sm font-semibold text-[var(--text-primary)]"
+                              className="text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 hover:text-[#8A1538] hover:decoration-[#8A1538] hover:underline"
                             />
                             {p.category === "local" ? (
                               <span className="inline-flex shrink-0 items-center rounded-[2px] border border-[#8A1538] px-1.5 py-px font-mono text-[0.6875rem] leading-4 font-semibold text-[#8A1538]">

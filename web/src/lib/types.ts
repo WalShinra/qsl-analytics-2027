@@ -170,6 +170,14 @@ export interface SimilarPlayerMatch {
   similarity_pct: number;
 }
 
+export interface PlayerRatingPoint {
+  round_number: number;
+  match_id: string;
+  opponent_id: string;
+  rating: number | null;
+  minutes_played: number;
+}
+
 export interface PlayerStat {
   player_id: string;
   name: string;
@@ -182,15 +190,19 @@ export interface PlayerStat {
   sub_appearances: number;
   minutes_played: number;
   goals: number;
+  non_penalty_goals?: number | null;
   assists: number;
   goal_involvements: number;
   goals_per_90: number;
+  npg_per_90?: number | null;
   assists_per_90: number;
   gi_per_90: number;
+  shot_conversion_pct?: number | null;
   sub_goals: number;
   sub_assists: number;
   sub_goal_involvements: number;
   avg_rating?: number | null;
+  avg_pass_accuracy?: number | null;
   key_passes_per_90?: number | null;
   tackles_per_90?: number | null;
   shots_per_90?: number | null;
@@ -198,6 +210,7 @@ export interface PlayerStat {
   dribbles_won_per_90?: number | null;
   interceptions_per_90?: number | null;
   duels_won_per_90?: number | null;
+  rating_history?: PlayerRatingPoint[];
   percentiles?: PlayerPercentiles | null;
   similar_all?: SimilarPlayerMatch[];
   similar_local_u21?: SimilarPlayerMatch[];
@@ -208,6 +221,7 @@ export interface PlayersOutput {
   league: string;
   generated_at: string | null;
   players_count: number;
+  similarity_metrics_count?: number | null;
   players: PlayerStat[];
 }
 
@@ -217,6 +231,46 @@ export interface LeagueTacticalAverages {
   avg_possession: number | null;
   passes_final_third_per_match: number | null;
   big_chances_per_match: number | null;
+}
+
+export interface ClubMatchTrendPoint {
+  round_number: number;
+  match_id: string;
+  opponent_id: string;
+  opponent_short_name?: LocalizedText | null;
+  is_home: boolean;
+  goals_for: number | null;
+  goals_against: number | null;
+  xg_for: number | null;
+  xg_against: number | null;
+  points: number | null;
+}
+
+export interface ClubSplitStats {
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  points: number;
+  ppg: number | null;
+  goals_for: number;
+  goals_against: number;
+  xg_for: number | null;
+  xg_against: number | null;
+  clean_sheets: number;
+}
+
+export interface ClubHomeAwaySplit {
+  home: ClubSplitStats;
+  away: ClubSplitStats;
+}
+
+export interface ClubTacticalSummary {
+  clean_sheets: number;
+  big_chances_per_match: number | null;
+  big_chances_missed_per_match?: number | null;
+  passes_final_third_per_match: number | null;
+  avg_possession?: number | null;
 }
 
 export interface ClubProfile {
@@ -236,6 +290,9 @@ export interface ClubProfile {
   qfa_quota: QfaQuotaBreakdown;
   bench_impact?: ClubBenchImpact;
   game_state?: ClubGameState;
+  match_trend?: ClubMatchTrendPoint[];
+  home_away_split?: ClubHomeAwaySplit | null;
+  tactical_summary?: ClubTacticalSummary | null;
 }
 
 export interface ClubsOutput {

@@ -174,4 +174,24 @@ describe("exportPng", () => {
     expect(res.width).toBe(1200);
     expect(res.height).toBe(900);
   });
+
+  it("builds deterministic player card filenames and supports 1080x1350 player preset", async () => {
+    expect(
+      buildExportFilename({
+        kind: "player",
+        slug: "613844-Akram Afif",
+        preset: "player",
+        locale: "fr",
+      }),
+    ).toBe("qsl-player-613844-akram-afif-player-fr.png");
+
+    const node = document.createElement("div");
+    const res = await exportNodeToPng(node, {
+      preset: "player",
+      filename: "qsl-player-613844-akram-afif-player-fr.png",
+      locale: "fr",
+    });
+    expect(res.width).toBe(1080);
+    expect(res.height).toBe(1350);
+  });
 });

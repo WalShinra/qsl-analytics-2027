@@ -3,8 +3,11 @@
 import React from "react";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
+import { STUDIO_FONTS } from "@/components/studio/tokens";
+import { DICTIONARIES } from "@/lib/i18n";
 import { formatDecimal } from "@/lib/format";
 import type { PizzaAxisGroup, PizzaSlice } from "@/lib/player-profile";
+import type { Locale } from "@/lib/types";
 
 const VW = 540;
 const VH = 460;
@@ -44,6 +47,241 @@ function groupColor(group: PizzaAxisGroup): string {
   return "#5E5552";
 }
 
+export function PizzaChartSvg({
+  slices,
+  locale,
+  ariaLabel,
+  exportMode = false,
+  width,
+  height,
+}: {
+  slices: readonly PizzaSlice[];
+  locale: Locale;
+  ariaLabel: string;
+  exportMode?: boolean;
+  width?: number;
+  height?: number;
+}) {
+  const t = DICTIONARIES[locale];
+  const isArabic = locale === "ar";
+  const labelFont = exportMode
+    ? isArabic
+      ? STUDIO_FONTS.arabic
+      : STUDIO_FONTS.latin
+    : isArabic
+      ? "var(--font-ibm-arabic), 'IBM Plex Sans Arabic', sans-serif"
+      : "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif";
+  const monoFont = exportMode
+    ? STUDIO_FONTS.mono
+    : "var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace";
+
+  const step = 360 / slices.length;
+  const gapDeg = 2;
+
+  return (
+    <svg
+      role="img"
+      aria-label={ariaLabel}
+      viewBox={`0 0 ${VW} ${VH}`}
+      width={width}
+      height={height}
+      style={{
+        display: "block",
+        width: width ? `${width}px` : "100%",
+        height: height ? `${height}px` : "auto",
+        maxWidth: "100%",
+      }}
+    >
+      {/* Base canvas */}
+      <rect x="0" y="0" width={VW} height={VH} fill="#FAF8F5" />
+
+      {/* Faint full sector background wedges */}
+      {slices.map((slice, i) => {
+        const start = -90 + i * step + gapDeg / 2;
+        const end = start + step - gapDeg;
+        return (
+          <path
+            key={`bg-${slice.key}`}
+            d={slicePath(start, end, OUTER_R)}
+            fill="#FFFFFF"
+            stroke="#E6E0D8"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* Concentric rings at 25, 50 (dashed #B8935A), 75, 99 */}
+      {RING_MARKS.map((mark) => {
+        const r = INNER_R + ((OUTER_R - INNER_R) * mark) / 99;
+        const isMedian = mark === 50;
+        return (
+          <circle
+            key={`ring-${mark}`}
+            cx={CX}
+            cy={CY}
+            r={r}
+            fill="none"
+            stroke={isMedian ? "#B8935A" : "#E6E0D8"}
+            strokeWidth={isMedian ? "1.2" : "1"}
+            strokeDasharray={isMedian ? "3 3" : undefined}
+            pointerEvents="none"
+          />
+        );
+      })}
+
+      {/* Filled percentile wedges */}
+      {slices.map((slice, i) => {
+        const start = -90 + i * step + gapDeg / 2;
+        const end = start + step - gapDeg;
+        const mid = (start + end) / 2;
+
+        if (slice.percentile === null) {
+          const pOut = polar(mid, OUTER_R);
+          const pIn = polar(mid, INNER_R);
+          return (
+            <line
+              key={`miss-${slice.key}`}
+              x1={pIn.x}
+              y1={pIn.y}
+              x2={pOut.x}
+              y2={pOut.y}
+              stroke="#D2C9BE"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+            />
+          );
+        }
+
+        const clamped = Math.max(0, Math.min(99, slice.percentile));
+        const r = INNER_R + ((OUTER_R - INNER_R) * clamped) / 99;
+        return (
+          <path
+            key={`fill-${slice.key}`}
+            d={slicePath(start, end, Math.max(INNER_R + 2, r))}
+            fill={groupColor(slice.group)}
+            fillOpacity="0.88"
+            stroke="#FAF8F5"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* Median 50 label subtle */}
+      <text
+        x={CX}
+        y={CY - (INNER_R + ((OUTER_R - INNER_R) * 50) / 99) + 3}
+        textAnchor="middle"
+        fill="#5E5552"
+        stroke="#FAF8F5"
+        strokeWidth="3"
+        paintOrder="stroke"
+        style={{
+          fontFamily: monoFont,
+          fontSize: "10px",
+          fontWeight: 600,
+        }}
+      >
+        50
+      </text>
+
+      {/* Center cutout */}
+      <circle
+        cx={CX}
+        cy={CY}
+        r={INNER_R}
+        fill="#FAF8F5"
+        stroke="#E6E0D8"
+        strokeWidth="1"
+      />
+
+      {/* Percentile numbers */}
+      {slices.map((slice, i) => {
+        const start = -90 + i * step + gapDeg / 2;
+        const end = start + step - gapDeg;
+        const mid = (start + end) / 2;
+
+        if (slice.percentile === null) {
+          const pos = polar(mid, 52);
+          return (
+            <text
+              key={`val-${slice.key}`}
+              x={pos.x}
+              y={pos.y}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fill="#5E5552"
+              style={{
+                fontFamily: monoFont,
+                fontSize: "11px",
+                fontWeight: 600,
+              }}
+            >
+              {t.common.na}
+            </text>
+          );
+        }
+
+        const clamped = Math.max(0, Math.min(99, slice.percentile));
+        const r = INNER_R + ((OUTER_R - INNER_R) * clamped) / 99;
+        const labelR = r > 56 ? r - 18 : r + 15;
+        const pos = polar(mid, Math.min(OUTER_R - 14, labelR));
+        const inside = r > 56;
+        return (
+          <text
+            key={`val-${slice.key}`}
+            x={pos.x}
+            y={pos.y}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fill={inside ? "#FFFFFF" : "#181414"}
+            stroke={inside ? groupColor(slice.group) : "#FAF8F5"}
+            strokeWidth={inside ? "2.5" : "3"}
+            paintOrder="stroke"
+            style={{
+              fontFamily: monoFont,
+              fontSize: "13px",
+              fontWeight: 700,
+            }}
+          >
+            {clamped}
+          </text>
+        );
+      })}
+
+      {/* Axis labels positioned around OUTER_R + 18 with generous horizontal margin */}
+      {slices.map((slice, i) => {
+        const start = -90 + i * step + gapDeg / 2;
+        const end = start + step - gapDeg;
+        const mid = (start + end) / 2;
+        const rad = (mid * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+        const pos = polar(mid, OUTER_R + (Math.abs(sin) > 0.85 ? 20 : 18));
+        const textAnchor =
+          cos > 0.22 ? "start" : cos < -0.22 ? "end" : "middle";
+        const label = t.player.pizza.axes[slice.key];
+        return (
+          <text
+            key={`lbl-${slice.key}`}
+            x={pos.x}
+            y={pos.y}
+            textAnchor={textAnchor}
+            dominantBaseline="middle"
+            fill="#181414"
+            style={{
+              fontFamily: labelFont,
+              fontSize: "12.5px",
+              fontWeight: 600,
+            }}
+          >
+            {label}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function PizzaChart({
   slices,
   ariaLabel,
@@ -52,15 +290,6 @@ export function PizzaChart({
   ariaLabel: string;
 }) {
   const { locale, t } = useLanguage();
-  const isArabic = locale === "ar";
-  const labelFont = isArabic
-    ? "var(--font-ibm-arabic), 'IBM Plex Sans Arabic', sans-serif"
-    : "var(--font-jakarta), 'Plus Jakarta Sans', sans-serif";
-  const monoFont =
-    "var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace";
-
-  const step = 360 / slices.length;
-  const gapDeg = 2;
 
   return (
     <div className="space-y-5">
@@ -68,199 +297,7 @@ export function PizzaChart({
         dir="ltr"
         className="mx-auto w-full max-w-[540px] rounded-[2px] border border-[var(--border-subtle)] bg-[#FAF8F5] p-2"
       >
-        <svg
-          role="img"
-          aria-label={ariaLabel}
-          viewBox={`0 0 ${VW} ${VH}`}
-          className="block h-auto w-full"
-        >
-          {/* Base canvas */}
-          <rect x="0" y="0" width={VW} height={VH} fill="#FAF8F5" />
-
-          {/* Faint full sector background wedges */}
-          {slices.map((slice, i) => {
-            const start = -90 + i * step + gapDeg / 2;
-            const end = start + step - gapDeg;
-            return (
-              <path
-                key={`bg-${slice.key}`}
-                d={slicePath(start, end, OUTER_R)}
-                fill="#FFFFFF"
-                stroke="#E6E0D8"
-                strokeWidth="1"
-              />
-            );
-          })}
-
-          {/* Concentric rings at 25, 50 (dashed #B8935A), 75, 99 */}
-          {RING_MARKS.map((mark) => {
-            const r = INNER_R + ((OUTER_R - INNER_R) * mark) / 99;
-            const isMedian = mark === 50;
-            return (
-              <circle
-                key={`ring-${mark}`}
-                cx={CX}
-                cy={CY}
-                r={r}
-                fill="none"
-                stroke={isMedian ? "#B8935A" : "#E6E0D8"}
-                strokeWidth={isMedian ? "1.2" : "1"}
-                strokeDasharray={isMedian ? "3 3" : undefined}
-                pointerEvents="none"
-              />
-            );
-          })}
-
-          {/* Filled percentile wedges */}
-          {slices.map((slice, i) => {
-            const start = -90 + i * step + gapDeg / 2;
-            const end = start + step - gapDeg;
-            const mid = (start + end) / 2;
-
-            if (slice.percentile === null) {
-              const pOut = polar(mid, OUTER_R);
-              const pIn = polar(mid, INNER_R);
-              return (
-                <line
-                  key={`miss-${slice.key}`}
-                  x1={pIn.x}
-                  y1={pIn.y}
-                  x2={pOut.x}
-                  y2={pOut.y}
-                  stroke="#D2C9BE"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 3"
-                />
-              );
-            }
-
-            const clamped = Math.max(0, Math.min(99, slice.percentile));
-            const r = INNER_R + ((OUTER_R - INNER_R) * clamped) / 99;
-            return (
-              <path
-                key={`fill-${slice.key}`}
-                d={slicePath(start, end, Math.max(INNER_R + 2, r))}
-                fill={groupColor(slice.group)}
-                fillOpacity="0.88"
-                stroke="#FAF8F5"
-                strokeWidth="1"
-              />
-            );
-          })}
-
-          {/* Median 50 label subtle */}
-          <text
-            x={CX}
-            y={CY - (INNER_R + ((OUTER_R - INNER_R) * 50) / 99) + 3}
-            textAnchor="middle"
-            fill="#5E5552"
-            stroke="#FAF8F5"
-            strokeWidth="3"
-            paintOrder="stroke"
-            style={{
-              fontFamily: monoFont,
-              fontSize: "10px",
-              fontWeight: 600,
-            }}
-          >
-            50
-          </text>
-
-          {/* Center cutout */}
-          <circle
-            cx={CX}
-            cy={CY}
-            r={INNER_R}
-            fill="#FAF8F5"
-            stroke="#E6E0D8"
-            strokeWidth="1"
-          />
-
-          {/* Percentile numbers */}
-          {slices.map((slice, i) => {
-            const start = -90 + i * step + gapDeg / 2;
-            const end = start + step - gapDeg;
-            const mid = (start + end) / 2;
-
-            if (slice.percentile === null) {
-              const pos = polar(mid, 52);
-              return (
-                <text
-                  key={`val-${slice.key}`}
-                  x={pos.x}
-                  y={pos.y}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill="#5E5552"
-                  style={{
-                    fontFamily: monoFont,
-                    fontSize: "11px",
-                    fontWeight: 600,
-                  }}
-                >
-                  {t.common.na}
-                </text>
-              );
-            }
-
-            const clamped = Math.max(0, Math.min(99, slice.percentile));
-            const r = INNER_R + ((OUTER_R - INNER_R) * clamped) / 99;
-            const labelR = r > 56 ? r - 18 : r + 15;
-            const pos = polar(mid, Math.min(OUTER_R - 14, labelR));
-            const inside = r > 56;
-            return (
-              <text
-                key={`val-${slice.key}`}
-                x={pos.x}
-                y={pos.y}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fill={inside ? "#FFFFFF" : "#181414"}
-                stroke={inside ? groupColor(slice.group) : "#FAF8F5"}
-                strokeWidth={inside ? "2.5" : "3"}
-                paintOrder="stroke"
-                style={{
-                  fontFamily: monoFont,
-                  fontSize: "13px",
-                  fontWeight: 700,
-                }}
-              >
-                {clamped}
-              </text>
-            );
-          })}
-
-          {/* Axis labels positioned around OUTER_R + 18 with generous horizontal margin */}
-          {slices.map((slice, i) => {
-            const start = -90 + i * step + gapDeg / 2;
-            const end = start + step - gapDeg;
-            const mid = (start + end) / 2;
-            const rad = (mid * Math.PI) / 180;
-            const cos = Math.cos(rad);
-            const sin = Math.sin(rad);
-            const pos = polar(mid, OUTER_R + (Math.abs(sin) > 0.85 ? 20 : 18));
-            const textAnchor =
-              cos > 0.22 ? "start" : cos < -0.22 ? "end" : "middle";
-            const label = t.player.pizza.axes[slice.key];
-            return (
-              <text
-                key={`lbl-${slice.key}`}
-                x={pos.x}
-                y={pos.y}
-                textAnchor={textAnchor}
-                dominantBaseline="middle"
-                fill="#181414"
-                style={{
-                  fontFamily: labelFont,
-                  fontSize: "12.5px",
-                  fontWeight: 600,
-                }}
-              >
-                {label}
-              </text>
-            );
-          })}
-        </svg>
+        <PizzaChartSvg slices={slices} locale={locale} ariaLabel={ariaLabel} />
       </div>
 
       {/* Raw per-90 values table directly below the pizza chart */}

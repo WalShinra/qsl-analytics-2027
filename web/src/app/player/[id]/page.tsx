@@ -38,13 +38,16 @@ export default async function PlayerPage({
   const clubsData = loadClubs();
 
   const clubMap = new Map<string, ClubRef>();
+  const clubLookup: Record<string, ClubRef> = {};
   for (const c of clubsData.clubs) {
-    clubMap.set(c.club_id, {
+    const ref: ClubRef = {
       id: c.club_id,
       name: c.name,
       short_name: c.short_name,
       logo_url: c.logo_url ?? `/logos/${c.club_id}.png`,
-    });
+    };
+    clubMap.set(c.club_id, ref);
+    clubLookup[c.club_id] = ref;
   }
 
   const player = playersData.players.find((p) => p.player_id === id) ?? null;
@@ -101,6 +104,8 @@ export default async function PlayerPage({
       club={club}
       cohortSize={cohortSize}
       similarLookup={similarLookup}
+      similarityMetricsCount={playersData.similarity_metrics_count ?? null}
+      clubLookup={clubLookup}
     />
   );
 }

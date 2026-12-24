@@ -128,6 +128,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 13,
+          "pass_accuracy": 72.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -151,6 +152,7 @@
           "duels_won": 4,
           "shots": 2,
           "passes_completed": 52,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -174,6 +176,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 48,
+          "pass_accuracy": 96.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -197,6 +200,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 26,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -220,6 +224,7 @@
           "duels_won": 4,
           "shots": 0,
           "passes_completed": 34,
+          "pass_accuracy": 85.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -243,6 +248,7 @@
           "duels_won": 6,
           "shots": 2,
           "passes_completed": 36,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -266,6 +272,7 @@
           "duels_won": 4,
           "shots": 4,
           "passes_completed": 41,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -289,6 +296,7 @@
           "duels_won": 4,
           "shots": 1,
           "passes_completed": 55,
+          "pass_accuracy": 90.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -312,6 +320,7 @@
           "duels_won": 1,
           "shots": 4,
           "passes_completed": 65,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -335,6 +344,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 19,
+          "pass_accuracy": 79.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -358,6 +368,7 @@
           "duels_won": 5,
           "shots": 3,
           "passes_completed": 15,
+          "pass_accuracy": 79.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -381,6 +392,7 @@
           "duels_won": 1,
           "shots": 2,
           "passes_completed": 7,
+          "pass_accuracy": 88.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -404,6 +416,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 7,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -427,6 +440,7 @@
           "duels_won": 4,
           "shots": 1,
           "passes_completed": 12,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -450,6 +464,7 @@
           "duels_won": 0,
           "shots": 1,
           "passes_completed": 19,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -473,6 +488,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 11,
+          "pass_accuracy": 73.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -496,6 +512,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 25,
+          "pass_accuracy": 69.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -519,6 +536,7 @@
           "duels_won": 6,
           "shots": 0,
           "passes_completed": 35,
+          "pass_accuracy": 76.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -542,6 +560,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 16,
+          "pass_accuracy": 84.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -565,6 +584,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 20,
+          "pass_accuracy": 74.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -588,6 +608,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 42,
+          "pass_accuracy": 89.0,
           "dribbles_won": 1,
           "interceptions": 5
         },
@@ -611,6 +632,7 @@
           "duels_won": 8,
           "shots": 2,
           "passes_completed": 43,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -634,6 +656,7 @@
           "duels_won": 6,
           "shots": 3,
           "passes_completed": 10,
+          "pass_accuracy": 83.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -657,6 +680,7 @@
           "duels_won": 3,
           "shots": 4,
           "passes_completed": 40,
+          "pass_accuracy": 82.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -680,6 +704,7 @@
           "duels_won": 4,
           "shots": 0,
           "passes_completed": 14,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -703,6 +728,7 @@
           "duels_won": 5,
           "shots": 5,
           "passes_completed": 29,
+          "pass_accuracy": 88.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -726,6 +752,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 1,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -749,6 +776,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 3,
+          "pass_accuracy": 50.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -772,6 +800,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 0,
+          "pass_accuracy": null,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -795,6 +824,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 0,
+          "pass_accuracy": null,
           "dribbles_won": 0,
           "interceptions": 0
         }
@@ -961,6 +991,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 22,
+          "pass_accuracy": 79.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -984,6 +1015,7 @@
           "duels_won": 5,
           "shots": 1,
           "passes_completed": 21,
+          "pass_accuracy": 91.0,
           "dribbles_won": 1,
           "interceptions": 3
         },
@@ -1007,6 +1039,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 8,
+          "pass_accuracy": 73.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1030,6 +1063,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 58,
+          "pass_accuracy": 87.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -1053,6 +1087,7 @@
           "duels_won": 3,
           "shots": 1,
           "passes_completed": 20,
+          "pass_accuracy": 80.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -1076,6 +1111,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 4,
+          "pass_accuracy": 80.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1099,6 +1135,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 49,
+          "pass_accuracy": 89.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -1122,6 +1159,7 @@
           "duels_won": 4,
           "shots": 4,
           "passes_completed": 14,
+          "pass_accuracy": 67.0,
           "dribbles_won": 2,
           "interceptions": 0
         },
@@ -1145,6 +1183,7 @@
           "duels_won": 9,
           "shots": 3,
           "passes_completed": 30,
+          "pass_accuracy": 81.0,
           "dribbles_won": 5,
           "interceptions": 0
         },
@@ -1168,6 +1207,7 @@
           "duels_won": 0,
           "shots": 0,
           "passes_completed": 3,
+          "pass_accuracy": 50.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1191,6 +1231,7 @@
           "duels_won": 10,
           "shots": 2,
           "passes_completed": 12,
+          "pass_accuracy": 67.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -1214,6 +1255,7 @@
           "duels_won": 0,
           "shots": 0,
           "passes_completed": 11,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1237,6 +1279,7 @@
           "duels_won": 2,
           "shots": 1,
           "passes_completed": 9,
+          "pass_accuracy": 69.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1260,6 +1303,7 @@
           "duels_won": 2,
           "shots": 1,
           "passes_completed": 16,
+          "pass_accuracy": 89.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1283,6 +1327,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 33,
+          "pass_accuracy": 94.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1306,6 +1351,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 43,
+          "pass_accuracy": 98.0,
           "dribbles_won": 0,
           "interceptions": 3
         },
@@ -1329,6 +1375,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 16,
+          "pass_accuracy": 76.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1352,6 +1399,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 42,
+          "pass_accuracy": 93.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1375,6 +1423,7 @@
           "duels_won": 5,
           "shots": 0,
           "passes_completed": 74,
+          "pass_accuracy": 92.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -1398,6 +1447,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 62,
+          "pass_accuracy": 93.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -1421,6 +1471,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 31,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 6
         },
@@ -1444,6 +1495,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 54,
+          "pass_accuracy": 89.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -1467,6 +1519,7 @@
           "duels_won": 4,
           "shots": 1,
           "passes_completed": 75,
+          "pass_accuracy": 89.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1490,6 +1543,7 @@
           "duels_won": 2,
           "shots": 4,
           "passes_completed": 23,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1513,6 +1567,7 @@
           "duels_won": 1,
           "shots": 3,
           "passes_completed": 54,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1536,6 +1591,7 @@
           "duels_won": 4,
           "shots": 7,
           "passes_completed": 28,
+          "pass_accuracy": 85.0,
           "dribbles_won": 3,
           "interceptions": 0
         },
@@ -1559,6 +1615,7 @@
           "duels_won": 6,
           "shots": 5,
           "passes_completed": 11,
+          "pass_accuracy": 73.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -1582,6 +1639,7 @@
           "duels_won": 0,
           "shots": 0,
           "passes_completed": 14,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1605,6 +1663,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 7,
+          "pass_accuracy": 100.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -1628,6 +1687,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 15,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1651,6 +1711,7 @@
           "duels_won": 1,
           "shots": 1,
           "passes_completed": 9,
+          "pass_accuracy": 82.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -1674,6 +1735,7 @@
           "duels_won": 1,
           "shots": 2,
           "passes_completed": 3,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         }
@@ -1816,6 +1878,7 @@
           "duels_won": null,
           "shots": 2,
           "passes_completed": 8,
+          "pass_accuracy": 62.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1839,6 +1902,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 24,
+          "pass_accuracy": 83.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1862,6 +1926,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 17,
+          "pass_accuracy": 74.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -1885,6 +1950,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 38,
+          "pass_accuracy": 76.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1908,6 +1974,7 @@
           "duels_won": 4,
           "shots": 0,
           "passes_completed": 22,
+          "pass_accuracy": 76.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -1931,6 +1998,7 @@
           "duels_won": 9,
           "shots": 3,
           "passes_completed": 20,
+          "pass_accuracy": 69.0,
           "dribbles_won": 0,
           "interceptions": 4
         },
@@ -1954,6 +2022,7 @@
           "duels_won": null,
           "shots": 1,
           "passes_completed": 14,
+          "pass_accuracy": 93.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -1977,6 +2046,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 34,
+          "pass_accuracy": 83.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -2000,6 +2070,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 17,
+          "pass_accuracy": 77.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -2023,6 +2094,7 @@
           "duels_won": null,
           "shots": 2,
           "passes_completed": 32,
+          "pass_accuracy": 76.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -2046,6 +2118,7 @@
           "duels_won": null,
           "shots": 6,
           "passes_completed": 10,
+          "pass_accuracy": 67.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2069,6 +2142,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 8,
+          "pass_accuracy": 67.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2092,6 +2166,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 5,
+          "pass_accuracy": 71.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2115,6 +2190,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 32,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2138,6 +2214,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 26,
+          "pass_accuracy": 76.0,
           "dribbles_won": 0,
           "interceptions": 3
         },
@@ -2161,6 +2238,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 33,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2184,6 +2262,7 @@
           "duels_won": 4,
           "shots": 0,
           "passes_completed": 35,
+          "pass_accuracy": 78.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2207,6 +2286,7 @@
           "duels_won": 4,
           "shots": 0,
           "passes_completed": 12,
+          "pass_accuracy": 80.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2230,6 +2310,7 @@
           "duels_won": null,
           "shots": 2,
           "passes_completed": 19,
+          "pass_accuracy": 68.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -2253,6 +2334,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 15,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2276,6 +2358,7 @@
           "duels_won": 4,
           "shots": 1,
           "passes_completed": 15,
+          "pass_accuracy": 79.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2299,6 +2382,7 @@
           "duels_won": null,
           "shots": 1,
           "passes_completed": 33,
+          "pass_accuracy": 89.0,
           "dribbles_won": 2,
           "interceptions": 1
         },
@@ -2322,6 +2406,7 @@
           "duels_won": null,
           "shots": 3,
           "passes_completed": 11,
+          "pass_accuracy": 65.0,
           "dribbles_won": 3,
           "interceptions": 0
         },
@@ -2345,6 +2430,7 @@
           "duels_won": 6,
           "shots": 8,
           "passes_completed": 17,
+          "pass_accuracy": 71.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2368,6 +2454,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 20,
+          "pass_accuracy": 67.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -2391,6 +2478,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 6,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2414,6 +2502,7 @@
           "duels_won": null,
           "shots": 1,
           "passes_completed": 13,
+          "pass_accuracy": 76.0,
           "dribbles_won": 2,
           "interceptions": 0
         },
@@ -2437,6 +2526,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 4,
+          "pass_accuracy": 80.0,
           "dribbles_won": 0,
           "interceptions": 0
         }
@@ -2530,6 +2620,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 26,
+          "pass_accuracy": 74.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2553,6 +2644,7 @@
           "duels_won": 7,
           "shots": 3,
           "passes_completed": 23,
+          "pass_accuracy": 74.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -2576,6 +2668,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 18,
+          "pass_accuracy": 82.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2599,6 +2692,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 37,
+          "pass_accuracy": 84.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2622,6 +2716,7 @@
           "duels_won": 5,
           "shots": 0,
           "passes_completed": 13,
+          "pass_accuracy": 57.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -2645,6 +2740,7 @@
           "duels_won": 5,
           "shots": 0,
           "passes_completed": 31,
+          "pass_accuracy": 79.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2668,6 +2764,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 18,
+          "pass_accuracy": 78.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2691,6 +2788,7 @@
           "duels_won": 0,
           "shots": 2,
           "passes_completed": 13,
+          "pass_accuracy": 93.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2714,6 +2812,7 @@
           "duels_won": 1,
           "shots": 2,
           "passes_completed": 7,
+          "pass_accuracy": 70.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2737,6 +2836,7 @@
           "duels_won": 9,
           "shots": 1,
           "passes_completed": 15,
+          "pass_accuracy": 94.0,
           "dribbles_won": 3,
           "interceptions": 0
         },
@@ -2760,6 +2860,7 @@
           "duels_won": 8,
           "shots": 1,
           "passes_completed": 11,
+          "pass_accuracy": 61.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2783,6 +2884,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 0,
+          "pass_accuracy": null,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -2806,6 +2908,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 3,
+          "pass_accuracy": 75.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2829,6 +2932,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 0,
+          "pass_accuracy": null,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2852,6 +2956,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 4,
+          "pass_accuracy": 80.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -2875,6 +2980,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 17,
+          "pass_accuracy": 74.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2898,6 +3004,7 @@
           "duels_won": 1,
           "shots": 2,
           "passes_completed": 16,
+          "pass_accuracy": 73.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -2921,6 +3028,7 @@
           "duels_won": 4,
           "shots": 1,
           "passes_completed": 60,
+          "pass_accuracy": 94.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2944,6 +3052,7 @@
           "duels_won": 6,
           "shots": 2,
           "passes_completed": 56,
+          "pass_accuracy": 92.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2967,6 +3076,7 @@
           "duels_won": 5,
           "shots": 0,
           "passes_completed": 34,
+          "pass_accuracy": 89.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -2990,6 +3100,7 @@
           "duels_won": 0,
           "shots": 0,
           "passes_completed": 62,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3013,6 +3124,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 60,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3036,6 +3148,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 19,
+          "pass_accuracy": 90.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3059,6 +3172,7 @@
           "duels_won": 4,
           "shots": 2,
           "passes_completed": 15,
+          "pass_accuracy": 75.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3082,6 +3196,7 @@
           "duels_won": 2,
           "shots": 1,
           "passes_completed": 32,
+          "pass_accuracy": 86.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -3105,6 +3220,7 @@
           "duels_won": 0,
           "shots": 1,
           "passes_completed": 18,
+          "pass_accuracy": 95.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3128,6 +3244,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 4,
+          "pass_accuracy": 67.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3151,6 +3268,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 10,
+          "pass_accuracy": 71.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3174,6 +3292,7 @@
           "duels_won": 0,
           "shots": 0,
           "passes_completed": 10,
+          "pass_accuracy": 71.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3197,6 +3316,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 15,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 0
         }
@@ -3351,6 +3471,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 20,
+          "pass_accuracy": 69.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3374,6 +3495,7 @@
           "duels_won": 10,
           "shots": 0,
           "passes_completed": 26,
+          "pass_accuracy": 67.0,
           "dribbles_won": 1,
           "interceptions": 1
         },
@@ -3397,6 +3519,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 42,
+          "pass_accuracy": 98.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -3420,6 +3543,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 45,
+          "pass_accuracy": 90.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -3443,6 +3567,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 13,
+          "pass_accuracy": 59.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -3466,6 +3591,7 @@
           "duels_won": 1,
           "shots": 1,
           "passes_completed": 46,
+          "pass_accuracy": 94.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -3489,6 +3615,7 @@
           "duels_won": 1,
           "shots": 2,
           "passes_completed": 32,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3512,6 +3639,7 @@
           "duels_won": 3,
           "shots": 1,
           "passes_completed": 33,
+          "pass_accuracy": 77.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3535,6 +3663,7 @@
           "duels_won": 6,
           "shots": 2,
           "passes_completed": 23,
+          "pass_accuracy": 70.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3558,6 +3687,7 @@
           "duels_won": 2,
           "shots": 2,
           "passes_completed": 14,
+          "pass_accuracy": 74.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3581,6 +3711,7 @@
           "duels_won": 6,
           "shots": 3,
           "passes_completed": 14,
+          "pass_accuracy": 58.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3604,6 +3735,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 7,
+          "pass_accuracy": 70.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3627,6 +3759,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 4,
+          "pass_accuracy": 67.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3650,6 +3783,7 @@
           "duels_won": 2,
           "shots": 2,
           "passes_completed": 9,
+          "pass_accuracy": 90.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3673,6 +3807,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 7,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3696,6 +3831,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 14,
+          "pass_accuracy": 82.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3719,6 +3855,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 9,
+          "pass_accuracy": 50.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -3742,6 +3879,7 @@
           "duels_won": 3,
           "shots": 1,
           "passes_completed": 27,
+          "pass_accuracy": 77.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -3765,6 +3903,7 @@
           "duels_won": 7,
           "shots": 3,
           "passes_completed": 24,
+          "pass_accuracy": 89.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3788,6 +3927,7 @@
           "duels_won": 3,
           "shots": 1,
           "passes_completed": 42,
+          "pass_accuracy": 78.0,
           "dribbles_won": 1,
           "interceptions": 3
         },
@@ -3811,6 +3951,7 @@
           "duels_won": 3,
           "shots": 1,
           "passes_completed": 29,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -3834,6 +3975,7 @@
           "duels_won": 3,
           "shots": 2,
           "passes_completed": 22,
+          "pass_accuracy": 85.0,
           "dribbles_won": 2,
           "interceptions": 0
         },
@@ -3857,6 +3999,7 @@
           "duels_won": 7,
           "shots": 1,
           "passes_completed": 36,
+          "pass_accuracy": 86.0,
           "dribbles_won": 3,
           "interceptions": 0
         },
@@ -3880,6 +4023,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 30,
+          "pass_accuracy": 86.0,
           "dribbles_won": 1,
           "interceptions": 2
         },
@@ -3903,6 +4047,7 @@
           "duels_won": 6,
           "shots": 1,
           "passes_completed": 51,
+          "pass_accuracy": 85.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3926,6 +4071,7 @@
           "duels_won": 10,
           "shots": 3,
           "passes_completed": 19,
+          "pass_accuracy": 79.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -3949,6 +4095,7 @@
           "duels_won": 3,
           "shots": 4,
           "passes_completed": 12,
+          "pass_accuracy": 63.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3972,6 +4119,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 7,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -3995,6 +4143,7 @@
           "duels_won": 1,
           "shots": 1,
           "passes_completed": 8,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4018,6 +4167,7 @@
           "duels_won": 3,
           "shots": 3,
           "passes_completed": 12,
+          "pass_accuracy": 80.0,
           "dribbles_won": 1,
           "interceptions": 0
         }
@@ -4111,6 +4261,7 @@
           "duels_won": 2,
           "shots": 0,
           "passes_completed": 13,
+          "pass_accuracy": 54.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4134,6 +4285,7 @@
           "duels_won": 6,
           "shots": 0,
           "passes_completed": 28,
+          "pass_accuracy": 80.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -4157,6 +4309,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 16,
+          "pass_accuracy": 89.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4180,6 +4333,7 @@
           "duels_won": 5,
           "shots": 2,
           "passes_completed": 34,
+          "pass_accuracy": 77.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4203,6 +4357,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 20,
+          "pass_accuracy": 87.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4226,6 +4381,7 @@
           "duels_won": 1,
           "shots": 1,
           "passes_completed": 24,
+          "pass_accuracy": 92.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -4249,6 +4405,7 @@
           "duels_won": 4,
           "shots": 0,
           "passes_completed": 32,
+          "pass_accuracy": 94.0,
           "dribbles_won": 0,
           "interceptions": 2
         },
@@ -4272,6 +4429,7 @@
           "duels_won": 8,
           "shots": 0,
           "passes_completed": 25,
+          "pass_accuracy": 83.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -4295,6 +4453,7 @@
           "duels_won": 3,
           "shots": 1,
           "passes_completed": 30,
+          "pass_accuracy": 79.0,
           "dribbles_won": 2,
           "interceptions": 1
         },
@@ -4318,6 +4477,7 @@
           "duels_won": 8,
           "shots": 1,
           "passes_completed": 16,
+          "pass_accuracy": 84.0,
           "dribbles_won": 2,
           "interceptions": 1
         },
@@ -4341,6 +4501,7 @@
           "duels_won": 2,
           "shots": 1,
           "passes_completed": 5,
+          "pass_accuracy": 83.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4364,6 +4525,7 @@
           "duels_won": 1,
           "shots": 0,
           "passes_completed": 3,
+          "pass_accuracy": 60.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4387,6 +4549,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 3,
+          "pass_accuracy": 60.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4410,6 +4573,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 6,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4433,6 +4597,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 21,
+          "pass_accuracy": 84.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4456,6 +4621,7 @@
           "duels_won": 6,
           "shots": 0,
           "passes_completed": 27,
+          "pass_accuracy": 75.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4479,6 +4645,7 @@
           "duels_won": 5,
           "shots": 0,
           "passes_completed": 59,
+          "pass_accuracy": 91.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -4502,6 +4669,7 @@
           "duels_won": 11,
           "shots": 0,
           "passes_completed": 38,
+          "pass_accuracy": 88.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -4525,6 +4693,7 @@
           "duels_won": 5,
           "shots": 2,
           "passes_completed": 34,
+          "pass_accuracy": 79.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -4548,6 +4717,7 @@
           "duels_won": 2,
           "shots": 1,
           "passes_completed": 28,
+          "pass_accuracy": 97.0,
           "dribbles_won": 0,
           "interceptions": 1
         },
@@ -4571,6 +4741,7 @@
           "duels_won": 1,
           "shots": 5,
           "passes_completed": 42,
+          "pass_accuracy": 86.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4594,6 +4765,7 @@
           "duels_won": 5,
           "shots": 1,
           "passes_completed": 34,
+          "pass_accuracy": 89.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4617,6 +4789,7 @@
           "duels_won": 7,
           "shots": 2,
           "passes_completed": 32,
+          "pass_accuracy": 78.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4640,6 +4813,7 @@
           "duels_won": 3,
           "shots": 2,
           "passes_completed": 28,
+          "pass_accuracy": 85.0,
           "dribbles_won": 1,
           "interceptions": 3
         },
@@ -4663,6 +4837,7 @@
           "duels_won": 2,
           "shots": 1,
           "passes_completed": 3,
+          "pass_accuracy": 38.0,
           "dribbles_won": 1,
           "interceptions": 0
         },
@@ -4686,6 +4861,7 @@
           "duels_won": null,
           "shots": 0,
           "passes_completed": 3,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4709,6 +4885,7 @@
           "duels_won": 1,
           "shots": 1,
           "passes_completed": 2,
+          "pass_accuracy": 100.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4732,6 +4909,7 @@
           "duels_won": 0,
           "shots": 0,
           "passes_completed": 9,
+          "pass_accuracy": 82.0,
           "dribbles_won": 0,
           "interceptions": 0
         },
@@ -4755,6 +4933,7 @@
           "duels_won": 3,
           "shots": 0,
           "passes_completed": 4,
+          "pass_accuracy": 50.0,
           "dribbles_won": 0,
           "interceptions": 0
         }

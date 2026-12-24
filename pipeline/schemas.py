@@ -80,6 +80,7 @@ class PlayerAppearance(BaseModel):
     duels_won: Optional[int] = Field(default=None, ge=0)
     shots: Optional[int] = Field(default=None, ge=0)
     passes_completed: Optional[int] = Field(default=None, ge=0)
+    pass_accuracy: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     dribbles_won: Optional[int] = Field(default=None, ge=0)
     interceptions: Optional[int] = Field(default=None, ge=0)
 
@@ -362,6 +363,46 @@ class ClubGameState(BaseModel):
     points_after_conceding_first: int = 0
 
 
+class ClubMatchTrendPoint(BaseModel):
+    round_number: int = Field(ge=1)
+    match_id: str
+    opponent_id: str
+    opponent_short_name: Optional[LocalizedText] = None
+    is_home: bool
+    goals_for: int = Field(ge=0)
+    goals_against: int = Field(ge=0)
+    xg_for: Optional[float] = None
+    xg_against: Optional[float] = None
+    points: int = Field(ge=0, le=3)
+
+
+class ClubSplitRecord(BaseModel):
+    played: int = 0
+    won: int = 0
+    drawn: int = 0
+    lost: int = 0
+    points: int = 0
+    ppg: Optional[float] = None
+    goals_for: int = 0
+    goals_against: int = 0
+    xg_for: Optional[float] = None
+    xg_against: Optional[float] = None
+    clean_sheets: int = 0
+
+
+class ClubHomeAwaySplit(BaseModel):
+    home: ClubSplitRecord = Field(default_factory=ClubSplitRecord)
+    away: ClubSplitRecord = Field(default_factory=ClubSplitRecord)
+
+
+class ClubTacticalSummary(BaseModel):
+    clean_sheets: int = 0
+    big_chances_per_match: Optional[float] = None
+    big_chances_missed_per_match: Optional[float] = None
+    passes_final_third_per_match: Optional[float] = None
+    avg_possession: Optional[float] = None
+
+
 class LeagueTacticalAverages(BaseModel):
     xg_for_per_match: Optional[float] = None
     xg_against_per_match: Optional[float] = None
@@ -387,6 +428,9 @@ class ClubProfile(BaseModel):
     qfa_quota: QfaQuotaBreakdown
     bench_impact: ClubBenchImpact = Field(default_factory=ClubBenchImpact)
     game_state: ClubGameState = Field(default_factory=ClubGameState)
+    match_trend: list[ClubMatchTrendPoint] = Field(default_factory=list)
+    home_away_split: ClubHomeAwaySplit = Field(default_factory=ClubHomeAwaySplit)
+    tactical_summary: ClubTacticalSummary = Field(default_factory=ClubTacticalSummary)
 
 
 class ClubsOutput(BaseModel):
@@ -546,6 +590,14 @@ class SimilarPlayerMatch(BaseModel):
     similarity_pct: float = Field(ge=0.0, le=100.0)
 
 
+class PlayerRatingHistoryPoint(BaseModel):
+    round_number: int = Field(ge=1)
+    match_id: str
+    opponent_id: str
+    rating: float = Field(ge=0.0, le=10.0)
+    minutes_played: int = Field(ge=1, le=130)
+
+
 class PlayerSeasonStats(BaseModel):
     player_id: str
     name: str
@@ -558,15 +610,19 @@ class PlayerSeasonStats(BaseModel):
     sub_appearances: int
     minutes_played: int
     goals: int
+    non_penalty_goals: int = 0
     assists: int
     goal_involvements: int
     goals_per_90: Optional[float] = None
+    npg_per_90: Optional[float] = None
     assists_per_90: Optional[float] = None
     gi_per_90: Optional[float] = None
+    shot_conversion_pct: Optional[float] = Field(default=None, ge=0.0)
     sub_goals: int
     sub_assists: int
     sub_goal_involvements: int
     avg_rating: Optional[float] = None
+    avg_pass_accuracy: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     key_passes_per_90: Optional[float] = None
     tackles_per_90: Optional[float] = None
     shots_per_90: Optional[float] = None
@@ -574,6 +630,7 @@ class PlayerSeasonStats(BaseModel):
     dribbles_won_per_90: Optional[float] = None
     interceptions_per_90: Optional[float] = None
     duels_won_per_90: Optional[float] = None
+    rating_history: list[PlayerRatingHistoryPoint] = Field(default_factory=list)
     percentiles: Optional[PlayerPercentiles] = None
     similar_all: list[SimilarPlayerMatch] = Field(default_factory=list)
     similar_local_u21: list[SimilarPlayerMatch] = Field(default_factory=list)
@@ -584,4 +641,5 @@ class PlayersOutput(BaseModel):
     league: str
     generated_at: datetime
     players_count: int
+    similarity_metrics_count: int = Field(default=0, ge=0)
     players: list[PlayerSeasonStats] = Field(default_factory=list)

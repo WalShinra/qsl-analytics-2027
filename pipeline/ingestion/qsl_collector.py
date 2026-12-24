@@ -501,6 +501,33 @@ def _parse_nonneg_int(value: Any) -> Optional[int]:
     return val
 
 
+def _parse_pass_accuracy_from_passes_stat(value: Any) -> Optional[float]:
+    """Extract pass accuracy percentage (0..100) from a 'Passes Completed' stat like '27/29 (93%)'."""
+    if not isinstance(value, str):
+        return None
+    cleaned = value.strip()
+    if not cleaned or cleaned in {"-", "N/A"}:
+        return None
+    frac_match = re.match(r"^\s*(\d+)\s*/\s*(\d+)", cleaned)
+    if frac_match:
+        completed = int(frac_match.group(1))
+        attempted = int(frac_match.group(2))
+        if attempted <= 0 or completed > attempted:
+            return None
+        pct_match = re.search(r"\(\s*(\d+(?:[.,]\d+)?)\s*%\s*\)", cleaned)
+        if pct_match:
+            pct = float(pct_match.group(1).replace(",", "."))
+            if 0.0 <= pct <= 100.0:
+                return round(pct, 1)
+        return round(100.0 * completed / attempted, 1)
+    pct_match = re.search(r"(\d+(?:[.,]\d+)?)\s*%", cleaned)
+    if pct_match:
+        pct = float(pct_match.group(1).replace(",", "."))
+        if 0.0 <= pct <= 100.0:
+            return round(pct, 1)
+    return None
+
+
 def _sanitize_shots(
     match_id: str,
     shots_home: Optional[int],
@@ -1701,6 +1728,7 @@ class Scores365QSLCollector(LeagueDataSource):
                 stat_tackles: Optional[int] = None
                 stat_shots: Optional[int] = None
                 stat_passes_completed: Optional[int] = None
+                stat_pass_accuracy: Optional[float] = None
                 stat_dribbles_won: Optional[int] = None
                 stat_interceptions: Optional[int] = None
                 stat_duels_direct: Optional[int] = None
@@ -1722,6 +1750,19 @@ class Scores365QSLCollector(LeagueDataSource):
                         stat_shots = _parse_nonneg_int(st.get("value"))
                     elif st_type == 19 or st_name in {"passes completed", "accurate passes"}:
                         stat_passes_completed = _parse_nonneg_int(st.get("value"))
+                        if stat_pass_accuracy is None:
+                            stat_pass_accuracy = _parse_pass_accuracy_from_passes_stat(
+                                st.get("value")
+                            )
+                    elif st_name in {
+                        "pass accuracy",
+                        "passing accuracy",
+                        "accurate passes %",
+                        "pass completion",
+                    }:
+                        raw_acc = _parse_float(st.get("value"))
+                        if raw_acc is not None and 0.0 <= raw_acc <= 100.0:
+                            stat_pass_accuracy = round(raw_acc, 1)
                     elif st_type == 41 or st_name == "interceptions":
                         stat_interceptions = _parse_nonneg_int(st.get("value"))
                     elif st_type == 46 or st_name == "key passes":
@@ -1839,6 +1880,7 @@ class Scores365QSLCollector(LeagueDataSource):
                         duels_won=stat_duels_won,
                         shots=stat_shots,
                         passes_completed=stat_passes_completed,
+                        pass_accuracy=stat_pass_accuracy,
                         dribbles_won=stat_dribbles_won,
                         interceptions=stat_interceptions,
                     )

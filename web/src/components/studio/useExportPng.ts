@@ -19,7 +19,7 @@ export function useExportPng({
   backgroundColor = "#FAF8F5",
   initialPreset = "social",
 }: {
-  kind: "match" | "compare" | "matrix";
+  kind: "match" | "compare" | "matrix" | "player";
   slug: string;
   locale: Locale;
   exportingMessage: string;

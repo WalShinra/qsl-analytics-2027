@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { BidiNum, ScorePair } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { useLanguage } from "@/components/LanguageProvider";
 import { FormPips } from "@/components/studio/primitives";
@@ -14,6 +15,7 @@ import {
   getLocalizedText,
 } from "@/lib/format";
 import type {
+  ClubRef,
   ClubsOutput,
   ClubStanding,
   MatchesOutput,
@@ -216,12 +218,19 @@ export function DashboardClient({
           ? cur
           : best,
       );
+      const clubRef: ClubRef = {
+        id: standout.club_id,
+        name: standout.name,
+        short_name: standout.short_name,
+        logo_url: standout.logo_url ?? null,
+      };
       return {
         kind: "attack_delta" as const,
         label: `${t.dashboard.headlineFactLabel} · ${t.dashboard.table.colAttackDelta}`,
         value: formatSignedDecimal(standout.attack_goals_minus_xg),
         isPositive: standout.attack_goals_minus_xg >= 0,
         clubId: standout.club_id,
+        clubRef,
         clubName: getLocalizedText(standout.name, locale),
         metaLabel: t.dashboard.kpi.xgCoverage,
         metaValue: `${standingsData.matches_with_xg}/${standingsData.matches_finished}`,
@@ -233,12 +242,19 @@ export function DashboardClient({
       const leader =
         standingsData.standings.find((r) => r.rank === 1) ??
         standingsData.standings[0];
+      const clubRef: ClubRef = {
+        id: leader.club_id,
+        name: leader.name,
+        short_name: leader.short_name,
+        logo_url: leader.logo_url ?? null,
+      };
       return {
         kind: "leader" as const,
         label: `${t.dashboard.leaderLabel} · ${t.dashboard.table.colPts}`,
         value: String(leader.points),
         isPositive: true,
         clubId: leader.club_id,
+        clubRef,
         clubName: getLocalizedText(leader.name, locale),
         metaLabel: t.dashboard.matches.xgLabel,
         metaValue: t.common.na,
@@ -252,6 +268,7 @@ export function DashboardClient({
       value: String(standingsData.matches_finished),
       isPositive: false,
       clubId: null,
+      clubRef: null,
       clubName: null,
       metaLabel: t.dashboard.matches.xgLabel,
       metaValue: t.common.na,
@@ -353,12 +370,19 @@ export function DashboardClient({
             >
               {headlineFact.value}
             </BidiNum>
-            {headlineFact.clubId && headlineFact.clubName ? (
+            {headlineFact.clubId && headlineFact.clubName && headlineFact.clubRef ? (
               <Link
                 href={`/club/${headlineFact.clubId}/`}
-                className="truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-maroon)] hover:decoration-[var(--accent-maroon)]"
+                className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent-maroon)] hover:decoration-[var(--accent-maroon)]"
               >
-                {headlineFact.clubName}
+                <ClubCrest
+                  club={headlineFact.clubRef}
+                  locale={locale}
+                  size={22}
+                  framed={false}
+                  decorative
+                />
+                <span className="truncate">{headlineFact.clubName}</span>
               </Link>
             ) : null}
           </div>
@@ -831,9 +855,23 @@ export function DashboardClient({
                             <div className="flex flex-col gap-0.5">
                               <Link
                                 href={`/club/${row.club_id}/`}
-                                className="text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                                className="inline-flex items-center gap-2 text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                               >
-                                {getLocalizedText(row.name, locale)}
+                                <ClubCrest
+                                  club={{
+                                    id: row.club_id,
+                                    name: row.name,
+                                    short_name: row.short_name,
+                                    logo_url: row.logo_url ?? null,
+                                  }}
+                                  locale={locale}
+                                  size={20}
+                                  framed={false}
+                                  decorative
+                                />
+                                <span className="truncate">
+                                  {getLocalizedText(row.name, locale)}
+                                </span>
                               </Link>
                               {hasXgData &&
                               !row.xg_coverage_complete &&
@@ -1066,13 +1104,23 @@ export function DashboardClient({
 
                       <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm">
                         <span
-                          className={`truncate text-start ${
+                          className={`inline-flex min-w-0 items-center gap-1.5 text-start ${
                             match.score.winner === "home"
                               ? "font-semibold text-[var(--text-primary)]"
                               : "font-medium text-[var(--text-secondary)]"
                           }`}
                         >
-                          {getLocalizedText(match.home_team.name, locale)}
+                          <ClubCrest
+                            club={match.home_team}
+                            locale={locale}
+                            size={20}
+                            framed={false}
+                            fallbackSide="home"
+                            decorative
+                          />
+                          <span className="truncate">
+                            {getLocalizedText(match.home_team.name, locale)}
+                          </span>
                         </span>
 
                         <ScorePair
@@ -1083,13 +1131,23 @@ export function DashboardClient({
                         />
 
                         <span
-                          className={`truncate text-end ${
+                          className={`inline-flex min-w-0 items-center justify-end gap-1.5 text-end ${
                             match.score.winner === "away"
                               ? "font-semibold text-[var(--text-primary)]"
                               : "font-medium text-[var(--text-secondary)]"
                           }`}
                         >
-                          {getLocalizedText(match.away_team.name, locale)}
+                          <span className="truncate">
+                            {getLocalizedText(match.away_team.name, locale)}
+                          </span>
+                          <ClubCrest
+                            club={match.away_team}
+                            locale={locale}
+                            size={20}
+                            framed={false}
+                            fallbackSide="away"
+                            decorative
+                          />
                         </span>
                       </div>
 

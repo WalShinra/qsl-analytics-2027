@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BidiNum, ScorePair } from "@/components/BidiNum";
+import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MatchLineups } from "@/components/MatchLineups";
 import { MatchStudioCanvas } from "@/components/MatchStudioCanvas";
@@ -144,12 +145,20 @@ export function MatchStudioClient({
             }}
           >
             {match ? (
-              <span className="inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                 <Link
                   href={`/club/${match.home_team.id}/`}
-                  className="underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                  className="inline-flex items-center gap-2 underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                 >
-                  {getLocalizedText(match.home_team.name, locale)}
+                  <ClubCrest
+                    club={match.home_team}
+                    locale={locale}
+                    size={28}
+                    framed={false}
+                    fallbackSide="home"
+                    decorative
+                  />
+                  <span>{getLocalizedText(match.home_team.name, locale)}</span>
                 </Link>
                 <ScorePair
                   home={match.score.home}
@@ -159,9 +168,17 @@ export function MatchStudioClient({
                 />
                 <Link
                   href={`/club/${match.away_team.id}/`}
-                  className="underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                  className="inline-flex items-center gap-2 underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
                 >
-                  {getLocalizedText(match.away_team.name, locale)}
+                  <span>{getLocalizedText(match.away_team.name, locale)}</span>
+                  <ClubCrest
+                    club={match.away_team}
+                    locale={locale}
+                    size={28}
+                    framed={false}
+                    fallbackSide="away"
+                    decorative
+                  />
                 </Link>
               </span>
             ) : (

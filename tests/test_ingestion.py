@@ -861,6 +861,7 @@ class TestScores365Collector:
         assert rodrigo.position_group == "FWD"
         assert rodrigo.shots == 5
         assert rodrigo.passes_completed == 12
+        assert rodrigo.pass_accuracy == 80.0
         assert rodrigo.dribbles_won == 2
         assert rodrigo.interceptions == 1
 
@@ -872,8 +873,51 @@ class TestScores365Collector:
         assert defender.position_group == "DEF"
         assert defender.shots == 0
         assert defender.passes_completed == 0
+        assert defender.pass_accuracy is None
         assert defender.dribbles_won == 0
         assert defender.interceptions == 0
+
+    def test_extracts_pass_accuracy_formats_and_zero_attempts_edge_case(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        game = routes[f"{base}/game/?gameId=4894478"]["game"]
+
+        # Home player: fraction without percentage ("3/4") -> computed 75.0%
+        game["homeCompetitor"]["lineups"]["members"][0]["stats"].append(
+            {"type": 19, "name": "Passes Completed", "value": "3/4"}
+        )
+        # Away player: 0/0 passes -> must remain None (never 0.0)
+        game["awayCompetitor"]["lineups"]["members"][0]["stats"].append(
+            {"type": 19, "name": "Passes Completed", "value": "0/0 (0%)"}
+        )
+        # Extra player with dedicated Pass Accuracy stat
+        game["members"].append({"id": 90011, "name": "Dedicated Acc"})
+        game["homeCompetitor"]["lineups"]["members"].append(
+            {
+                "id": 90011,
+                "status": 1,
+                "nationalId": 2,
+                "ranking": 7.1,
+                "stats": [
+                    {"type": 30, "value": "90'"},
+                    {"type": 19, "name": "Passes Completed", "value": "20"},
+                    {"type": 999, "name": "Pass Accuracy", "value": "88.5%"},
+                ],
+            }
+        )
+
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        by_name = {p.name: p for p in res.matches[0].players}
+
+        assert by_name["Rodrigo Moreno"].passes_completed == 3
+        assert by_name["Rodrigo Moreno"].pass_accuracy == 75.0
+        assert by_name["Young Pro"].passes_completed == 0
+        assert by_name["Young Pro"].pass_accuracy is None
+        assert by_name["Dedicated Acc"].passes_completed == 20
+        assert by_name["Dedicated Acc"].pass_accuracy == 88.5
 
 
 class TestLocalLogosAndFetcher:
