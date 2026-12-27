@@ -23,6 +23,7 @@ from pipeline.analytics import (
     estimate_team_xg,
     format_display_minute,
     get_time_interval,
+    level_proximity_pct,
     resolve_match_xg,
 )
 from pipeline.build_analytics import build_all, load_rounds, main
@@ -2250,3 +2251,311 @@ class TestPlayerDeepAnalytics:
 
         parsed_out = PlayersOutput.model_validate_json(json.dumps(legacy_out))
         assert parsed_out.similarity_metrics_count == 0
+
+    def test_gk_percentiles_level_similarity_arabic_names_and_u23_youth_observatory(self) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+
+        def _make_match_players(round_idx: int) -> list[PlayerAppearance]:
+            return [
+                # Elite GK: 5 saves, 0 conceded per match (clean sheets)
+                PlayerAppearance(
+                    player_id="gk_elite",
+                    name="Mohammed Al Bakri",
+                    name_ar="محمد البكري",
+                    team_id=c1.id,
+                    category=PlayerCategory.LOCAL,
+                    birth_year=1997,
+                    nationality="QAT",
+                    position_group="GK",
+                    minutes_played=90,
+                    started=True,
+                    saves=5,
+                    goals_conceded=0,
+                    passes_completed=24,
+                    pass_accuracy=82.0,
+                    rating=7.9,
+                ),
+                # Second GK: 2 saves, 2 conceded per match
+                PlayerAppearance(
+                    player_id="gk_two",
+                    name="Keeper Two",
+                    name_ar="حارس ثان",
+                    team_id=c2.id,
+                    category=PlayerCategory.FOREIGN,
+                    birth_year=1992,
+                    nationality="ESP",
+                    position_group="GK",
+                    minutes_played=90,
+                    started=True,
+                    saves=2,
+                    goals_conceded=2,
+                    passes_completed=16,
+                    pass_accuracy=70.0,
+                    rating=6.4,
+                ),
+                # U23 Local Midfielder (born 2004 -> age 22 in 2026-2027)
+                PlayerAppearance(
+                    player_id="mid_u23_loc",
+                    name="Jassem Gaber",
+                    name_ar="جاسم جابر",
+                    team_id=c1.id,
+                    category=PlayerCategory.LOCAL,
+                    birth_year=2004,
+                    nationality="QAT",
+                    position_group="MID",
+                    minutes_played=90,
+                    started=True,
+                    goals=1 if round_idx == 1 else 0,
+                    assists=1,
+                    key_passes=3,
+                    shots=2,
+                    tackles=2,
+                    duels_won=None,  # missing duels -> must not prevent pairwise similarity on shared axes
+                    passes_completed=45,
+                    pass_accuracy=88.0,
+                    dribbles_won=2,
+                    interceptions=2,
+                    rating=7.8,
+                ),
+                # Senior Foreign Midfielder with similar ratios but lower volume
+                PlayerAppearance(
+                    player_id="mid_sen_for",
+                    name="Veteran Mid",
+                    name_ar="وسط خبير",
+                    team_id=c2.id,
+                    category=PlayerCategory.FOREIGN,
+                    birth_year=1994,
+                    nationality="FRA",
+                    position_group="MID",
+                    minutes_played=90,
+                    started=True,
+                    goals=0,
+                    assists=0,
+                    key_passes=1,
+                    shots=1,
+                    tackles=1,
+                    duels_won=5,
+                    passes_completed=25,
+                    pass_accuracy=84.0,
+                    dribbles_won=1,
+                    interceptions=1,
+                    rating=6.9,
+                ),
+            ]
+
+        r1 = RoundFile(
+            round_number=1,
+            matches=[
+                _base_match(
+                    "y1",
+                    1,
+                    c1,
+                    c2,
+                    home_goals=2,
+                    away_goals=0,
+                    goals=[
+                        GoalEvent(
+                            minute=22,
+                            team_id=c1.id,
+                            scorer_id="mid_u23_loc",
+                            scorer_name="Jassem Gaber",
+                            scorer_name_ar="جاسم جابر",
+                        ),
+                        GoalEvent(minute=60, team_id=c1.id, scorer_name="Other"),
+                    ],
+                    players=_make_match_players(1),
+                    day=1,
+                )
+            ],
+        )
+        r2 = RoundFile(
+            round_number=2,
+            matches=[
+                _base_match(
+                    "y2",
+                    2,
+                    c1,
+                    c2,
+                    home_goals=2,
+                    away_goals=0,
+                    players=_make_match_players(2),
+                    day=8,
+                )
+            ],
+        )
+
+        players_out = build_players([r1, r2], generated_at=FIXED_TS)
+        p_by_id = {p.player_id: p for p in players_out.players}
+
+        gk1 = p_by_id["gk_elite"]
+        gk2 = p_by_id["gk_two"]
+        assert gk1.name_ar == "محمد البكري"
+        assert gk1.age == 29
+        assert gk1.saves == 10 and gk1.goals_conceded == 0
+        assert gk1.clean_sheets == 2 and gk1.clean_sheet_pct == 100.0
+        assert gk1.save_pct == 100.0
+        assert gk1.gk_percentiles is not None
+        assert gk2.gk_percentiles is not None
+        # Inverted goals_conceded_per_90: 0.0 conceded/90 beats 2.0 conceded/90 -> 99 vs 0
+        assert gk1.gk_percentiles.goals_conceded_per_90 == 99
+        assert gk2.gk_percentiles.goals_conceded_per_90 == 0
+        assert gk1.gk_percentiles.saves_per_90 == 99
+        assert gk1.gk_percentiles.save_pct == 99
+
+        u23_mid = p_by_id["mid_u23_loc"]
+        assert u23_mid.age == 22
+        assert len(u23_mid.similar_all) == 1
+        sim_match = u23_mid.similar_all[0]
+        assert sim_match.player_id == "mid_sen_for"
+        assert sim_match.name_ar == "وسط خبير"
+        assert sim_match.age == 32
+        assert sim_match.level_similarity_pct is not None
+        assert 0.0 < sim_match.level_similarity_pct < 100.0
+        assert level_proximity_pct([1.0, 1.0], [1.0, 1.0]) == 100.0
+
+        clubs_out = build_clubs([r1, r2], generated_at=FIXED_TS)
+        assert clubs_out.youth_summary is not None
+        assert clubs_out.youth_summary.total_u23_players == 1
+        assert clubs_out.youth_summary.total_u23_local_players == 1
+        assert clubs_out.youth_summary.u23_goal_involvements == 3  # 1 goal + 2 assists
+
+        c_by_id = {c.club_id: c for c in clubs_out.clubs}
+        yd1 = c_by_id[c1.id].youth_development
+        assert yd1 is not None
+        assert yd1.u23_unique_players == 1
+        assert yd1.u23_local_players == 1
+        assert yd1.u23_minutes == 180
+        assert yd1.u23_minutes_share_pct == 50.0
+        assert yd1.u23_local_minutes_share_pct == 50.0
+        assert yd1.avg_squad_age == 25.5  # (29 + 22) / 2 equally weighted
+        assert len(yd1.round_trend) == 2
+
+        matches_out = build_matches([r1, r2], generated_at=FIXED_TS)
+        assert matches_out.matches[0].goals[0].scorer_name_ar == "جاسم جابر"
+        assert matches_out.matches[0].lineups is not None
+        assert matches_out.matches[0].lineups.home is not None
+        assert matches_out.matches[0].lineups.home.starters[0].name_ar == "محمد البكري"
+
+
+class TestPlayerHeatmapAndPhotos:
+    def test_heatmap_tracks_left_winger_goalkeeper_role_sub_and_missing_na(
+        self, tmp_path: Path
+    ) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        # Write a valid local PNG only for lw_star
+        (tmp_path / "lw_star.png").write_bytes(b"\x89PNG\r\n\x1a\n" + (b"\x00" * 150))
+
+        r1 = RoundFile(
+            round_number=1,
+            matches=[
+                _base_match(
+                    "m_heat_1",
+                    1,
+                    c1,
+                    c2,
+                    home_goals=2,
+                    away_goals=0,
+                    goals=[
+                        GoalEvent(minute=30, half=1, team_id=c1.id, scorer_id="lw_star"),
+                        GoalEvent(minute=75, half=2, team_id=c1.id, scorer_id="lw_star"),
+                    ],
+                    players=[
+                        PlayerAppearance(
+                            player_id="lw_star",
+                            name="Left Winger",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=90,
+                            started=True,
+                            position_line=4,
+                            field_line=75,
+                            field_side=0,  # Left flank
+                            formation_position_id=11,
+                            position_group="FWD",
+                            touches=64,
+                            passes_completed=38,
+                            passes_final_third=19,
+                            key_passes=4,
+                            dribbles_won=5,
+                            shots=4,
+                            goals=2,
+                            assists=1,
+                        ),
+                        PlayerAppearance(
+                            player_id="gk_one",
+                            name="Home Keeper",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=90,
+                            started=True,
+                            position_line=1,
+                            field_line=0,
+                            field_side=50,
+                            formation_position_id=1,
+                            position_group="GK",
+                            touches=34,
+                            passes_completed=24,
+                            saves=5,
+                            goals_conceded=0,
+                        ),
+                        PlayerAppearance(
+                            player_id="rb_sub",
+                            name="Right Back Sub",
+                            team_id=c2.id,
+                            category=PlayerCategory.FOREIGN,
+                            minutes_played=28,
+                            started=False,
+                            formation_position_id=6,  # Right Back
+                            position_group="DEF",
+                            touches=18,
+                            tackles=2,
+                            interceptions=1,
+                        ),
+                        PlayerAppearance(
+                            player_id="no_spatial",
+                            name="Mystery Sub",
+                            team_id=c2.id,
+                            category=PlayerCategory.LOCAL,
+                            minutes_played=10,
+                            started=False,
+                            # No position_group, no formation_position_id, no lineup coords -> N/A
+                        ),
+                    ],
+                    day=1,
+                )
+            ],
+        )
+
+        out = build_players([r1], generated_at=FIXED_TS, players_photo_dir=tmp_path)
+        by_id = {p.player_id: p for p in out.players}
+
+        lw = by_id["lw_star"]
+        assert lw.photo_url == "/players/lw_star.png"
+        assert lw.heatmap is not None and lw.heatmap.available is True
+        assert lw.heatmap.source == "lineup_coords"
+        assert len(lw.heatmap.zones) == 15
+        assert round(sum(lw.heatmap.zones), 1) == 100.0
+        assert lw.heatmap.primary_zone_row == 0  # Left corridor
+        assert lw.heatmap.primary_zone_col in (3, 4)  # Final third / attacking box
+        assert lw.heatmap.corridor_shares is not None
+        assert lw.heatmap.corridor_shares.left_pct > lw.heatmap.corridor_shares.right_pct
+        assert lw.heatmap.third_shares is not None
+        assert lw.heatmap.third_shares.attacking_pct > lw.heatmap.third_shares.defensive_pct
+
+        gk = by_id["gk_one"]
+        assert gk.photo_url is None
+        assert gk.heatmap is not None and gk.heatmap.available is True
+        assert gk.heatmap.primary_zone_row == 1  # Central corridor
+        assert gk.heatmap.primary_zone_col == 0  # Own penalty box
+        assert gk.heatmap.third_shares is not None
+        assert gk.heatmap.third_shares.defensive_pct > 80.0
+
+        rb = by_id["rb_sub"]
+        assert rb.heatmap is not None and rb.heatmap.available is True
+        assert rb.heatmap.source == "role_profile"
+        assert rb.heatmap.corridor_shares is not None
+        assert rb.heatmap.corridor_shares.right_pct > rb.heatmap.corridor_shares.left_pct
+
+        mystery = by_id["no_spatial"]
+        assert mystery.heatmap is not None and mystery.heatmap.available is False
+        assert mystery.heatmap.zones == []

@@ -21,6 +21,7 @@ from pipeline.schemas import RoundFile  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RAW_DIR = REPO_ROOT / "data" / "raw"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "web" / "public" / "data"
+DEFAULT_PLAYERS_PHOTO_DIR = REPO_ROOT / "web" / "public" / "players"
 
 
 def load_rounds(raw_dir: Path) -> list[RoundFile]:
@@ -66,6 +67,7 @@ def build_all(
     raw_dir: Path = DEFAULT_RAW_DIR,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     generated_at: Optional[datetime] = None,
+    players_photo_dir: Optional[Path] = DEFAULT_PLAYERS_PHOTO_DIR,
 ) -> dict[str, Path]:
     """Run the full ETL pipeline and write standings.json, clubs.json, matches.json, and players.json."""
     rounds = load_rounds(raw_dir)
@@ -74,7 +76,11 @@ def build_all(
     standings = build_standings(rounds, generated_at=timestamp)
     clubs = build_clubs(rounds, standings=standings, generated_at=timestamp)
     matches = build_matches(rounds, generated_at=timestamp)
-    players = build_players(rounds, generated_at=timestamp)
+    players = build_players(
+        rounds,
+        generated_at=timestamp,
+        players_photo_dir=players_photo_dir,
+    )
 
     output_dir.mkdir(parents=True, exist_ok=True)
     written: dict[str, Path] = {

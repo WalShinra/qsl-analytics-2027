@@ -47,12 +47,18 @@ jobs:
           import sys
           from pathlib import Path
 
-          from pipeline.schemas import ClubsOutput, MatchesOutput, StandingsOutput
+          from pipeline.schemas import (
+              ClubsOutput,
+              MatchesOutput,
+              PlayersOutput,
+              StandingsOutput,
+          )
 
           files = [
               ("standings.json", StandingsOutput),
               ("clubs.json", ClubsOutput),
               ("matches.json", MatchesOutput),
+              ("players.json", PlayersOutput),
           ]
           data_dir = Path("web/public/data")
           changed = False
@@ -134,7 +140,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public/data/standings.json web/public/data/clubs.json web/public/data/matches.json
+          git add web/public/data/standings.json web/public/data/clubs.json web/public/data/matches.json web/public/data/players.json
           if git diff --cached --quiet; then
             echo "No staged changes in web/public/data/; skipping commit."
             exit 0

@@ -20,9 +20,13 @@ from pipeline.schemas import (
     ClubsOutput,
     ClubSummary,
     ClubTacticalSummary,
+    ClubYouthDevelopment,
+    ClubYouthRoundPoint,
     EnrichedGoalEvent,
+    GkPercentiles,
     GoalIntervalBucket,
     LeagueTacticalAverages,
+    LeagueYouthSummary,
     LocalizedText,
     MatchCard,
     MatchesOutput,
@@ -40,9 +44,12 @@ from pipeline.schemas import (
     MatchXgStats,
     PlayerAppearance,
     PlayerCategory,
+    PlayerCorridorShares,
+    PlayerHeatmap,
     PlayerPercentiles,
     PlayerRatingHistoryPoint,
     PlayerSeasonStats,
+    PlayerThirdShares,
     PlayersOutput,
     PositionGroup,
     QfaQuotaBreakdown,
@@ -67,8 +74,18 @@ TIME_INTERVALS: tuple[IntervalLabel, ...] = (
 
 QFA_MAX_FOREIGN = 5
 QFA_MAX_TALENTED = 2
+U23_MIN_BIRTH_YEAR = 2003
 
 SCOUTING_MIN_MINUTES = 180
+GK_PERCENTILE_AXES: tuple[tuple[str, bool], ...] = (
+    ("saves_per_90", False),
+    ("save_pct", False),
+    ("goals_conceded_per_90", True),  # inverted: fewer conceded/90 -> higher percentile
+    ("clean_sheet_pct", False),
+    ("avg_pass_accuracy", False),
+    ("passes_completed_per_90", False),
+    ("avg_rating", False),
+)
 PERCENTILE_AXES: tuple[str, ...] = (
     "goals_per_90",
     "assists_per_90",
@@ -293,6 +310,14 @@ def _resolve_metadata(
     league = rounds[0].league if rounds else "Qatar Stars League"
     timestamp = generated_at if generated_at is not None else datetime.now(timezone.utc)
     return season, league, timestamp
+
+
+def _season_reference_year(season: str) -> int:
+    for token in season.replace("/", "-").split("-"):
+        token = token.strip()
+        if len(token) == 4 and token.isdigit():
+            return int(token)
+    return 2026
 
 
 @dataclass
@@ -631,6 +656,16 @@ class _ClubDetailAcc:
     home_split: _SplitAcc = field(default_factory=_SplitAcc)
     away_split: _SplitAcc = field(default_factory=_SplitAcc)
     match_trend: list[ClubMatchTrendPoint] = field(default_factory=list)
+    u23_players: set[str] = field(default_factory=set)
+    u23_local_players: set[str] = field(default_factory=set)
+    players_with_birth_year: set[str] = field(default_factory=set)
+    u23_minutes: int = 0
+    u23_local_minutes: int = 0
+    u23_goals: int = 0
+    u23_assists: int = 0
+    age_weighted_minutes_sum: int = 0
+    age_minutes_denom: int = 0
+    youth_rounds: list[tuple[int, int, int, int, bool]] = field(default_factory=list)
 
 
 def build_clubs(
@@ -788,6 +823,11 @@ def build_clubs(
                 talented_used = 0
                 foreign_starters = 0
                 talented_starters = 0
+                rnd_total_min = 0
+                rnd_local_min = 0
+                rnd_u23_min = 0
+                rnd_has_birth = False
+                season_year = _season_reference_year(season)
                 for player in team_players:
                     acc.quota_by_cat[player.category].add(player)
                     if player.started:
@@ -796,6 +836,25 @@ def build_clubs(
                         elif player.category == PlayerCategory.TALENTED:
                             talented_starters += 1
                     if player.minutes_played > 0:
+                        rnd_total_min += player.minutes_played
+                        if player.category == PlayerCategory.LOCAL:
+                            rnd_local_min += player.minutes_played
+                        if player.birth_year is not None:
+                            rnd_has_birth = True
+                            acc.players_with_birth_year.add(player.player_id)
+                            player_age = season_year - player.birth_year
+                            if 14 <= player_age <= 55:
+                                acc.age_weighted_minutes_sum += player_age * player.minutes_played
+                                acc.age_minutes_denom += player.minutes_played
+                            if player.birth_year >= U23_MIN_BIRTH_YEAR:
+                                acc.u23_players.add(player.player_id)
+                                acc.u23_minutes += player.minutes_played
+                                acc.u23_goals += player.goals
+                                acc.u23_assists += player.assists
+                                rnd_u23_min += player.minutes_played
+                                if player.category == PlayerCategory.LOCAL:
+                                    acc.u23_local_players.add(player.player_id)
+                                    acc.u23_local_minutes += player.minutes_played
                         if player.category == PlayerCategory.FOREIGN:
                             foreign_used += 1
                         elif player.category == PlayerCategory.TALENTED:
@@ -804,6 +863,16 @@ def build_clubs(
                             acc.bench_appearances += 1
                             acc.bench_goals += player.goals
                             acc.bench_assists += player.assists
+                if rnd_total_min > 0:
+                    acc.youth_rounds.append(
+                        (
+                            match.round_number,
+                            rnd_total_min,
+                            rnd_u23_min,
+                            rnd_local_min,
+                            rnd_has_birth,
+                        )
+                    )
                 if acc.max_foreign_in_match is None or foreign_used > acc.max_foreign_in_match:
                     acc.max_foreign_in_match = foreign_used
                 if acc.max_talented_in_match is None or talented_used > acc.max_talented_in_match:
@@ -875,6 +944,55 @@ def build_clubs(
         home_split_rec = acc.home_split.to_record()
         away_split_rec = acc.away_split.to_record()
         total_clean_sheets = home_split_rec.clean_sheets + away_split_rec.clean_sheets
+
+        has_club_birth_data = len(acc.players_with_birth_year) > 0
+        youth_round_points: list[ClubYouthRoundPoint] = []
+        by_rnd: dict[int, list[tuple[int, int, int, bool]]] = {}
+        for r_num, r_tot, r_u23, r_loc, r_hb in acc.youth_rounds:
+            by_rnd.setdefault(r_num, []).append((r_tot, r_u23, r_loc, r_hb))
+        for r_num in sorted(by_rnd.keys()):
+            buckets = by_rnd[r_num]
+            tot_m = sum(b[0] for b in buckets)
+            u23_m = sum(b[1] for b in buckets)
+            loc_m = sum(b[2] for b in buckets)
+            any_hb = any(b[3] for b in buckets)
+            youth_round_points.append(
+                ClubYouthRoundPoint(
+                    round_number=r_num,
+                    u23_minutes_share_pct=(
+                        round(100.0 * u23_m / tot_m, 2) if tot_m > 0 and any_hb else None
+                    ),
+                    local_minutes_share_pct=(
+                        round(100.0 * loc_m / tot_m, 2) if tot_m > 0 else None
+                    ),
+                )
+            )
+
+        youth_dev = ClubYouthDevelopment(
+            u23_unique_players=len(acc.u23_players),
+            u23_local_players=len(acc.u23_local_players),
+            u23_minutes=acc.u23_minutes,
+            u23_local_minutes=acc.u23_local_minutes,
+            u23_minutes_share_pct=(
+                round(100.0 * acc.u23_minutes / total_minutes, 2)
+                if total_minutes > 0 and has_club_birth_data
+                else None
+            ),
+            u23_local_minutes_share_pct=(
+                round(100.0 * acc.u23_local_minutes / total_minutes, 2)
+                if total_minutes > 0 and has_club_birth_data
+                else None
+            ),
+            u23_goals=acc.u23_goals,
+            u23_assists=acc.u23_assists,
+            u23_goal_involvements=acc.u23_goals + acc.u23_assists,
+            avg_squad_age=(
+                round(acc.age_weighted_minutes_sum / acc.age_minutes_denom, 1)
+                if acc.age_minutes_denom > 0
+                else None
+            ),
+            round_trend=youth_round_points,
+        )
 
         clubs_list.append(
             ClubProfile(
@@ -954,6 +1072,7 @@ def build_clubs(
                     passes_final_third_per_match=passes_final_third_per_match,
                     avg_possession=avg_possession,
                 ),
+                youth_development=youth_dev,
             )
         )
 
@@ -975,6 +1094,49 @@ def build_clubs(
         else None
     )
 
+    all_birth_players: set[tuple[str, str]] = set()
+    all_u23_players: set[tuple[str, str]] = set()
+    all_u23_local_players: set[tuple[str, str]] = set()
+    league_total_min = 0
+    league_u23_min = 0
+    league_u23_local_min = 0
+    league_u23_gi = 0
+    for row in standings.standings:
+        acc = details[row.club_id]
+        for pid in acc.players_with_birth_year:
+            all_birth_players.add((row.club_id, pid))
+        for pid in acc.u23_players:
+            all_u23_players.add((row.club_id, pid))
+        for pid in acc.u23_local_players:
+            all_u23_local_players.add((row.club_id, pid))
+        c_min = sum(b.minutes_played for b in acc.quota_by_cat.values())
+        league_total_min += c_min
+        league_u23_min += acc.u23_minutes
+        league_u23_local_min += acc.u23_local_minutes
+        league_u23_gi += acc.u23_goals + acc.u23_assists
+
+    youth_summary = (
+        LeagueYouthSummary(
+            u23_cutoff_birth_year=U23_MIN_BIRTH_YEAR,
+            players_with_birth_year=len(all_birth_players),
+            total_u23_players=len(all_u23_players),
+            total_u23_local_players=len(all_u23_local_players),
+            u23_minutes_share_pct=(
+                round(100.0 * league_u23_min / league_total_min, 2)
+                if league_total_min > 0 and len(all_birth_players) > 0
+                else None
+            ),
+            u23_local_minutes_share_pct=(
+                round(100.0 * league_u23_local_min / league_total_min, 2)
+                if league_total_min > 0 and len(all_birth_players) > 0
+                else None
+            ),
+            u23_goal_involvements=league_u23_gi,
+        )
+        if clubs_list
+        else None
+    )
+
     return ClubsOutput(
         season=season,
         league=league,
@@ -988,6 +1150,7 @@ def build_clubs(
         clubs_count=len(clubs_list),
         xg_source=standings.xg_source,
         league_averages=league_averages,
+        youth_summary=youth_summary,
         clubs=clubs_list,
     )
 
@@ -1084,8 +1247,10 @@ def build_matches(
                 team_id=g.team_id,
                 scorer_id=g.scorer_id,
                 scorer_name=g.scorer_name,
+                scorer_name_ar=g.scorer_name_ar,
                 assist_id=g.assist_id,
                 assist_name=g.assist_name,
+                assist_name_ar=g.assist_name_ar,
                 is_own_goal=g.is_own_goal,
                 is_penalty=g.is_penalty,
             )
@@ -1178,6 +1343,7 @@ def _to_lineup_player(p: PlayerAppearance) -> MatchLineupPlayer:
     return MatchLineupPlayer(
         player_id=p.player_id,
         name=p.name,
+        name_ar=p.name_ar,
         category=p.category,
         jersey_number=p.jersey_number,
         position_line=p.position_line,
@@ -1264,12 +1430,21 @@ def cosine_similarity_pct(vec_a: Sequence[float], vec_b: Sequence[float]) -> flo
     return round(((cos + 1.0) / 2.0) * 100.0, 1)
 
 
+def level_proximity_pct(vec_a: Sequence[float], vec_b: Sequence[float]) -> float:
+    """Map RMS z-score Euclidean distance between two profiles to ``0.0..100.0``."""
+    if not vec_a or len(vec_a) != len(vec_b):
+        return 50.0
+    sq_diff = sum((a - b) ** 2 for a, b in zip(vec_a, vec_b))
+    rms = math.sqrt(sq_diff / len(vec_a))
+    return round(100.0 / (1.0 + 0.5 * rms), 1)
+
+
 def _enrich_players_scouting(
     players: list[PlayerSeasonStats],
     *,
     min_minutes: int = SCOUTING_MIN_MINUTES,
 ) -> None:
-    """Compute positional percentiles (0-99) and z-score cosine similarity matches in place."""
+    """Compute positional percentiles (0-99), GK percentiles, and z-score similarity matches in place."""
     cohorts: dict[PositionGroup, list[PlayerSeasonStats]] = {}
     for player in players:
         if player.minutes_played >= min_minutes and player.position_group is not None:
@@ -1292,7 +1467,33 @@ def _enrich_players_scouting(
             if pct_kwargs:
                 player.percentiles = PlayerPercentiles(**pct_kwargs)
 
-        # 2. Cosine similarity on z-score normalized vectors (outfield positions only)
+        # 1b. Goalkeeper specialized 7-axis percentiles (only when GK saves/conceded stats exist)
+        if pos_group == "GK":
+            gks_with_shot_stopping = [
+                p
+                for p in cohort
+                if p.saves_per_90 is not None or p.goals_conceded_per_90 is not None
+            ]
+            if gks_with_shot_stopping:
+                gk_axis_vals: dict[str, list[float]] = {}
+                for axis, invert in GK_PERCENTILE_AXES:
+                    vals = [float(v) for p in cohort if (v := getattr(p, axis)) is not None]
+                    gk_axis_vals[axis] = [-v for v in vals] if invert else vals
+                for player in cohort:
+                    if player.saves_per_90 is None and player.goals_conceded_per_90 is None:
+                        continue
+                    gk_kwargs: dict[str, int] = {}
+                    for axis, invert in GK_PERCENTILE_AXES:
+                        raw_val = getattr(player, axis)
+                        if raw_val is not None and gk_axis_vals[axis]:
+                            target_val = -float(raw_val) if invert else float(raw_val)
+                            gk_kwargs[axis] = compute_percentile_rank(
+                                target_val, gk_axis_vals[axis]
+                            )
+                    if gk_kwargs:
+                        player.gk_percentiles = GkPercentiles(**gk_kwargs)
+
+        # 2. Pairwise cosine style + Euclidean level similarity on shared non-null z-score axes
         if pos_group not in OUTFIELD_POSITIONS or len(cohort) < 2:
             continue
 
@@ -1309,12 +1510,14 @@ def _enrich_players_scouting(
         if not active_axes:
             continue
 
-        vectors: dict[tuple[str, str], list[float]] = {}
+        vectors: dict[tuple[str, str], list[Optional[float]]] = {}
         for player in cohort:
-            vec: list[float] = []
+            vec: list[Optional[float]] = []
             for axis, mean, std in active_axes:
                 raw_val = getattr(player, axis)
-                if raw_val is None or std < 1e-9:
+                if raw_val is None:
+                    vec.append(None)
+                elif std < 1e-9:
                     vec.append(0.0)
                 else:
                     vec.append((float(raw_val) - mean) / std)
@@ -1322,41 +1525,59 @@ def _enrich_players_scouting(
 
         for player in cohort:
             p_vec = vectors[(player.club_id, player.player_id)]
-            scored: list[tuple[float, PlayerSeasonStats]] = []
+            scored: list[tuple[float, float, PlayerSeasonStats]] = []
             for candidate in cohort:
                 if candidate.player_id == player.player_id:
                     continue
                 c_vec = vectors[(candidate.club_id, candidate.player_id)]
-                sim_pct = cosine_similarity_pct(p_vec, c_vec)
-                scored.append((sim_pct, candidate))
+                shared_a: list[float] = []
+                shared_b: list[float] = []
+                for za, zb in zip(p_vec, c_vec):
+                    if za is not None and zb is not None:
+                        shared_a.append(za)
+                        shared_b.append(zb)
+                if not shared_a:
+                    continue
+                sim_pct = cosine_similarity_pct(shared_a, shared_b)
+                lvl_pct = level_proximity_pct(shared_a, shared_b)
+                scored.append((sim_pct, lvl_pct, candidate))
 
             scored.sort(
                 key=lambda item: (
                     -item[0],
-                    -item[1].minutes_played,
-                    item[1].player_id,
-                    item[1].club_id,
+                    -item[1],
+                    -item[2].minutes_played,
+                    item[2].player_id,
+                    item[2].club_id,
                 )
             )
             player.similar_all = [
                 SimilarPlayerMatch(
                     player_id=c.player_id,
                     name=c.name,
+                    name_ar=c.name_ar,
+                    photo_url=c.photo_url,
                     club_id=c.club_id,
                     category=c.category,
+                    age=c.age,
                     similarity_pct=sim_pct,
+                    level_similarity_pct=lvl_pct,
                 )
-                for sim_pct, c in scored[:5]
+                for sim_pct, lvl_pct, c in scored[:5]
             ]
             player.similar_local_u21 = [
                 SimilarPlayerMatch(
                     player_id=c.player_id,
                     name=c.name,
+                    name_ar=c.name_ar,
+                    photo_url=c.photo_url,
                     club_id=c.club_id,
                     category=c.category,
+                    age=c.age,
                     similarity_pct=sim_pct,
+                    level_similarity_pct=lvl_pct,
                 )
-                for sim_pct, c in scored
+                for sim_pct, lvl_pct, c in scored
                 if c.category in (PlayerCategory.LOCAL, PlayerCategory.TALENTED)
             ][:5]
 
@@ -1368,6 +1589,9 @@ class _PlayerSeasonAcc:
     club_id: str
     club_name: LocalizedText
     category: PlayerCategory
+    name_ar: Optional[str] = None
+    birth_year: Optional[int] = None
+    nationality: Optional[str] = None
     matches_played: int = 0
     starts: int = 0
     sub_appearances: int = 0
@@ -1403,15 +1627,290 @@ class _PlayerSeasonAcc:
     duels_won: int = 0
     duels_won_minutes: int = 0
     has_duels_won: bool = False
+    saves: int = 0
+    saves_minutes: int = 0
+    has_saves: bool = False
+    goals_conceded: int = 0
+    goals_conceded_minutes: int = 0
+    has_goals_conceded: bool = False
+    clean_sheets: int = 0
+    gk_qualifying_matches: int = 0
     position_minutes: dict[PositionGroup, int] = field(default_factory=dict)
     position_apps: dict[PositionGroup, int] = field(default_factory=dict)
+    appearances: list[PlayerAppearance] = field(default_factory=list)
+
+
+_HEATMAP_CORRIDOR_CENTERS: tuple[float, float, float] = (16.67, 50.0, 83.33)
+_HEATMAP_COL_CENTERS: tuple[float, float, float, float, float] = (
+    10.0,
+    30.0,
+    50.0,
+    70.0,
+    90.0,
+)
+# 365Scores formationPosition ID -> (depth 0..100, width 0..100 where 0=Left, 50=Center, 100=Right)
+_FORMATION_POSITION_ANCHORS: dict[int, tuple[float, float]] = {
+    1: (8.0, 50.0),    # Goalkeeper
+    3: (30.0, 12.0),   # Left Back
+    4: (42.0, 50.0),   # Defensive Midfield
+    5: (24.0, 50.0),   # Centre Back
+    6: (30.0, 88.0),   # Right Back
+    7: (58.0, 14.0),   # Left Midfield
+    8: (52.0, 50.0),   # Central Midfield
+    9: (70.0, 50.0),   # Attacking Midfield
+    10: (58.0, 86.0),  # Right Midfield
+    11: (76.0, 14.0),  # Left Forward
+    12: (85.0, 50.0),  # Centre Forward
+    13: (77.0, 50.0),  # Secondary Striker
+    14: (76.0, 86.0),  # Right Forward
+}
+_POSITION_GROUP_ANCHORS: dict[PositionGroup, tuple[float, float]] = {
+    "GK": (8.0, 50.0),
+    "DEF": (27.0, 50.0),
+    "MID": (52.0, 50.0),
+    "FWD": (80.0, 50.0),
+}
+
+
+def _gaussian_weights_1d(
+    pos: float,
+    centers: Sequence[float],
+    sigma: float,
+) -> list[float]:
+    raw = [math.exp(-(((pos - c) / sigma) ** 2)) for c in centers]
+    total = sum(raw)
+    if total <= 0.0:
+        return [1.0 / len(centers)] * len(centers)
+    return [v / total for v in raw]
+
+
+def _normalize_percentages(raw_values: Sequence[float], decimals: int = 1) -> list[float]:
+    total = sum(raw_values)
+    if total <= 0.0:
+        return [0.0] * len(raw_values)
+    scale = 10 ** decimals
+    target_units = 100 * scale
+    exact = [(v / total) * target_units for v in raw_values]
+    floored = [int(math.floor(x)) for x in exact]
+    remainder = target_units - sum(floored)
+    order = sorted(
+        range(len(raw_values)),
+        key=lambda idx: (exact[idx] - floored[idx], raw_values[idx], -idx),
+        reverse=True,
+    )
+    for idx in order[: max(0, remainder)]:
+        floored[idx] += 1
+    return [round(u / scale, decimals) for u in floored]
+
+
+def _starter_anchor_from_appearance(
+    app: PlayerAppearance,
+) -> Optional[tuple[float, float]]:
+    if not app.started or app.field_side is None:
+        return None
+    if app.field_line is None and app.position_line is None:
+        return None
+
+    width = float(min(100, max(0, app.field_side)))
+    if app.position_group == "GK" or app.position_line == 1:
+        depth = 8.0
+    elif app.field_line is not None:
+        depth = min(92.0, max(8.0, 8.0 + 0.78 * float(app.field_line)))
+    else:
+        line_map = {1: 8.0, 2: 27.5, 3: 50.0, 4: 70.0}
+        p_line = app.position_line or 3
+        depth = line_map.get(p_line, 85.0 if p_line >= 5 else 50.0)
+    return depth, width
+
+
+def _compute_player_heatmap(
+    appearances: Sequence[PlayerAppearance],
+    fallback_position_group: Optional[PositionGroup] = None,
+) -> PlayerHeatmap:
+    """Compute a 15-zone (3x5) tactical occupancy & action-density map from real match data."""
+    if not appearances:
+        return PlayerHeatmap(available=False)
+
+    starter_depth_num = 0.0
+    starter_width_num = 0.0
+    starter_min_den = 0
+    for app in appearances:
+        anchor = _starter_anchor_from_appearance(app)
+        if anchor is not None and app.minutes_played > 0:
+            starter_depth_num += anchor[0] * app.minutes_played
+            starter_width_num += anchor[1] * app.minutes_played
+            starter_min_den += app.minutes_played
+
+    starter_avg: Optional[tuple[float, float]] = (
+        (starter_depth_num / starter_min_den, starter_width_num / starter_min_den)
+        if starter_min_den > 0
+        else None
+    )
+
+    raw_grid = [[0.0 for _ in range(5)] for _ in range(3)]
+    tracked_apps = 0
+    tracked_minutes = 0
+    used_lineup_coords = False
+
+    def _add_component(
+        vol: float,
+        depth_pos: float,
+        row_weights: Sequence[float],
+        sigma_depth: float,
+    ) -> None:
+        if vol <= 0.0:
+            return
+        col_weights = _gaussian_weights_1d(depth_pos, _HEATMAP_COL_CENTERS, sigma_depth)
+        for r_idx in range(3):
+            rw = row_weights[r_idx]
+            for c_idx in range(5):
+                raw_grid[r_idx][c_idx] += vol * rw * col_weights[c_idx]
+
+    for app in appearances:
+        if app.minutes_played <= 0:
+            continue
+
+        direct_anchor = _starter_anchor_from_appearance(app)
+        if direct_anchor is not None:
+            depth, width = direct_anchor
+            used_lineup_coords = True
+        elif starter_avg is not None:
+            depth, width = starter_avg
+            used_lineup_coords = True
+        elif (
+            app.formation_position_id is not None
+            and app.formation_position_id in _FORMATION_POSITION_ANCHORS
+        ):
+            depth, width = _FORMATION_POSITION_ANCHORS[app.formation_position_id]
+        else:
+            pos_grp = app.position_group or fallback_position_group
+            if pos_grp is None or pos_grp not in _POSITION_GROUP_ANCHORS:
+                continue
+            depth, width = _POSITION_GROUP_ANCHORS[pos_grp]
+
+        tracked_apps += 1
+        tracked_minutes += app.minutes_played
+
+        w_flank = _gaussian_weights_1d(width, _HEATMAP_CORRIDOR_CENTERS, sigma=22.0)
+        w_box = [
+            0.60 * wf + 0.40 * wc
+            for wf, wc in zip(w_flank, (0.15, 0.70, 0.15))
+        ]
+
+        # 1. Baseline match occupancy + real measured touches
+        base_vol = (app.minutes_played / 90.0) * 5.5 + 0.10 * float(app.touches or 0)
+        _add_component(base_vol, depth, w_flank, sigma_depth=15.5)
+
+        # 2. Goalkeeper shot-stopping in own penalty box
+        if (app.saves or 0) > 0:
+            _add_component(
+                2.0 * float(app.saves or 0),
+                8.0,
+                (0.10, 0.80, 0.10),
+                sigma_depth=10.0,
+            )
+
+        # 3. Defensive clearances around own box
+        if (app.clearances or 0) > 0:
+            _add_component(
+                0.85 * float(app.clearances or 0),
+                16.0,
+                w_box,
+                sigma_depth=13.0,
+            )
+
+        # 4. Defensive duels & ball recoveries
+        def_vol = float((app.tackles or 0) + (app.interceptions or 0)) + 0.45 * float(
+            app.ball_recoveries or 0
+        )
+        if def_vol > 0.0:
+            def_depth = 0.55 * depth + 0.45 * 28.0
+            _add_component(def_vol, def_depth, w_flank, sigma_depth=15.0)
+
+        # 5. Build-up & midfield passing circulation
+        circ_passes = max(0, (app.passes_completed or 0) - (app.passes_final_third or 0))
+        if circ_passes > 0:
+            is_gk = (app.position_group or fallback_position_group) == "GK"
+            circ_depth = 18.0 if is_gk else (0.65 * depth + 0.35 * 48.0)
+            _add_component(0.14 * float(circ_passes), circ_depth, w_flank, sigma_depth=16.0)
+
+        # 6. Final-third progression & chance creation
+        f3_vol = (
+            0.42 * float(app.passes_final_third or 0)
+            + 1.35 * float(app.key_passes or 0)
+            + 1.15 * float(app.dribbles_won or 0)
+            + 1.60 * float(app.assists or 0)
+        )
+        if f3_vol > 0.0:
+            _add_component(f3_vol, max(depth, 71.0), w_flank, sigma_depth=13.5)
+
+        # 7. Penalty-box finishing (shots & goals)
+        fin_vol = 1.60 * float(app.shots or 0) + 2.40 * float(app.goals or 0)
+        if fin_vol > 0.0:
+            _add_component(fin_vol, 88.0, w_box, sigma_depth=11.5)
+
+    raw_flat = [raw_grid[r][c] for r in range(3) for c in range(5)]
+    if tracked_apps == 0 or sum(raw_flat) <= 0.0:
+        return PlayerHeatmap(available=False)
+
+    zones = _normalize_percentages(raw_flat, decimals=1)
+    primary_idx = max(range(15), key=lambda i: (raw_flat[i], -i))
+    primary_row = primary_idx // 5
+    primary_col = primary_idx % 5
+
+    corridor_raw = [sum(raw_grid[r]) for r in range(3)]
+    c_left, c_center, c_right = _normalize_percentages(corridor_raw, decimals=1)
+
+    col_totals = [sum(raw_grid[r][c] for r in range(3)) for c in range(5)]
+    thirds_raw = [
+        col_totals[0] + (2.0 / 3.0) * col_totals[1],
+        (1.0 / 3.0) * col_totals[1] + col_totals[2] + (1.0 / 3.0) * col_totals[3],
+        (2.0 / 3.0) * col_totals[3] + col_totals[4],
+    ]
+    t_def, t_mid, t_att = _normalize_percentages(thirds_raw, decimals=1)
+
+    total_mass = sum(raw_flat)
+    avg_depth = sum(
+        raw_grid[r][c] * _HEATMAP_COL_CENTERS[c] for r in range(3) for c in range(5)
+    ) / total_mass
+    avg_width = sum(
+        raw_grid[r][c] * _HEATMAP_CORRIDOR_CENTERS[r] for r in range(3) for c in range(5)
+    ) / total_mass
+
+    return PlayerHeatmap(
+        available=True,
+        source="lineup_coords" if used_lineup_coords else "role_profile",
+        appearances_tracked=tracked_apps,
+        minutes_tracked=tracked_minutes,
+        grid_rows=3,
+        grid_cols=5,
+        zones=zones,
+        primary_zone_row=primary_row,
+        primary_zone_col=primary_col,
+        avg_depth_pct=round(min(100.0, max(0.0, avg_depth)), 1),
+        avg_width_pct=round(min(100.0, max(0.0, avg_width)), 1),
+        corridor_shares=PlayerCorridorShares(
+            left_pct=c_left,
+            center_pct=c_center,
+            right_pct=c_right,
+        ),
+        third_shares=PlayerThirdShares(
+            defensive_pct=t_def,
+            middle_pct=t_mid,
+            attacking_pct=t_att,
+        ),
+    )
 
 
 def build_players(
     rounds: list[RoundFile],
     generated_at: Optional[datetime] = None,
+    players_photo_dir: Optional[Any] = None,
 ) -> PlayersOutput:
     """Build per-player season statistics for players with minutes_played > 0."""
+    from pathlib import Path as _Path
+
+    photo_dir = _Path(players_photo_dir) if players_photo_dir is not None else None
     season, league, timestamp = _resolve_metadata(rounds, generated_at)
     matches = _ordered_matches(rounds)
     acc_map: dict[tuple[str, str], _PlayerSeasonAcc] = {}
@@ -1447,18 +1946,28 @@ def build_players(
                 acc = _PlayerSeasonAcc(
                     player_id=player.player_id,
                     name=player.name,
+                    name_ar=player.name_ar,
                     club_id=player.team_id,
                     club_name=team_clubs[player.team_id].name,
                     category=player.category,
+                    birth_year=player.birth_year,
+                    nationality=player.nationality,
                 )
                 acc_map[key] = acc
             else:
                 acc.name = player.name
+                if player.name_ar:
+                    acc.name_ar = player.name_ar
+                if player.birth_year is not None:
+                    acc.birth_year = player.birth_year
+                if player.nationality:
+                    acc.nationality = player.nationality
                 acc.club_name = team_clubs[player.team_id].name
                 acc.category = player.category
 
             acc.matches_played += 1
             acc.minutes_played += player.minutes_played
+            acc.appearances.append(player)
             acc.goals += player.goals
             pen_in_match = pen_by_id.get(
                 (player.team_id, player.player_id), 0
@@ -1520,6 +2029,26 @@ def build_players(
                 acc.duels_won += player.duels_won
                 acc.duels_won_minutes += player.minutes_played
                 acc.has_duels_won = True
+            if player.saves is not None:
+                acc.saves += player.saves
+                acc.saves_minutes += player.minutes_played
+                acc.has_saves = True
+            if player.goals_conceded is not None:
+                acc.goals_conceded += player.goals_conceded
+                acc.goals_conceded_minutes += player.minutes_played
+                acc.has_goals_conceded = True
+            if player.position_group == "GK" and player.minutes_played >= 60:
+                acc.gk_qualifying_matches += 1
+                team_ga = (
+                    match.away_goals
+                    if player.team_id == match.home_team.id
+                    else match.home_goals
+                )
+                conceded_in_app = (
+                    player.goals_conceded if player.goals_conceded is not None else team_ga
+                )
+                if conceded_in_app == 0:
+                    acc.clean_sheets += 1
             if player.started:
                 acc.starts += 1
             else:
@@ -1607,13 +2136,61 @@ def build_players(
             interceptions_per_90 = None
             duels_won_per_90 = None
 
+        season_year = _season_reference_year(season)
+        raw_age = (season_year - acc.birth_year) if acc.birth_year is not None else None
+        age = raw_age if (raw_age is not None and 14 <= raw_age <= 55) else None
+
+        saves_val = acc.saves if acc.has_saves else None
+        conceded_val = acc.goals_conceded if acc.has_goals_conceded else None
+        saves_per_90 = (
+            round(acc.saves * 90.0 / acc.saves_minutes, 2)
+            if acc.has_saves and acc.saves_minutes >= 90
+            else None
+        )
+        goals_conceded_per_90 = (
+            round(acc.goals_conceded * 90.0 / acc.goals_conceded_minutes, 2)
+            if acc.has_goals_conceded and acc.goals_conceded_minutes >= 90
+            else None
+        )
+        save_pct = (
+            round(100.0 * acc.saves / (acc.saves + acc.goals_conceded), 2)
+            if acc.has_saves and acc.has_goals_conceded and (acc.saves + acc.goals_conceded) > 0
+            else None
+        )
+        clean_sheet_pct = (
+            round(100.0 * acc.clean_sheets / acc.gk_qualifying_matches, 2)
+            if position_group == "GK" and acc.gk_qualifying_matches > 0
+            else None
+        )
+
+        photo_url: Optional[str] = None
+        if photo_dir is not None:
+            candidate_png = photo_dir / f"{acc.player_id}.png"
+            try:
+                if candidate_png.is_file() and candidate_png.stat().st_size > 100:
+                    with candidate_png.open("rb") as _fh:
+                        if _fh.read(8) == b"\x89PNG\r\n\x1a\n":
+                            photo_url = f"/players/{acc.player_id}.png"
+            except OSError:
+                photo_url = None
+
+        heatmap = _compute_player_heatmap(
+            acc.appearances,
+            fallback_position_group=position_group,
+        )
+
         players_list.append(
             PlayerSeasonStats(
                 player_id=acc.player_id,
                 name=acc.name,
+                name_ar=acc.name_ar,
+                photo_url=photo_url,
                 club_id=acc.club_id,
                 club_name=acc.club_name,
                 category=acc.category,
+                birth_year=acc.birth_year,
+                age=age,
+                nationality=acc.nationality,
                 position_group=position_group,
                 matches_played=acc.matches_played,
                 starts=acc.starts,
@@ -1640,7 +2217,15 @@ def build_players(
                 dribbles_won_per_90=dribbles_won_per_90,
                 interceptions_per_90=interceptions_per_90,
                 duels_won_per_90=duels_won_per_90,
+                saves=saves_val,
+                goals_conceded=conceded_val,
+                clean_sheets=acc.clean_sheets,
+                saves_per_90=saves_per_90,
+                goals_conceded_per_90=goals_conceded_per_90,
+                save_pct=save_pct,
+                clean_sheet_pct=clean_sheet_pct,
                 rating_history=acc.rating_history,
+                heatmap=heatmap,
             )
         )
 

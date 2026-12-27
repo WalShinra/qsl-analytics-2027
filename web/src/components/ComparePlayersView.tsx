@@ -5,9 +5,15 @@ import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerLink } from "@/components/PlayerLink";
 import { getClubAbbr } from "@/lib/club-branding";
-import { formatDecimal, formatPercent, getLocalizedText } from "@/lib/format";
+import {
+  formatDecimal,
+  formatPercent,
+  getLocalizedText,
+  getPlayerDisplayName,
+} from "@/lib/format";
 import { resolvePositionGroup } from "@/lib/player-profile";
 import type { ClubRef, PlayerCategory, PlayerStat } from "@/lib/types";
 
@@ -192,25 +198,38 @@ export function ComparePlayersView({
       className={`flex items-center justify-between gap-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] ${accentBorder} bg-[var(--bg-surface)] p-4`}
     >
       <div className="flex min-w-0 items-center gap-3">
-        <Link
-          href={`/club/${club.id}/`}
-          aria-label={getLocalizedText(club.name, locale)}
-          className="shrink-0"
-        >
-          <ClubCrest club={club} locale={locale} size={40} framed decorative />
-        </Link>
+        <PlayerAvatar
+          name={player.name}
+          nameAr={player.name_ar}
+          photoUrl={player.photo_url}
+          locale={locale}
+          size={50}
+          category={player.category}
+        />
         <div className="min-w-0">
           <PlayerLink
             playerId={player.player_id}
-            name={player.name}
+            name={getPlayerDisplayName(
+              player.name,
+              player.name_ar,
+              locale,
+              t.common.na,
+            )}
             className="font-editorial block truncate text-lg font-semibold text-[var(--text-primary)]"
           />
           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-secondary)]">
             <Link
               href={`/club/${club.id}/`}
-              className="font-medium hover:text-[var(--accent-maroon)] hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium hover:text-[var(--accent-maroon)] hover:underline"
             >
-              {getLocalizedText(club.name, locale)}
+              <ClubCrest
+                club={club}
+                locale={locale}
+                size={18}
+                framed={false}
+                decorative
+              />
+              <span>{getLocalizedText(club.name, locale)}</span>
             </Link>
             <span className="font-mono text-[0.6875rem] text-[var(--text-secondary)]">
               ({abbr})
@@ -273,7 +292,8 @@ export function ComparePlayersView({
                     value={p.player_id}
                     disabled={p.player_id === playerB.player_id}
                   >
-                    {p.name} · {getClubAbbr(c, locale)}
+                    {getPlayerDisplayName(p.name, p.name_ar, locale, t.common.na)} ·{" "}
+                    {getClubAbbr(c, locale)}
                   </option>
                 );
               })}
@@ -305,7 +325,8 @@ export function ComparePlayersView({
                     value={p.player_id}
                     disabled={p.player_id === playerA.player_id}
                   >
-                    {p.name} · {getClubAbbr(c, locale)}
+                    {getPlayerDisplayName(p.name, p.name_ar, locale, t.common.na)} ·{" "}
+                    {getClubAbbr(c, locale)}
                   </option>
                 );
               })}
@@ -364,7 +385,7 @@ export function ComparePlayersView({
         >
           <table className="w-full min-w-[24rem] border-collapse text-sm">
             <caption className="sr-only">
-              {`${playerA.name} ${t.common.vs} ${playerB.name}`}
+              {`${getPlayerDisplayName(playerA.name, playerA.name_ar, locale, t.common.na)} ${t.common.vs} ${getPlayerDisplayName(playerB.name, playerB.name_ar, locale, t.common.na)}`}
             </caption>
             <thead>
               <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)]">
@@ -381,7 +402,12 @@ export function ComparePlayersView({
                     />
                     <PlayerLink
                       playerId={playerA.player_id}
-                      name={playerA.name}
+                      name={getPlayerDisplayName(
+                        playerA.name,
+                        playerA.name_ar,
+                        locale,
+                        t.common.na,
+                      )}
                       className="text-[var(--accent-maroon)]"
                     />
                   </span>
@@ -393,7 +419,12 @@ export function ComparePlayersView({
                   <span className="inline-flex items-center justify-end gap-2">
                     <PlayerLink
                       playerId={playerB.player_id}
-                      name={playerB.name}
+                      name={getPlayerDisplayName(
+                        playerB.name,
+                        playerB.name_ar,
+                        locale,
+                        t.common.na,
+                      )}
                       className="text-[var(--text-primary)]"
                     />
                     <ClubCrest

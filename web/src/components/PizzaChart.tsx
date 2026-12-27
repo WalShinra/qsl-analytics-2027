@@ -47,6 +47,19 @@ function groupColor(group: PizzaAxisGroup): string {
   return "#5E5552";
 }
 
+function resolveAxisLabel(
+  t: (typeof DICTIONARIES)[Locale],
+  key: PizzaSlice["key"],
+): string {
+  if (key in t.player.gkPizza.axes && !(key in t.player.pizza.axes)) {
+    return t.player.gkPizza.axes[key as keyof typeof t.player.gkPizza.axes];
+  }
+  if (key in t.player.pizza.axes) {
+    return t.player.pizza.axes[key as keyof typeof t.player.pizza.axes];
+  }
+  return key;
+}
+
 export function PizzaChartSvg({
   slices,
   locale,
@@ -259,7 +272,7 @@ export function PizzaChartSvg({
         const pos = polar(mid, OUTER_R + (Math.abs(sin) > 0.85 ? 20 : 18));
         const textAnchor =
           cos > 0.22 ? "start" : cos < -0.22 ? "end" : "middle";
-        const label = t.player.pizza.axes[slice.key];
+        const label = resolveAxisLabel(t, slice.key);
         return (
           <text
             key={`lbl-${slice.key}`}
@@ -329,13 +342,13 @@ export function PizzaChart({
                       className="inline-block h-2 w-2 shrink-0 rounded-[1px]"
                       style={{ backgroundColor: groupColor(slice.group) }}
                     />
-                    <span>{t.player.pizza.axes[slice.key]}</span>
+                    <span>{resolveAxisLabel(t, slice.key)}</span>
                   </span>
                 </th>
                 <td className="px-3 py-2 text-end text-[var(--text-primary)]">
                   {slice.rawValue !== null ? (
                     <BidiNum className="font-semibold">
-                      {formatDecimal(slice.rawValue, slice.decimals)}
+                      {`${formatDecimal(slice.rawValue, slice.decimals)}${slice.suffix ?? ""}`}
                     </BidiNum>
                   ) : (
                     <span className="text-[var(--text-secondary)]">

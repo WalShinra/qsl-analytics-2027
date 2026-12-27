@@ -79,6 +79,21 @@ export function getLocalizedText(
   return text[locale] || text.en || getNaLabel(locale);
 }
 
+export function getPlayerDisplayName(
+  name: string | null | undefined,
+  nameAr: string | null | undefined,
+  locale: Locale,
+  naLabel?: string,
+): string {
+  if (locale === "ar" && nameAr && nameAr.trim().length > 0) {
+    return nameAr.trim();
+  }
+  if (name && name.trim().length > 0) {
+    return name.trim();
+  }
+  return naLabel ?? getNaLabel(locale);
+}
+
 export function formatDateTime(
   iso: string | null | undefined,
   locale: Locale,

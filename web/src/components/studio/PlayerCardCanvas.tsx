@@ -3,6 +3,7 @@
 import React, { forwardRef } from "react";
 import { ClubCrest } from "@/components/ClubCrest";
 import { PizzaChartSvg } from "@/components/PizzaChart";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import {
   CanvasFooter,
   CanvasHeader,
@@ -18,11 +19,14 @@ import {
   formatPercent,
   getDirection,
   getLocalizedText,
+  getPlayerDisplayName,
 } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import {
+  buildGkPizzaSlices,
   buildPizzaSlices,
   getScoutingState,
+  hasGkRadar,
   resolvePositionGroup,
 } from "@/lib/player-profile";
 import type {
@@ -37,6 +41,7 @@ export interface PlayerCardSimilarLookupEntry {
   club: ClubRef;
   position_group: PositionGroup | null;
   avg_rating: number | null;
+  photo_url?: string | null;
 }
 
 export interface PlayerCardCanvasProps {
@@ -87,75 +92,124 @@ export const PlayerCardCanvas = forwardRef<
 
   const posGroup = resolvePositionGroup(player.position_group);
   const scoutingState = getScoutingState(player);
-  const slices = buildPizzaSlices(player);
+  const gkRadarReady = hasGkRadar(player);
+  const showRadar = scoutingState === "ready" || gkRadarReady;
+  const slices = gkRadarReady ? buildGkPizzaSlices(player) : buildPizzaSlices(player);
   const topSimilar = (player.similar_all ?? []).slice(0, 3);
   const positionPluralLabel = posGroup ? t.player.positionPlural[posGroup] : "";
-  const pizzaHeading = posGroup
-    ? `${t.player.pizza.headingPrefix} ${positionPluralLabel}`
-    : t.player.pizza.headingPrefix;
+  const pizzaHeading = gkRadarReady
+    ? t.player.gkPizza.heading
+    : posGroup
+      ? `${t.player.pizza.headingPrefix} ${positionPluralLabel}`
+      : t.player.pizza.headingPrefix;
 
-  const keyStats: Array<{ label: string; value: string; accent?: boolean }> = [
-    {
-      label: ce.goalsShort,
-      value: String(player.goals),
-    },
-    {
-      label: ce.assistsShort,
-      value: String(player.assists),
-    },
-    {
-      label: ce.giPer90,
-      value: formatDecimal(player.gi_per_90, 2),
-      accent: true,
-    },
-    {
-      label: t.player.detailedStats.npgPer90,
-      value:
-        player.npg_per_90 !== null && player.npg_per_90 !== undefined
-          ? formatDecimal(player.npg_per_90, 2)
-          : na,
-    },
-    {
-      label: t.player.detailedStats.shotConversionPct,
-      value:
-        player.shot_conversion_pct !== null &&
-        player.shot_conversion_pct !== undefined
-          ? formatPercent(player.shot_conversion_pct, 1)
-          : na,
-    },
-    {
-      label: ce.keyPassesPer90,
-      value:
-        player.key_passes_per_90 !== null &&
-        player.key_passes_per_90 !== undefined
-          ? formatDecimal(player.key_passes_per_90, 2)
-          : na,
-    },
-    {
-      label: t.player.detailedStats.dribblesWonPer90,
-      value:
-        player.dribbles_won_per_90 !== null &&
-        player.dribbles_won_per_90 !== undefined
-          ? formatDecimal(player.dribbles_won_per_90, 2)
-          : na,
-    },
-    {
-      label: t.player.detailedStats.interceptionsPer90,
-      value:
-        player.interceptions_per_90 !== null &&
-        player.interceptions_per_90 !== undefined
-          ? formatDecimal(player.interceptions_per_90, 2)
-          : na,
-    },
-    {
-      label: t.player.detailedStats.passAccuracyPct,
-      value:
-        player.avg_pass_accuracy !== null &&
-        player.avg_pass_accuracy !== undefined
-          ? formatPercent(player.avg_pass_accuracy, 1)
-          : na,
-    },
-  ];
+  const keyStats: Array<{ label: string; value: string; accent?: boolean }> =
+    posGroup === "GK" && (player.saves != null || gkRadarReady)
+      ? [
+          {
+            label: t.player.gkPizza.axes.saves_per_90,
+            value:
+              player.saves_per_90 != null
+                ? formatDecimal(player.saves_per_90, 2)
+                : na,
+            accent: true,
+          },
+          {
+            label: t.player.gkPizza.axes.save_pct,
+            value:
+              player.save_pct != null ? formatPercent(player.save_pct, 1) : na,
+          },
+          {
+            label: t.player.gkPizza.axes.goals_conceded_per_90,
+            value:
+              player.goals_conceded_per_90 != null
+                ? formatDecimal(player.goals_conceded_per_90, 2)
+                : na,
+          },
+          {
+            label: t.player.gkPizza.axes.clean_sheet_pct,
+            value:
+              player.clean_sheet_pct != null
+                ? formatPercent(player.clean_sheet_pct, 1)
+                : na,
+          },
+          {
+            label: t.player.gkPizza.axes.passes_completed_per_90,
+            value:
+              player.passes_completed_per_90 != null
+                ? formatDecimal(player.passes_completed_per_90, 2)
+                : na,
+          },
+          {
+            label: t.player.detailedStats.passAccuracyPct,
+            value:
+              player.avg_pass_accuracy != null
+                ? formatPercent(player.avg_pass_accuracy, 1)
+                : na,
+          },
+        ]
+      : [
+          {
+            label: ce.goalsShort,
+            value: String(player.goals),
+          },
+          {
+            label: ce.assistsShort,
+            value: String(player.assists),
+          },
+          {
+            label: ce.giPer90,
+            value: formatDecimal(player.gi_per_90, 2),
+            accent: true,
+          },
+          {
+            label: t.player.detailedStats.npgPer90,
+            value:
+              player.npg_per_90 !== null && player.npg_per_90 !== undefined
+                ? formatDecimal(player.npg_per_90, 2)
+                : na,
+          },
+          {
+            label: t.player.detailedStats.shotConversionPct,
+            value:
+              player.shot_conversion_pct !== null &&
+              player.shot_conversion_pct !== undefined
+                ? formatPercent(player.shot_conversion_pct, 1)
+                : na,
+          },
+          {
+            label: ce.keyPassesPer90,
+            value:
+              player.key_passes_per_90 !== null &&
+              player.key_passes_per_90 !== undefined
+                ? formatDecimal(player.key_passes_per_90, 2)
+                : na,
+          },
+          {
+            label: t.player.detailedStats.dribblesWonPer90,
+            value:
+              player.dribbles_won_per_90 !== null &&
+              player.dribbles_won_per_90 !== undefined
+                ? formatDecimal(player.dribbles_won_per_90, 2)
+                : na,
+          },
+          {
+            label: t.player.detailedStats.interceptionsPer90,
+            value:
+              player.interceptions_per_90 !== null &&
+              player.interceptions_per_90 !== undefined
+                ? formatDecimal(player.interceptions_per_90, 2)
+                : na,
+          },
+          {
+            label: t.player.detailedStats.passAccuracyPct,
+            value:
+              player.avg_pass_accuracy !== null &&
+              player.avg_pass_accuracy !== undefined
+                ? formatPercent(player.avg_pass_accuracy, 1)
+                : na,
+          },
+        ];
 
   return (
     <div
@@ -212,7 +266,14 @@ export const PlayerCardCanvas = forwardRef<
             minWidth: 0,
           }}
         >
-          <ClubCrest club={club} locale={locale} size={80} />
+          <PlayerAvatar
+            name={player.name}
+            nameAr={player.name_ar}
+            photoUrl={player.photo_url}
+            locale={locale}
+            size={88}
+            category={player.category}
+          />
           <div
             style={{
               display: "flex",
@@ -234,7 +295,7 @@ export const PlayerCardCanvas = forwardRef<
                 textOverflow: "ellipsis",
               }}
             >
-              <bdi>{player.name}</bdi>
+              <bdi>{getPlayerDisplayName(player.name, player.name_ar, locale, na)}</bdi>
             </div>
 
             <div
@@ -248,8 +309,22 @@ export const PlayerCardCanvas = forwardRef<
                 fontWeight: 600,
               }}
             >
-              <span style={{ color: STUDIO_COLORS.ink }}>
-                {getLocalizedText(club.name, locale)}
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  color: STUDIO_COLORS.ink,
+                }}
+              >
+                <ClubCrest
+                  club={club}
+                  locale={locale}
+                  size={28}
+                  framed={false}
+                  decorative
+                />
+                <span>{getLocalizedText(club.name, locale)}</span>
               </span>
               <span style={{ color: STUDIO_COLORS.borderStrong }}>·</span>
               <span
@@ -273,6 +348,17 @@ export const PlayerCardCanvas = forwardRef<
               >
                 {t.player.categories[player.category]}
               </span>
+              {player.age !== null && player.age !== undefined ? (
+                <>
+                  <span style={{ color: STUDIO_COLORS.borderStrong }}>·</span>
+                  <span style={{ fontSize: "17px", color: STUDIO_COLORS.muted }}>
+                    <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                      {player.age}
+                    </IsoNum>{" "}
+                    {t.player.yearsSuffix}
+                  </span>
+                </>
+              ) : null}
             </div>
           </div>
         </div>
@@ -358,7 +444,7 @@ export const PlayerCardCanvas = forwardRef<
               {pizzaHeading}
             </div>
             <div style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
-              {scoutingState === "ready"
+              {showRadar
                 ? t.player.pizza.subheading.replace("{count}", String(cohortSize))
                 : scoutingState === "gk"
                   ? t.player.pizza.gkNotice
@@ -376,7 +462,7 @@ export const PlayerCardCanvas = forwardRef<
               marginTop: "8px",
             }}
           >
-            {scoutingState === "ready" ? (
+            {showRadar ? (
               <div
                 style={{
                   width: "548px",
@@ -588,11 +674,13 @@ export const PlayerCardCanvas = forwardRef<
                       minWidth: 0,
                     }}
                   >
-                    <ClubCrest
-                      club={simClub}
+                    <PlayerAvatar
+                      name={sim.name}
+                      nameAr={sim.name_ar}
+                      photoUrl={sim.photo_url ?? entry?.photo_url ?? null}
                       locale={locale}
-                      size={30}
-                      framed={false}
+                      size={38}
+                      category={sim.category}
                       decorative
                     />
                     <div
@@ -613,10 +701,13 @@ export const PlayerCardCanvas = forwardRef<
                           textOverflow: "ellipsis",
                         }}
                       >
-                        <bdi>{sim.name}</bdi>
+                        <bdi>{getPlayerDisplayName(sim.name, sim.name_ar, locale, na)}</bdi>
                       </div>
                       <div
                         style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "5px",
                           fontSize: "13px",
                           color: STUDIO_COLORS.muted,
                           whiteSpace: "nowrap",
@@ -624,8 +715,17 @@ export const PlayerCardCanvas = forwardRef<
                           textOverflow: "ellipsis",
                         }}
                       >
-                        {getLocalizedText(simClub.name, locale)} ·{" "}
-                        {t.player.categories[sim.category]}
+                        <ClubCrest
+                          club={simClub}
+                          locale={locale}
+                          size={16}
+                          framed={false}
+                          decorative
+                        />
+                        <span>
+                          {getLocalizedText(simClub.name, locale)} ·{" "}
+                          {t.player.categories[sim.category]}
+                        </span>
                       </div>
                     </div>
                   </div>

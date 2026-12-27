@@ -8,6 +8,7 @@ import {
   formatDateTime,
   formatDecimal,
   getLocalizedText,
+  getPlayerDisplayName,
 } from "@/lib/format";
 import type { MatchCard } from "@/lib/types";
 
@@ -167,7 +168,12 @@ export function MatchCardView({
                   {g.display_minute}
                 </BidiNum>
                 <bdi className="break-words text-[var(--text-primary)]">
-                  {g.scorer_name || t.common.na}
+                  {getPlayerDisplayName(
+                    g.scorer_name,
+                    g.scorer_name_ar,
+                    locale,
+                    t.common.na,
+                  )}
                 </bdi>
                 {g.is_own_goal ? (
                   <span className="font-mono text-[0.625rem] font-semibold text-[var(--data-negative)]">

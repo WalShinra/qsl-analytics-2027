@@ -95,6 +95,7 @@ export default async function PlayerPage({
       },
       position_group: p.position_group ?? null,
       avg_rating: p.avg_rating ?? null,
+      photo_url: p.photo_url ?? null,
     };
   }
 

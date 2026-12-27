@@ -19,6 +19,7 @@ import {
   formatPercent,
   formatSignedDecimal,
   getLocalizedText,
+  getPlayerDisplayName,
 } from "@/lib/format";
 import type { PlayerCategory } from "@/lib/types";
 
@@ -609,7 +610,12 @@ export function CompareSummaryTable({
                       >
                         <PlayerLink
                           playerId={p.player_id}
-                          name={p.name}
+                          name={getPlayerDisplayName(
+                            p.name,
+                            p.name_ar,
+                            locale,
+                            t.common.na,
+                          )}
                           className="font-semibold text-[var(--text-primary)]"
                         />
                         <InlineBadge
@@ -643,7 +649,12 @@ export function CompareSummaryTable({
                       >
                         <PlayerLink
                           playerId={p.player_id}
-                          name={p.name}
+                          name={getPlayerDisplayName(
+                            p.name,
+                            p.name_ar,
+                            locale,
+                            t.common.na,
+                          )}
                           className="font-semibold text-[var(--text-primary)]"
                         />
                         <InlineBadge

@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-24T13:53:19.060614Z",
+  "generated_at": "2026-12-27T15:28:40.262523Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -16,6 +16,15 @@
     "avg_possession": 50.0,
     "passes_final_third_per_match": 73.85,
     "big_chances_per_match": 2.71
+  },
+  "youth_summary": {
+    "u23_cutoff_birth_year": 2003,
+    "players_with_birth_year": 277,
+    "total_u23_players": 74,
+    "total_u23_local_players": 37,
+    "u23_minutes_share_pct": 22.41,
+    "u23_local_minutes_share_pct": 8.86,
+    "u23_goal_involvements": 71
   },
   "clubs": [
     {
@@ -397,6 +406,80 @@
         "big_chances_missed_per_match": 1.67,
         "passes_final_third_per_match": 71.58,
         "avg_possession": 50.5
+      },
+      "youth_development": {
+        "u23_unique_players": 4,
+        "u23_local_players": 2,
+        "u23_minutes": 1322,
+        "u23_local_minutes": 188,
+        "u23_minutes_share_pct": 11.12,
+        "u23_local_minutes_share_pct": 1.58,
+        "u23_goals": 0,
+        "u23_assists": 3,
+        "u23_goal_involvements": 3,
+        "avg_squad_age": 27.7,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 6.26,
+            "local_minutes_share_pct": 45.51
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 11.6,
+            "local_minutes_share_pct": 36.43
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 20.51,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 14.95,
+            "local_minutes_share_pct": 37.07
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 3.84,
+            "local_minutes_share_pct": 38.59
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 9.09,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 17.47,
+            "local_minutes_share_pct": 48.38
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 6.05,
+            "local_minutes_share_pct": 36.43
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 9.69,
+            "local_minutes_share_pct": 36.43
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 11.11,
+            "local_minutes_share_pct": 41.11
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 10.1,
+            "local_minutes_share_pct": 37.37
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 12.83,
+            "local_minutes_share_pct": 36.36
+          }
+        ]
       }
     },
     {
@@ -778,6 +861,80 @@
         "big_chances_missed_per_match": 2.22,
         "passes_final_third_per_match": 105.42,
         "avg_possession": 60.33
+      },
+      "youth_development": {
+        "u23_unique_players": 9,
+        "u23_local_players": 7,
+        "u23_minutes": 2165,
+        "u23_local_minutes": 914,
+        "u23_minutes_share_pct": 18.22,
+        "u23_local_minutes_share_pct": 7.69,
+        "u23_goals": 5,
+        "u23_assists": 4,
+        "u23_goal_involvements": 9,
+        "avg_squad_age": 27.9,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 18.59,
+            "local_minutes_share_pct": 63.23
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 18.18,
+            "local_minutes_share_pct": 63.64
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 24.04,
+            "local_minutes_share_pct": 54.95
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 27.35,
+            "local_minutes_share_pct": 40.97
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 16.26,
+            "local_minutes_share_pct": 36.77
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 17.17,
+            "local_minutes_share_pct": 45.45
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 17.66,
+            "local_minutes_share_pct": 53.88
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 11.6,
+            "local_minutes_share_pct": 48.44
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 13.64,
+            "local_minutes_share_pct": 42.12
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 24.02,
+            "local_minutes_share_pct": 37.54
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 8.89,
+            "local_minutes_share_pct": 59.49
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 21.21,
+            "local_minutes_share_pct": 42.42
+          }
+        ]
       }
     },
     {
@@ -1159,6 +1316,80 @@
         "big_chances_missed_per_match": 2.5,
         "passes_final_third_per_match": 101.75,
         "avg_possession": 57.17
+      },
+      "youth_development": {
+        "u23_unique_players": 4,
+        "u23_local_players": 0,
+        "u23_minutes": 1294,
+        "u23_local_minutes": 0,
+        "u23_minutes_share_pct": 10.89,
+        "u23_local_minutes_share_pct": 0.0,
+        "u23_goals": 4,
+        "u23_assists": 5,
+        "u23_goal_involvements": 9,
+        "avg_squad_age": 29.9,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 11.21,
+            "local_minutes_share_pct": 61.92
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 17.37,
+            "local_minutes_share_pct": 56.97
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 3.03,
+            "local_minutes_share_pct": 69.7
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 6.87,
+            "local_minutes_share_pct": 58.38
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 10.29,
+            "local_minutes_share_pct": 44.3
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 10.2,
+            "local_minutes_share_pct": 47.47
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 15.35,
+            "local_minutes_share_pct": 51.41
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 18.18,
+            "local_minutes_share_pct": 48.38
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 6.97,
+            "local_minutes_share_pct": 74.85
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 19.19,
+            "local_minutes_share_pct": 60.81
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 12.02,
+            "local_minutes_share_pct": 66.97
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 0.0,
+            "local_minutes_share_pct": 60.77
+          }
+        ]
       }
     },
     {
@@ -1540,6 +1771,80 @@
         "big_chances_missed_per_match": 2.45,
         "passes_final_third_per_match": 75.08,
         "avg_possession": 54.67
+      },
+      "youth_development": {
+        "u23_unique_players": 3,
+        "u23_local_players": 1,
+        "u23_minutes": 304,
+        "u23_local_minutes": 161,
+        "u23_minutes_share_pct": 2.57,
+        "u23_local_minutes_share_pct": 1.36,
+        "u23_goals": 1,
+        "u23_assists": 2,
+        "u23_goal_involvements": 3,
+        "avg_squad_age": 30.6,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 3.13,
+            "local_minutes_share_pct": 37.88
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 9.09,
+            "local_minutes_share_pct": 29.19
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 0.1,
+            "local_minutes_share_pct": 34.51
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 2.83,
+            "local_minutes_share_pct": 28.82
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 2.83,
+            "local_minutes_share_pct": 37.07
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 0.0,
+            "local_minutes_share_pct": 34.34
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 0.0,
+            "local_minutes_share_pct": 33.33
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 1.48,
+            "local_minutes_share_pct": 38.1
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 2.53,
+            "local_minutes_share_pct": 35.56
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 2.93,
+            "local_minutes_share_pct": 33.43
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 0.0,
+            "local_minutes_share_pct": 44.75
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 5.86,
+            "local_minutes_share_pct": 33.13
+          }
+        ]
       }
     },
     {
@@ -1620,10 +1925,10 @@
         "total_goal_involvements": 30,
         "by_category": {
           "foreign": {
-            "unique_players": 11,
-            "appearances": 83,
-            "minutes_played": 5976,
-            "minutes_share_pct": 50.71,
+            "unique_players": 10,
+            "appearances": 82,
+            "minutes_played": 5886,
+            "minutes_share_pct": 49.94,
             "goals": 12,
             "assists": 4,
             "goal_involvements": 16,
@@ -1640,10 +1945,10 @@
             "goal_involvements_share_pct": 20.0
           },
           "local": {
-            "unique_players": 9,
-            "appearances": 79,
-            "minutes_played": 3885,
-            "minutes_share_pct": 32.97,
+            "unique_players": 10,
+            "appearances": 80,
+            "minutes_played": 3975,
+            "minutes_share_pct": 33.73,
             "goals": 4,
             "assists": 4,
             "goal_involvements": 8,
@@ -1652,20 +1957,20 @@
         },
         "quota_group_vs_local": {
           "foreign_plus_talented": {
-            "unique_players": 13,
-            "appearances": 106,
-            "minutes_played": 7900,
-            "minutes_share_pct": 67.03,
+            "unique_players": 12,
+            "appearances": 105,
+            "minutes_played": 7810,
+            "minutes_share_pct": 66.27,
             "goals": 14,
             "assists": 8,
             "goal_involvements": 22,
             "goal_involvements_share_pct": 73.33
           },
           "local": {
-            "unique_players": 9,
-            "appearances": 79,
-            "minutes_played": 3885,
-            "minutes_share_pct": 32.97,
+            "unique_players": 10,
+            "appearances": 80,
+            "minutes_played": 3975,
+            "minutes_share_pct": 33.73,
             "goals": 4,
             "assists": 4,
             "goal_involvements": 8,
@@ -1921,6 +2226,80 @@
         "big_chances_missed_per_match": 0.91,
         "passes_final_third_per_match": 52.42,
         "avg_possession": 47.58
+      },
+      "youth_development": {
+        "u23_unique_players": 12,
+        "u23_local_players": 5,
+        "u23_minutes": 4373,
+        "u23_local_minutes": 640,
+        "u23_minutes_share_pct": 37.11,
+        "u23_local_minutes_share_pct": 5.43,
+        "u23_goals": 6,
+        "u23_assists": 8,
+        "u23_goal_involvements": 14,
+        "avg_squad_age": 27.1,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 51.29,
+            "local_minutes_share_pct": 30.24
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 38.89,
+            "local_minutes_share_pct": 29.19
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 43.64,
+            "local_minutes_share_pct": 28.89
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 40.4,
+            "local_minutes_share_pct": 27.27
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 36.67,
+            "local_minutes_share_pct": 28.08
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 37.27,
+            "local_minutes_share_pct": 27.27
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 34.14,
+            "local_minutes_share_pct": 32.83
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 34.85,
+            "local_minutes_share_pct": 38.69
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 32.12,
+            "local_minutes_share_pct": 44.24
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 30.24,
+            "local_minutes_share_pct": 36.39
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 36.87,
+            "local_minutes_share_pct": 36.57
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 30.3,
+            "local_minutes_share_pct": 44.75
+          }
+        ]
       }
     },
     {
@@ -2302,6 +2681,80 @@
         "big_chances_missed_per_match": 1.45,
         "passes_final_third_per_match": 80.5,
         "avg_possession": 50.25
+      },
+      "youth_development": {
+        "u23_unique_players": 7,
+        "u23_local_players": 4,
+        "u23_minutes": 4134,
+        "u23_local_minutes": 2142,
+        "u23_minutes_share_pct": 34.77,
+        "u23_local_minutes_share_pct": 18.02,
+        "u23_goals": 2,
+        "u23_assists": 1,
+        "u23_goal_involvements": 3,
+        "avg_squad_age": 28.9,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 36.33,
+            "local_minutes_share_pct": 35.42
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 36.43,
+            "local_minutes_share_pct": 36.33
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 40.2
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 37.37,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 38.59
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 46.77
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 36.43,
+            "local_minutes_share_pct": 40.87
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 28.48,
+            "local_minutes_share_pct": 47.37
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 36.29,
+            "local_minutes_share_pct": 39.52
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 36.29,
+            "local_minutes_share_pct": 45.46
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 24.22,
+            "local_minutes_share_pct": 46.92
+          }
+        ]
       }
     },
     {
@@ -2683,6 +3136,80 @@
         "big_chances_missed_per_match": 1.8,
         "passes_final_third_per_match": 84.67,
         "avg_possession": 49.58
+      },
+      "youth_development": {
+        "u23_unique_players": 5,
+        "u23_local_players": 1,
+        "u23_minutes": 3163,
+        "u23_local_minutes": 726,
+        "u23_minutes_share_pct": 26.61,
+        "u23_local_minutes_share_pct": 6.11,
+        "u23_goals": 1,
+        "u23_assists": 1,
+        "u23_goal_involvements": 2,
+        "avg_squad_age": 28.5,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 26.16,
+            "local_minutes_share_pct": 36.87
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 24.85,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 22.73,
+            "local_minutes_share_pct": 42.32
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 29.16,
+            "local_minutes_share_pct": 36.33
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 27.27,
+            "local_minutes_share_pct": 42.63
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 29.84,
+            "local_minutes_share_pct": 37.6
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 27.14,
+            "local_minutes_share_pct": 36.43
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 27.22,
+            "local_minutes_share_pct": 39.42
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 27.27,
+            "local_minutes_share_pct": 42.02
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 33.64,
+            "local_minutes_share_pct": 38.69
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 23.71,
+            "local_minutes_share_pct": 45.41
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 20.3,
+            "local_minutes_share_pct": 45.45
+          }
+        ]
       }
     },
     {
@@ -3064,6 +3591,80 @@
         "big_chances_missed_per_match": 1.5,
         "passes_final_third_per_match": 67.83,
         "avg_possession": 53.08
+      },
+      "youth_development": {
+        "u23_unique_players": 6,
+        "u23_local_players": 4,
+        "u23_minutes": 2729,
+        "u23_local_minutes": 1675,
+        "u23_minutes_share_pct": 22.96,
+        "u23_local_minutes_share_pct": 14.09,
+        "u23_goals": 3,
+        "u23_assists": 0,
+        "u23_goal_involvements": 3,
+        "avg_squad_age": 28.6,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 25.56,
+            "local_minutes_share_pct": 45.45
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 19.29,
+            "local_minutes_share_pct": 47.68
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 18.18,
+            "local_minutes_share_pct": 47.68
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 14.55,
+            "local_minutes_share_pct": 46.26
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 18.67,
+            "local_minutes_share_pct": 49.85
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 29.6,
+            "local_minutes_share_pct": 40.4
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 24.42,
+            "local_minutes_share_pct": 38.35
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 18.55,
+            "local_minutes_share_pct": 45.56
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 30.91,
+            "local_minutes_share_pct": 49.09
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 25.15,
+            "local_minutes_share_pct": 37.58
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 25.96,
+            "local_minutes_share_pct": 37.58
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 24.7,
+            "local_minutes_share_pct": 36.39
+          }
+        ]
       }
     },
     {
@@ -3445,6 +4046,80 @@
         "big_chances_missed_per_match": 1.91,
         "passes_final_third_per_match": 89.75,
         "avg_possession": 52.0
+      },
+      "youth_development": {
+        "u23_unique_players": 8,
+        "u23_local_players": 6,
+        "u23_minutes": 4854,
+        "u23_local_minutes": 3510,
+        "u23_minutes_share_pct": 40.85,
+        "u23_local_minutes_share_pct": 29.54,
+        "u23_goals": 5,
+        "u23_assists": 3,
+        "u23_goal_involvements": 8,
+        "avg_squad_age": 28.1,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 38.59,
+            "local_minutes_share_pct": 39.8
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 38.65,
+            "local_minutes_share_pct": 36.43
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 40.91,
+            "local_minutes_share_pct": 46.77
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 28.48,
+            "local_minutes_share_pct": 38.28
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 30.4,
+            "local_minutes_share_pct": 37.78
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 38.79,
+            "local_minutes_share_pct": 37.17
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 38.91,
+            "local_minutes_share_pct": 38.91
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 45.35,
+            "local_minutes_share_pct": 45.56
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 53.43,
+            "local_minutes_share_pct": 59.39
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 53.23,
+            "local_minutes_share_pct": 63.03
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 47.07,
+            "local_minutes_share_pct": 45.96
+          }
+        ]
       }
     },
     {
@@ -3826,6 +4501,80 @@
         "big_chances_missed_per_match": 1.0,
         "passes_final_third_per_match": 53.58,
         "avg_possession": 43.92
+      },
+      "youth_development": {
+        "u23_unique_players": 4,
+        "u23_local_players": 2,
+        "u23_minutes": 2143,
+        "u23_local_minutes": 1018,
+        "u23_minutes_share_pct": 18.07,
+        "u23_local_minutes_share_pct": 8.58,
+        "u23_goals": 8,
+        "u23_assists": 4,
+        "u23_goal_involvements": 12,
+        "avg_squad_age": 26.9,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 26.17,
+            "local_minutes_share_pct": 36.66
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 16.26,
+            "local_minutes_share_pct": 36.57
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 17.56,
+            "local_minutes_share_pct": 37.17
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 16.36,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 16.26,
+            "local_minutes_share_pct": 38.99
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 18.18,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 16.97,
+            "local_minutes_share_pct": 48.08
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 16.87,
+            "local_minutes_share_pct": 44.95
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 18.18,
+            "local_minutes_share_pct": 44.55
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 18.18,
+            "local_minutes_share_pct": 45.45
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 18.16,
+            "local_minutes_share_pct": 36.43
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 17.76,
+            "local_minutes_share_pct": 44.5
+          }
+        ]
       }
     },
     {
@@ -4207,6 +4956,80 @@
         "big_chances_missed_per_match": 1.58,
         "passes_final_third_per_match": 55.5,
         "avg_possession": 41.75
+      },
+      "youth_development": {
+        "u23_unique_players": 7,
+        "u23_local_players": 3,
+        "u23_minutes": 4333,
+        "u23_local_minutes": 1465,
+        "u23_minutes_share_pct": 36.83,
+        "u23_local_minutes_share_pct": 12.45,
+        "u23_goals": 3,
+        "u23_assists": 2,
+        "u23_goal_involvements": 5,
+        "avg_squad_age": 27.3,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 39.19,
+            "local_minutes_share_pct": 45.45
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 44.95,
+            "local_minutes_share_pct": 51.72
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 42.94,
+            "local_minutes_share_pct": 51.7
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 40.69,
+            "local_minutes_share_pct": 47.27
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 28.99,
+            "local_minutes_share_pct": 47.17
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 55.45
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 54.04
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 35.86,
+            "local_minutes_share_pct": 45.45
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 36.33,
+            "local_minutes_share_pct": 45.51
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 28.36,
+            "local_minutes_share_pct": 47.27
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 35.76,
+            "local_minutes_share_pct": 45.45
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 36.36,
+            "local_minutes_share_pct": 45.45
+          }
+        ]
       }
     },
     {
@@ -4588,6 +5411,80 @@
         "big_chances_missed_per_match": 0.83,
         "passes_final_third_per_match": 48.08,
         "avg_possession": 39.17
+      },
+      "youth_development": {
+        "u23_unique_players": 5,
+        "u23_local_players": 2,
+        "u23_minutes": 1066,
+        "u23_local_minutes": 167,
+        "u23_minutes_share_pct": 9.02,
+        "u23_local_minutes_share_pct": 1.41,
+        "u23_goals": 0,
+        "u23_assists": 0,
+        "u23_goal_involvements": 0,
+        "avg_squad_age": 27.8,
+        "round_trend": [
+          {
+            "round_number": 1,
+            "u23_minutes_share_pct": 6.87,
+            "local_minutes_share_pct": 38.59
+          },
+          {
+            "round_number": 2,
+            "u23_minutes_share_pct": 11.11,
+            "local_minutes_share_pct": 37.07
+          },
+          {
+            "round_number": 3,
+            "u23_minutes_share_pct": 10.51,
+            "local_minutes_share_pct": 36.36
+          },
+          {
+            "round_number": 4,
+            "u23_minutes_share_pct": 16.26,
+            "local_minutes_share_pct": 35.76
+          },
+          {
+            "round_number": 5,
+            "u23_minutes_share_pct": 4.55,
+            "local_minutes_share_pct": 39.6
+          },
+          {
+            "round_number": 6,
+            "u23_minutes_share_pct": 0.0,
+            "local_minutes_share_pct": 41.92
+          },
+          {
+            "round_number": 7,
+            "u23_minutes_share_pct": 1.83,
+            "local_minutes_share_pct": 46.77
+          },
+          {
+            "round_number": 8,
+            "u23_minutes_share_pct": 12.12,
+            "local_minutes_share_pct": 39.39
+          },
+          {
+            "round_number": 9,
+            "u23_minutes_share_pct": 9.09,
+            "local_minutes_share_pct": 51.01
+          },
+          {
+            "round_number": 10,
+            "u23_minutes_share_pct": 10.91,
+            "local_minutes_share_pct": 20.1
+          },
+          {
+            "round_number": 11,
+            "u23_minutes_share_pct": 9.19,
+            "local_minutes_share_pct": 18.18
+          },
+          {
+            "round_number": 12,
+            "u23_minutes_share_pct": 15.35,
+            "local_minutes_share_pct": 16.57
+          }
+        ]
       }
     }
   ]

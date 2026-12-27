@@ -27,6 +27,7 @@ import {
   formatSignedDecimal,
   getDirection,
   getLocalizedText,
+  getPlayerDisplayName,
 } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import type { Locale, PlayerCategory, PlayerStat } from "@/lib/types";
@@ -322,7 +323,7 @@ function TopPlayersColumn({
                 textOverflow: "ellipsis",
               }}
             >
-              {p.name}
+              {getPlayerDisplayName(p.name, p.name_ar, locale, t.common.na)}
             </bdi>
             <PlayerBadge
               category={p.category}

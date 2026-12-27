@@ -5,8 +5,9 @@ import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerLink } from "@/components/PlayerLink";
-import { getLocalizedText } from "@/lib/format";
+import { getLocalizedText, getPlayerDisplayName } from "@/lib/format";
 import type { PlayerStat } from "@/lib/types";
 
 export function SuperSubsAside({ players }: { players: PlayerStat[] }) {
@@ -36,41 +37,57 @@ export function SuperSubsAside({ players }: { players: PlayerStat[] }) {
           {players.map((p) => (
             <li
               key={`sub-${p.player_id}-${p.club_id}`}
-              className="flex items-baseline justify-between gap-3 py-2.5"
+              className="flex items-center justify-between gap-3 py-2.5"
             >
-              <div className="min-w-0">
-                <PlayerLink
-                  playerId={p.player_id}
+              <div className="flex min-w-0 items-center gap-2.5">
+                <PlayerAvatar
                   name={p.name}
-                  className="block truncate text-sm font-semibold text-[var(--text-primary)]"
+                  nameAr={p.name_ar}
+                  photoUrl={p.photo_url}
+                  locale={locale}
+                  size={32}
+                  category={p.category}
+                  decorative
                 />
-                <span className="mt-0.5 inline-flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                  <Link
-                    href={`/club/${p.club_id}/`}
-                    className="inline-flex items-center gap-1.5 hover:text-[var(--accent-maroon)] hover:underline"
-                  >
-                    <ClubCrest
-                      club={{
-                        id: p.club_id,
-                        name: p.club_name,
-                        short_name: null,
-                        logo_url: `/logos/${p.club_id}.png`,
-                      }}
-                      locale={locale}
-                      size={16}
-                      framed={false}
-                      decorative
-                    />
-                    <span>{getLocalizedText(p.club_name, locale)}</span>
-                  </Link>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    <BidiNum>{p.sub_appearances}</BidiNum>{" "}
-                    {p.sub_appearances <= 1
-                      ? t.players.superSubs.appsSuffixSingular
-                      : t.players.superSubs.appsSuffix}
+                <div className="min-w-0">
+                  <PlayerLink
+                    playerId={p.player_id}
+                    name={getPlayerDisplayName(
+                      p.name,
+                      p.name_ar,
+                      locale,
+                      t.common.na,
+                    )}
+                    className="block truncate text-sm font-semibold text-[var(--text-primary)]"
+                  />
+                  <span className="mt-0.5 inline-flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+                    <Link
+                      href={`/club/${p.club_id}/`}
+                      className="inline-flex items-center gap-1.5 hover:text-[var(--accent-maroon)] hover:underline"
+                    >
+                      <ClubCrest
+                        club={{
+                          id: p.club_id,
+                          name: p.club_name,
+                          short_name: null,
+                          logo_url: `/logos/${p.club_id}.png`,
+                        }}
+                        locale={locale}
+                        size={15}
+                        framed={false}
+                        decorative
+                      />
+                      <span>{getLocalizedText(p.club_name, locale)}</span>
+                    </Link>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      <BidiNum>{p.sub_appearances}</BidiNum>{" "}
+                      {p.sub_appearances <= 1
+                        ? t.players.superSubs.appsSuffixSingular
+                        : t.players.superSubs.appsSuffix}
+                    </span>
                   </span>
-                </span>
+                </div>
               </div>
 
               <span className="shrink-0 whitespace-nowrap font-mono text-sm font-semibold text-[var(--text-primary)] tabular-nums">

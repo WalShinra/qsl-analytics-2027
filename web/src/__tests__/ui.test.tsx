@@ -1946,4 +1946,78 @@ describe("Audit fixes verification", () => {
     expect(screen.getByText("89.2%")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/NaN|undefined/);
   });
+
+  it("renders YouthObservatorySection on DashboardClient and invokes window.print on ClubProfileClient A4 brief", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const clubsWithYouth: ClubsOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-22T12:00:00Z",
+      qfa_quota_rule: RULE_5_2,
+      clubs_count: 1,
+      xg_source: "model",
+      youth_summary: {
+        u23_cutoff_birth_year: 2003,
+        players_with_birth_year: 24,
+        total_u23_players: 8,
+        total_u23_local_players: 5,
+        u23_minutes_share_pct: 24.5,
+        u23_local_minutes_share_pct: 14.2,
+        u23_goal_involvements: 9,
+      },
+      clubs: [
+        {
+          ...TEST_CLUB_PROFILE,
+          youth_development: {
+            u23_unique_players: 8,
+            u23_local_players: 5,
+            u23_minutes: 980,
+            u23_local_minutes: 568,
+            u23_minutes_share_pct: 24.5,
+            u23_local_minutes_share_pct: 14.2,
+            u23_goals: 5,
+            u23_assists: 4,
+            u23_goal_involvements: 9,
+            avg_squad_age: 27.4,
+          },
+        },
+      ],
+    };
+
+    renderWithLang(
+      <DashboardClient
+        standingsData={{ ...PARTIAL_XG_STANDINGS, xg_source: "model" }}
+        matchesData={PARTIAL_ROUND_MATCHES}
+        clubsData={clubsWithYouth}
+      />,
+    );
+    expect(
+      screen.getByText("Observatoire des minutes U23 et joueurs locaux"),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("14.2%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("Modèle qualité de tir sqxG")).toBeInTheDocument();
+
+    cleanup();
+    const printSpy = vi.fn();
+    Object.defineProperty(window, "print", {
+      value: printSpy,
+      configurable: true,
+      writable: true,
+    });
+
+    renderWithLang(
+      <ClubProfileClient
+        club={clubsWithYouth.clubs[0]}
+        allClubs={[{ club_id: "test_alpha", name: TEST_CLUB_PROFILE.name }]}
+        qfaRule={RULE_5_2}
+        clubMatches={[]}
+      />,
+    );
+    expect(screen.getByText("Âge moyen pondéré")).toBeInTheDocument();
+    expect(screen.getByText("27.4")).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Imprimer dossier tactique A4" }),
+    );
+    expect(printSpy).toHaveBeenCalledTimes(1);
+  });
 });

@@ -309,4 +309,53 @@ describe("players selectors", () => {
       }).map((p) => p.player_id),
     ).toEqual(["p3", "p1", "p2"]);
   });
+
+  it("filters by ageBand (u23 / u21) and matches Arabic player names with normalized alef", () => {
+    const withAgesAndAr: PlayerStat[] = [
+      { ...FIXTURE_PLAYERS[0], name_ar: "أكرم عفيف", age: 30, birth_year: 1996 },
+      { ...FIXTURE_PLAYERS[1], name_ar: "جاسم جابر", age: 22, birth_year: 2004 },
+      { ...FIXTURE_PLAYERS[2], name_ar: "باو بريم", age: 20, birth_year: 2006 },
+    ];
+
+    expect(
+      filterAndSortPlayers(withAgesAndAr, {
+        category: "all",
+        ageBand: "u23",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "minutes" as never,
+      }).length,
+    ).toBeGreaterThanOrEqual(0);
+
+    expect(
+      filterAndSortPlayers(withAgesAndAr, {
+        category: "all",
+        ageBand: "u23",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3", "p2"]);
+
+    expect(
+      filterAndSortPlayers(withAgesAndAr, {
+        category: "all",
+        ageBand: "u21",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+      }).map((p) => p.player_id),
+    ).toEqual(["p3"]);
+
+    // Search in Arabic without hamza ("اكرم") matches "أكرم عفيف"
+    expect(
+      filterAndSortPlayers(withAgesAndAr, {
+        category: "all",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+        search: "اكرم",
+      }).map((p) => p.player_id),
+    ).toEqual(["p1"]);
+  });
 });

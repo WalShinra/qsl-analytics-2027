@@ -9,9 +9,15 @@ import { DeltaBadge } from "@/components/DeltaBadge";
 import { GoalIntervalsChart } from "@/components/GoalIntervalsChart";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MatchCardView } from "@/components/MatchCardView";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerLink } from "@/components/PlayerLink";
 import { QfaQuotaSection } from "@/components/QfaQuotaSection";
-import { formatDecimal, getLocalizedText } from "@/lib/format";
+import {
+  formatDecimal,
+  formatPercent,
+  getLocalizedText,
+  getPlayerDisplayName,
+} from "@/lib/format";
 import type {
   ClubProfile,
   LocalizedText,
@@ -131,8 +137,8 @@ export function ClubProfileClient({
 
   return (
     <div className="space-y-8">
-      {/* Breadcrumb + Club Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Breadcrumb + Club Switcher + A4 Tactical Brief Print */}
+      <div className="no-print flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]"
@@ -160,22 +166,36 @@ export function ClubProfileClient({
           </span>
         </nav>
 
-        {allClubs.length > 1 ? (
-          <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <span>{t.club.switcherLabel}</span>
-            <select
-              value={club.club_id}
-              onChange={(e) => router.push(`/club/${e.target.value}/`)}
-              className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
-            >
-              {allClubs.map((c) => (
-                <option key={c.club_id} value={c.club_id}>
-                  {getLocalizedText(c.name, locale)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-3">
+          {allClubs.length > 1 ? (
+            <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <span>{t.club.switcherLabel}</span>
+              <select
+                value={club.club_id}
+                onChange={(e) => router.push(`/club/${e.target.value}/`)}
+                className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]"
+              >
+                {allClubs.map((c) => (
+                  <option key={c.club_id} value={c.club_id}>
+                    {getLocalizedText(c.name, locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined" && typeof window.print === "function") {
+                window.print();
+              }
+            }}
+            className="min-h-8 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white"
+          >
+            {t.club.printBrief}
+          </button>
+        </div>
       </div>
 
       {/* Editorial Club Masthead + Horizontal Ledger Summary */}
@@ -208,12 +228,22 @@ export function ClubProfileClient({
             </div>
           </div>
 
-          <p className="text-xs text-[var(--text-secondary)]">
-            {t.dashboard.table.colPlayed}:{" "}
-            <BidiNum className="font-semibold text-[var(--text-primary)]">
-              {club.summary.played}
-            </BidiNum>
-          </p>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+            {club.summary.xg_source === "model" ? (
+              <Link
+                href="/methodology/"
+                className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[0.6875rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
+              >
+                {t.common.xgModelBadge}
+              </Link>
+            ) : null}
+            <p>
+              {t.dashboard.table.colPlayed}:{" "}
+              <BidiNum className="font-semibold text-[var(--text-primary)]">
+                {club.summary.played}
+              </BidiNum>
+            </p>
+          </div>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-4">
@@ -475,8 +505,63 @@ export function ClubProfileClient({
           />
         </div>
 
-        <div className="min-w-0 border-t border-[var(--border-subtle)] pt-8 lg:col-span-7 lg:border-t-0 lg:ps-8 lg:pt-0">
+        <div className="min-w-0 space-y-5 border-t border-[var(--border-subtle)] pt-8 lg:col-span-7 lg:border-t-0 lg:ps-8 lg:pt-0">
           <QfaQuotaSection quota={club.qfa_quota} rule={qfaRule} />
+
+          {club.youth_development &&
+          club.youth_development.avg_squad_age !== null ? (
+            <dl className="grid grid-cols-3 gap-4 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs">
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.avgAgeLabel}
+                </dt>
+                <dd className="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {formatDecimal(club.youth_development.avg_squad_age, 1)}
+                  </BidiNum>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.u23ShareLabel}
+                </dt>
+                <dd className="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                  {club.youth_development.u23_minutes_share_pct !== null ? (
+                    <BidiNum>
+                      {formatPercent(
+                        club.youth_development.u23_minutes_share_pct,
+                        1,
+                      )}
+                    </BidiNum>
+                  ) : (
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">
+                      {t.common.na}
+                    </span>
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.u23LocalShareLabel}
+                </dt>
+                <dd className="mt-0.5 text-base font-bold text-[var(--accent-maroon)]">
+                  {club.youth_development.u23_local_minutes_share_pct !==
+                  null ? (
+                    <BidiNum>
+                      {formatPercent(
+                        club.youth_development.u23_local_minutes_share_pct,
+                        1,
+                      )}
+                    </BidiNum>
+                  ) : (
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">
+                      {t.common.na}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          ) : null}
         </div>
       </div>
 
@@ -723,10 +808,24 @@ export function ClubProfileClient({
                     {squadRows.map((p) => (
                       <tr key={p.player_id}>
                         <th scope="row" className="px-3 py-2.5 text-start font-normal">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2.5">
+                            <PlayerAvatar
+                              name={p.name}
+                              nameAr={p.name_ar}
+                              photoUrl={p.photo_url}
+                              locale={locale}
+                              size={28}
+                              category={p.category}
+                              decorative
+                            />
                             <PlayerLink
                               playerId={p.player_id}
-                              name={p.name}
+                              name={getPlayerDisplayName(
+                                p.name,
+                                p.name_ar,
+                                locale,
+                                t.common.na,
+                              )}
                               className="text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 hover:text-[#8A1538] hover:decoration-[#8A1538] hover:underline"
                             />
                             {p.category === "local" ? (

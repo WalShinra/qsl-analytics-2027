@@ -1,4 +1,4 @@
-import type { MatchLineupPlayer } from "@/lib/types";
+import type { Locale, MatchLineupPlayer } from "@/lib/types";
 
 export const PITCH_WIDTH = 680;
 export const PITCH_HEIGHT = 1100;
@@ -30,6 +30,11 @@ const PARTICLES = new Set([
   "di",
   "la",
   "le",
+  "بن",
+  "أبو",
+  "ابو",
+  "عبد",
+  "آل",
 ]);
 
 export interface PositionedPlayer {
@@ -152,6 +157,7 @@ export function layoutTeam(
   team: "home" | "away",
   formation: string | null,
   bestRatingIds: readonly string[] = [],
+  locale: Locale = "en",
 ): PositionedPlayer[] {
   if (players.length === 0) return [];
 
@@ -236,11 +242,17 @@ export function layoutTeam(
 
   resolveRowAntiOverlap(rawPlaced);
 
-  return rawPlaced.map(({ player, x, y }) => ({
-    player,
-    x,
-    y,
-    shortLabel: shortName(player.name),
-    isBestRating: bestSet.has(player.player_id),
-  }));
+  return rawPlaced.map(({ player, x, y }) => {
+    const rawDisplay =
+      locale === "ar" && player.name_ar && player.name_ar.trim().length > 0
+        ? player.name_ar
+        : player.name;
+    return {
+      player,
+      x,
+      y,
+      shortLabel: shortName(rawDisplay),
+      isBestRating: bestSet.has(player.player_id),
+    };
+  });
 }

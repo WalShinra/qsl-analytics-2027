@@ -20,6 +20,7 @@ import {
   formatPercent,
   getDirection,
   getLocalizedText,
+  getPlayerDisplayName,
 } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import type {
@@ -152,7 +153,12 @@ function GoalTimelineBlock({
           textOverflow: "ellipsis",
         }}
       >
-        {g.scorer_name || DICTIONARIES[locale].common.na}
+        {getPlayerDisplayName(
+          g.scorer_name,
+          g.scorer_name_ar,
+          locale,
+          DICTIONARIES[locale].common.na,
+        )}
       </bdi>
       {g.is_penalty ? (
         <span

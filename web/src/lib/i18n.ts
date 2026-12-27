@@ -24,6 +24,11 @@ export interface Dictionary {
   };
   footer: {
     line: string;
+    credit: string;
+    authorLabel: string;
+    authorName: string;
+    contactLabel: string;
+    methodologyCta: string;
   };
   common: {
     na: string;
@@ -40,6 +45,8 @@ export interface Dictionary {
     xgAvailable: string;
     xgUnavailable: string;
     partialXg: string;
+    xgModelBadge: string;
+    xgProviderBadge: string;
     sortedBy: string;
     ascending: string;
     descending: string;
@@ -156,6 +163,22 @@ export interface Dictionary {
         qBottomLeft: string;
       };
     };
+    youthObservatory: {
+      heading: string;
+      subheading: string;
+      u23ShareLabel: string;
+      u23LocalShareLabel: string;
+      u23PlayersLabel: string;
+      u23LocalPlayersSuffix: string;
+      u23GiLabel: string;
+      colClub: string;
+      colAvgAge: string;
+      colU23Players: string;
+      colU23LocalPlayers: string;
+      colU23MinutesPct: string;
+      colLocalU23MinutesPct: string;
+      colU23Gi: string;
+    };
   };
   matchesPage: {
     eyebrow: string;
@@ -186,6 +209,10 @@ export interface Dictionary {
   club: {
     breadcrumb: string;
     switcherLabel: string;
+    printBrief: string;
+    avgAgeLabel: string;
+    u23ShareLabel: string;
+    u23LocalShareLabel: string;
     rankLabel: string;
     xRankLabel: string;
     pointsLabel: string;
@@ -401,6 +428,10 @@ export interface Dictionary {
       localQat: string;
       talentedU21: string;
       foreign: string;
+      ageBandLabel: string;
+      allAges: string;
+      u23Only: string;
+      u21Only: string;
       club: string;
       allClubs: string;
       minMinutes: string;
@@ -431,6 +462,7 @@ export interface Dictionary {
     columns: {
       rank: string;
       player: string;
+      age: string;
       played: string;
       minutes: string;
       appsShort: string;
@@ -580,6 +612,15 @@ export interface Dictionary {
         localRule: string;
         metricsNote: string;
       };
+      colophon: {
+        title: string;
+        body: string;
+        youthNote: string;
+        authorHeading: string;
+        authorRole: string;
+        liveUrlLabel: string;
+        contactLabel: string;
+      };
     };
   };
   player: {
@@ -589,6 +630,8 @@ export interface Dictionary {
     unavailableBody: string;
     positionLabel: string;
     categoryLabel: string;
+    ageLabel: string;
+    yearsSuffix: string;
     minutesLabel: string;
     ratingLabel: string;
     matchesLabel: string;
@@ -635,6 +678,19 @@ export interface Dictionary {
       methodologyNote: string;
       empty: string;
       similarityLabel: string;
+      levelLabel: string;
+    };
+    gkPizza: {
+      heading: string;
+      axes: {
+        saves_per_90: string;
+        save_pct: string;
+        goals_conceded_per_90: string;
+        clean_sheet_pct: string;
+        avg_pass_accuracy: string;
+        passes_completed_per_90: string;
+        avg_rating: string;
+      };
     };
     detailedStats: {
       heading: string;
@@ -652,6 +708,28 @@ export interface Dictionary {
       minutesShort: string;
       hoverPrompt: string;
       chartAria: string;
+      empty: string;
+    };
+    heatmap: {
+      heading: string;
+      subheading: string;
+      pitchAria: string;
+      attackDirection: string;
+      dominantZoneLabel: string;
+      avgHeightLabel: string;
+      sampleLabel: string;
+      sourceLineupBadge: string;
+      sourceRoleBadge: string;
+      corridorsHeading: string;
+      corridorLeft: string;
+      corridorCenter: string;
+      corridorRight: string;
+      thirdsHeading: string;
+      thirdAttacking: string;
+      thirdMiddle: string;
+      thirdDefensive: string;
+      cols: [string, string, string, string, string];
+      methodologyNote: string;
       empty: string;
     };
     cardExport: {
@@ -697,6 +775,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     footer: {
       line: "تحليلات دوري نجوم قطر · موسم 2026-2027",
+      credit: "هندسة البيانات والتحليل التكتيكي · دراسة تطبيقية لموسم الدوحة 2026-2027",
+      authorLabel: "إعداد",
+      authorName: "وليد بن زينب",
+      contactLabel: "تواصل",
+      methodologyCta: "المنهجية والمصادر",
     },
     common: {
       na: "غير متاح",
@@ -713,6 +796,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgAvailable: "xG متوفر",
       xgUnavailable: "xG غير متاح",
       partialXg: "تغطية جزئية لـ xG",
+      xgModelBadge: "نموذج جودة التسديد sqxG",
+      xgProviderBadge: "xG رسمي",
       sortedBy: "الترتيب حسب",
       ascending: "تصاعدي",
       descending: "تنازلي",
@@ -830,6 +915,22 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           qBottomLeft: "كتلة منخفضة",
         },
       },
+      youthObservatory: {
+        heading: "مرصد تطوير الشباب تحت 23 سنة واللاعبين المحليين",
+        subheading: "تتبع دقائق اللاعبين المولودين عام 2003 أو بعده ومساهماتهم الهجومية عبر أندية الدوري.",
+        u23ShareLabel: "حصة دقائق تحت 23 في الدوري",
+        u23LocalShareLabel: "حصة دقائق المحليين تحت 23",
+        u23PlayersLabel: "لاعبون تحت 23 شاركوا",
+        u23LocalPlayersSuffix: "محليون",
+        u23GiLabel: "مساهمات تهديفية تحت 23",
+        colClub: "النادي",
+        colAvgAge: "متوسط العمر",
+        colU23Players: "لاعبون U23",
+        colU23LocalPlayers: "محليون U23",
+        colU23MinutesPct: "% دقائق U23",
+        colLocalU23MinutesPct: "% محليين U23",
+        colU23Gi: "أ+ص U23",
+      },
     },
     matchesPage: {
       eyebrow: "دوري بنك الدوحة لنجوم قطر",
@@ -860,6 +961,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     club: {
       breadcrumb: "الأندية",
       switcherLabel: "النادي",
+      printBrief: "طباعة ملف تكتيكي A4",
+      avgAgeLabel: "متوسط عمر التشكيلة",
+      u23ShareLabel: "دقائق تحت 23 سنة",
+      u23LocalShareLabel: "دقائق محليين تحت 23",
       rankLabel: "الترتيب",
       xRankLabel: "الترتيب المتوقع",
       pointsLabel: "النقاط",
@@ -1075,6 +1180,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         localQat: "محليون QAT",
         talentedU21: "موهوبون U21",
         foreign: "أجانب",
+        ageBandLabel: "العمر",
+        allAges: "كل الأعمار",
+        u23Only: "تحت 23 (≤ 23)",
+        u21Only: "تحت 21 (≤ 21)",
         club: "النادي",
         allClubs: "جميع الأندية",
         minMinutes: "الدقائق",
@@ -1105,6 +1214,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       columns: {
         rank: "#",
         player: "اللاعب",
+        age: "العمر",
         played: "لعب",
         minutes: "دقائق",
         appsShort: "م",
@@ -1266,6 +1376,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           metricsNote:
             "تُحسب المشاركات فقط للاعبين الذين خاضوا دقائق فعلية، وتُعرض غير متاح عند غياب البيانات.",
         },
+        colophon: {
+          title: "4. حول المنصة والتوثيق التقني",
+          body: "صُممت هذه المنصة التحليلية المستقلة لخدمة المحللين التكتيكيين والكشافين والإعلام الرياضي في قطر بلغات ثلاث، مع التزام صارم بعدم تعويض أي بيان مفقود بقيم افتراضية.",
+          youthNote: "يعتمد مرصد تحت 23 سنة على سنة الميلاد الفعلية الموثقة لكل لاعب (مواليد 2003 فأحدث لموسم 2026-2027).",
+          authorHeading: "إعداد المنصة والتواصل",
+          authorRole: "وليد بن زينب · هندسة البيانات والتحليل التكتيكي لكرة القدم",
+          liveUrlLabel: "الرابط الرسمي للمنصة",
+          contactLabel: "البريد الإلكتروني المباشر",
+        },
       },
     },
     player: {
@@ -1275,6 +1394,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       unavailableBody: "لا توجد بيانات مسجلة لهذا اللاعب في الموسم الحالي.",
       positionLabel: "المركز",
       categoryLabel: "الفئة",
+      ageLabel: "العمر",
+      yearsSuffix: "سنة",
       minutesLabel: "الدقائق",
       ratingLabel: "متوسط التقييم",
       matchesLabel: "مباريات",
@@ -1321,6 +1442,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         methodologyNote: "درجة التقارب من 0 إلى 100 بين ملفين في نفس المركز، محسوبة على {count} مؤشرات لكل 90 دقيقة: المؤشرات السبعة في المخطط، إضافة إلى التمريرات المكتملة والمراوغات الناجحة والاعتراضات.",
         empty: "لا توجد ملفات مشابهة محسوبة لهذا اللاعب.",
         similarityLabel: "تشابه",
+        levelLabel: "المستوى",
+      },
+      gkPizza: {
+        heading: "المستوى مقارنة مع حراس الدوري",
+        axes: {
+          saves_per_90: "تصديات / 90",
+          save_pct: "نسبة التصدي %",
+          goals_conceded_per_90: "أهداف مستقبلة / 90",
+          clean_sheet_pct: "شباك نظيفة %",
+          avg_pass_accuracy: "دقة التمرير %",
+          passes_completed_per_90: "تمريرات / 90",
+          avg_rating: "متوسط التقييم",
+        },
       },
       detailedStats: {
         heading: "إحصاءات مفصلة",
@@ -1339,6 +1473,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         hoverPrompt: "مرر المؤشر أو اختر جولة لعرض التقييم والدقائق.",
         chartAria: "مخطط استقرار تقييم اللاعب عبر الجولات",
         empty: "لا تتوفر تقييمات كافية لرسم منحنى الجولات.",
+      },
+      heatmap: {
+        heading: "خريطة التمركز والنشاط التكتيكي",
+        subheading: "توزيع الحضور الميداني وحجم التدخلات عبر 15 منطقة تكتيكية.",
+        pitchAria: "خريطة النشاط التكتيكي عبر 15 منطقة في الملعب",
+        attackDirection: "اتجاه الهجوم",
+        dominantZoneLabel: "المنطقة الأنشط",
+        avgHeightLabel: "متوسط علو التمركز",
+        sampleLabel: "العينة المسجلة",
+        sourceLineupBadge: "إحداثيات التشكيل الأساسية",
+        sourceRoleBadge: "ملف الدور التكتيكي",
+        corridorsHeading: "التوزيع العرضي للممرات",
+        corridorLeft: "الممر الأيسر",
+        corridorCenter: "الممر الأوسط",
+        corridorRight: "الممر الأيمن",
+        thirdsHeading: "التوزيع الطولي للثلث",
+        thirdAttacking: "الثلث الهجومي",
+        thirdMiddle: "ثلث الوسط",
+        thirdDefensive: "الثلث الدفاعي",
+        cols: ["منطقة الجزاء", "بناء اللعب", "وسط الملعب", "الثلث الأخير", "منطقة الخصم"],
+        methodologyNote: "تجمع النسب بين موقع اللاعب الفعلي في التشكيل وحجم اللمسات والتمريرات والتدخلات الدفاعية والتسديدات في كل منطقة.",
+        empty: "لا تتوفر إحداثيات ميدانية كافية لرسم خريطة النشاط لهذا اللاعب.",
       },
       cardExport: {
         button: "تصدير بطاقة اللاعب PNG",
@@ -1382,6 +1538,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     footer: {
       line: "QSL Analytics · 2026-2027 Season · Doha Bank Stars League",
+      credit: "Football Analytics & Systems Engineering · Doha 2026-2027 Technical Case Study",
+      authorLabel: "Author",
+      authorName: "Walid Benzineb",
+      contactLabel: "Contact",
+      methodologyCta: "Methodology & architecture",
     },
     common: {
       na: "N/A",
@@ -1398,6 +1559,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgAvailable: "xG available",
       xgUnavailable: "xG unavailable",
       partialXg: "Partial xG coverage",
+      xgModelBadge: "Shot-quality model sqxG",
+      xgProviderBadge: "Official xG",
       sortedBy: "Sorted by",
       ascending: "ascending",
       descending: "descending",
@@ -1515,6 +1678,22 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           qBottomLeft: "Low block",
         },
       },
+      youthObservatory: {
+        heading: "U23 Youth & Domestic Minutes Observatory",
+        subheading: "Playing time and goal involvements for players born in 2003 or later across all twelve clubs.",
+        u23ShareLabel: "League U23 minutes share",
+        u23LocalShareLabel: "Local QAT U23 minutes share",
+        u23PlayersLabel: "Active U23 players",
+        u23LocalPlayersSuffix: "local QAT",
+        u23GiLabel: "U23 goal involvements",
+        colClub: "Club",
+        colAvgAge: "Avg age",
+        colU23Players: "U23 players",
+        colU23LocalPlayers: "Local U23",
+        colU23MinutesPct: "% U23 min",
+        colLocalU23MinutesPct: "% Local U23",
+        colU23Gi: "U23 G+A",
+      },
     },
     matchesPage: {
       eyebrow: "Doha Bank Stars League",
@@ -1545,6 +1724,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     club: {
       breadcrumb: "Clubs",
       switcherLabel: "Club",
+      printBrief: "Print A4 tactical brief",
+      avgAgeLabel: "Weighted squad age",
+      u23ShareLabel: "U23 minutes share",
+      u23LocalShareLabel: "Local U23 share",
       rankLabel: "Rank",
       xRankLabel: "xRk",
       pointsLabel: "Points",
@@ -1760,6 +1943,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         localQat: "Local QAT",
         talentedU21: "Talented U21",
         foreign: "Foreign",
+        ageBandLabel: "Age",
+        allAges: "All ages",
+        u23Only: "U23 (≤ 23)",
+        u21Only: "U21 (≤ 21)",
         club: "Club",
         allClubs: "All",
         minMinutes: "Minutes",
@@ -1790,6 +1977,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       columns: {
         rank: "#",
         player: "Player",
+        age: "Age",
         played: "P",
         minutes: "Min",
         appsShort: "apps",
@@ -1951,6 +2139,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           metricsNote:
             "Only appearances with minutes played count. Shares show N/A when totals are zero.",
         },
+        colophon: {
+          title: "4. Platform scope and technical reference",
+          body: "This independent tactical and scouting hub is built for analysts, scouts, and sports media in Doha across Arabic, English, and French, with strict handling of missing observations as N/A.",
+          youthNote: "The U23 observatory tracks verified birth years (born in 2003 or later for the 2026-2027 campaign) to measure youth pathway minutes and local Qatari progression.",
+          authorHeading: "Author and direct contact",
+          authorRole: "Walid Benzineb · Football Data & Tactical Systems Engineering",
+          liveUrlLabel: "Live platform",
+          contactLabel: "Direct email",
+        },
       },
     },
     player: {
@@ -1960,6 +2157,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       unavailableBody: "No recorded data is available for this player in the current season.",
       positionLabel: "Position",
       categoryLabel: "Group",
+      ageLabel: "Age",
+      yearsSuffix: "yrs",
       minutesLabel: "Minutes",
       ratingLabel: "Average rating",
       matchesLabel: "matches",
@@ -2006,6 +2205,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         methodologyNote: "Proximity score from 0 to 100 between two same-position profiles, based on {count} per-90 metrics: the 7 shown on the radar, plus completed passes, successful dribbles, and interceptions.",
         empty: "No comparable profiles calculated for this player.",
         similarityLabel: "Similarity",
+        levelLabel: "Output level",
+      },
+      gkPizza: {
+        heading: "Level vs QSL goalkeepers",
+        axes: {
+          saves_per_90: "Saves / 90",
+          save_pct: "Save %",
+          goals_conceded_per_90: "Conceded / 90",
+          clean_sheet_pct: "Clean sheets %",
+          avg_pass_accuracy: "Pass accuracy %",
+          passes_completed_per_90: "Passes / 90",
+          avg_rating: "Avg rating",
+        },
       },
       detailedStats: {
         heading: "Detailed stats",
@@ -2024,6 +2236,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         hoverPrompt: "Hover or select a round to inspect rating and minutes.",
         chartAria: "Player match ratings trend chart",
         empty: "No match ratings available to plot.",
+      },
+      heatmap: {
+        heading: "Tactical zone and activity map",
+        subheading: "Spatial occupancy and measured action share across the 15 tactical pitch zones.",
+        pitchAria: "15-zone tactical occupancy and activity pitch map",
+        attackDirection: "Attacking direction",
+        dominantZoneLabel: "Primary zone",
+        avgHeightLabel: "Average pitch height",
+        sampleLabel: "Tracked sample",
+        sourceLineupBadge: "Match lineup coordinates",
+        sourceRoleBadge: "Squad tactical role",
+        corridorsHeading: "Lateral corridor balance",
+        corridorLeft: "Left corridor",
+        corridorCenter: "Central corridor",
+        corridorRight: "Right corridor",
+        thirdsHeading: "Longitudinal third split",
+        thirdAttacking: "Final third",
+        thirdMiddle: "Middle third",
+        thirdDefensive: "Defensive third",
+        cols: ["Own box", "Build-up", "Midfield", "Final third", "Att. box"],
+        methodologyNote: "Zone shares combine starting pitch coordinates with recorded touches, passes into the final third, defensive actions, and box attempts.",
+        empty: "Spatial zone data is unavailable for this player (N/A).",
       },
       cardExport: {
         button: "Export Player Card PNG",
@@ -2067,6 +2301,11 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     footer: {
       line: "QSL Analytics · Saison 2026-2027 · Doha Bank Stars League",
+      credit: "Ingénierie Football Data & Systèmes · Étude de cas Doha 2026-2027",
+      authorLabel: "Auteur",
+      authorName: "Walid Benzineb",
+      contactLabel: "Contact",
+      methodologyCta: "Méthodologie & architecture",
     },
     common: {
       na: "N/A",
@@ -2083,6 +2322,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       xgAvailable: "xG disponible",
       xgUnavailable: "xG indisponible",
       partialXg: "Couverture xG partielle",
+      xgModelBadge: "Modèle qualité de tir sqxG",
+      xgProviderBadge: "xG officiel",
       sortedBy: "Trié par",
       ascending: "croissant",
       descending: "décroissant",
@@ -2200,6 +2441,22 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           qBottomLeft: "Bloc bas",
         },
       },
+      youthObservatory: {
+        heading: "Observatoire des minutes U23 et joueurs locaux",
+        subheading: "Temps de jeu et actions décisives des joueurs nés en 2003 ou après dans les douze clubs.",
+        u23ShareLabel: "Part des minutes U23 ligue",
+        u23LocalShareLabel: "Part minutes Locaux QAT U23",
+        u23PlayersLabel: "Joueurs U23 utilisés",
+        u23LocalPlayersSuffix: "locaux QAT",
+        u23GiLabel: "Actions décisives U23",
+        colClub: "Club",
+        colAvgAge: "Âge moy.",
+        colU23Players: "Joueurs U23",
+        colU23LocalPlayers: "Locaux U23",
+        colU23MinutesPct: "% Min U23",
+        colLocalU23MinutesPct: "% Locaux U23",
+        colU23Gi: "B+P U23",
+      },
     },
     matchesPage: {
       eyebrow: "Doha Bank Stars League",
@@ -2230,6 +2487,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     club: {
       breadcrumb: "Clubs",
       switcherLabel: "Club",
+      printBrief: "Imprimer dossier tactique A4",
+      avgAgeLabel: "Âge moyen pondéré",
+      u23ShareLabel: "Part minutes U23",
+      u23LocalShareLabel: "Part locaux U23",
       rankLabel: "Rang",
       xRankLabel: "xRg",
       pointsLabel: "Points",
@@ -2445,6 +2706,10 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         localQat: "Locaux QAT",
         talentedU21: "Espoirs U21",
         foreign: "Étrangers",
+        ageBandLabel: "Âge",
+        allAges: "Tous âges",
+        u23Only: "U23 (≤ 23)",
+        u21Only: "U21 (≤ 21)",
         club: "Club",
         allClubs: "Tous",
         minMinutes: "Minutes",
@@ -2475,6 +2740,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       columns: {
         rank: "#",
         player: "Joueur",
+        age: "Âge",
         played: "MJ",
         minutes: "Min",
         appsShort: "m.",
@@ -2636,6 +2902,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           metricsNote:
             "Seuls les joueurs ayant joué au moins une minute comptent. Les parts affichent N/A si le total est nul.",
         },
+        colophon: {
+          title: "4. Périmètre de la plateforme et référence technique",
+          body: "Cette plateforme indépendante d'analyse tactique et de recrutement est conçue pour les analystes, recruteurs et médias sportifs à Doha en arabe, anglais et français, avec affichage strict de N/A dès qu'une mesure manque.",
+          youthNote: "L'observatoire U23 s'appuie sur l'année de naissance vérifiée de chaque joueur (nés en 2003 ou après sur la saison 2026-2027) afin de suivre l'intégration des jeunes talents.",
+          authorHeading: "Auteur et contact direct",
+          authorRole: "Walid Benzineb · Ingénierie Football Data & Systèmes Tactiques",
+          liveUrlLabel: "Plateforme en ligne",
+          contactLabel: "Contact direct",
+        },
       },
     },
     player: {
@@ -2645,6 +2920,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       unavailableBody: "Aucune donnée enregistrée pour ce joueur sur la saison en cours.",
       positionLabel: "Poste",
       categoryLabel: "Catégorie",
+      ageLabel: "Âge",
+      yearsSuffix: "ans",
       minutesLabel: "Minutes",
       ratingLabel: "Note moyenne",
       matchesLabel: "matchs",
@@ -2691,6 +2968,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         methodologyNote: "Proximité de 0 à 100 entre deux profils du même poste, calculée sur {count} indicateurs par 90 minutes : les 7 du radar, plus les passes réussies, les dribbles réussis et les interceptions.",
         empty: "Aucun profil comparable calculé pour ce joueur.",
         similarityLabel: "Similarité",
+        levelLabel: "Niveau",
+      },
+      gkPizza: {
+        heading: "Niveau face aux gardiens de QSL",
+        axes: {
+          saves_per_90: "Arrêts / 90",
+          save_pct: "Arrêts %",
+          goals_conceded_per_90: "Concédés / 90",
+          clean_sheet_pct: "Clean sheets %",
+          avg_pass_accuracy: "Précision passes %",
+          passes_completed_per_90: "Passes / 90",
+          avg_rating: "Note moyenne",
+        },
       },
       detailedStats: {
         heading: "Statistiques détaillées",
@@ -2709,6 +2999,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         hoverPrompt: "Survolez ou sélectionnez une journée pour afficher la note et les minutes.",
         chartAria: "Graphique de régularité des notes par journée",
         empty: "Aucune note par journée disponible pour ce joueur.",
+      },
+      heatmap: {
+        heading: "Carte d'activité et zones tactiques",
+        subheading: "Occupation spatiale et volume d'actions répartis sur les 15 zones tactiques du terrain.",
+        pitchAria: "Carte tactique d'activité sur 15 zones",
+        attackDirection: "Sens de l'attaque",
+        dominantZoneLabel: "Zone dominante",
+        avgHeightLabel: "Hauteur moyenne",
+        sampleLabel: "Échantillon suivi",
+        sourceLineupBadge: "Coordonnées de composition",
+        sourceRoleBadge: "Rôle tactique effectif",
+        corridorsHeading: "Équilibre par couloir",
+        corridorLeft: "Couloir gauche",
+        corridorCenter: "Couloir axial",
+        corridorRight: "Couloir droit",
+        thirdsHeading: "Répartition par tiers",
+        thirdAttacking: "Dernier tiers",
+        thirdMiddle: "Tiers médian",
+        thirdDefensive: "Tiers défensif",
+        cols: ["Surface déf.", "Relance", "Milieu", "Dernier tiers", "Surface off."],
+        methodologyNote: "Les parts combinent la position réelle dans le onze avec les ballons touchés, passes dans le dernier tiers, duels défensifs et tirs.",
+        empty: "Données spatiales indisponibles pour ce joueur (N/A).",
       },
       cardExport: {
         button: "Exporter Carte Joueur PNG",

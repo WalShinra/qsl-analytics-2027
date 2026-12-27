@@ -1,6 +1,7 @@
 import type { PlayerCategory, PlayerStat } from "@/lib/types";
 
 export type CategoryFilter = "all" | PlayerCategory;
+export type AgeBandFilter = "all" | "u23" | "u21";
 export type PlayersTableView = "summary" | "advanced";
 export type SortKey =
   | "impact90"
@@ -26,6 +27,7 @@ export const ADVANCED_SORT_KEYS: ReadonlySet<SortKey> = new Set<SortKey>([
 
 export interface PlayersQuery {
   category: CategoryFilter;
+  ageBand?: AgeBandFilter;
   clubId: string | "all";
   minMinutes: number;
   sort: SortKey;
@@ -36,6 +38,7 @@ export const MIN_MINUTES_OPTIONS = [0, 90, 180, 360, 540] as const;
 
 export const DEFAULT_PLAYERS_QUERY: PlayersQuery = {
   category: "all",
+  ageBand: "all",
   clubId: "all",
   minMinutes: 180,
   sort: "impact90",
@@ -46,6 +49,10 @@ function normalizeSearch(value: string): string {
   return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
     .toLowerCase()
     .trim();
 }
@@ -154,10 +161,22 @@ export function filterAndSortPlayers(
   query: PlayersQuery,
 ): PlayerStat[] {
   const normalizedQuery = query.search ? normalizeSearch(query.search) : "";
+  const ageBand = query.ageBand ?? "all";
   return players
     .filter((p) => {
       if (query.category !== "all" && p.category !== query.category) {
         return false;
+      }
+      if (ageBand === "u23") {
+        const isU23 =
+          (p.age !== null && p.age !== undefined && p.age <= 23) ||
+          (p.birth_year !== null && p.birth_year !== undefined && p.birth_year >= 2003);
+        if (!isU23) return false;
+      } else if (ageBand === "u21") {
+        const isU21 =
+          (p.age !== null && p.age !== undefined && p.age <= 21) ||
+          (p.birth_year !== null && p.birth_year !== undefined && p.birth_year >= 2005);
+        if (!isU21) return false;
       }
       if (query.clubId !== "all" && p.club_id !== query.clubId) {
         return false;
@@ -165,8 +184,14 @@ export function filterAndSortPlayers(
       if (p.minutes_played < query.minMinutes) {
         return false;
       }
-      if (normalizedQuery && !normalizeSearch(p.name).includes(normalizedQuery)) {
-        return false;
+      if (normalizedQuery) {
+        const matchesLatin = normalizeSearch(p.name).includes(normalizedQuery);
+        const matchesArabic = p.name_ar
+          ? normalizeSearch(p.name_ar).includes(normalizedQuery)
+          : false;
+        if (!matchesLatin && !matchesArabic) {
+          return false;
+        }
       }
       return true;
     })

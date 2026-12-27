@@ -46,8 +46,10 @@ class GoalEvent(BaseModel):
     team_id: str = Field(min_length=1)
     scorer_id: Optional[str] = None
     scorer_name: Optional[str] = None
+    scorer_name_ar: Optional[str] = None
     assist_id: Optional[str] = None
     assist_name: Optional[str] = None
+    assist_name_ar: Optional[str] = None
     is_own_goal: bool = False
     is_penalty: bool = False
 
@@ -63,8 +65,11 @@ class PlayerAppearance(BaseModel):
 
     player_id: str = Field(min_length=1)
     name: str = Field(min_length=1)
+    name_ar: Optional[str] = None
     team_id: str = Field(min_length=1)
     category: PlayerCategory
+    birth_year: Optional[int] = Field(default=None, ge=1950, le=2020)
+    nationality: Optional[str] = None
     minutes_played: int = Field(ge=0, le=130)
     started: bool = False
     goals: int = Field(default=0, ge=0)
@@ -72,9 +77,15 @@ class PlayerAppearance(BaseModel):
     rating: Optional[float] = Field(default=None, ge=0.0, le=10.0)
     jersey_number: Optional[int] = Field(default=None, ge=0, le=999)
     position_line: Optional[int] = Field(default=None, ge=0)
+    field_line: Optional[int] = Field(default=None, ge=0, le=100)
     field_position: Optional[int] = Field(default=None, ge=0)
     field_side: Optional[int] = Field(default=None, ge=0, le=100)
+    formation_position_id: Optional[int] = Field(default=None, ge=1, le=30)
     position_group: Optional[PositionGroup] = None
+    touches: Optional[int] = Field(default=None, ge=0)
+    passes_final_third: Optional[int] = Field(default=None, ge=0)
+    clearances: Optional[int] = Field(default=None, ge=0)
+    ball_recoveries: Optional[int] = Field(default=None, ge=0)
     key_passes: Optional[int] = Field(default=None, ge=0)
     tackles: Optional[int] = Field(default=None, ge=0)
     duels_won: Optional[int] = Field(default=None, ge=0)
@@ -83,6 +94,8 @@ class PlayerAppearance(BaseModel):
     pass_accuracy: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     dribbles_won: Optional[int] = Field(default=None, ge=0)
     interceptions: Optional[int] = Field(default=None, ge=0)
+    saves: Optional[int] = Field(default=None, ge=0)
+    goals_conceded: Optional[int] = Field(default=None, ge=0)
 
 
 class MatchStatus(str, Enum):
@@ -411,6 +424,36 @@ class LeagueTacticalAverages(BaseModel):
     big_chances_per_match: Optional[float] = None
 
 
+class ClubYouthRoundPoint(BaseModel):
+    round_number: int = Field(ge=1)
+    u23_minutes_share_pct: Optional[float] = None
+    local_minutes_share_pct: Optional[float] = None
+
+
+class ClubYouthDevelopment(BaseModel):
+    u23_unique_players: int = 0
+    u23_local_players: int = 0
+    u23_minutes: int = 0
+    u23_local_minutes: int = 0
+    u23_minutes_share_pct: Optional[float] = None
+    u23_local_minutes_share_pct: Optional[float] = None
+    u23_goals: int = 0
+    u23_assists: int = 0
+    u23_goal_involvements: int = 0
+    avg_squad_age: Optional[float] = None
+    round_trend: list[ClubYouthRoundPoint] = Field(default_factory=list)
+
+
+class LeagueYouthSummary(BaseModel):
+    u23_cutoff_birth_year: int = 2003
+    players_with_birth_year: int = 0
+    total_u23_players: int = 0
+    total_u23_local_players: int = 0
+    u23_minutes_share_pct: Optional[float] = None
+    u23_local_minutes_share_pct: Optional[float] = None
+    u23_goal_involvements: int = 0
+
+
 class ClubProfile(BaseModel):
     club_id: str
     name: LocalizedText
@@ -431,6 +474,7 @@ class ClubProfile(BaseModel):
     match_trend: list[ClubMatchTrendPoint] = Field(default_factory=list)
     home_away_split: ClubHomeAwaySplit = Field(default_factory=ClubHomeAwaySplit)
     tactical_summary: ClubTacticalSummary = Field(default_factory=ClubTacticalSummary)
+    youth_development: Optional[ClubYouthDevelopment] = None
 
 
 class ClubsOutput(BaseModel):
@@ -441,6 +485,7 @@ class ClubsOutput(BaseModel):
     clubs_count: int
     xg_source: Optional[AggregateXgSource] = None
     league_averages: Optional[LeagueTacticalAverages] = None
+    youth_summary: Optional[LeagueYouthSummary] = None
     clubs: list[ClubProfile] = Field(default_factory=list)
 
 
@@ -477,8 +522,10 @@ class EnrichedGoalEvent(BaseModel):
     team_id: str
     scorer_id: Optional[str] = None
     scorer_name: Optional[str] = None
+    scorer_name_ar: Optional[str] = None
     assist_id: Optional[str] = None
     assist_name: Optional[str] = None
+    assist_name_ar: Optional[str] = None
     is_own_goal: bool = False
     is_penalty: bool = False
 
@@ -522,6 +569,7 @@ class MatchTeamStats(BaseModel):
 class MatchLineupPlayer(BaseModel):
     player_id: str
     name: str
+    name_ar: Optional[str] = None
     category: PlayerCategory
     jersey_number: Optional[int] = None
     position_line: Optional[int] = None
@@ -582,12 +630,26 @@ class PlayerPercentiles(BaseModel):
     duels_won_per_90: Optional[int] = Field(default=None, ge=0, le=99)
 
 
+class GkPercentiles(BaseModel):
+    saves_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    save_pct: Optional[int] = Field(default=None, ge=0, le=99)
+    goals_conceded_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    clean_sheet_pct: Optional[int] = Field(default=None, ge=0, le=99)
+    avg_pass_accuracy: Optional[int] = Field(default=None, ge=0, le=99)
+    passes_completed_per_90: Optional[int] = Field(default=None, ge=0, le=99)
+    avg_rating: Optional[int] = Field(default=None, ge=0, le=99)
+
+
 class SimilarPlayerMatch(BaseModel):
     player_id: str
     name: str
+    name_ar: Optional[str] = None
+    photo_url: Optional[str] = None
     club_id: str
     category: PlayerCategory
+    age: Optional[int] = Field(default=None, ge=14, le=55)
     similarity_pct: float = Field(ge=0.0, le=100.0)
+    level_similarity_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
 
 
 class PlayerRatingHistoryPoint(BaseModel):
@@ -598,12 +660,45 @@ class PlayerRatingHistoryPoint(BaseModel):
     minutes_played: int = Field(ge=1, le=130)
 
 
+class PlayerCorridorShares(BaseModel):
+    left_pct: float = Field(ge=0.0, le=100.0)
+    center_pct: float = Field(ge=0.0, le=100.0)
+    right_pct: float = Field(ge=0.0, le=100.0)
+
+
+class PlayerThirdShares(BaseModel):
+    defensive_pct: float = Field(ge=0.0, le=100.0)
+    middle_pct: float = Field(ge=0.0, le=100.0)
+    attacking_pct: float = Field(ge=0.0, le=100.0)
+
+
+class PlayerHeatmap(BaseModel):
+    available: bool
+    source: Optional[Literal["lineup_coords", "role_profile"]] = None
+    appearances_tracked: int = Field(default=0, ge=0)
+    minutes_tracked: int = Field(default=0, ge=0)
+    grid_rows: int = 3
+    grid_cols: int = 5
+    zones: list[float] = Field(default_factory=list)
+    primary_zone_row: Optional[int] = Field(default=None, ge=0, le=2)
+    primary_zone_col: Optional[int] = Field(default=None, ge=0, le=4)
+    avg_depth_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    avg_width_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    corridor_shares: Optional[PlayerCorridorShares] = None
+    third_shares: Optional[PlayerThirdShares] = None
+
+
 class PlayerSeasonStats(BaseModel):
     player_id: str
     name: str
+    name_ar: Optional[str] = None
+    photo_url: Optional[str] = None
     club_id: str
     club_name: LocalizedText
     category: PlayerCategory
+    birth_year: Optional[int] = Field(default=None, ge=1950, le=2020)
+    age: Optional[int] = Field(default=None, ge=14, le=55)
+    nationality: Optional[str] = None
     position_group: Optional[PositionGroup] = None
     matches_played: int
     starts: int
@@ -630,8 +725,17 @@ class PlayerSeasonStats(BaseModel):
     dribbles_won_per_90: Optional[float] = None
     interceptions_per_90: Optional[float] = None
     duels_won_per_90: Optional[float] = None
+    saves: Optional[int] = Field(default=None, ge=0)
+    goals_conceded: Optional[int] = Field(default=None, ge=0)
+    clean_sheets: int = Field(default=0, ge=0)
+    saves_per_90: Optional[float] = None
+    goals_conceded_per_90: Optional[float] = None
+    save_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+    clean_sheet_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     rating_history: list[PlayerRatingHistoryPoint] = Field(default_factory=list)
+    heatmap: Optional[PlayerHeatmap] = None
     percentiles: Optional[PlayerPercentiles] = None
+    gk_percentiles: Optional[GkPercentiles] = None
     similar_all: list[SimilarPlayerMatch] = Field(default_factory=list)
     similar_local_u21: list[SimilarPlayerMatch] = Field(default_factory=list)
 

@@ -501,6 +501,19 @@ def _parse_nonneg_int(value: Any) -> Optional[int]:
     return val
 
 
+_ARABIC_SCRIPT_RE = re.compile(r"[\u0600-\u06FF]")
+
+
+def _clean_arabic_name(value: Any) -> Optional[str]:
+    """Return a trimmed Arabic-script player name, or None when absent/Latin-only."""
+    if not isinstance(value, str):
+        return None
+    cleaned = value.strip()
+    if not cleaned or not _ARABIC_SCRIPT_RE.search(cleaned):
+        return None
+    return cleaned
+
+
 def _parse_pass_accuracy_from_passes_stat(value: Any) -> Optional[float]:
     """Extract pass accuracy percentage (0..100) from a 'Passes Completed' stat like '27/29 (93%)'."""
     if not isinstance(value, str):
@@ -1051,6 +1064,8 @@ class SofascoreQSLCollector(LeagueDataSource):
                     dob_timestamp=dob_ts,
                     overrides=self.overrides,
                 )
+                birth_year = _extract_birth_year(dob_timestamp=dob_ts)
+                nat_clean = str(nationality).strip().upper() if nationality else None
 
                 seen.add(dedup_key)
                 players.append(
@@ -1059,6 +1074,8 @@ class SofascoreQSLCollector(LeagueDataSource):
                         name=name,
                         team_id=team_id,
                         category=category,
+                        birth_year=birth_year,
+                        nationality=nat_clean or None,
                         minutes_played=minutes,
                         started=started,
                         goals=goals,
@@ -1161,6 +1178,7 @@ class Scores365QSLCollector(LeagueDataSource):
         self.overrides = overrides if overrides is not None else load_qfa_overrides(overrides_path)
         self._games_by_round: dict[int, list[dict[str, Any]]] = {}
         self._squad_cache: dict[int, dict[str, dict[str, Any]]] = {}
+        self._arabic_athlete_names: dict[int, str] = {}
         self._country_codes: dict[int, str] = {}
 
     @property
@@ -1323,6 +1341,46 @@ class Scores365QSLCollector(LeagueDataSource):
                     bucket[f"ath:{ath['id']}"] = ath
                 if ath.get("name"):
                     bucket[f"name:{normalize_alias_key(str(ath['name']))}"] = ath
+
+        # Non-blocking Arabic athlete name lookup (langId=27 on 365Scores).
+        try:
+            ar_payload = self.http.get_json(
+                f"{self.BASE_URL}/squads/",
+                params={"competitors": ",".join(str(c) for c in missing), "langId": 27},
+            )
+            for squad in ar_payload.get("squads") or []:
+                for ath in squad.get("athletes") or []:
+                    aid = _parse_int(ath.get("id"))
+                    ar_name = _clean_arabic_name(ath.get("name"))
+                    if aid is not None and ar_name is not None:
+                        self._arabic_athlete_names[aid] = ar_name
+        except IngestionError as exc:
+            logger.debug("Could not fetch Arabic squad names for %s: %s", missing, exc)
+
+    def _resolve_arabic_member_name(
+        self,
+        member: Optional[dict[str, Any]],
+        competitor_id: Optional[int] = None,
+    ) -> Optional[str]:
+        if not member:
+            return None
+        direct_ar = _clean_arabic_name(member.get("name_ar"))
+        if direct_ar is not None:
+            return direct_ar
+        aid = _parse_int(member.get("athleteId"))
+        if aid is not None and aid in self._arabic_athlete_names:
+            return self._arabic_athlete_names[aid]
+        if competitor_id is not None and member.get("name"):
+            squad_ath = self._lookup_squad_athlete(
+                competitor_id,
+                athlete_id=aid,
+                player_name=str(member["name"]),
+            )
+            if squad_ath is not None:
+                sq_aid = _parse_int(squad_ath.get("id"))
+                if sq_aid is not None and sq_aid in self._arabic_athlete_names:
+                    return self._arabic_athlete_names[sq_aid]
+        return None
 
     def _lookup_squad_athlete(
         self,
@@ -1650,10 +1708,12 @@ class Scores365QSLCollector(LeagueDataSource):
 
             scorer_raw_id = _parse_int(ev.get("playerId"))
             scorer_obj = members_by_id.get(scorer_raw_id) if scorer_raw_id is not None else None
+            scorer_comp_id = _parse_int(scorer_obj.get("competitorId")) if scorer_obj else comp_id
 
             extra_players = ev.get("extraPlayers") or []
             assist_raw_id = _parse_int(extra_players[0]) if extra_players else None
             assist_obj = members_by_id.get(assist_raw_id) if assist_raw_id is not None else None
+            assist_comp_id = _parse_int(assist_obj.get("competitorId")) if assist_obj else comp_id
 
             is_penalty = sub_type_id == 3 or "penalty" in sub_type_name
             is_own_goal = sub_type_id == 2 or "own" in sub_type_name
@@ -1666,8 +1726,10 @@ class Scores365QSLCollector(LeagueDataSource):
                     team_id=team_id,
                     scorer_id=str(scorer_raw_id) if scorer_raw_id is not None else None,
                     scorer_name=scorer_obj.get("name") if scorer_obj else None,
+                    scorer_name_ar=self._resolve_arabic_member_name(scorer_obj, scorer_comp_id),
                     assist_id=str(assist_raw_id) if assist_raw_id is not None else None,
                     assist_name=assist_obj.get("name") if assist_obj else None,
+                    assist_name_ar=self._resolve_arabic_member_name(assist_obj, assist_comp_id),
                     is_own_goal=is_own_goal,
                     is_penalty=is_penalty,
                 )
@@ -1724,6 +1786,10 @@ class Scores365QSLCollector(LeagueDataSource):
                 stat_minutes = 0
                 stat_goals = 0
                 stat_assists = 0
+                stat_touches: Optional[int] = None
+                stat_passes_final_third: Optional[int] = None
+                stat_clearances: Optional[int] = None
+                stat_ball_recoveries: Optional[int] = None
                 stat_key_passes: Optional[int] = None
                 stat_tackles: Optional[int] = None
                 stat_shots: Optional[int] = None
@@ -1734,6 +1800,8 @@ class Scores365QSLCollector(LeagueDataSource):
                 stat_duels_direct: Optional[int] = None
                 stat_ground_duels: Optional[int] = None
                 stat_aerial_duels: Optional[int] = None
+                stat_saves: Optional[int] = None
+                stat_goals_conceded: Optional[int] = None
                 has_individual_stats: bool = rating is not None
                 for st in lu_member.get("stats") or []:
                     st_type = _parse_int(st.get("type"))
@@ -1746,6 +1814,18 @@ class Scores365QSLCollector(LeagueDataSource):
                         stat_goals = max(_parse_int(st.get("value")) or 0, 0)
                     elif st_type == 26:
                         stat_assists = max(_parse_int(st.get("value")) or 0, 0)
+                    elif st_type == 23 or st_name in {"goalkeeper saves", "saves"}:
+                        stat_saves = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 35 or st_name == "goals conceded":
+                        stat_goals_conceded = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 45 or st_name == "touches":
+                        stat_touches = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 80 or st_name == "passes into final third":
+                        stat_passes_final_third = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 40 or st_name == "clearances":
+                        stat_clearances = _parse_nonneg_int(st.get("value"))
+                    elif st_type == 86 or st_name in {"ball recovery", "ball recoveries"}:
+                        stat_ball_recoveries = _parse_nonneg_int(st.get("value"))
                     elif st_type == 3 or st_name in {"total shots", "shots"}:
                         stat_shots = _parse_nonneg_int(st.get("value"))
                     elif st_type == 19 or st_name in {"passes completed", "accurate passes"}:
@@ -1827,13 +1907,26 @@ class Scores365QSLCollector(LeagueDataSource):
 
                 yf = lu_member.get("yardFormation")
                 position_line: Optional[int] = None
+                field_line: Optional[int] = None
                 field_position: Optional[int] = None
                 field_side: Optional[int] = None
                 if isinstance(yf, dict):
                     position_line = _parse_nonneg_int(yf.get("line"))
+                    raw_fline = _parse_int(yf.get("fieldLine"))
+                    field_line = raw_fline if raw_fline is not None and 0 <= raw_fline <= 100 else None
                     field_position = _parse_nonneg_int(yf.get("fieldPosition"))
                     raw_side = _parse_int(yf.get("fieldSide"))
                     field_side = raw_side if raw_side is not None and 0 <= raw_side <= 100 else None
+
+                formation_position_id: Optional[int] = None
+                if squad_ath is not None and isinstance(squad_ath.get("formationPosition"), dict):
+                    raw_fpid = _parse_int(squad_ath["formationPosition"].get("id"))
+                    if raw_fpid is not None and 1 <= raw_fpid <= 30:
+                        formation_position_id = raw_fpid
+                if formation_position_id is None and isinstance(lu_member.get("formationPosition"), dict):
+                    raw_fpid = _parse_int(lu_member["formationPosition"].get("id"))
+                    if raw_fpid is not None and 1 <= raw_fpid <= 30:
+                        formation_position_id = raw_fpid
 
                 position_group = _resolve_position_group(
                     lu_member,
@@ -1844,11 +1937,31 @@ class Scores365QSLCollector(LeagueDataSource):
                     max_starter_line=max_starter_line,
                 )
 
-                nat_id = _parse_int(lu_member.get("nationalId"))
-                if nat_id is None and squad_ath is not None:
-                    nat_id = _parse_int(squad_ath.get("nationalityId"))
-                nationality_code = self._country_codes.get(nat_id) if nat_id is not None else None
+                nat_id_lu = _parse_int(lu_member.get("nationalId"))
+                if nat_id_lu is not None and nat_id_lu <= 0:
+                    nat_id_lu = None
+                nat_id_sq = _parse_int(squad_ath.get("nationalityId")) if squad_ath is not None else None
+                if nat_id_sq is not None and nat_id_sq <= 0:
+                    nat_id_sq = None
+
+                code_lu = self._country_codes.get(nat_id_lu) if nat_id_lu is not None else None
+                code_sq = self._country_codes.get(nat_id_sq) if nat_id_sq is not None else None
+                if (code_lu or "").upper() in {"QA", "QAT", "QATAR"} or (code_sq or "").upper() in {
+                    "QA",
+                    "QAT",
+                    "QATAR",
+                }:
+                    nationality_code: Optional[str] = "QAT"
+                else:
+                    nationality_code = code_lu or code_sq
+
                 birthdate_iso = squad_ath.get("birthdate") if squad_ath else None
+                birth_year = _extract_birth_year(birthdate_iso=birthdate_iso)
+                name_ar = self._resolve_arabic_member_name(top_member, comp_id)
+                if name_ar is None and squad_ath is not None:
+                    sq_aid = _parse_int(squad_ath.get("id"))
+                    if sq_aid is not None:
+                        name_ar = self._arabic_athlete_names.get(sq_aid)
 
                 category = classify_qfa_category(
                     player_id=player_id,
@@ -1863,8 +1976,11 @@ class Scores365QSLCollector(LeagueDataSource):
                     PlayerAppearance(
                         player_id=player_id,
                         name=name,
+                        name_ar=name_ar,
                         team_id=team_id,
                         category=category,
+                        birth_year=birth_year,
+                        nationality=(nationality_code.upper() if nationality_code else None),
                         minutes_played=minutes,
                         started=started,
                         goals=stat_goals,
@@ -1872,9 +1988,15 @@ class Scores365QSLCollector(LeagueDataSource):
                         rating=rating,
                         jersey_number=jersey_number,
                         position_line=position_line,
+                        field_line=field_line,
                         field_position=field_position,
                         field_side=field_side,
+                        formation_position_id=formation_position_id,
                         position_group=position_group,
+                        touches=stat_touches,
+                        passes_final_third=stat_passes_final_third,
+                        clearances=stat_clearances,
+                        ball_recoveries=stat_ball_recoveries,
                         key_passes=stat_key_passes,
                         tackles=stat_tackles,
                         duels_won=stat_duels_won,
@@ -1883,6 +2005,8 @@ class Scores365QSLCollector(LeagueDataSource):
                         pass_accuracy=stat_pass_accuracy,
                         dribbles_won=stat_dribbles_won,
                         interceptions=stat_interceptions,
+                        saves=stat_saves,
+                        goals_conceded=stat_goals_conceded,
                     )
                 )
 

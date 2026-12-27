@@ -174,4 +174,123 @@ describe("PlayerProfileClient", () => {
     expect(screen.getAllByText(/Moins de 180 minutes jouées/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText("N/A").length).toBeGreaterThanOrEqual(1);
   });
+
+  it("renders 7-axis goalkeeper radar, Arabic player names, age, and output level match when enriched data is present", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
+    const gkPlayer: PlayerStat = {
+      ...PLAYER,
+      player_id: "4644826",
+      name: "Mohammed Al Bakri",
+      name_ar: "محمد البكري",
+      age: 29,
+      position_group: "GK",
+      saves: 38,
+      goals_conceded: 14,
+      clean_sheets: 5,
+      saves_per_90: 3.17,
+      save_pct: 73.08,
+      goals_conceded_per_90: 1.17,
+      clean_sheet_pct: 41.67,
+      passes_completed_per_90: 21.5,
+      gk_percentiles: {
+        saves_per_90: 82,
+        save_pct: 88,
+        goals_conceded_per_90: 79,
+        clean_sheet_pct: 91,
+        avg_pass_accuracy: 76,
+        passes_completed_per_90: 84,
+        avg_rating: 85,
+      },
+      similar_all: [
+        {
+          player_id: "331904",
+          name: "Riyad Mahrez",
+          name_ar: "رياض محرز",
+          club_id: "al-duhail",
+          category: "foreign",
+          age: 35,
+          similarity_pct: 97.3,
+          level_similarity_pct: 67.1,
+        },
+      ],
+    };
+
+    render(
+      <LanguageProvider>
+        <PlayerProfileClient
+          player={gkPlayer}
+          club={SADD}
+          cohortSize={16}
+          similarLookup={{
+            "331904": { club: DUHAIL, position_group: "FWD", avg_rating: 8.2 },
+          }}
+        />
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByRole("heading", { name: "محمد البكري" })).toBeInTheDocument();
+    expect(screen.getAllByText(/المستوى مقارنة مع حراس الدوري/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("تصديات / 90").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole("link", { name: "رياض محرز" })).toBeInTheDocument();
+    expect(screen.getByText("67.1%")).toBeInTheDocument();
+    expect(screen.getByTestId("player-heatmap-empty")).toBeInTheDocument();
+  });
+
+  it("renders 15-zone tactical heatmap pitch, corridor balance, and third split when spatial data is available", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en");
+    const withHeatmap: PlayerStat = {
+      ...PLAYER,
+      photo_url: "/players/613844.png",
+      heatmap: {
+        available: true,
+        source: "lineup_coords",
+        appearances_tracked: 12,
+        minutes_tracked: 1074,
+        grid_rows: 3,
+        grid_cols: 5,
+        zones: [
+          1.2, 4.5, 11.8, 28.4, 15.1,
+          0.5, 2.0, 6.4, 11.2, 13.9,
+          0.1, 0.4, 1.3, 1.8, 1.4,
+        ],
+        primary_zone_row: 0,
+        primary_zone_col: 3,
+        avg_depth_pct: 71.8,
+        avg_width_pct: 31.2,
+        corridor_shares: {
+          left_pct: 61.0,
+          center_pct: 34.0,
+          right_pct: 5.0,
+        },
+        third_shares: {
+          defensive_pct: 6.4,
+          middle_pct: 35.6,
+          attacking_pct: 58.0,
+        },
+      },
+    };
+
+    render(
+      <LanguageProvider>
+        <PlayerProfileClient
+          player={withHeatmap}
+          club={SADD}
+          cohortSize={79}
+          similarLookup={{}}
+        />
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByTestId("player-heatmap-section")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: /15-zone tactical occupancy and activity pitch map/i,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Match lineup coordinates")).toBeInTheDocument();
+    expect(screen.getAllByText(/Left corridor · Final third/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("71.8%")).toBeInTheDocument();
+    expect(screen.getByText("61.0%")).toBeInTheDocument();
+    expect(screen.getByText("58.0%")).toBeInTheDocument();
+  });
 });

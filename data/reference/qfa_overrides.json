@@ -1,0 +1,8 @@
+{
+  "_comment": "Verified QFA 2026-2027 registration overrides (player_id or normalized name -> local | talented | foreign).",
+  "by_id": {
+    "66399150": "local",
+    "78937164": "local"
+  },
+  "by_name": {}
+}

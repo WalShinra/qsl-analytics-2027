@@ -40,9 +40,47 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "QSL Analytics · 2026-2027",
+  metadataBase: new URL("https://qsl-analytics-2027.pages.dev"),
+  alternates: {
+    canonical: "/",
+  },
+  authors: [
+    {
+      name: "Walid Benzineb",
+      url: "https://qsl-analytics-2027.pages.dev/",
+    },
+  ],
+  creator: "Walid Benzineb",
+  title: {
+    default: "QSL Analytics · 2026-2027",
+    template: "%s · QSL Analytics",
+  },
   description:
-    "Qatar Stars League 2026-2027 standings, lineups, and player statistics in Arabic, English, and French.",
+    "Qatar Stars League (Doha Bank Stars League) 2026-2027 tactical analytics, QFA 5+2 & U23 youth observatory, and player scouting in Arabic, English, and French.",
+  openGraph: {
+    url: "https://qsl-analytics-2027.pages.dev/",
+    title: "QSL Tactical & Scouting Hub · 2026-2027",
+    description:
+      "Expected points, 2D tactical matrix, QFA 5+2 & U23 domestic minutes observatory, positional percentiles, and broadcast cards for the Doha Bank Stars League.",
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["ar_QA", "fr_FR"],
+    images: [
+      {
+        url: "/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: "QSL Tactical & Scouting Hub · 2026-2027",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "QSL Tactical & Scouting Hub · 2026-2027",
+    description:
+      "Doha Bank Stars League 2026-2027 tactical analytics, QFA 5+2 & U23 observatory, and trilingual scouting hub.",
+    images: ["/og-card.png"],
+  },
 };
 
 // Runs before first paint so persisted RTL/LTR choice never flashes wrong direction.

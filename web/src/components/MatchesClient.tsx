@@ -119,7 +119,7 @@ export function MatchesClient({
       </header>
 
       {/* Filter Bar */}
-      <search>
+      <div role="search">
         <form
           onSubmit={(e) => e.preventDefault()}
           className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between"
@@ -218,7 +218,7 @@ export function MatchesClient({
             ) : null}
           </div>
         </form>
-      </search>
+      </div>
 
       {/* Matches Grid (2 columns on desktop) */}
       {filteredMatches.length === 0 ? (

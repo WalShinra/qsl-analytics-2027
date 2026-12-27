@@ -196,3 +196,41 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #181414 !important;
+    font-size: 11pt;
+  }
+
+  .site-header-bar,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  section,
+  dl,
+  table {
+    break-inside: avoid;
+  }
+
+  .standings-wrapper {
+    overflow: visible !important;
+  }
+
+  .standings-table {
+    min-inline-size: 0 !important;
+  }
+}

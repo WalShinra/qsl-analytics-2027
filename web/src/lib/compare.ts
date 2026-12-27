@@ -113,7 +113,7 @@ export function selectTopDecisivePlayers(
     .sort(
       (a, b) =>
         b.goal_involvements - a.goal_involvements ||
-        b.gi_per_90 - a.gi_per_90 ||
+        (b.gi_per_90 ?? -1) - (a.gi_per_90 ?? -1) ||
         b.minutes_played - a.minutes_played ||
         a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
     )

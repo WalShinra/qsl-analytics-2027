@@ -8,6 +8,7 @@ import { DeltaBadge } from "@/components/DeltaBadge";
 import { useLanguage } from "@/components/LanguageProvider";
 import { FormPips } from "@/components/studio/primitives";
 import { TacticalMatrix } from "@/components/TacticalMatrix";
+import { YouthObservatorySection } from "@/components/YouthObservatorySection";
 import {
   formatDecimal,
   formatSignedDecimal,
@@ -337,6 +338,19 @@ export function DashboardClient({
                 t.dashboard.noRoundYet
               )}
             </span>
+            {standingsData.xg_source === "model" ? (
+              <>
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
+                  /
+                </span>
+                <Link
+                  href="/methodology/"
+                  className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[0.6875rem] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
+                >
+                  {t.common.xgModelBadge}
+                </Link>
+              </>
+            ) : null}
           </div>
 
           <h1
@@ -1013,6 +1027,13 @@ export function DashboardClient({
             clubs={clubsData.clubs}
             leagueAverages={clubsData.league_averages ?? null}
             roundsProcessed={standingsData.rounds_processed}
+          />
+        ) : null}
+
+        {clubsData ? (
+          <YouthObservatorySection
+            clubs={clubsData.clubs}
+            summary={clubsData.youth_summary ?? null}
           />
         ) : null}
 

@@ -12,6 +12,7 @@ import {
   filterAndSortPlayers,
   MIN_MINUTES_OPTIONS,
   selectSuperSubs,
+  type AgeBandFilter,
   type CategoryFilter,
   type PlayersTableView,
   type SortKey,
@@ -37,6 +38,9 @@ export function PlayersClient({
   const [category, setCategory] = useState<CategoryFilter>(
     DEFAULT_PLAYERS_QUERY.category,
   );
+  const [ageBand, setAgeBand] = useState<AgeBandFilter>(
+    DEFAULT_PLAYERS_QUERY.ageBand ?? "all",
+  );
   const [clubId, setClubId] = useState<string>(DEFAULT_PLAYERS_QUERY.clubId);
   const [minMinutes, setMinMinutes] = useState<number>(
     DEFAULT_PLAYERS_QUERY.minMinutes,
@@ -50,12 +54,13 @@ export function PlayersClient({
     () =>
       filterAndSortPlayers(players, {
         category,
+        ageBand,
         clubId,
         minMinutes,
         sort,
         search: searchQuery,
       }),
-    [players, category, clubId, minMinutes, sort, searchQuery],
+    [players, category, ageBand, clubId, minMinutes, sort, searchQuery],
   );
 
   const superSubs = useMemo(
@@ -79,6 +84,7 @@ export function PlayersClient({
 
   const resetFilters = () => {
     setCategory(DEFAULT_PLAYERS_QUERY.category);
+    setAgeBand(DEFAULT_PLAYERS_QUERY.ageBand ?? "all");
     setClubId(DEFAULT_PLAYERS_QUERY.clubId);
     setMinMinutes(DEFAULT_PLAYERS_QUERY.minMinutes);
     setSort(DEFAULT_PLAYERS_QUERY.sort);
@@ -123,7 +129,7 @@ export function PlayersClient({
       </header>
 
       {/* Single-row editorial filter bar */}
-      <search>
+      <div role="search">
         <form
           onSubmit={(e) => e.preventDefault()}
           className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-3 xl:flex-row xl:items-end xl:justify-between xl:gap-5"
@@ -214,6 +220,25 @@ export function PlayersClient({
 
             <label className="flex items-center gap-2">
               <span className="shrink-0 font-medium">
+                {t.players.filters.ageBandLabel}
+              </span>
+              <select
+                aria-label={t.players.filters.ageBandLabel}
+                value={ageBand}
+                onChange={(e) => {
+                  setAgeBand(e.target.value as AgeBandFilter);
+                  setVisibleLimit(INITIAL_VISIBLE);
+                }}
+                className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+              >
+                <option value="all">{t.players.filters.allAges}</option>
+                <option value="u23">{t.players.filters.u23Only}</option>
+                <option value="u21">{t.players.filters.u21Only}</option>
+              </select>
+            </label>
+
+            <label className="flex items-center gap-2">
+              <span className="shrink-0 font-medium">
                 {t.players.filters.minMinutes}
               </span>
               <select
@@ -255,7 +280,7 @@ export function PlayersClient({
             </label>
           </div>
         </form>
-      </search>
+      </div>
 
       {/* Asymmetric 12-col layout: 8 (table) / 4 (Top Super-Subs aside) */}
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-0">
@@ -271,6 +296,7 @@ export function PlayersClient({
                   : t.players.countLabel}
               </p>
               {(category !== "all" ||
+                ageBand !== "all" ||
                 clubId !== "all" ||
                 minMinutes !== DEFAULT_PLAYERS_QUERY.minMinutes ||
                 sort !== DEFAULT_PLAYERS_QUERY.sort ||

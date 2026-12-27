@@ -10,6 +10,7 @@ import {
   formatDecimal,
   formatPercent,
   getLocalizedText,
+  getPlayerDisplayName,
 } from "@/lib/format";
 import type {
   ClubRef,
@@ -129,7 +130,12 @@ export function MatchLineups({ match }: { match: MatchCard }) {
         {g.display_minute}
       </BidiNum>
       <bdi className="font-medium text-[var(--text-primary)]">
-        {g.scorer_name || t.common.na}
+        {getPlayerDisplayName(
+          g.scorer_name,
+          g.scorer_name_ar,
+          locale,
+          t.common.na,
+        )}
       </bdi>
       {g.is_penalty ? (
         <span className="rounded-[2px] border border-[var(--accent-sand)] px-1 py-0 font-mono text-[0.625rem] font-semibold text-[var(--text-primary)]">
@@ -253,6 +259,9 @@ export function MatchLineups({ match }: { match: MatchCard }) {
             </h2>
             <span className="text-[0.6875rem] text-[var(--text-secondary)]">
               {c.probabilitiesNote}
+              {match.xg.xg_source === "model"
+                ? ` · ${t.common.xgModelBadge}`
+                : null}
             </span>
           </div>
 

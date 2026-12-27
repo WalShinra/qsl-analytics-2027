@@ -68,6 +68,10 @@ class FakeHttpClient:
             if key in self.routes:
                 return self.routes[key]
         if params and "competitors" in params:
+            if "langId" in params:
+                lang_key = f"{url}?competitors={params['competitors']}&langId={params['langId']}"
+                if lang_key in self.routes:
+                    return self.routes[lang_key]
             key = f"{url}?competitors={params['competitors']}"
             if key in self.routes:
                 return self.routes[key]
@@ -938,6 +942,80 @@ class TestScores365Collector:
         assert by_name["Dedicated Acc"].passes_completed == 20
         assert by_name["Dedicated Acc"].pass_accuracy == 88.5
 
+    def test_extracts_arabic_names_birth_year_gk_stats_and_squad_qat_priority(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        routes[f"{base}/squads/?competitors=7077,57190&langId=27"] = {
+            "squads": [
+                {
+                    "competitorId": 57190,
+                    "athletes": [{"id": 6794, "name": "رودريغو مورينو"}],
+                },
+                {
+                    "competitorId": 7077,
+                    "athletes": [
+                        {"id": 9001, "name": "لاعب شاب"},
+                        {"id": 9002, "name": "محمد البكري"},
+                    ],
+                },
+            ]
+        }
+        # Add dual-nationality / squad-QAT goalkeeper on away side
+        routes[f"{base}/squads/?competitors=7077,57190"]["squads"][1]["athletes"].append(
+            {
+                "id": 9002,
+                "name": "Mohammed Al Bakri",
+                "nationalityId": 115,
+                "birthdate": "1997-03-28T00:00:00+00:00",
+            }
+        )
+        game = routes[f"{base}/game/?gameId=4894478"]["game"]
+        game["members"].append({"id": 4644826, "athleteId": 9002, "name": "Mohammed Al Bakri"})
+        game["events"][0]["extraPlayers"] = [4644826]
+        game["awayCompetitor"]["lineups"]["members"].append(
+            {
+                "id": 4644826,
+                "status": 1,
+                "nationalId": -1,  # sentinel missing nationalId -> must resolve QAT from squad
+                "ranking": 7.4,
+                "yardFormation": {"line": 1, "fieldPosition": 1, "fieldSide": 50},
+                "stats": [
+                    {"type": 30, "value": "90'"},
+                    {"type": 23, "name": "Goalkeeper Saves", "value": "5"},
+                    {"type": 35, "name": "Goals Conceded", "value": "1"},
+                ],
+            }
+        )
+
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        res = collector.fetch_round(season, 12)
+        match = res.matches[0]
+        by_name = {p.name: p for p in match.players}
+
+        rodrigo = by_name["Rodrigo Moreno"]
+        assert rodrigo.name_ar == "رودريغو مورينو"
+        assert rodrigo.birth_year == 1991
+        assert rodrigo.nationality == "ES"
+
+        young = by_name["Young Pro"]
+        assert young.name_ar == "لاعب شاب"
+        assert young.birth_year == 2006
+
+        gk = by_name["Mohammed Al Bakri"]
+        assert gk.name_ar == "محمد البكري"
+        assert gk.birth_year == 1997
+        assert gk.nationality == "QAT"
+        assert gk.category == PlayerCategory.LOCAL
+        assert gk.position_group == "GK"
+        assert gk.saves == 5
+        assert gk.goals_conceded == 1
+
+        assert match.goals[0].scorer_name_ar == "رودريغو مورينو"
+        assert match.goals[0].assist_name_ar == "محمد البكري"
+        assert match.goals[1].scorer_name_ar == "لاعب شاب"
+
 
 class TestLocalLogosAndFetcher:
     def test_canonical_clubs_default_to_local_logo_path(self) -> None:
@@ -1009,6 +1087,130 @@ class TestLocalLogosAndFetcher:
         res3 = fetch_club_logos(output_dir=tmp_path, session=s3, delay=0.0, force=True)
         assert all(v == "downloaded" for v in res3.values())
         assert sum(1 for u in s3.urls if "imagecache.365scores.com" in u) == 12
+
+    def test_fetch_player_photos_matches_club_squad_and_skips_missing_404(
+        self, tmp_path: Path
+    ) -> None:
+        from pipeline.fetch_logos import PNG_SIGNATURE
+        from pipeline.fetch_player_photos import (
+            build_player_photo_url,
+            fetch_player_photos,
+        )
+
+        raw_dir = tmp_path / "raw"
+        raw_dir.mkdir()
+        out_dir = tmp_path / "players"
+
+        al_sadd = resolve_club("al-sadd")
+        al_rayyan = resolve_club("al-rayyan")
+        rf = RoundFile(
+            round_number=1,
+            matches=[
+                MatchInput(
+                    match_id="qsl-2026-27-r01-al-sadd-al-rayyan",
+                    round_number=1,
+                    kickoff_utc=datetime(2026, 8, 15, 17, 0, tzinfo=timezone.utc),
+                    status=MatchStatus.FINISHED,
+                    home_team=al_sadd,
+                    away_team=al_rayyan,
+                    home_goals=1,
+                    away_goals=0,
+                    players=[
+                        {
+                            "player_id": "613844",
+                            "name": "Akram Afif",
+                            "team_id": "al-sadd",
+                            "category": "local",
+                            "birth_year": 1996,
+                            "minutes_played": 90,
+                            "started": True,
+                        },
+                        {
+                            "player_id": "999999",
+                            "name": "Youth Debutant",
+                            "team_id": "al-rayyan",
+                            "category": "local",
+                            "birth_year": 2007,
+                            "minutes_played": 12,
+                            "started": False,
+                        },
+                    ],
+                )
+            ],
+        )
+        (raw_dir / "round_01.json").write_text(rf.model_dump_json(), encoding="utf-8")
+
+        fake_png = PNG_SIGNATURE + (b"\x00" * 200)
+        standings_rows = [
+            {"competitor": {"id": 6992, "name": "Al-Sadd", "imageVersion": 1}},
+            {"competitor": {"id": 7077, "name": "Al-Rayyan", "imageVersion": 1}},
+        ]
+        squads_payload = {
+            "squads": [
+                {
+                    "competitorId": 6992,
+                    "athletes": [
+                        {
+                            "id": 44951,
+                            "name": "Akram Afif",
+                            "birthdate": "1996-11-18T00:00:00+00:00",
+                            "imageVersion": 14,
+                        }
+                    ],
+                },
+                {
+                    "competitorId": 7077,
+                    "athletes": [
+                        {
+                            "id": 44951999,
+                            "name": "Akram Afif",  # homonym at different club must NOT match al-sadd!
+                            "birthdate": "2001-01-01T00:00:00+00:00",
+                            "imageVersion": 1,
+                        },
+                        {
+                            "id": 888111,
+                            "name": "Youth Debutant",
+                            "birthdate": "2007-05-01T00:00:00+00:00",
+                            "imageVersion": 0,
+                        },
+                    ],
+                },
+            ]
+        }
+
+        class _FakeResp:
+            def __init__(self, status_code: int, payload: Any = None, content: bytes = b"") -> None:
+                self.status_code = status_code
+                self._payload = payload
+                self.content = content
+
+            def json(self) -> Any:
+                return self._payload
+
+        class _FakeSession:
+            def __init__(self) -> None:
+                self.urls: list[str] = []
+
+            def get(self, url: str, headers: Any = None, timeout: int = 20) -> _FakeResp:
+                self.urls.append(url)
+                if "/standings/" in url:
+                    return _FakeResp(200, payload={"standings": [{"rows": standings_rows}]})
+                if "/games/" in url:
+                    return _FakeResp(200, payload={"games": []})
+                if "/squads/" in url:
+                    return _FakeResp(200, payload=squads_payload)
+                if url == build_player_photo_url(44951, 14):
+                    return _FakeResp(200, content=fake_png)
+                return _FakeResp(404)
+
+            def close(self) -> None:
+                pass
+
+        sess = _FakeSession()
+        res = fetch_player_photos(raw_dir=raw_dir, output_dir=out_dir, session=sess, delay=0.0)
+        assert res == {"613844": "downloaded", "999999": "missing"}
+        assert (out_dir / "613844.png").is_file()
+        assert not (out_dir / "999999.png").exists()
 
 
 # ---------------------------------------------------------------------------

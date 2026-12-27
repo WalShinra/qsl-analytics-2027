@@ -5,8 +5,14 @@ import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerLink } from "@/components/PlayerLink";
-import { formatDecimal, formatPercent, getLocalizedText } from "@/lib/format";
+import {
+  formatDecimal,
+  formatPercent,
+  getLocalizedText,
+  getPlayerDisplayName,
+} from "@/lib/format";
 import type { PlayersTableView, SortKey } from "@/lib/players";
 import type { PlayerCategory, PlayerStat } from "@/lib/types";
 
@@ -123,6 +129,12 @@ export function PlayersTable({
               scope="col"
               className="px-2 py-2.5 text-end font-semibold whitespace-nowrap"
             >
+              {t.players.columns.age}
+            </th>
+            <th
+              scope="col"
+              className="px-2 py-2.5 text-end font-semibold whitespace-nowrap"
+            >
               {t.players.columns.minutes}
             </th>
             {view === "summary" ? (
@@ -166,41 +178,76 @@ export function PlayersTable({
               </td>
               <th
                 scope="row"
-                className="sticky-club-cell max-w-[13rem] px-2.5 py-2.5 text-start font-normal"
+                className="sticky-club-cell max-w-[15rem] px-2.5 py-2.5 text-start font-normal"
               >
-                <div className="flex items-center gap-1.5">
-                  <PlayerLink
-                    playerId={player.player_id}
+                <div className="flex items-center gap-2.5">
+                  <PlayerAvatar
                     name={player.name}
-                    className="truncate text-sm font-semibold text-[var(--text-primary)]"
-                  />
-                  <CategoryBadge
-                    category={player.category}
-                    qatLabel={t.players.badge.qat}
-                    u21Label={t.players.badge.u21}
-                  />
-                </div>
-                <Link
-                  href={`/club/${player.club_id}/`}
-                  className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-                >
-                  <ClubCrest
-                    club={{
-                      id: player.club_id,
-                      name: player.club_name,
-                      short_name: null,
-                      logo_url: `/logos/${player.club_id}.png`,
-                    }}
+                    nameAr={player.name_ar}
+                    photoUrl={player.photo_url}
                     locale={locale}
-                    size={16}
-                    framed={false}
+                    size={34}
+                    category={player.category}
                     decorative
                   />
-                  <span className="truncate">
-                    {getLocalizedText(player.club_name, locale)}
-                  </span>
-                </Link>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <PlayerLink
+                        playerId={player.player_id}
+                        name={getPlayerDisplayName(
+                          player.name,
+                          player.name_ar,
+                          locale,
+                          t.common.na,
+                        )}
+                        className="truncate text-sm font-semibold text-[var(--text-primary)]"
+                      />
+                      <CategoryBadge
+                        category={player.category}
+                        qatLabel={t.players.badge.qat}
+                        u21Label={t.players.badge.u21}
+                      />
+                    </div>
+                    <Link
+                      href={`/club/${player.club_id}/`}
+                      className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-xs text-[var(--text-secondary)] underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                    >
+                      <ClubCrest
+                        club={{
+                          id: player.club_id,
+                          name: player.club_name,
+                          short_name: null,
+                          logo_url: `/logos/${player.club_id}.png`,
+                        }}
+                        locale={locale}
+                        size={15}
+                        framed={false}
+                        decorative
+                      />
+                      <span className="truncate">
+                        {getLocalizedText(player.club_name, locale)}
+                      </span>
+                    </Link>
+                  </div>
+                </div>
               </th>
+              <td className="px-2 py-2.5 text-end text-[0.8125rem] whitespace-nowrap text-[var(--text-secondary)]">
+                {player.age !== null && player.age !== undefined ? (
+                  <BidiNum
+                    className={
+                      player.age <= 23
+                        ? "font-semibold text-[var(--accent-maroon)]"
+                        : "text-[var(--text-secondary)]"
+                    }
+                  >
+                    {player.age}
+                  </BidiNum>
+                ) : (
+                  <span className="text-xs text-[var(--text-secondary)]">
+                    {t.common.na}
+                  </span>
+                )}
+              </td>
               <td className="px-2 py-2.5 text-end text-[0.8125rem] whitespace-nowrap text-[var(--text-primary)]">
                 <div className="flex flex-col items-end leading-tight">
                   <BidiNum>{player.minutes_played}</BidiNum>

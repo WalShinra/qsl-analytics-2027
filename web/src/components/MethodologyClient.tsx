@@ -268,6 +268,60 @@ export function MethodologyClient({
           {t.methodology.sections.quota.metricsNote}
         </p>
       </section>
+
+      {/* Section 4: Platform Scope & Technical Reference */}
+      <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
+        <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+          {t.methodology.sections.colophon.title}
+        </h2>
+        <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+          {t.methodology.sections.colophon.body}
+        </p>
+        <p className="font-editorial text-sm leading-relaxed text-[var(--text-secondary)]">
+          {t.methodology.sections.colophon.youthNote}
+        </p>
+
+        <dl className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs">
+          <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:items-baseline">
+            <dt className="font-semibold text-[var(--text-secondary)] uppercase">
+              {t.methodology.sections.colophon.authorHeading}
+            </dt>
+            <dd className="font-semibold text-[var(--text-primary)]">
+              {t.methodology.sections.colophon.authorRole}
+            </dd>
+          </div>
+          <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:items-baseline">
+            <dt className="font-semibold text-[var(--text-secondary)] uppercase">
+              {t.methodology.sections.colophon.contactLabel}
+            </dt>
+            <dd>
+              <a
+                href="mailto:benzinebwal@gmail.com"
+                dir="ltr"
+                className="font-mono font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+              >
+                benzinebwal@gmail.com
+              </a>
+            </dd>
+          </div>
+          <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[11rem_1fr] sm:items-baseline">
+            <dt className="font-semibold text-[var(--text-secondary)] uppercase">
+              {t.methodology.sections.colophon.liveUrlLabel}
+            </dt>
+            <dd>
+              <a
+                href="https://qsl-analytics-2027.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="font-mono font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+              >
+                https://qsl-analytics-2027.pages.dev/
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
     </article>
   );
 }

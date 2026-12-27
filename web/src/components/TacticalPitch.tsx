@@ -3,7 +3,11 @@
 import React from "react";
 import { ClubCrest } from "@/components/ClubCrest";
 import { STUDIO_COLORS, STUDIO_FONTS } from "@/components/studio/tokens";
-import { formatDecimal, getLocalizedText } from "@/lib/format";
+import {
+  formatDecimal,
+  getLocalizedText,
+  getPlayerDisplayName,
+} from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import {
   layoutTeam,
@@ -161,7 +165,6 @@ function PlayerToken({
         x={0}
         y={38}
         textAnchor="middle"
-        direction="ltr"
         fontFamily={labelFont}
         fontSize={13.5}
         fontWeight={600}
@@ -205,9 +208,6 @@ export function TacticalPitch({
     : exportMode
       ? STUDIO_FONTS.serif
       : "var(--font-serif)";
-  const labelFont = exportMode
-    ? STUDIO_FONTS.latin
-    : "var(--font-sans)";
   const bodyFont = isArabic
     ? exportMode
       ? STUDIO_FONTS.arabic
@@ -215,6 +215,7 @@ export function TacticalPitch({
     : exportMode
       ? STUDIO_FONTS.latin
       : "var(--font-sans)";
+  const labelFont = bodyFont;
   const monoFont = exportMode ? STUDIO_FONTS.mono : "var(--font-mono)";
 
   if (!lineups || !lineups.available) {
@@ -265,8 +266,20 @@ export function TacticalPitch({
   const awayFormation = lineups.away?.formation ?? null;
   const bestIds = lineups.best_rating_player_ids ?? [];
 
-  const homePositioned = layoutTeam(homeStarters, "home", homeFormation, bestIds);
-  const awayPositioned = layoutTeam(awayStarters, "away", awayFormation, bestIds);
+  const homePositioned = layoutTeam(
+    homeStarters,
+    "home",
+    homeFormation,
+    bestIds,
+    locale,
+  );
+  const awayPositioned = layoutTeam(
+    awayStarters,
+    "away",
+    awayFormation,
+    bestIds,
+    locale,
+  );
 
   const partialNotes: string[] = [];
   if (homeStarters.length > 0 && homeStarters.length < 11) {
@@ -624,7 +637,7 @@ export function TacticalPitch({
             {homeStarters.map((p) => (
               <li key={`sr-h-${p.player_id}`}>
                 {p.jersey_number && p.jersey_number > 0 ? `#${p.jersey_number} ` : ""}
-                {p.name} ({p.category}){p.rating !== null ? ` ${formatDecimal(p.rating, 1)}` : ` ${naLabel}`}
+                {getPlayerDisplayName(p.name, p.name_ar, locale, naLabel)} ({p.category}){p.rating !== null ? ` ${formatDecimal(p.rating, 1)}` : ` ${naLabel}`}
               </li>
             ))}
           </ul>
@@ -633,7 +646,7 @@ export function TacticalPitch({
             {awayStarters.map((p) => (
               <li key={`sr-a-${p.player_id}`}>
                 {p.jersey_number && p.jersey_number > 0 ? `#${p.jersey_number} ` : ""}
-                {p.name} ({p.category}){p.rating !== null ? ` ${formatDecimal(p.rating, 1)}` : ` ${naLabel}`}
+                {getPlayerDisplayName(p.name, p.name_ar, locale, naLabel)} ({p.category}){p.rating !== null ? ` ${formatDecimal(p.rating, 1)}` : ` ${naLabel}`}
               </li>
             ))}
           </ul>

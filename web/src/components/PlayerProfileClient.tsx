@@ -6,14 +6,23 @@ import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PizzaChart } from "@/components/PizzaChart";
+import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { PlayerHeatmap } from "@/components/PlayerHeatmap";
 import { PlayerLink } from "@/components/PlayerLink";
 import { PlayerRatingTrendChart } from "@/components/PlayerRatingTrendChart";
 import { PlayerCardCanvas } from "@/components/studio/PlayerCardCanvas";
 import { useExportPng } from "@/components/studio/useExportPng";
-import { formatDecimal, formatPercent, getLocalizedText } from "@/lib/format";
 import {
+  formatDecimal,
+  formatPercent,
+  getLocalizedText,
+  getPlayerDisplayName,
+} from "@/lib/format";
+import {
+  buildGkPizzaSlices,
   buildPizzaSlices,
   getScoutingState,
+  hasGkRadar,
   resolvePositionGroup,
   selectSimilarPlayers,
   type SimilarTab,
@@ -24,6 +33,7 @@ export interface SimilarPlayerLookupEntry {
   club: ClubRef;
   position_group: PositionGroup | null;
   avg_rating: number | null;
+  photo_url?: string | null;
 }
 
 function CategoryPill({
@@ -121,14 +131,24 @@ export function PlayerProfileClient({
     );
   }
 
+  const displayPlayerName = getPlayerDisplayName(
+    player.name,
+    player.name_ar,
+    locale,
+    t.common.na,
+  );
   const posGroup = resolvePositionGroup(player.position_group);
   const scoutingState = getScoutingState(player);
-  const slices = buildPizzaSlices(player);
+  const gkRadarReady = hasGkRadar(player);
+  const showRadar = scoutingState === "ready" || gkRadarReady;
+  const slices = gkRadarReady ? buildGkPizzaSlices(player) : buildPizzaSlices(player);
   const similarRows = selectSimilarPlayers(player, similarTab);
   const positionPluralLabel = posGroup ? t.player.positionPlural[posGroup] : "";
-  const pizzaHeading = posGroup
-    ? `${t.player.pizza.headingPrefix} ${positionPluralLabel}`
-    : t.player.pizza.headingPrefix;
+  const pizzaHeading = gkRadarReady
+    ? t.player.gkPizza.heading
+    : posGroup
+      ? `${t.player.pizza.headingPrefix} ${positionPluralLabel}`
+      : t.player.pizza.headingPrefix;
   const pizzaSubheading = t.player.pizza.subheading.replace(
     "{count}",
     String(cohortSize),
@@ -140,47 +160,90 @@ export function PlayerProfileClient({
       : t.common.na,
   );
 
-  const detailedMetricRows: Array<{ label: string; value: string | null }> = [
-    {
-      label: t.player.detailedStats.npgPer90,
-      value:
-        player.npg_per_90 !== null && player.npg_per_90 !== undefined
-          ? formatDecimal(player.npg_per_90, 2)
-          : null,
-    },
-    {
-      label: t.player.detailedStats.shotConversionPct,
-      value:
-        player.shot_conversion_pct !== null &&
-        player.shot_conversion_pct !== undefined
-          ? formatPercent(player.shot_conversion_pct, 1)
-          : null,
-    },
-    {
-      label: t.player.detailedStats.dribblesWonPer90,
-      value:
-        player.dribbles_won_per_90 !== null &&
-        player.dribbles_won_per_90 !== undefined
-          ? formatDecimal(player.dribbles_won_per_90, 2)
-          : null,
-    },
-    {
-      label: t.player.detailedStats.interceptionsPer90,
-      value:
-        player.interceptions_per_90 !== null &&
-        player.interceptions_per_90 !== undefined
-          ? formatDecimal(player.interceptions_per_90, 2)
-          : null,
-    },
-    {
-      label: t.player.detailedStats.passAccuracyPct,
-      value:
-        player.avg_pass_accuracy !== null &&
-        player.avg_pass_accuracy !== undefined
-          ? formatPercent(player.avg_pass_accuracy, 1)
-          : null,
-    },
-  ];
+  const detailedMetricRows: Array<{ label: string; value: string | null }> =
+    posGroup === "GK" &&
+    (player.saves !== null && player.saves !== undefined || gkRadarReady)
+      ? [
+          {
+            label: t.player.gkPizza.axes.saves_per_90,
+            value:
+              player.saves_per_90 !== null && player.saves_per_90 !== undefined
+                ? formatDecimal(player.saves_per_90, 2)
+                : null,
+          },
+          {
+            label: t.player.gkPizza.axes.save_pct,
+            value:
+              player.save_pct !== null && player.save_pct !== undefined
+                ? formatPercent(player.save_pct, 1)
+                : null,
+          },
+          {
+            label: t.player.gkPizza.axes.goals_conceded_per_90,
+            value:
+              player.goals_conceded_per_90 !== null &&
+              player.goals_conceded_per_90 !== undefined
+                ? formatDecimal(player.goals_conceded_per_90, 2)
+                : null,
+          },
+          {
+            label: t.player.gkPizza.axes.clean_sheet_pct,
+            value:
+              player.clean_sheet_pct !== null &&
+              player.clean_sheet_pct !== undefined
+                ? formatPercent(player.clean_sheet_pct, 1)
+                : null,
+          },
+          {
+            label: t.player.detailedStats.passAccuracyPct,
+            value:
+              player.avg_pass_accuracy !== null &&
+              player.avg_pass_accuracy !== undefined
+                ? formatPercent(player.avg_pass_accuracy, 1)
+                : null,
+          },
+        ]
+      : [
+          {
+            label: t.player.detailedStats.npgPer90,
+            value:
+              player.npg_per_90 !== null && player.npg_per_90 !== undefined
+                ? formatDecimal(player.npg_per_90, 2)
+                : null,
+          },
+          {
+            label: t.player.detailedStats.shotConversionPct,
+            value:
+              player.shot_conversion_pct !== null &&
+              player.shot_conversion_pct !== undefined
+                ? formatPercent(player.shot_conversion_pct, 1)
+                : null,
+          },
+          {
+            label: t.player.detailedStats.dribblesWonPer90,
+            value:
+              player.dribbles_won_per_90 !== null &&
+              player.dribbles_won_per_90 !== undefined
+                ? formatDecimal(player.dribbles_won_per_90, 2)
+                : null,
+          },
+          {
+            label: t.player.detailedStats.interceptionsPer90,
+            value:
+              player.interceptions_per_90 !== null &&
+              player.interceptions_per_90 !== undefined
+                ? formatDecimal(player.interceptions_per_90, 2)
+                : null,
+          },
+          {
+            label: t.player.detailedStats.passAccuracyPct,
+            value:
+              player.avg_pass_accuracy !== null &&
+              player.avg_pass_accuracy !== undefined
+                ? formatPercent(player.avg_pass_accuracy, 1)
+                : null,
+          },
+        ];
 
   const rawOnlyRows =
     scoutingState === "gk"
@@ -197,7 +260,10 @@ export function PlayerProfileClient({
           },
         ]
       : slices.map((s) => ({
-          label: t.player.pizza.axes[s.key],
+          label:
+            s.key in t.player.pizza.axes
+              ? t.player.pizza.axes[s.key as keyof typeof t.player.pizza.axes]
+              : t.player.gkPizza.axes[s.key as keyof typeof t.player.gkPizza.axes],
           value: s.rawValue !== null ? formatDecimal(s.rawValue, s.decimals) : null,
         }));
 
@@ -218,32 +284,55 @@ export function PlayerProfileClient({
           /
         </span>
         <span className="font-semibold text-[var(--text-primary)]">
-          <bdi>{player.name}</bdi>
+          <bdi>{displayPlayerName}</bdi>
         </span>
       </nav>
 
       {/* Editorial Player Header */}
       <header className="space-y-5 border-b border-[var(--border-subtle)] pb-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <h1
-              className="font-editorial font-semibold text-[var(--text-primary)]"
-              style={{
-                fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)",
-                lineHeight: 1.12,
-              }}
-            >
-              <bdi>{player.name}</bdi>
-            </h1>
-
-            <div className="flex flex-wrap items-center gap-2.5 text-sm">
-              <Link
-                href={`/club/${club.id}/`}
-                className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)] transition-colors hover:text-[#8A1538] hover:underline underline-offset-4"
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-center gap-4 min-w-0">
+            <PlayerAvatar
+              name={player.name}
+              nameAr={player.name_ar}
+              photoUrl={player.photo_url}
+              locale={locale}
+              size={76}
+              category={player.category}
+            />
+            <div className="min-w-0 space-y-2">
+              <h1
+                className="font-editorial font-semibold text-[var(--text-primary)]"
+                style={{
+                  fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)",
+                  lineHeight: 1.12,
+                }}
               >
-                <ClubCrest club={club} locale={locale} size={28} decorative />
-                <span>{getLocalizedText(club.name, locale)}</span>
-              </Link>
+                <bdi>{displayPlayerName}</bdi>
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-2.5 text-sm">
+                <Link
+                  href={`/club/${club.id}/`}
+                  className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)] transition-colors hover:text-[#8A1538] hover:underline underline-offset-4"
+                >
+                  <ClubCrest club={club} locale={locale} size={26} decorative />
+                  <span>{getLocalizedText(club.name, locale)}</span>
+                </Link>
+                {player.age !== null && player.age !== undefined ? (
+                  <>
+                    <span aria-hidden="true" className="text-[var(--border-strong)]">
+                      ·
+                    </span>
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">
+                      <BidiNum className="font-semibold text-[var(--text-primary)]">
+                        {player.age}
+                      </BidiNum>{" "}
+                      {t.player.yearsSuffix}
+                    </span>
+                  </>
+                ) : null}
+              </div>
             </div>
           </div>
 
@@ -374,14 +463,14 @@ export function PlayerProfileClient({
             >
               {pizzaHeading}
             </h2>
-            {scoutingState === "ready" ? (
+            {showRadar ? (
               <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
                 {pizzaSubheading}
               </p>
             ) : null}
           </div>
 
-          {scoutingState === "ready" ? (
+          {showRadar ? (
             <PizzaChart slices={slices} ariaLabel={pizzaHeading} />
           ) : (
             <div className="space-y-4">
@@ -509,31 +598,55 @@ export function PlayerProfileClient({
                       {idx + 1}
                     </BidiNum>
 
-                    <Link
-                      href={`/club/${simClub.id}/`}
-                      aria-label={getLocalizedText(simClub.name, locale)}
-                      className="shrink-0"
-                    >
-                      <ClubCrest
-                        club={simClub}
-                        locale={locale}
-                        size={28}
-                        framed={false}
-                        abbr="below"
-                        abbrSize={10}
-                      />
-                    </Link>
+                    <PlayerAvatar
+                      name={sim.name}
+                      nameAr={sim.name_ar}
+                      photoUrl={sim.photo_url ?? lookup?.photo_url ?? null}
+                      locale={locale}
+                      size={38}
+                      category={sim.category}
+                      decorative
+                    />
 
                     <div className="min-w-0">
                       <PlayerLink
                         playerId={sim.player_id}
-                        name={sim.name}
+                        name={getPlayerDisplayName(
+                          sim.name,
+                          sim.name_ar,
+                          locale,
+                          t.common.na,
+                        )}
                         className="block truncate text-sm font-semibold text-[var(--text-primary)]"
                       />
                       <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[0.6875rem] text-[var(--text-secondary)]">
+                        <Link
+                          href={`/club/${simClub.id}/`}
+                          className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] hover:text-[#8A1538] hover:underline"
+                        >
+                          <ClubCrest
+                            club={simClub}
+                            locale={locale}
+                            size={15}
+                            framed={false}
+                            decorative
+                          />
+                          <span>{getLocalizedText(simClub.name, locale)}</span>
+                        </Link>
                         {simPos ? (
-                          <span className="font-mono font-semibold text-[var(--text-primary)]">
-                            {t.player.positions[simPos]}
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono font-semibold text-[var(--text-primary)]">
+                              {t.player.positions[simPos]}
+                            </span>
+                          </>
+                        ) : null}
+                        {sim.age !== null && sim.age !== undefined ? (
+                          <span>
+                            <BidiNum className="font-semibold text-[var(--text-primary)]">
+                              {sim.age}
+                            </BidiNum>{" "}
+                            {t.player.yearsSuffix}
                           </span>
                         ) : null}
                         <CategoryPill
@@ -543,10 +656,19 @@ export function PlayerProfileClient({
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-end gap-1.5">
+                    <div className="flex flex-col items-end gap-1">
                       <BidiNum className="text-xs font-bold text-[var(--accent-maroon)]">
                         {formatPercent(sim.similarity_pct, 1)}
                       </BidiNum>
+                      {sim.level_similarity_pct !== null &&
+                      sim.level_similarity_pct !== undefined ? (
+                        <span className="text-[0.65rem] text-[var(--text-secondary)]">
+                          {t.player.similar.levelLabel}{" "}
+                          <BidiNum className="font-semibold text-[var(--text-primary)]">
+                            {formatPercent(sim.level_similarity_pct, 1)}
+                          </BidiNum>
+                        </span>
+                      ) : null}
                       <div
                         dir="ltr"
                         aria-hidden="true"
@@ -568,6 +690,11 @@ export function PlayerProfileClient({
             {similarityMethodologyNote}
           </p>
         </section>
+      </div>
+
+      {/* Asymmetric 7/5 Band: 15-Zone Tactical Occupancy & Activity Heatmap */}
+      <div className="border-t border-[var(--border-subtle)] pt-8">
+        <PlayerHeatmap heatmap={player.heatmap ?? null} />
       </div>
 
       {/* Asymmetric 7/5 Band: Round-by-round Rating Consistency | Detailed Stats */}
