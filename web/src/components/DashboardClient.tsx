@@ -7,6 +7,7 @@ import { ClubCrest } from "@/components/ClubCrest";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { useLanguage } from "@/components/LanguageProvider";
 import { FormPips } from "@/components/studio/primitives";
+import { SeasonForecastSection } from "@/components/SeasonForecastSection";
 import { TacticalMatrix } from "@/components/TacticalMatrix";
 import { YouthObservatorySection } from "@/components/YouthObservatorySection";
 import {
@@ -98,10 +99,44 @@ export function DashboardClient({
     return [...set].sort((a, b) => a - b);
   }, [matchesData.matches]);
 
+  const completedRounds = useMemo(() => {
+    const set = new Set<number>();
+    for (const m of matchesData.matches) {
+      if (m.status === "finished") {
+        set.add(m.round_number);
+      }
+    }
+    return [...set].sort((a, b) => a - b);
+  }, [matchesData.matches]);
+
+  const scheduledRounds = useMemo(() => {
+    const set = new Set<number>();
+    for (const m of matchesData.matches) {
+      if (m.status !== "finished") {
+        set.add(m.round_number);
+      }
+    }
+    return [...set].sort((a, b) => a - b);
+  }, [matchesData.matches]);
+
   const latestRound =
-    availableRounds.length > 0
-      ? availableRounds[availableRounds.length - 1]
-      : null;
+    completedRounds.length > 0
+      ? completedRounds[completedRounds.length - 1]
+      : availableRounds.length > 0
+        ? availableRounds[0]
+        : null;
+
+  const nextScheduledRound =
+    scheduledRounds.find((r) => latestRound === null || r > latestRound) ??
+    (scheduledRounds.length > 0 ? scheduledRounds[0] : null);
+
+  const displayedCompletedRounds =
+    standingsData.rounds_completed !== undefined &&
+    standingsData.rounds_completed > 0
+      ? standingsData.rounds_completed
+      : completedRounds.length > 0
+        ? completedRounds.length
+        : standingsData.rounds_processed;
 
   const [selectedRound, setSelectedRound] = useState<string>(
     latestRound !== null ? String(latestRound) : "all",
@@ -304,7 +339,9 @@ export function DashboardClient({
   const activeRoundHeading =
     selectedRound === "all"
       ? t.common.allRounds
-      : `${t.dashboard.latestRoundHeading} · ${t.common.round} ${selectedRound}`;
+      : nextScheduledRound !== null && Number(selectedRound) >= nextScheduledRound
+        ? `${t.dashboard.nextRoundBanner} · ${t.common.round} ${selectedRound}`
+        : `${t.dashboard.latestRoundHeading} · ${t.common.round} ${selectedRound}`;
 
   const latestRoundMatchCount = useMemo(() => {
     if (latestRound === null) return 0;
@@ -327,11 +364,11 @@ export function DashboardClient({
               /
             </span>
             <span>
-              {standingsData.rounds_processed > 0 ? (
+              {displayedCompletedRounds > 0 ? (
                 <>
                   {t.common.round}{" "}
                   <BidiNum className="font-semibold text-[var(--text-primary)]">
-                    {standingsData.rounds_processed}
+                    {displayedCompletedRounds}
                   </BidiNum>
                 </>
               ) : (
@@ -1026,7 +1063,14 @@ export function DashboardClient({
           <TacticalMatrix
             clubs={clubsData.clubs}
             leagueAverages={clubsData.league_averages ?? null}
-            roundsProcessed={standingsData.rounds_processed}
+            roundsProcessed={displayedCompletedRounds}
+          />
+        ) : null}
+
+        {standingsData.forecast ? (
+          <SeasonForecastSection
+            forecast={standingsData.forecast}
+            standings={standingsData.standings}
           />
         ) : null}
 
@@ -1056,24 +1100,57 @@ export function DashboardClient({
             </div>
 
             {availableRounds.length > 0 ? (
-              <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                <span className="sr-only">
-                  {t.dashboard.matches.roundFilterLabel}
-                </span>
-                <select
-                  aria-label={t.dashboard.matches.roundFilterLabel}
-                  value={selectedRound}
-                  onChange={(e) => setSelectedRound(e.target.value)}
-                  className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-xs text-[var(--text-primary)] tabular-nums"
-                >
-                  <option value="all">{t.common.allRounds}</option>
-                  {availableRounds.map((r) => (
-                    <option key={r} value={String(r)}>
-                      {t.common.round} {r}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+                {latestRound !== null && nextScheduledRound !== null ? (
+                  <div className="inline-flex items-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRound(String(latestRound))}
+                      className={`min-h-7 rounded-[2px] px-2.5 py-0.5 font-medium transition-colors ${
+                        Number(selectedRound) === latestRound
+                          ? "bg-[var(--accent-maroon)] font-semibold text-white"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {t.matchStudio.roundShortPrefix}
+                      {latestRound}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedRound(String(nextScheduledRound))
+                      }
+                      className={`min-h-7 rounded-[2px] px-2.5 py-0.5 font-medium transition-colors ${
+                        Number(selectedRound) === nextScheduledRound
+                          ? "bg-[var(--accent-maroon)] font-semibold text-white"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {t.dashboard.nextRoundBanner} ({t.matchStudio.roundShortPrefix}
+                      {nextScheduledRound})
+                    </button>
+                  </div>
+                ) : null}
+
+                <label className="flex items-center gap-1.5">
+                  <span className="sr-only">
+                    {t.dashboard.matches.roundFilterLabel}
+                  </span>
+                  <select
+                    aria-label={t.dashboard.matches.roundFilterLabel}
+                    value={selectedRound}
+                    onChange={(e) => setSelectedRound(e.target.value)}
+                    className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-xs text-[var(--text-primary)] tabular-nums"
+                  >
+                    <option value="all">{t.common.allRounds}</option>
+                    {availableRounds.map((r) => (
+                      <option key={r} value={String(r)}>
+                        {t.common.round} {r}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
             ) : null}
           </div>
 
@@ -1173,19 +1250,36 @@ export function DashboardClient({
                       </div>
 
                       <div className="mt-2.5 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                        <span className="inline-flex items-center gap-1">
-                          <span>{t.dashboard.matches.xgLabel}</span>
-                          <ScorePair
-                            home={xgHome}
-                            away={xgAway}
-                            naLabel={t.common.na}
-                            className={
-                              match.xg.available
-                                ? "font-medium text-[var(--text-primary)]"
-                                : "text-[var(--text-secondary)]"
-                            }
-                          />
-                        </span>
+                        {match.status !== "finished" &&
+                        match.pre_match_prediction ? (
+                          <span className="inline-flex items-center gap-1.5">
+                            <span>{t.matchStudio.preMatch.projXgLabel}</span>
+                            <ScorePair
+                              home={formatDecimal(
+                                match.pre_match_prediction.projected_xg_home,
+                              )}
+                              away={formatDecimal(
+                                match.pre_match_prediction.projected_xg_away,
+                              )}
+                              naLabel={t.common.na}
+                              className="font-semibold text-[var(--accent-sand)]"
+                            />
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1">
+                            <span>{t.dashboard.matches.xgLabel}</span>
+                            <ScorePair
+                              home={xgHome}
+                              away={xgAway}
+                              naLabel={t.common.na}
+                              className={
+                                match.xg.available
+                                  ? "font-medium text-[var(--text-primary)]"
+                                  : "text-[var(--text-secondary)]"
+                              }
+                            />
+                          </span>
+                        )}
 
                         <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--accent-maroon)] underline-offset-4 group-hover:underline">
                           <span>{t.dashboard.matchCardLink}</span>

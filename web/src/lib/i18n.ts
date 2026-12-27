@@ -59,6 +59,7 @@ export interface Dictionary {
     headlineFactLabel: string;
     latestRoundHeading: string;
     latestRoundBanner: string;
+    nextRoundBanner: string;
     viewAllMatches: string;
     matchesCountSuffix: string;
     matchCardLink: string;
@@ -129,6 +130,8 @@ export interface Dictionary {
       modeEfficiencyFull: string;
       modeStyle: string;
       modeStyleFull: string;
+      modePressing: string;
+      modePressingFull: string;
       exportPng: string;
       exporting: string;
       exportSuccess: string;
@@ -137,6 +140,7 @@ export interface Dictionary {
       howToRead: string;
       readEfficiency: string;
       readStyle: string;
+      readPressing: string;
       hoverPrompt: string;
       vsAvg: string;
       unavailableClubs: string;
@@ -150,6 +154,8 @@ export interface Dictionary {
       yEfficiency: string;
       xStyle: string;
       yStyle: string;
+      xPressing: string;
+      yPressing: string;
       efficiencyQuadrants: {
         qTopRight: string;
         qTopLeft: string;
@@ -162,6 +168,28 @@ export interface Dictionary {
         qBottomRight: string;
         qBottomLeft: string;
       };
+      pressingQuadrants: {
+        qTopRight: string;
+        qTopLeft: string;
+        qBottomRight: string;
+        qBottomLeft: string;
+      };
+    };
+    forecast: {
+      heading: string;
+      subheading: string;
+      colClub: string;
+      colCurrentPts: string;
+      colProjPts: string;
+      colRange: string;
+      colTitle: string;
+      colTop3: string;
+      colBottom2: string;
+      colFdr: string;
+      colUpcoming: string;
+      homeBadge: string;
+      awayBadge: string;
+      fdrLegend: string;
     };
     youthObservatory: {
       heading: string;
@@ -189,6 +217,8 @@ export interface Dictionary {
     allClubs: string;
     prevRound: string;
     nextRound: string;
+    jumpLatestCompleted: string;
+    jumpNextScheduled: string;
     countLabel: string;
     countLabelOne: string;
     empty: string;
@@ -314,7 +344,16 @@ export interface Dictionary {
       cleanSheets: string;
       bigChancesPerMatch: string;
       passesFinalThirdPerMatch: string;
+      fieldTiltPct: string;
+      ppdaProxy: string;
+      highTurnoversPerMatch: string;
+      longPassSharePct: string;
+      avgFirstSubMinute: string;
+      disciplineCards: string;
     };
+    forecastTitleLabel: string;
+    forecastTop3Label: string;
+    forecastProjPtsLabel: string;
     squad: {
       heading: string;
       subheading: string;
@@ -415,6 +454,15 @@ export interface Dictionary {
       body: string;
       hint: string;
     };
+    preMatch: {
+      badge: string;
+      projXgLabel: string;
+      winHomeLabel: string;
+      drawLabel: string;
+      winAwayLabel: string;
+      compareCta: string;
+      note: string;
+    };
   };
   players: {
     eyebrow: string;
@@ -422,12 +470,15 @@ export interface Dictionary {
     subtitle: string;
     countLabel: string;
     countLabelOne: string;
+    exportCsv: string;
     filters: {
       categoryLabel: string;
       all: string;
       localQat: string;
       talentedU21: string;
       foreign: string;
+      positionLabel: string;
+      allPositions: string;
       ageBandLabel: string;
       allAges: string;
       u23Only: string;
@@ -511,6 +562,7 @@ export interface Dictionary {
     selectPlayerA: string;
     selectPlayerB: string;
     exportPng: string;
+    exportPlayersPng: string;
     exporting: string;
     exportSuccess: string;
     exportError: string;
@@ -523,6 +575,12 @@ export interface Dictionary {
     summarySubheading: string;
     playerSummaryHeading: string;
     playerSummarySubheading: string;
+    dualRadarHeading: string;
+    dualRadarSubheading: string;
+    dualRadarUnavailable: string;
+    dualHeatmapHeading: string;
+    dualHeatmapSubheading: string;
+    playerCardEyebrow: string;
     rows: {
       rankVsXpts: string;
       rankShort: string;
@@ -611,6 +669,21 @@ export interface Dictionary {
         talentedRule: string;
         localRule: string;
         metricsNote: string;
+      };
+      validation: {
+        title: string;
+        p1: string;
+        matchesEvaluatedLabel: string;
+        goalsVsXgLabel: string;
+        brierLabel: string;
+        skillLabel: string;
+        logLossLabel: string;
+        binHeaders: [string, string, string, string];
+        bins: {
+          underdog_lt30: string;
+          balanced_30_55: string;
+          favorite_gt55: string;
+        };
       };
       colophon: {
         title: string;
@@ -811,6 +884,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       headlineFactLabel: "رقم الجولة",
       latestRoundHeading: "آخر جولة",
       latestRoundBanner: "آخر جولة",
+      nextRoundBanner: "الجولة القادمة",
       viewAllMatches: "عرض جميع المباريات",
       matchesCountSuffix: "مباريات",
       matchCardLink: "بطاقة المباراة",
@@ -881,6 +955,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         modeEfficiencyFull: "الفعالية · xG المصنوع مقابل xGA المستقبل / المباراة",
         modeStyle: "أسلوب اللعب",
         modeStyleFull: "أسلوب اللعب · الاستحواذ % مقابل التمريرات في الثلث الأخير / المباراة",
+        modePressing: "الضغط والمجال",
+        modePressingFull: "الضغط والمجال · السيطرة الميدانية % مقابل مؤشر الضغط PPDA",
         exportPng: "تصدير PNG",
         exporting: "جاري التصدير...",
         exportSuccess: "تم حفظ صورة المصفوفة.",
@@ -889,6 +965,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         howToRead: "كيفية القراءة",
         readEfficiency: "المحور العمودي معكوس: كلما ارتفع النادي قلّ ما يستقبله من xGA. اليمين يعكس صناعة فرص أعلى.",
         readStyle: "يعرض هذا الوضع نسبة الاستحواذ مقابل عدد التمريرات في الثلث الأخير في كل مباراة.",
+        readPressing: "المحور العمودي معكوس: كلما ارتفع النادي قلّت التمريرات المسموح بها للخصم قبل التدخل الدفاعي (ضغط عالٍ)، واليمين يعكس سيطرة أكبر في نصف ملعب الخصم.",
         hoverPrompt: "مرّر المؤشر أو حدّد نادياً لعرض أرقامه ومقارنتها بمتوسط الدوري.",
         vsAvg: "مقابل المتوسط",
         unavailableClubs: "بيانات غير متاحة",
@@ -902,6 +979,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         yEfficiency: "xGA المستقبل / المباراة (الأفضل في الأعلى)",
         xStyle: "الاستحواذ %",
         yStyle: "تمريرات الثلث الأخير / المباراة",
+        xPressing: "السيطرة الميدانية %",
+        yPressing: "مؤشر الضغط PPDA (الأقوى في الأعلى)",
         efficiencyQuadrants: {
           qTopRight: "فرق متكاملة",
           qTopLeft: "تنظيم دفاعي صلب",
@@ -914,6 +993,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           qBottomRight: "استحواذ حذر",
           qBottomLeft: "كتلة منخفضة",
         },
+        pressingQuadrants: {
+          qTopRight: "ضغط عالٍ وهيمنة ميدانية",
+          qTopLeft: "ضغط مباشر واسترجاع",
+          qBottomRight: "سيطرة متأنية في ملعب الخصم",
+          qBottomLeft: "تكتل دفاعي منخفض",
+        },
+      },
+      forecast: {
+        heading: "توقعات نهاية الموسم وصعوبة الجدول",
+        subheading: "محاكاة مونت كارلو (10,000 سيناريو) للمباريات المتبقية اعتماداً على القوة الهجومية والدفاعية.",
+        colClub: "النادي",
+        colCurrentPts: "الحالي",
+        colProjPts: "المتوقع",
+        colRange: "النطاق 10-90%",
+        colTitle: "اللقب %",
+        colTop3: "أفضل 3 %",
+        colBottom2: "خطر الهبوط %",
+        colFdr: "صعوبة الجدول",
+        colUpcoming: "المباريات القادمة",
+        homeBadge: "د",
+        awayBadge: "خ",
+        fdrLegend: "مقياس الصعوبة من 1 (مواتٍ) إلى 5 (شديد الصعوبة) حسب قوة الخصم والملعب.",
       },
       youthObservatory: {
         heading: "مرصد تطوير الشباب تحت 23 سنة واللاعبين المحليين",
@@ -941,6 +1042,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       allClubs: "جميع الأندية",
       prevRound: "الجولة السابقة",
       nextRound: "الجولة التالية",
+      jumpLatestCompleted: "آخر جولة مكتملة",
+      jumpNextScheduled: "الجولة القادمة",
       countLabel: "مباريات",
       countLabelOne: "مباراة",
       empty: "لا توجد مباريات مطابقة.",
@@ -1066,7 +1169,16 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         cleanSheets: "شباك نظيفة",
         bigChancesPerMatch: "فرص كبيرة / مباراة",
         passesFinalThirdPerMatch: "تمريرات الثلث الأخير / مباراة",
+        fieldTiltPct: "السيطرة الميدانية %",
+        ppdaProxy: "مؤشر الضغط PPDA",
+        highTurnoversPerMatch: "استرجاع في الثلث الأخير / م",
+        longPassSharePct: "نسبة الكرات الطويلة %",
+        avgFirstSubMinute: "متوسط دقيقة أول تبديل",
+        disciplineCards: "البطاقات (صفراء / حمراء)",
       },
+      forecastTitleLabel: "احتمال اللقب",
+      forecastTop3Label: "احتمال المراكز الثلاثة",
+      forecastProjPtsLabel: "النقاط المتوقعة ختاماً",
       squad: {
         heading: "التشكيلة",
         subheading: "أعلى 10 تقييمات في النادي مع 180 دقيقة لعب على الأقل.",
@@ -1167,6 +1279,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         body: "لم يتم العثور على هذه المباراة.",
         hint: "اختر مباراة أخرى من القائمة.",
       },
+      preMatch: {
+        badge: "توقعات ما قبل المباراة",
+        projXgLabel: "xG متوقع",
+        winHomeLabel: "فوز المضيف",
+        drawLabel: "تعادل",
+        winAwayLabel: "فوز الضيف",
+        compareCta: "فتح المقارنة التكتيكية للفريقين",
+        note: "تقدير مبني على توزيع بواسون لقوة الهجوم والدفاع المسجلة منذ بداية الموسم.",
+      },
     },
     players: {
       eyebrow: "اللاعبون",
@@ -1174,12 +1295,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: "مقارنة المحترفين والمحليين والموهوبين U21. الحد الافتراضي 180 دقيقة.",
       countLabel: "لاعب",
       countLabelOne: "لاعب",
+      exportCsv: "تصدير CSV",
       filters: {
         categoryLabel: "الفئة",
         all: "الكل",
         localQat: "محليون QAT",
         talentedU21: "موهوبون U21",
         foreign: "أجانب",
+        positionLabel: "المركز",
+        allPositions: "كل المراكز",
         ageBandLabel: "العمر",
         allAges: "كل الأعمار",
         u23Only: "تحت 23 (≤ 23)",
@@ -1263,6 +1387,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       selectPlayerA: "اللاعب أ",
       selectPlayerB: "اللاعب ب",
       exportPng: "تحميل المقارنة PNG",
+      exportPlayersPng: "تحميل بطاقة مقارنة اللاعبين PNG",
       exporting: "جارٍ التصدير...",
       exportSuccess: "تم حفظ صورة المقارنة.",
       exportError: "تعذّر التصدير. حاول مجدداً.",
@@ -1275,6 +1400,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       summarySubheading: "أبرز الفوارق الرقمية بين الفريقين.",
       playerSummaryHeading: "مقارنة إحصاءات اللاعبين",
       playerSummarySubheading: "الأرقام الأساسية والمتقدمة لكل 90 دقيقة.",
+      dualRadarHeading: "المقارنة المئوية المزدوجة (0-99)",
+      dualRadarSubheading: "مقارنة الرتب المئوية لكل لاعب داخل مركزه في الدوري (180 دقيقة فأكثر).",
+      dualRadarUnavailable: "يلزم توفر 180 دقيقة لعب على الأقل في نفس فئة المخطط لعرض المقارنة الدائرية.",
+      dualHeatmapHeading: "مقارنة خرائط النشاط التكتيكي (15 منطقة)",
+      dualHeatmapSubheading: "توزيع التمركز والتدخلات الميدانية لكل لاعب.",
+      playerCardEyebrow: "مقارنة كشافين · دوري بنك الدوحة 2026-2027",
       rows: {
         rankVsXpts: "الترتيب مقابل xPTS",
         rankShort: "المركز",
@@ -1376,8 +1507,23 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           metricsNote:
             "تُحسب المشاركات فقط للاعبين الذين خاضوا دقائق فعلية، وتُعرض غير متاح عند غياب البيانات.",
         },
+        validation: {
+          title: "4. المعايرة الإحصائية ودقة النموذج (Brier Score)",
+          p1: "تُقاس دقة احتمالات الفوز والتعادل والخسارة وتقديرات sqxG على جميع المباريات المكتملة في الموسم لمقارنتها بالنتائج الفعلية.",
+          matchesEvaluatedLabel: "المباريات المقيّمة",
+          goalsVsXgLabel: "الأهداف الفعلية مقابل sqxG",
+          brierLabel: "مؤشر براير (1X2 Brier)",
+          skillLabel: "التفوق على المعدل المرجعي",
+          logLossLabel: "الخسارة اللوغاريتمية (Log-Loss)",
+          binHeaders: ["فئة الاحتمال", "التوقعات", "متوسط التوقع", "التحقق الفعلي"],
+          bins: {
+            underdog_lt30: "أقل من 30% (احتمال منخفض)",
+            balanced_30_55: "30% إلى 55% (متكافئ)",
+            favorite_gt55: "أكثر من 55% (مرشح)",
+          },
+        },
         colophon: {
-          title: "4. حول المنصة والتوثيق التقني",
+          title: "5. حول المنصة والتوثيق التقني",
           body: "صُممت هذه المنصة التحليلية المستقلة لخدمة المحللين التكتيكيين والكشافين والإعلام الرياضي في قطر بلغات ثلاث، مع التزام صارم بعدم تعويض أي بيان مفقود بقيم افتراضية.",
           youthNote: "يعتمد مرصد تحت 23 سنة على سنة الميلاد الفعلية الموثقة لكل لاعب (مواليد 2003 فأحدث لموسم 2026-2027).",
           authorHeading: "إعداد المنصة والتواصل",
@@ -1574,6 +1720,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       headlineFactLabel: "Round stat",
       latestRoundHeading: "Latest round",
       latestRoundBanner: "Latest round",
+      nextRoundBanner: "Upcoming round",
       viewAllMatches: "View all matches",
       matchesCountSuffix: "matches",
       matchCardLink: "Match card",
@@ -1644,6 +1791,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         modeEfficiencyFull: "Efficiency · xG created vs xGA conceded / match",
         modeStyle: "Playing style",
         modeStyleFull: "Playing style · Possession % vs final-third passes / match",
+        modePressing: "Pressing & territory",
+        modePressingFull: "Pressing & territory · Field tilt % vs PPDA pressing index",
         exportPng: "Export PNG",
         exporting: "Exporting...",
         exportSuccess: "Matrix image saved.",
@@ -1652,6 +1801,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         howToRead: "How to read",
         readEfficiency: "The vertical axis is inverted: the higher a club sits, the less xGA it concedes. Further right means more chances created.",
         readStyle: "This view compares average possession share with final-third passes per match.",
+        readPressing: "The vertical axis is inverted: higher clubs allow fewer opponent build-up passes per defensive action (intense press). Further right means greater opposition-half field tilt.",
         hoverPrompt: "Hover or focus a club crest to inspect its numbers against the league average.",
         vsAvg: "vs avg",
         unavailableClubs: "Data unavailable",
@@ -1665,6 +1815,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         yEfficiency: "xGA conceded / match (best at top)",
         xStyle: "Possession %",
         yStyle: "Final-third passes / match",
+        xPressing: "Field tilt %",
+        yPressing: "PPDA pressing index (intense at top)",
         efficiencyQuadrants: {
           qTopRight: "Complete teams",
           qTopLeft: "Solid blocks",
@@ -1677,6 +1829,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           qBottomRight: "Cautious possession",
           qBottomLeft: "Low block",
         },
+        pressingQuadrants: {
+          qTopRight: "High press & territory",
+          qTopLeft: "Disruptive pressing",
+          qBottomRight: "Patient territory",
+          qBottomLeft: "Passive low block",
+        },
+      },
+      forecast: {
+        heading: "End-of-season projections & schedule difficulty",
+        subheading: "Monte Carlo simulation (10,000 runs) across remaining fixtures from team attacking and defensive strengths.",
+        colClub: "Club",
+        colCurrentPts: "Pts",
+        colProjPts: "Proj. Pts",
+        colRange: "P10 to P90",
+        colTitle: "Title %",
+        colTop3: "Top 3 %",
+        colBottom2: "Bottom 2 %",
+        colFdr: "FDR (5)",
+        colUpcoming: "Next fixtures",
+        homeBadge: "H",
+        awayBadge: "A",
+        fdrLegend: "Fixture difficulty scale from 1 (favorable) to 5 (very tough) weighted by opponent strength and venue.",
       },
       youthObservatory: {
         heading: "U23 Youth & Domestic Minutes Observatory",
@@ -1704,6 +1878,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       allClubs: "All clubs",
       prevRound: "Previous round",
       nextRound: "Next round",
+      jumpLatestCompleted: "Latest results",
+      jumpNextScheduled: "Next round",
       countLabel: "matches",
       countLabelOne: "match",
       empty: "No matches found.",
@@ -1829,7 +2005,16 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         cleanSheets: "Clean sheets",
         bigChancesPerMatch: "Big chances / match",
         passesFinalThirdPerMatch: "Final-third passes / match",
+        fieldTiltPct: "Field tilt %",
+        ppdaProxy: "PPDA pressing index",
+        highTurnoversPerMatch: "High turnovers / match",
+        longPassSharePct: "Long-ball share %",
+        avgFirstSubMinute: "Avg. 1st sub minute",
+        disciplineCards: "Cards (yellow / red)",
       },
+      forecastTitleLabel: "Title probability",
+      forecastTop3Label: "Top 3 probability",
+      forecastProjPtsLabel: "Projected final points",
       squad: {
         heading: "Squad",
         subheading: "Top 10 club ratings with at least 180 minutes played.",
@@ -1930,6 +2115,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         body: "No fixture found for this match.",
         hint: "Choose another match from the menu.",
       },
+      preMatch: {
+        badge: "Pre-match projection",
+        projXgLabel: "Proj. xG",
+        winHomeLabel: "Home win",
+        drawLabel: "Draw",
+        winAwayLabel: "Away win",
+        compareCta: "Open head-to-head tactical comparison",
+        note: "Poisson pre-match estimate derived from seasonal attacking and defensive xG strengths.",
+      },
     },
     players: {
       eyebrow: "Players",
@@ -1937,12 +2131,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: "Compare local QAT, U21, and foreign players. Default filter: 180 minutes.",
       countLabel: "players",
       countLabelOne: "player",
+      exportCsv: "Export CSV",
       filters: {
         categoryLabel: "Group",
         all: "All",
         localQat: "Local QAT",
         talentedU21: "Talented U21",
         foreign: "Foreign",
+        positionLabel: "Position",
+        allPositions: "All positions",
         ageBandLabel: "Age",
         allAges: "All ages",
         u23Only: "U23 (≤ 23)",
@@ -2026,6 +2223,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       selectPlayerA: "Player A",
       selectPlayerB: "Player B",
       exportPng: "Download comparison PNG",
+      exportPlayersPng: "Download player duel PNG",
       exporting: "Exporting...",
       exportSuccess: "Comparison image saved.",
       exportError: "Export failed. Please try again.",
@@ -2038,6 +2236,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       summarySubheading: "Key numbers side by side.",
       playerSummaryHeading: "Player statistical comparison",
       playerSummarySubheading: "Core and advanced per-90 numbers side by side.",
+      dualRadarHeading: "Overlaid positional percentiles (0-99)",
+      dualRadarSubheading: "Positional percentile ranks within each player's league cohort (180+ minutes).",
+      dualRadarUnavailable: "At least 180 minutes in compatible radar roles are required to overlay percentiles.",
+      dualHeatmapHeading: "Side-by-side tactical zone maps (15 zones)",
+      dualHeatmapSubheading: "Spatial occupancy and action share across the pitch for both players.",
+      playerCardEyebrow: "SCOUTING HEAD-TO-HEAD · DOHA BANK STARS LEAGUE · 2026-2027",
       rows: {
         rankVsXpts: "Rank vs xPTS",
         rankShort: "Rk",
@@ -2139,8 +2343,23 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           metricsNote:
             "Only appearances with minutes played count. Shares show N/A when totals are zero.",
         },
+        validation: {
+          title: "4. Empirical calibration and Brier Score validation",
+          p1: "Match outcome probabilities and sqxG totals are audited against all completed fixtures this season to verify real-world calibration.",
+          matchesEvaluatedLabel: "Evaluated matches",
+          goalsVsXgLabel: "Actual goals vs total sqxG",
+          brierLabel: "Multiclass Brier Score",
+          skillLabel: "Brier Skill vs base rates",
+          logLossLabel: "Multiclass Log-Loss",
+          binHeaders: ["Probability tier", "Outcomes", "Mean predicted", "Actual hit rate"],
+          bins: {
+            underdog_lt30: "Under 30% (low probability)",
+            balanced_30_55: "30% to 55% (balanced)",
+            favorite_gt55: "Over 55% (favorite)",
+          },
+        },
         colophon: {
-          title: "4. Platform scope and technical reference",
+          title: "5. Platform scope and technical reference",
           body: "This independent tactical and scouting hub is built for analysts, scouts, and sports media in Doha across Arabic, English, and French, with strict handling of missing observations as N/A.",
           youthNote: "The U23 observatory tracks verified birth years (born in 2003 or later for the 2026-2027 campaign) to measure youth pathway minutes and local Qatari progression.",
           authorHeading: "Author and direct contact",
@@ -2337,6 +2556,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       headlineFactLabel: "Chiffre de la journée",
       latestRoundHeading: "Dernière journée",
       latestRoundBanner: "Dernière journée",
+      nextRoundBanner: "Prochaine journée",
       viewAllMatches: "Voir tous les matchs",
       matchesCountSuffix: "matchs",
       matchCardLink: "Fiche match",
@@ -2407,6 +2627,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         modeEfficiencyFull: "Efficacité · xG créés vs xGA concédés / match",
         modeStyle: "Style de jeu",
         modeStyleFull: "Style de jeu · Possession % vs passes dernier tiers / match",
+        modePressing: "Pressing & territoire",
+        modePressingFull: "Pressing & territoire · Field tilt % vs indice de pressing PPDA",
         exportPng: "Exporter PNG",
         exporting: "Export...",
         exportSuccess: "Image de la matrice enregistrée.",
@@ -2415,6 +2637,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         howToRead: "Comment lire",
         readEfficiency: "L'axe vertical est inversé : plus un club est haut, moins il concède d'xGA. Plus il est à droite, plus il crée d'occasions.",
         readStyle: "Ce mode compare la possession moyenne aux passes dans le dernier tiers par match.",
+        readPressing: "L'axe vertical est inversé : plus un club est haut, moins il laisse de passes de relance à l'adversaire par action défensive (pressing haut). Plus il est à droite, plus il domine le camp adverse.",
         hoverPrompt: "Survolez ou sélectionnez un écusson pour afficher ses valeurs et son écart à la moyenne.",
         vsAvg: "vs moy.",
         unavailableClubs: "Données indisponibles",
@@ -2428,6 +2651,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         yEfficiency: "xGA concédés / match (meilleurs en haut)",
         xStyle: "Possession %",
         yStyle: "Passes dernier tiers / match",
+        xPressing: "Field tilt %",
+        yPressing: "Indice PPDA (pressing haut en haut)",
         efficiencyQuadrants: {
           qTopRight: "Équipes complètes",
           qTopLeft: "Blocs solides",
@@ -2440,6 +2665,28 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           qBottomRight: "Possession prudente",
           qBottomLeft: "Bloc bas",
         },
+        pressingQuadrants: {
+          qTopRight: "Pressing haut & maîtrise",
+          qTopLeft: "Pressing de rupture",
+          qBottomRight: "Domination patiente",
+          qBottomLeft: "Bloc bas passif",
+        },
+      },
+      forecast: {
+        heading: "Projections de fin de saison & difficulté du calendrier",
+        subheading: "Simulation Monte Carlo (10 000 tirages) sur le calendrier restant selon les forces offensives et défensives.",
+        colClub: "Club",
+        colCurrentPts: "Pts",
+        colProjPts: "Pts proj.",
+        colRange: "Intervalle P10-P90",
+        colTitle: "Titre %",
+        colTop3: "Top 3 %",
+        colBottom2: "Zone rouge %",
+        colFdr: "Calendrier (5)",
+        colUpcoming: "Prochains matchs",
+        homeBadge: "D",
+        awayBadge: "E",
+        fdrLegend: "Indice de difficulté de 1 (favorable) à 5 (très relevé) selon l'adversaire et le lieu.",
       },
       youthObservatory: {
         heading: "Observatoire des minutes U23 et joueurs locaux",
@@ -2467,6 +2714,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       allClubs: "Tous les clubs",
       prevRound: "Journée précédente",
       nextRound: "Journée suivante",
+      jumpLatestCompleted: "Derniers résultats",
+      jumpNextScheduled: "Prochaine journée",
       countLabel: "matchs",
       countLabelOne: "match",
       empty: "Aucun match trouvé.",
@@ -2592,7 +2841,16 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         cleanSheets: "Clean Sheets",
         bigChancesPerMatch: "Grosses occasions / match",
         passesFinalThirdPerMatch: "Passes dernier tiers / match",
+        fieldTiltPct: "Field tilt %",
+        ppdaProxy: "Indice PPDA",
+        highTurnoversPerMatch: "Récupérations hautes / m",
+        longPassSharePct: "Part de jeu long %",
+        avgFirstSubMinute: "Minute moy. 1er changement",
+        disciplineCards: "Cartons (jaunes / rouges)",
       },
+      forecastTitleLabel: "Probabilité titre",
+      forecastTop3Label: "Probabilité Top 3",
+      forecastProjPtsLabel: "Points finaux projetés",
       squad: {
         heading: "Effectif",
         subheading: "Les 10 meilleures notes du club avec au moins 180 minutes jouées.",
@@ -2693,6 +2951,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         body: "Ce match n'existe pas.",
         hint: "Choisissez une autre rencontre dans le menu.",
       },
+      preMatch: {
+        badge: "Projection avant-match",
+        projXgLabel: "xG projeté",
+        winHomeLabel: "Victoire dom.",
+        drawLabel: "Match nul",
+        winAwayLabel: "Victoire ext.",
+        compareCta: "Ouvrir le comparateur tactique avant-match",
+        note: "Estimation de Poisson établie selon les forces offensives et défensives observées cette saison.",
+      },
     },
     players: {
       eyebrow: "Joueurs",
@@ -2700,12 +2967,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: "Comparez locaux QAT, U21 et étrangers. Seuil par défaut : 180 minutes.",
       countLabel: "joueurs",
       countLabelOne: "joueur",
+      exportCsv: "Exporter CSV",
       filters: {
         categoryLabel: "Catégorie",
         all: "Tous",
         localQat: "Locaux QAT",
         talentedU21: "Espoirs U21",
         foreign: "Étrangers",
+        positionLabel: "Poste",
+        allPositions: "Tous postes",
         ageBandLabel: "Âge",
         allAges: "Tous âges",
         u23Only: "U23 (≤ 23)",
@@ -2789,6 +3059,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       selectPlayerA: "Joueur A",
       selectPlayerB: "Joueur B",
       exportPng: "Télécharger la comparaison PNG",
+      exportPlayersPng: "Télécharger le duel joueurs PNG",
       exporting: "Export...",
       exportSuccess: "Comparaison enregistrée.",
       exportError: "Échec de l'export. Réessayez.",
@@ -2801,6 +3072,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       summarySubheading: "Les chiffres clés face à face.",
       playerSummaryHeading: "Comparaison statistique des joueurs",
       playerSummarySubheading: "Indicateurs clés et avancés par 90 minutes face à face.",
+      dualRadarHeading: "Comparaison des centiles par poste (0-99)",
+      dualRadarSubheading: "Rangs centiles de chaque joueur au sein de son poste en QSL (180+ minutes).",
+      dualRadarUnavailable: "Au moins 180 minutes dans une catégorie de radar compatible sont requises.",
+      dualHeatmapHeading: "Cartes d'activité tactique face à face (15 zones)",
+      dualHeatmapSubheading: "Occupation spatiale et répartition des actions des deux joueurs.",
+      playerCardEyebrow: "DUEL SCOUTING · DOHA BANK STARS LEAGUE · 2026-2027",
       rows: {
         rankVsXpts: "Classement vs xPTS",
         rankShort: "Rg",
@@ -2902,8 +3179,23 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
           metricsNote:
             "Seuls les joueurs ayant joué au moins une minute comptent. Les parts affichent N/A si le total est nul.",
         },
+        validation: {
+          title: "4. Calibration empirique et validation Brier Score",
+          p1: "Les probabilités 1N2 et les cumuls sqxG sont confrontés à l'ensemble des matchs terminés de la saison pour mesurer leur calibration réelle.",
+          matchesEvaluatedLabel: "Matchs évalués",
+          goalsVsXgLabel: "Buts réels vs cumul sqxG",
+          brierLabel: "Brier Score multiclasse",
+          skillLabel: "Gain Brier vs taux de base",
+          logLossLabel: "Log-Loss multiclasse",
+          binHeaders: ["Tranche de probabilité", "Issues", "Moy. prédite", "Taux observé"],
+          bins: {
+            underdog_lt30: "Moins de 30 % (outsider)",
+            balanced_30_55: "30 % à 55 % (équilibré)",
+            favorite_gt55: "Plus de 55 % (favori)",
+          },
+        },
         colophon: {
-          title: "4. Périmètre de la plateforme et référence technique",
+          title: "5. Périmètre de la plateforme et référence technique",
           body: "Cette plateforme indépendante d'analyse tactique et de recrutement est conçue pour les analystes, recruteurs et médias sportifs à Doha en arabe, anglais et français, avec affichage strict de N/A dès qu'une mesure manque.",
           youthNote: "L'observatoire U23 s'appuie sur l'année de naissance vérifiée de chaque joueur (nés en 2003 ou après sur la saison 2026-2027) afin de suivre l'intégration des jeunes talents.",
           authorHeading: "Auteur et contact direct",

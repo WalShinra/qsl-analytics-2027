@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-27T15:28:40.262523Z",
+  "generated_at": "2026-12-27T21:31:33.059058Z",
   "qfa_quota_rule": {
     "season": "2026-2027",
     "max_foreign": 5,
@@ -15,13 +15,16 @@
     "xg_against_per_match": 1.82,
     "avg_possession": 50.0,
     "passes_final_third_per_match": 73.85,
-    "big_chances_per_match": 2.71
+    "big_chances_per_match": 2.71,
+    "field_tilt_pct": 49.8,
+    "ppda_proxy": 10.14,
+    "high_turnovers_per_match": 2.81
   },
   "youth_summary": {
     "u23_cutoff_birth_year": 2003,
-    "players_with_birth_year": 277,
-    "total_u23_players": 74,
-    "total_u23_local_players": 37,
+    "players_with_birth_year": 276,
+    "total_u23_players": 73,
+    "total_u23_local_players": 36,
     "u23_minutes_share_pct": 22.41,
     "u23_local_minutes_share_pct": 8.86,
     "u23_goal_involvements": 71
@@ -46,6 +49,9 @@
       "avg_possession": 50.5,
       "passes_final_third_per_match": 71.58,
       "big_chances_per_match": 3.58,
+      "field_tilt_pct": 51.04,
+      "ppda_proxy": 9.44,
+      "high_turnovers_per_match": 2.67,
       "summary": {
         "rank": 1,
         "expected_rank": 2,
@@ -405,7 +411,16 @@
         "big_chances_per_match": 3.58,
         "big_chances_missed_per_match": 1.67,
         "passes_final_third_per_match": 71.58,
-        "avg_possession": 50.5
+        "avg_possession": 50.5,
+        "field_tilt_pct": 51.04,
+        "ppda_proxy": 9.44,
+        "high_turnovers_per_match": 2.67,
+        "long_pass_share_pct": 6.33,
+        "crosses_per_match": 3.92,
+        "avg_first_sub_minute": 59.9,
+        "yellow_cards": 30,
+        "red_cards": 0,
+        "errors_leading_to_goal": 3
       },
       "youth_development": {
         "u23_unique_players": 4,
@@ -501,6 +516,9 @@
       "avg_possession": 60.33,
       "passes_final_third_per_match": 105.42,
       "big_chances_per_match": 2.83,
+      "field_tilt_pct": 64.03,
+      "ppda_proxy": 7.97,
+      "high_turnovers_per_match": 4.67,
       "summary": {
         "rank": 2,
         "expected_rank": 1,
@@ -860,7 +878,16 @@
         "big_chances_per_match": 2.83,
         "big_chances_missed_per_match": 2.22,
         "passes_final_third_per_match": 105.42,
-        "avg_possession": 60.33
+        "avg_possession": 60.33,
+        "field_tilt_pct": 64.03,
+        "ppda_proxy": 7.97,
+        "high_turnovers_per_match": 4.67,
+        "long_pass_share_pct": 5.21,
+        "crosses_per_match": 7.83,
+        "avg_first_sub_minute": 50.9,
+        "yellow_cards": 28,
+        "red_cards": 0,
+        "errors_leading_to_goal": 1
       },
       "youth_development": {
         "u23_unique_players": 9,
@@ -956,6 +983,9 @@
       "avg_possession": 57.17,
       "passes_final_third_per_match": 101.75,
       "big_chances_per_match": 4.83,
+      "field_tilt_pct": 58.52,
+      "ppda_proxy": 9.34,
+      "high_turnovers_per_match": 3.75,
       "summary": {
         "rank": 3,
         "expected_rank": 3,
@@ -1315,7 +1345,16 @@
         "big_chances_per_match": 4.83,
         "big_chances_missed_per_match": 2.5,
         "passes_final_third_per_match": 101.75,
-        "avg_possession": 57.17
+        "avg_possession": 57.17,
+        "field_tilt_pct": 58.52,
+        "ppda_proxy": 9.34,
+        "high_turnovers_per_match": 3.75,
+        "long_pass_share_pct": 5.69,
+        "crosses_per_match": 5.33,
+        "avg_first_sub_minute": 58.1,
+        "yellow_cards": 25,
+        "red_cards": 2,
+        "errors_leading_to_goal": 3
       },
       "youth_development": {
         "u23_unique_players": 4,
@@ -1411,6 +1450,9 @@
       "avg_possession": 54.67,
       "passes_final_third_per_match": 75.08,
       "big_chances_per_match": 3.42,
+      "field_tilt_pct": 55.77,
+      "ppda_proxy": 10.03,
+      "high_turnovers_per_match": 2.75,
       "summary": {
         "rank": 4,
         "expected_rank": 5,
@@ -1770,7 +1812,16 @@
         "big_chances_per_match": 3.42,
         "big_chances_missed_per_match": 2.45,
         "passes_final_third_per_match": 75.08,
-        "avg_possession": 54.67
+        "avg_possession": 54.67,
+        "field_tilt_pct": 55.77,
+        "ppda_proxy": 10.03,
+        "high_turnovers_per_match": 2.75,
+        "long_pass_share_pct": 5.22,
+        "crosses_per_match": 3.75,
+        "avg_first_sub_minute": 59.8,
+        "yellow_cards": 37,
+        "red_cards": 3,
+        "errors_leading_to_goal": 2
       },
       "youth_development": {
         "u23_unique_players": 3,
@@ -1866,6 +1917,9 @@
       "avg_possession": 47.58,
       "passes_final_third_per_match": 52.42,
       "big_chances_per_match": 2.0,
+      "field_tilt_pct": 44.36,
+      "ppda_proxy": 9.38,
+      "high_turnovers_per_match": 2.09,
       "summary": {
         "rank": 5,
         "expected_rank": 9,
@@ -1945,7 +1999,7 @@
             "goal_involvements_share_pct": 20.0
           },
           "local": {
-            "unique_players": 10,
+            "unique_players": 9,
             "appearances": 80,
             "minutes_played": 3975,
             "minutes_share_pct": 33.73,
@@ -1967,7 +2021,7 @@
             "goal_involvements_share_pct": 73.33
           },
           "local": {
-            "unique_players": 10,
+            "unique_players": 9,
             "appearances": 80,
             "minutes_played": 3975,
             "minutes_share_pct": 33.73,
@@ -2225,11 +2279,20 @@
         "big_chances_per_match": 2.0,
         "big_chances_missed_per_match": 0.91,
         "passes_final_third_per_match": 52.42,
-        "avg_possession": 47.58
+        "avg_possession": 47.58,
+        "field_tilt_pct": 44.36,
+        "ppda_proxy": 9.38,
+        "high_turnovers_per_match": 2.09,
+        "long_pass_share_pct": 6.26,
+        "crosses_per_match": 2.83,
+        "avg_first_sub_minute": 63.2,
+        "yellow_cards": 25,
+        "red_cards": 0,
+        "errors_leading_to_goal": 2
       },
       "youth_development": {
-        "u23_unique_players": 12,
-        "u23_local_players": 5,
+        "u23_unique_players": 11,
+        "u23_local_players": 4,
         "u23_minutes": 4373,
         "u23_local_minutes": 640,
         "u23_minutes_share_pct": 37.11,
@@ -2321,6 +2384,9 @@
       "avg_possession": 50.25,
       "passes_final_third_per_match": 80.5,
       "big_chances_per_match": 2.33,
+      "field_tilt_pct": 52.76,
+      "ppda_proxy": 10.17,
+      "high_turnovers_per_match": 2.42,
       "summary": {
         "rank": 6,
         "expected_rank": 7,
@@ -2680,7 +2746,16 @@
         "big_chances_per_match": 2.33,
         "big_chances_missed_per_match": 1.45,
         "passes_final_third_per_match": 80.5,
-        "avg_possession": 50.25
+        "avg_possession": 50.25,
+        "field_tilt_pct": 52.76,
+        "ppda_proxy": 10.17,
+        "high_turnovers_per_match": 2.42,
+        "long_pass_share_pct": 7.3,
+        "crosses_per_match": 4.5,
+        "avg_first_sub_minute": 60.4,
+        "yellow_cards": 25,
+        "red_cards": 0,
+        "errors_leading_to_goal": 3
       },
       "youth_development": {
         "u23_unique_players": 7,
@@ -2776,6 +2851,9 @@
       "avg_possession": 49.58,
       "passes_final_third_per_match": 84.67,
       "big_chances_per_match": 2.42,
+      "field_tilt_pct": 50.07,
+      "ppda_proxy": 10.16,
+      "high_turnovers_per_match": 2.92,
       "summary": {
         "rank": 7,
         "expected_rank": 6,
@@ -3135,7 +3213,16 @@
         "big_chances_per_match": 2.42,
         "big_chances_missed_per_match": 1.8,
         "passes_final_third_per_match": 84.67,
-        "avg_possession": 49.58
+        "avg_possession": 49.58,
+        "field_tilt_pct": 50.07,
+        "ppda_proxy": 10.16,
+        "high_turnovers_per_match": 2.92,
+        "long_pass_share_pct": 5.93,
+        "crosses_per_match": 5.83,
+        "avg_first_sub_minute": 58.6,
+        "yellow_cards": 22,
+        "red_cards": 0,
+        "errors_leading_to_goal": 3
       },
       "youth_development": {
         "u23_unique_players": 5,
@@ -3231,6 +3318,9 @@
       "avg_possession": 53.08,
       "passes_final_third_per_match": 67.83,
       "big_chances_per_match": 2.33,
+      "field_tilt_pct": 50.44,
+      "ppda_proxy": 8.73,
+      "high_turnovers_per_match": 1.92,
       "summary": {
         "rank": 8,
         "expected_rank": 4,
@@ -3590,7 +3680,16 @@
         "big_chances_per_match": 2.33,
         "big_chances_missed_per_match": 1.5,
         "passes_final_third_per_match": 67.83,
-        "avg_possession": 53.08
+        "avg_possession": 53.08,
+        "field_tilt_pct": 50.44,
+        "ppda_proxy": 8.73,
+        "high_turnovers_per_match": 1.92,
+        "long_pass_share_pct": 6.47,
+        "crosses_per_match": 6.83,
+        "avg_first_sub_minute": 55.9,
+        "yellow_cards": 24,
+        "red_cards": 1,
+        "errors_leading_to_goal": 1
       },
       "youth_development": {
         "u23_unique_players": 6,
@@ -3686,6 +3785,9 @@
       "avg_possession": 52.0,
       "passes_final_third_per_match": 89.75,
       "big_chances_per_match": 2.92,
+      "field_tilt_pct": 51.71,
+      "ppda_proxy": 10.37,
+      "high_turnovers_per_match": 2.5,
       "summary": {
         "rank": 9,
         "expected_rank": 8,
@@ -4045,7 +4147,16 @@
         "big_chances_per_match": 2.92,
         "big_chances_missed_per_match": 1.91,
         "passes_final_third_per_match": 89.75,
-        "avg_possession": 52.0
+        "avg_possession": 52.0,
+        "field_tilt_pct": 51.71,
+        "ppda_proxy": 10.37,
+        "high_turnovers_per_match": 2.5,
+        "long_pass_share_pct": 6.69,
+        "crosses_per_match": 4.33,
+        "avg_first_sub_minute": 52.7,
+        "yellow_cards": 19,
+        "red_cards": 0,
+        "errors_leading_to_goal": 4
       },
       "youth_development": {
         "u23_unique_players": 8,
@@ -4141,6 +4252,9 @@
       "avg_possession": 43.92,
       "passes_final_third_per_match": 53.58,
       "big_chances_per_match": 2.25,
+      "field_tilt_pct": 40.05,
+      "ppda_proxy": 12.16,
+      "high_turnovers_per_match": 2.5,
       "summary": {
         "rank": 10,
         "expected_rank": 10,
@@ -4500,7 +4614,16 @@
         "big_chances_per_match": 2.25,
         "big_chances_missed_per_match": 1.0,
         "passes_final_third_per_match": 53.58,
-        "avg_possession": 43.92
+        "avg_possession": 43.92,
+        "field_tilt_pct": 40.05,
+        "ppda_proxy": 12.16,
+        "high_turnovers_per_match": 2.5,
+        "long_pass_share_pct": 5.97,
+        "crosses_per_match": 3.5,
+        "avg_first_sub_minute": 56.2,
+        "yellow_cards": 25,
+        "red_cards": 1,
+        "errors_leading_to_goal": 1
       },
       "youth_development": {
         "u23_unique_players": 4,
@@ -4596,6 +4719,9 @@
       "avg_possession": 41.75,
       "passes_final_third_per_match": 55.5,
       "big_chances_per_match": 2.5,
+      "field_tilt_pct": 41.6,
+      "ppda_proxy": 10.87,
+      "high_turnovers_per_match": 3.09,
       "summary": {
         "rank": 11,
         "expected_rank": 11,
@@ -4955,7 +5081,16 @@
         "big_chances_per_match": 2.5,
         "big_chances_missed_per_match": 1.58,
         "passes_final_third_per_match": 55.5,
-        "avg_possession": 41.75
+        "avg_possession": 41.75,
+        "field_tilt_pct": 41.6,
+        "ppda_proxy": 10.87,
+        "high_turnovers_per_match": 3.09,
+        "long_pass_share_pct": 8.25,
+        "crosses_per_match": 3.83,
+        "avg_first_sub_minute": 53.8,
+        "yellow_cards": 30,
+        "red_cards": 4,
+        "errors_leading_to_goal": 2
       },
       "youth_development": {
         "u23_unique_players": 7,
@@ -5051,6 +5186,9 @@
       "avg_possession": 39.17,
       "passes_final_third_per_match": 48.08,
       "big_chances_per_match": 1.17,
+      "field_tilt_pct": 37.26,
+      "ppda_proxy": 13.06,
+      "high_turnovers_per_match": 2.5,
       "summary": {
         "rank": 12,
         "expected_rank": 12,
@@ -5410,7 +5548,16 @@
         "big_chances_per_match": 1.17,
         "big_chances_missed_per_match": 0.83,
         "passes_final_third_per_match": 48.08,
-        "avg_possession": 39.17
+        "avg_possession": 39.17,
+        "field_tilt_pct": 37.26,
+        "ppda_proxy": 13.06,
+        "high_turnovers_per_match": 2.5,
+        "long_pass_share_pct": 8.22,
+        "crosses_per_match": 2.58,
+        "avg_first_sub_minute": 51.8,
+        "yellow_cards": 22,
+        "red_cards": 1,
+        "errors_leading_to_goal": 5
       },
       "youth_development": {
         "u23_unique_players": 5,

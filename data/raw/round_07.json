@@ -67,6 +67,34 @@
       "passes_final_third_away": 151,
       "key_passes_home": 1,
       "key_passes_away": 21,
+      "total_passes_home": 356,
+      "total_passes_away": 690,
+      "passes_own_half_home": 238,
+      "passes_own_half_away": 229,
+      "passes_opp_half_home": 123,
+      "passes_opp_half_away": 478,
+      "final_third_recoveries_home": 1,
+      "final_third_recoveries_away": 6,
+      "long_passes_home": 20,
+      "long_passes_away": 27,
+      "crosses_completed_home": 0,
+      "crosses_completed_away": 4,
+      "tackles_home": 8,
+      "tackles_away": 13,
+      "interceptions_home": 11,
+      "interceptions_away": 13,
+      "fouls_home": 4,
+      "fouls_away": 18,
+      "corners_home": 0,
+      "corners_away": 9,
+      "yellow_cards_home": 0,
+      "yellow_cards_away": 0,
+      "red_cards_home": 0,
+      "red_cards_away": 0,
+      "errors_leading_to_goal_home": null,
+      "errors_leading_to_goal_away": null,
+      "first_sub_minute_home": 46,
+      "first_sub_minute_away": 46,
       "formation_home": "4-2-3-1",
       "formation_away": "4-2-3-1",
       "goals": [
@@ -130,6 +158,7 @@
       "players": [
         {
           "player_id": "10396391",
+          "athlete_id": "65105",
           "name": "Shehab Ellethy",
           "name_ar": "شهاب الليثي",
           "team_id": "al-shahaniya",
@@ -165,6 +194,7 @@
         },
         {
           "player_id": "6438695",
+          "athlete_id": "55462",
           "name": "Bahaa Ellethy",
           "name_ar": "بهاء ممدوح الليثي",
           "team_id": "al-shahaniya",
@@ -200,6 +230,7 @@
         },
         {
           "player_id": "3509038",
+          "athlete_id": "68285",
           "name": "Zvonimir Sarlija",
           "name_ar": "زفونيمير سارليا",
           "team_id": "al-shahaniya",
@@ -235,6 +266,7 @@
         },
         {
           "player_id": "343397",
+          "athlete_id": "5201",
           "name": "Sven Van Beek",
           "name_ar": "سفين فان بيك",
           "team_id": "al-shahaniya",
@@ -270,6 +302,7 @@
         },
         {
           "player_id": "66398963",
+          "athlete_id": "116049",
           "name": "Abdulla Al Sulaiti",
           "name_ar": "عبدالله عيسى السليطي",
           "team_id": "al-shahaniya",
@@ -305,6 +338,7 @@
         },
         {
           "player_id": "62289546",
+          "athlete_id": "102538",
           "name": "Álvaro Sanz",
           "name_ar": "ألفارو سانز",
           "team_id": "al-shahaniya",
@@ -340,6 +374,7 @@
         },
         {
           "player_id": "3235996",
+          "athlete_id": "65567",
           "name": "Mohammad Sayyar",
           "name_ar": "محمد سيار",
           "team_id": "al-shahaniya",
@@ -375,6 +410,7 @@
         },
         {
           "player_id": "67776560",
+          "athlete_id": "137888",
           "name": "Jawad El Jemili",
           "name_ar": "جواد الجميل",
           "team_id": "al-shahaniya",
@@ -410,6 +446,7 @@
         },
         {
           "player_id": "56480104",
+          "athlete_id": "91280",
           "name": "Moameen Mutasem",
           "name_ar": "مؤمن معتصم",
           "team_id": "al-shahaniya",
@@ -445,6 +482,7 @@
         },
         {
           "player_id": "62986601",
+          "athlete_id": "110510",
           "name": "Mohamed Surag",
           "name_ar": "محمد سراج",
           "team_id": "al-shahaniya",
@@ -480,6 +518,7 @@
         },
         {
           "player_id": "70840862",
+          "athlete_id": "145370",
           "name": "Abdoulaye Traoré",
           "name_ar": "عبدالله تراوري",
           "team_id": "al-shahaniya",
@@ -515,6 +554,7 @@
         },
         {
           "player_id": "66391540",
+          "athlete_id": "116900",
           "name": "Adel Al Sulimane",
           "name_ar": "عادل السليماني",
           "team_id": "al-shahaniya",
@@ -550,6 +590,7 @@
         },
         {
           "player_id": "66469086",
+          "athlete_id": "117056",
           "name": "Yousuf Al-Raeesi",
           "name_ar": "يوسف الرئيسي",
           "team_id": "al-shahaniya",
@@ -585,6 +626,7 @@
         },
         {
           "player_id": "355140",
+          "athlete_id": "12833",
           "name": "Khalid Muftah",
           "name_ar": "خالد مفتاح",
           "team_id": "al-shahaniya",
@@ -620,6 +662,7 @@
         },
         {
           "player_id": "47319920",
+          "athlete_id": "115887",
           "name": "Ali Qaderi",
           "name_ar": "علي قادري",
           "team_id": "al-shahaniya",
@@ -655,6 +698,7 @@
         },
         {
           "player_id": "59364649",
+          "athlete_id": "95422",
           "name": "Lucas Gabriel",
           "name_ar": "لوكاس غابرييل",
           "team_id": "al-shahaniya",
@@ -690,6 +734,7 @@
         },
         {
           "player_id": "4645736",
+          "athlete_id": "55356",
           "name": "Meshaal Barsham",
           "name_ar": "مشعل برشم",
           "team_id": "al-sadd",
@@ -725,6 +770,7 @@
         },
         {
           "player_id": "2346710",
+          "athlete_id": "50888",
           "name": "Paulo Otávio",
           "name_ar": "باولو اوتافيو",
           "team_id": "al-sadd",
@@ -760,6 +806,7 @@
         },
         {
           "player_id": "218677",
+          "athlete_id": "12832",
           "name": "Boualem Khoukhi",
           "name_ar": "بوعلام خوخي",
           "team_id": "al-sadd",
@@ -795,6 +842,7 @@
         },
         {
           "player_id": "681242",
+          "athlete_id": "61805",
           "name": "Tarek Salman",
           "name_ar": "طارق سلمان",
           "team_id": "al-sadd",
@@ -830,6 +878,7 @@
         },
         {
           "player_id": "66682362",
+          "athlete_id": "136922",
           "name": "Younes El Hannach",
           "name_ar": "يونس الحناش",
           "team_id": "al-sadd",
@@ -865,6 +914,7 @@
         },
         {
           "player_id": "404218",
+          "athlete_id": "38840",
           "name": "Claudinho",
           "name_ar": "كلاودينهو",
           "team_id": "al-sadd",
@@ -900,6 +950,7 @@
         },
         {
           "player_id": "15496954",
+          "athlete_id": "66347",
           "name": "Mohamed Camara",
           "name_ar": "محمد كامارا",
           "team_id": "al-sadd",
@@ -935,6 +986,7 @@
         },
         {
           "player_id": "613844",
+          "athlete_id": "44951",
           "name": "Akram Afif",
           "name_ar": "أكرم عفيف",
           "team_id": "al-sadd",
@@ -970,6 +1022,7 @@
         },
         {
           "player_id": "66391261",
+          "athlete_id": "115765",
           "name": "Mohamed Al-Mannai",
           "name_ar": "محمد مناعي",
           "team_id": "al-sadd",
@@ -1005,6 +1058,7 @@
         },
         {
           "player_id": "56162394",
+          "athlete_id": "91486",
           "name": "Giovani",
           "name_ar": "جيوفاني",
           "team_id": "al-sadd",
@@ -1040,6 +1094,7 @@
         },
         {
           "player_id": "120007",
+          "athlete_id": "5517",
           "name": "Roberto Firmino",
           "name_ar": "روبيرتو فيرمينو",
           "team_id": "al-sadd",
@@ -1075,6 +1130,7 @@
         },
         {
           "player_id": "10120332",
+          "athlete_id": "61723",
           "name": "Hasan Al-Haydos",
           "name_ar": "حسن الهيدوس‎",
           "team_id": "al-sadd",
@@ -1110,6 +1166,7 @@
         },
         {
           "player_id": "63037150",
+          "athlete_id": "110378",
           "name": "Abdullah Badr Al Yazidi",
           "name_ar": "عبد الله بدر اليزيدي",
           "team_id": "al-sadd",
@@ -1145,6 +1202,7 @@
         },
         {
           "player_id": "3227437",
+          "athlete_id": "54227",
           "name": "Pedro Miguel",
           "name_ar": "بيدرو ميغيل كوريا",
           "team_id": "al-sadd",
@@ -1180,6 +1238,7 @@
         },
         {
           "player_id": "6568127",
+          "athlete_id": "67249",
           "name": "Mohammed Waad",
           "name_ar": "محمد وعد",
           "team_id": "al-sadd",
@@ -1215,6 +1274,7 @@
         },
         {
           "player_id": "39433433",
+          "athlete_id": "72828",
           "name": "Mustafa Mashaal",
           "name_ar": "مصطفى مشعل",
           "team_id": "al-sadd",
@@ -1314,6 +1374,34 @@
       "passes_final_third_away": 114,
       "key_passes_home": 12,
       "key_passes_away": 17,
+      "total_passes_home": 275,
+      "total_passes_away": 460,
+      "passes_own_half_home": 108,
+      "passes_own_half_away": 163,
+      "passes_opp_half_home": 179,
+      "passes_opp_half_away": 326,
+      "final_third_recoveries_home": 0,
+      "final_third_recoveries_away": 2,
+      "long_passes_home": 20,
+      "long_passes_away": 19,
+      "crosses_completed_home": 5,
+      "crosses_completed_away": 7,
+      "tackles_home": 5,
+      "tackles_away": 9,
+      "interceptions_home": 8,
+      "interceptions_away": 4,
+      "fouls_home": 12,
+      "fouls_away": 9,
+      "corners_home": 6,
+      "corners_away": 13,
+      "yellow_cards_home": 1,
+      "yellow_cards_away": 0,
+      "red_cards_home": 0,
+      "red_cards_away": 0,
+      "errors_leading_to_goal_home": null,
+      "errors_leading_to_goal_away": null,
+      "first_sub_minute_home": 59,
+      "first_sub_minute_away": 58,
       "formation_home": "4-2-3-1",
       "formation_away": "4-1-4-1",
       "goals": [
@@ -1377,6 +1465,7 @@
       "players": [
         {
           "player_id": "50431467",
+          "athlete_id": "80506",
           "name": "Khalifa N'Diaye",
           "name_ar": "خليفة بابكر ندياي",
           "team_id": "al-gharafa",
@@ -1412,6 +1501,7 @@
         },
         {
           "player_id": "62966733",
+          "athlete_id": "110355",
           "name": "Saifeldeen Fadlalla",
           "name_ar": "سيف الدين فضل الله",
           "team_id": "al-gharafa",
@@ -1447,6 +1537,7 @@
         },
         {
           "player_id": "1765553",
+          "athlete_id": "55293",
           "name": "Dame Traore",
           "name_ar": "ديم تراوري",
           "team_id": "al-gharafa",
@@ -1482,6 +1573,7 @@
         },
         {
           "player_id": "67752387",
+          "athlete_id": "132087",
           "name": "Seydou Sano",
           "name_ar": "سيدو سانو",
           "team_id": "al-gharafa",
@@ -1517,6 +1609,7 @@
         },
         {
           "player_id": "6152292",
+          "athlete_id": "55819",
           "name": "Amro Surag",
           "name_ar": "عمرو سراج",
           "team_id": "al-gharafa",
@@ -1552,6 +1645,7 @@
         },
         {
           "player_id": "46866788",
+          "athlete_id": "73269",
           "name": "Fabricio Diaz",
           "name_ar": "فابريسيو دياز",
           "team_id": "al-gharafa",
@@ -1587,6 +1681,7 @@
         },
         {
           "player_id": "66528866",
+          "athlete_id": "117066",
           "name": "Ayoub Al-Oui",
           "name_ar": "أيوب العلوي",
           "team_id": "al-gharafa",
@@ -1622,6 +1717,7 @@
         },
         {
           "player_id": "97262",
+          "athlete_id": "760",
           "name": "Yacine Brahimi",
           "name_ar": "ياسين براهيمي",
           "team_id": "al-gharafa",
@@ -1657,6 +1753,7 @@
         },
         {
           "player_id": "2576359",
+          "athlete_id": "41394",
           "name": "Ismael Bennacer",
           "name_ar": "إسماعيل بن ناصر",
           "team_id": "al-gharafa",
@@ -1692,6 +1789,7 @@
         },
         {
           "player_id": "982966",
+          "athlete_id": "39302",
           "name": "Adam Ounas",
           "name_ar": "آدم وناس",
           "team_id": "al-gharafa",
@@ -1727,6 +1825,7 @@
         },
         {
           "player_id": "70880219",
+          "athlete_id": "137978",
           "name": "Hassan Aladin",
           "name_ar": "علاء الدين حسن",
           "team_id": "al-gharafa",
@@ -1762,6 +1861,7 @@
         },
         {
           "player_id": "3217507",
+          "athlete_id": "55815",
           "name": "Abdulrahman Faiz Al Rashidi",
           "name_ar": "عبدالرحمن الرشيدي",
           "team_id": "al-gharafa",
@@ -1797,6 +1897,7 @@
         },
         {
           "player_id": "1206575",
+          "athlete_id": "51372",
           "name": "Florinel Coman",
           "name_ar": "فلورينيل كومان",
           "team_id": "al-gharafa",
@@ -1832,6 +1933,7 @@
         },
         {
           "player_id": "356709",
+          "athlete_id": "13364",
           "name": "Hyun-Soo Jang",
           "name_ar": "جانغ هيون سو",
           "team_id": "al-gharafa",
@@ -1867,6 +1969,7 @@
         },
         {
           "player_id": "66391638",
+          "athlete_id": "115910",
           "name": "Mohamed Lingliz",
           "name_ar": "محمد لينجليز",
           "team_id": "al-ahli",
@@ -1902,6 +2005,7 @@
         },
         {
           "player_id": "76799040",
+          "athlete_id": "191514",
           "name": "Ghanem Al-Minhali",
           "name_ar": "غانم بخيث المنهالي",
           "team_id": "al-ahli",
@@ -1937,6 +2041,7 @@
         },
         {
           "player_id": "67771755",
+          "athlete_id": "127391",
           "name": "Ayoub Amraoui",
           "name_ar": "أيوب عمراوي",
           "team_id": "al-ahli",
@@ -1972,6 +2077,7 @@
         },
         {
           "player_id": "49569405",
+          "athlete_id": "78125",
           "name": "Robin Tihi",
           "name_ar": "روبن تيهي",
           "team_id": "al-ahli",
@@ -2007,6 +2113,7 @@
         },
         {
           "player_id": "67874330",
+          "athlete_id": "129708",
           "name": "Ahmed Reyed",
           "name_ar": "أحمد رياض",
           "team_id": "al-ahli",
@@ -2042,6 +2149,7 @@
         },
         {
           "player_id": "6235435",
+          "athlete_id": "54839",
           "name": "Driss Fettouhi",
           "name_ar": "إدريس فتوحي",
           "team_id": "al-ahli",
@@ -2077,6 +2185,7 @@
         },
         {
           "player_id": "906857",
+          "athlete_id": "45429",
           "name": "Naim Sliti",
           "name_ar": "نعيم السليتي",
           "team_id": "al-ahli",
@@ -2112,6 +2221,7 @@
         },
         {
           "player_id": "169621",
+          "athlete_id": "672",
           "name": "Julian Draxler",
           "name_ar": "جوليان دراكسلر",
           "team_id": "al-ahli",
@@ -2147,6 +2257,7 @@
         },
         {
           "player_id": "372827",
+          "athlete_id": "1986",
           "name": "Benjamin Bourigeaud",
           "name_ar": "بينجامين بوريجايد",
           "team_id": "al-ahli",
@@ -2182,6 +2293,7 @@
         },
         {
           "player_id": "223921",
+          "athlete_id": "12837",
           "name": "Ismail Mohamad",
           "name_ar": "إسماعيل محمد",
           "team_id": "al-ahli",
@@ -2217,6 +2329,7 @@
         },
         {
           "player_id": "3219504",
+          "athlete_id": "48399",
           "name": "Erik Expósito",
           "name_ar": "إريك إكسبوسيتو",
           "team_id": "al-ahli",
@@ -2252,6 +2365,7 @@
         },
         {
           "player_id": "76789209",
+          "athlete_id": "191538",
           "name": "Younes Abdelrahman",
           "name_ar": "يونس حسين ياسر",
           "team_id": "al-ahli",
@@ -2287,6 +2401,7 @@
         },
         {
           "player_id": "66405901",
+          "athlete_id": "115833",
           "name": "Hamad Mansour",
           "name_ar": "حمد منصور",
           "team_id": "al-ahli",
@@ -2322,6 +2437,7 @@
         },
         {
           "player_id": "415833",
+          "athlete_id": "39718",
           "name": "Luiz Ceará",
           "name_ar": "لويز سيارا",
           "team_id": "al-ahli",
@@ -2357,6 +2473,7 @@
         },
         {
           "player_id": "66591746",
+          "athlete_id": "117069",
           "name": "Suhaib Gannan",
           "name_ar": "صهيب جنان",
           "team_id": "al-ahli",
@@ -2392,6 +2509,7 @@
         },
         {
           "player_id": "67696734",
+          "athlete_id": "126410",
           "name": "Zinedine Sassi",
           "name_ar": "زين الدين ساسي",
           "team_id": "al-ahli",
@@ -2491,6 +2609,34 @@
       "passes_final_third_away": 35,
       "key_passes_home": 11,
       "key_passes_away": 7,
+      "total_passes_home": 538,
+      "total_passes_away": 248,
+      "passes_own_half_home": 205,
+      "passes_own_half_away": 115,
+      "passes_opp_half_home": 362,
+      "passes_opp_half_away": 135,
+      "final_third_recoveries_home": 3,
+      "final_third_recoveries_away": 2,
+      "long_passes_home": 37,
+      "long_passes_away": 23,
+      "crosses_completed_home": 7,
+      "crosses_completed_away": 1,
+      "tackles_home": 7,
+      "tackles_away": 9,
+      "interceptions_home": 11,
+      "interceptions_away": 14,
+      "fouls_home": 5,
+      "fouls_away": 10,
+      "corners_home": 8,
+      "corners_away": 1,
+      "yellow_cards_home": 2,
+      "yellow_cards_away": 2,
+      "red_cards_home": 0,
+      "red_cards_away": 0,
+      "errors_leading_to_goal_home": 0,
+      "errors_leading_to_goal_away": 1,
+      "first_sub_minute_home": 60,
+      "first_sub_minute_away": 72,
       "formation_home": "4-2-3-1",
       "formation_away": "4-4-2",
       "goals": [
@@ -2568,6 +2714,7 @@
       "players": [
         {
           "player_id": "66406069",
+          "athlete_id": "116733",
           "name": "Babacar Seck",
           "name_ar": "بابكر سيك",
           "team_id": "al-shamal",
@@ -2603,6 +2750,7 @@
         },
         {
           "player_id": "353680",
+          "athlete_id": "12824",
           "name": "Abdelkarim Hassan",
           "name_ar": "عبدالكريم حسن",
           "team_id": "al-shamal",
@@ -2638,6 +2786,7 @@
         },
         {
           "player_id": "349020",
+          "athlete_id": "43324",
           "name": "Pablo Marí",
           "name_ar": "بابلو ماري",
           "team_id": "al-shamal",
@@ -2673,6 +2822,7 @@
         },
         {
           "player_id": "6441779",
+          "athlete_id": "55360",
           "name": "Ahmed Suhail",
           "name_ar": "أحمد سهيل",
           "team_id": "al-shamal",
@@ -2708,6 +2858,7 @@
         },
         {
           "player_id": "472865",
+          "athlete_id": "54232",
           "name": "Musab Khoder",
           "name_ar": "مصعب خضر",
           "team_id": "al-shamal",
@@ -2743,6 +2894,7 @@
         },
         {
           "player_id": "273282",
+          "athlete_id": "10520",
           "name": "Tiago Silva",
           "name_ar": "تياجو سيلفا",
           "team_id": "al-shamal",
@@ -2778,6 +2930,7 @@
         },
         {
           "player_id": "70868419",
+          "athlete_id": "137012",
           "name": "Nassim Benaissa",
           "name_ar": "نسيم بنعيسى",
           "team_id": "al-shamal",
@@ -2813,6 +2966,7 @@
         },
         {
           "player_id": "7630360",
+          "athlete_id": "61941",
           "name": "Mohamed Ben Romdhane",
           "name_ar": "محمد علي بن رمضان",
           "team_id": "al-shamal",
@@ -2848,6 +3002,7 @@
         },
         {
           "player_id": "430067",
+          "athlete_id": "12838",
           "name": "Ali Asad",
           "name_ar": "علي أسد",
           "team_id": "al-shamal",
@@ -2883,6 +3038,7 @@
         },
         {
           "player_id": "331904",
+          "athlete_id": "764",
           "name": "Riyad Mahrez",
           "name_ar": "رياض محرز",
           "team_id": "al-shamal",
@@ -2918,6 +3074,7 @@
         },
         {
           "player_id": "1397816",
+          "athlete_id": "46390",
           "name": "Baghdad Bounedjah",
           "name_ar": "بغداد بونجاح",
           "team_id": "al-shamal",
@@ -2953,6 +3110,7 @@
         },
         {
           "player_id": "66406085",
+          "athlete_id": "116758",
           "name": "Fahad Waad",
           "name_ar": "فهد وعد البياتي",
           "team_id": "al-shamal",
@@ -2988,6 +3146,7 @@
         },
         {
           "player_id": "66405894",
+          "athlete_id": "115822",
           "name": "Omar Ali",
           "name_ar": "عمر علي",
           "team_id": "al-shamal",
@@ -3023,6 +3182,7 @@
         },
         {
           "player_id": "3161651",
+          "athlete_id": "65573",
           "name": "Álex Collado",
           "name_ar": "أليكس كويادو",
           "team_id": "al-shamal",
@@ -3058,6 +3218,7 @@
         },
         {
           "player_id": "541756",
+          "athlete_id": "5878",
           "name": "Jeison Murillo",
           "name_ar": "جيسون موريللو",
           "team_id": "al-shamal",
@@ -3093,6 +3254,7 @@
         },
         {
           "player_id": "376789",
+          "athlete_id": "2266",
           "name": "Wesley Said",
           "name_ar": "وسلي سعيد",
           "team_id": "al-shamal",
@@ -3128,6 +3290,7 @@
         },
         {
           "player_id": "72047541",
+          "athlete_id": "157437",
           "name": "Ali Nader Mahmoud",
           "name_ar": "على نادر",
           "team_id": "qatar-sc",
@@ -3163,6 +3326,7 @@
         },
         {
           "player_id": "10347029",
+          "athlete_id": "67247",
           "name": "Eisa Palangi",
           "name_ar": "عيسى أحمد",
           "team_id": "qatar-sc",
@@ -3198,6 +3362,7 @@
         },
         {
           "player_id": "67739799",
+          "athlete_id": "132053",
           "name": "Ali Saoudi",
           "name_ar": "علي سعودي",
           "team_id": "qatar-sc",
@@ -3233,6 +3398,7 @@
         },
         {
           "player_id": "77150627",
+          "athlete_id": "218374",
           "name": "Serigne Fallou Diouf",
           "name_ar": "سيرين فالو ديوف",
           "team_id": "qatar-sc",
@@ -3268,6 +3434,7 @@
         },
         {
           "player_id": "8433788",
+          "athlete_id": "67228",
           "name": "Nasir Baksh",
           "name_ar": "ناصر بير بخش",
           "team_id": "qatar-sc",
@@ -3303,6 +3470,7 @@
         },
         {
           "player_id": "895212",
+          "athlete_id": "27482",
           "name": "Yohan Boli",
           "name_ar": "يوهان بولي",
           "team_id": "qatar-sc",
@@ -3338,6 +3506,7 @@
         },
         {
           "player_id": "2579143",
+          "athlete_id": "41414",
           "name": "Niall Mason",
           "name_ar": "نيال ميسون",
           "team_id": "qatar-sc",
@@ -3373,6 +3542,7 @@
         },
         {
           "player_id": "50461096",
+          "athlete_id": "83670",
           "name": "Abdullah Maarafiya",
           "name_ar": "عبدالله حسن معرفيه",
           "team_id": "qatar-sc",
@@ -3408,6 +3578,7 @@
         },
         {
           "player_id": "75400764",
+          "athlete_id": "177445",
           "name": "Said Brahmi",
           "name_ar": "سعيد براهيمي",
           "team_id": "qatar-sc",
@@ -3443,6 +3614,7 @@
         },
         {
           "player_id": "3800395",
+          "athlete_id": "50810",
           "name": "João Pedro dos Santos",
           "name_ar": "جواو بيدرو",
           "team_id": "qatar-sc",
@@ -3478,6 +3650,7 @@
         },
         {
           "player_id": "68057117",
+          "athlete_id": "133061",
           "name": "Pau Prim",
           "name_ar": "باو برايم",
           "team_id": "qatar-sc",
@@ -3513,6 +3686,7 @@
         },
         {
           "player_id": "542445",
+          "athlete_id": "6753",
           "name": "Ataa Jaber",
           "name_ar": "عطاء جابر",
           "team_id": "qatar-sc",
@@ -3548,6 +3722,7 @@
         },
         {
           "player_id": "66405900",
+          "athlete_id": "115832",
           "name": "Yaseen Lafrid",
           "name_ar": "ياسين عبدالله لفريد",
           "team_id": "qatar-sc",
@@ -3583,6 +3758,7 @@
         },
         {
           "player_id": "10347030",
+          "athlete_id": "67233",
           "name": "Abdulrasheed Ibrahim",
           "name_ar": "عبد الرشيد إبراهيم",
           "team_id": "qatar-sc",
@@ -3682,6 +3858,34 @@
       "passes_final_third_away": 166,
       "key_passes_home": 3,
       "key_passes_away": 23,
+      "total_passes_home": 274,
+      "total_passes_away": 598,
+      "passes_own_half_home": 194,
+      "passes_own_half_away": 161,
+      "passes_opp_half_home": 87,
+      "passes_opp_half_away": 459,
+      "final_third_recoveries_home": 0,
+      "final_third_recoveries_away": 5,
+      "long_passes_home": 19,
+      "long_passes_away": 38,
+      "crosses_completed_home": 2,
+      "crosses_completed_away": 4,
+      "tackles_home": 7,
+      "tackles_away": 11,
+      "interceptions_home": 8,
+      "interceptions_away": 4,
+      "fouls_home": 4,
+      "fouls_away": 17,
+      "corners_home": 1,
+      "corners_away": 10,
+      "yellow_cards_home": 0,
+      "yellow_cards_away": 1,
+      "red_cards_home": 1,
+      "red_cards_away": 0,
+      "errors_leading_to_goal_home": null,
+      "errors_leading_to_goal_away": null,
+      "first_sub_minute_home": 41,
+      "first_sub_minute_away": 46,
       "formation_home": "4-2-3-1",
       "formation_away": "4-1-4-1",
       "goals": [
@@ -3787,6 +3991,7 @@
       "players": [
         {
           "player_id": "66656229",
+          "athlete_id": "117574",
           "name": "Youssef Mohamed Sayed",
           "name_ar": "يوسف سيد",
           "team_id": "al-sailiya",
@@ -3822,6 +4027,7 @@
         },
         {
           "player_id": "350173",
+          "athlete_id": "12822",
           "name": "Ibrahim Majed",
           "name_ar": "إبراهيم ماجد",
           "team_id": "al-sailiya",
@@ -3857,6 +4063,7 @@
         },
         {
           "player_id": "2557783",
+          "athlete_id": "51160",
           "name": "Matias Nani",
           "name_ar": "ماتياس ناني",
           "team_id": "al-sailiya",
@@ -3892,6 +4099,7 @@
         },
         {
           "player_id": "77377780",
+          "athlete_id": "218658",
           "name": "Salem Al-Sufiani",
           "name_ar": "سالم الصفياني",
           "team_id": "al-sailiya",
@@ -3927,6 +4135,7 @@
         },
         {
           "player_id": "66399149",
+          "athlete_id": "116745",
           "name": "Abdulla Mahmoud Mahmoud",
           "name_ar": "عبدالله محمود محمود",
           "team_id": "al-sailiya",
@@ -3962,6 +4171,7 @@
         },
         {
           "player_id": "71166654",
+          "athlete_id": "218653",
           "name": "Abdulrahman Mohamed",
           "name_ar": "عبدالرحمن محمد",
           "team_id": "al-sailiya",
@@ -3997,6 +4207,7 @@
         },
         {
           "player_id": "690840",
+          "athlete_id": "54246",
           "name": "Ahmad Moein Doozandeh",
           "name_ar": "أحمد معين",
           "team_id": "al-sailiya",
@@ -4032,6 +4243,7 @@
         },
         {
           "player_id": "526756",
+          "athlete_id": "7284",
           "name": "Anwar El Ghazi",
           "name_ar": "أنور الغازي",
           "team_id": "al-sailiya",
@@ -4067,6 +4279,7 @@
         },
         {
           "player_id": "500031",
+          "athlete_id": "12098",
           "name": "Younès Belhanda",
           "name_ar": "يونس بلهندا",
           "team_id": "al-sailiya",
@@ -4102,6 +4315,7 @@
         },
         {
           "player_id": "53069005",
+          "athlete_id": "83868",
           "name": "Ali Alowan",
           "name_ar": "علي علوان",
           "team_id": "al-sailiya",
@@ -4137,6 +4351,7 @@
         },
         {
           "player_id": "169681",
+          "athlete_id": "2689",
           "name": "Joselu",
           "name_ar": "خوسيلو",
           "team_id": "al-sailiya",
@@ -4172,6 +4387,7 @@
         },
         {
           "player_id": "606516",
+          "athlete_id": "12945",
           "name": "Mus'ab Al-Batat",
           "name_ar": "مصعب البطاط",
           "team_id": "al-sailiya",
@@ -4207,6 +4423,7 @@
         },
         {
           "player_id": "66406072",
+          "athlete_id": "116735",
           "name": "Abdelaziz Mitwali",
           "name_ar": "عبدالعزيز متولي",
           "team_id": "al-sailiya",
@@ -4242,6 +4459,7 @@
         },
         {
           "player_id": "77648028",
+          "athlete_id": "230112",
           "name": "Mohammed Osman",
           "name_ar": "محمد عثمان",
           "team_id": "al-sailiya",
@@ -4277,6 +4495,7 @@
         },
         {
           "player_id": "44727777",
+          "athlete_id": "74303",
           "name": "Mohamed Taabouni",
           "name_ar": "محمد تابوني",
           "team_id": "al-sailiya",
@@ -4312,6 +4531,7 @@
         },
         {
           "player_id": "50575197",
+          "athlete_id": "81199",
           "name": "Kellian van der Kaap",
           "name_ar": "كيلين فان دير كاب",
           "team_id": "al-sailiya",
@@ -4347,6 +4567,7 @@
         },
         {
           "player_id": "50461093",
+          "athlete_id": "83668",
           "name": "Mahmoud Abunada",
           "name_ar": "محمود أبوندى",
           "team_id": "al-rayyan",
@@ -4382,6 +4603,7 @@
         },
         {
           "player_id": "77166333",
+          "athlete_id": "203854",
           "name": "Daouda Diakité",
           "name_ar": "داوود سليمان",
           "team_id": "al-rayyan",
@@ -4417,6 +4639,7 @@
         },
         {
           "player_id": "2713882",
+          "athlete_id": "42870",
           "name": "David Garcia",
           "name_ar": "دافيد جارسيا",
           "team_id": "al-rayyan",
@@ -4452,6 +4675,7 @@
         },
         {
           "player_id": "63029050",
+          "athlete_id": "102347",
           "name": "Youssef Ayman",
           "name_ar": "يوسف أيمن",
           "team_id": "al-rayyan",
@@ -4487,6 +4711,7 @@
         },
         {
           "player_id": "71037298",
+          "athlete_id": "207004",
           "name": "Diogo Amaro",
           "name_ar": "ديوغو أمارو",
           "team_id": "al-rayyan",
@@ -4522,6 +4747,7 @@
         },
         {
           "player_id": "408653",
+          "athlete_id": "1063",
           "name": "Julien De Sart",
           "name_ar": "جوليان دي سرت",
           "team_id": "al-rayyan",
@@ -4557,6 +4783,7 @@
         },
         {
           "player_id": "612126",
+          "athlete_id": "40302",
           "name": "Roger Guedes",
           "name_ar": "روجر غيديس",
           "team_id": "al-rayyan",
@@ -4592,6 +4819,7 @@
         },
         {
           "player_id": "64932188",
+          "athlete_id": "110357",
           "name": "Ahmed Al Ganehi",
           "name_ar": "أحمد الجانحي",
           "team_id": "al-rayyan",
@@ -4627,6 +4855,7 @@
         },
         {
           "player_id": "3097248",
+          "athlete_id": "56323",
           "name": "Gregore",
           "name_ar": "جريجور سيلفا",
           "team_id": "al-rayyan",
@@ -4662,6 +4891,7 @@
         },
         {
           "player_id": "50554203",
+          "athlete_id": "79628",
           "name": "Gabriel Pereira",
           "name_ar": "غابرييل بيريرا",
           "team_id": "al-rayyan",
@@ -4697,6 +4927,7 @@
         },
         {
           "player_id": "444665",
+          "athlete_id": "55824",
           "name": "Ahmed Alaaeldin",
           "name_ar": "أحمد علاء الدين",
           "team_id": "al-rayyan",
@@ -4732,6 +4963,7 @@
         },
         {
           "player_id": "3070594",
+          "athlete_id": "55291",
           "name": "Hazem Ahmed",
           "name_ar": "حازم شحاته",
           "team_id": "al-rayyan",
@@ -4767,6 +4999,7 @@
         },
         {
           "player_id": "71052059",
+          "athlete_id": "145039",
           "name": "Ibrahim Al-Hassan",
           "name_ar": "إبراهيم الحسن",
           "team_id": "al-rayyan",
@@ -4802,6 +5035,7 @@
         },
         {
           "player_id": "454341",
+          "athlete_id": "12828",
           "name": "Abdulaziz Hatem",
           "name_ar": "عبد العزيز حاتم",
           "team_id": "al-rayyan",
@@ -4837,6 +5071,7 @@
         },
         {
           "player_id": "50340860",
+          "athlete_id": "91780",
           "name": "Khalid Ali Sabah",
           "name_ar": "خالد علي",
           "team_id": "al-rayyan",
@@ -4872,6 +5107,7 @@
         },
         {
           "player_id": "66399101",
+          "athlete_id": "115836",
           "name": "Abdullah Yousef",
           "name_ar": "عبدالله يوسف",
           "team_id": "al-rayyan",
@@ -4971,6 +5207,34 @@
       "passes_final_third_away": 77,
       "key_passes_home": 19,
       "key_passes_away": 9,
+      "total_passes_home": 286,
+      "total_passes_away": 425,
+      "passes_own_half_home": 134,
+      "passes_own_half_away": 219,
+      "passes_opp_half_home": 173,
+      "passes_opp_half_away": 230,
+      "final_third_recoveries_home": 3,
+      "final_third_recoveries_away": 1,
+      "long_passes_home": 12,
+      "long_passes_away": 35,
+      "crosses_completed_home": 10,
+      "crosses_completed_away": 5,
+      "tackles_home": 16,
+      "tackles_away": 3,
+      "interceptions_home": 6,
+      "interceptions_away": 5,
+      "fouls_home": 16,
+      "fouls_away": 13,
+      "corners_home": 9,
+      "corners_away": 6,
+      "yellow_cards_home": 2,
+      "yellow_cards_away": 2,
+      "red_cards_home": 0,
+      "red_cards_away": 1,
+      "errors_leading_to_goal_home": 1,
+      "errors_leading_to_goal_away": 1,
+      "first_sub_minute_home": 61,
+      "first_sub_minute_away": 52,
       "formation_home": "4-4-2",
       "formation_away": "4-4-2",
       "goals": [
@@ -5048,6 +5312,7 @@
       "players": [
         {
           "player_id": "66650547",
+          "athlete_id": "117576",
           "name": "Omair Abdulla",
           "name_ar": "عمير عبد الله السيد",
           "team_id": "al-wakrah",
@@ -5083,6 +5348,7 @@
         },
         {
           "player_id": "6452640",
+          "athlete_id": "55844",
           "name": "Murad Naji",
           "name_ar": "مراد ناجي حسين",
           "team_id": "al-wakrah",
@@ -5118,6 +5384,7 @@
         },
         {
           "player_id": "416177",
+          "athlete_id": "2198",
           "name": "Lucas Mendes",
           "name_ar": "لوكاس مينديز",
           "team_id": "al-wakrah",
@@ -5153,6 +5420,7 @@
         },
         {
           "player_id": "67895619",
+          "athlete_id": "129737",
           "name": "Paolo Calione",
           "name_ar": "باولو كاليوني",
           "team_id": "al-wakrah",
@@ -5188,6 +5456,7 @@
         },
         {
           "player_id": "66405899",
+          "athlete_id": "115831",
           "name": "Nabil Erfan",
           "name_ar": "نبيل عرفان",
           "team_id": "al-wakrah",
@@ -5223,6 +5492,7 @@
         },
         {
           "player_id": "855152",
+          "athlete_id": "48571",
           "name": "Gelson",
           "name_ar": "غيلسون دالا",
           "team_id": "al-wakrah",
@@ -5258,6 +5528,7 @@
         },
         {
           "player_id": "3055840",
+          "athlete_id": "41833",
           "name": "Aissa Laidouni",
           "name_ar": "عيسى العيدوني",
           "team_id": "al-wakrah",
@@ -5293,6 +5564,7 @@
         },
         {
           "player_id": "70867636",
+          "athlete_id": "136976",
           "name": "Omar Salah",
           "name_ar": "عمر صلاح",
           "team_id": "al-wakrah",
@@ -5328,6 +5600,7 @@
         },
         {
           "player_id": "51439302",
+          "athlete_id": "84932",
           "name": "Ayoub Assal",
           "name_ar": "أيوب عسال",
           "team_id": "al-wakrah",
@@ -5363,6 +5636,7 @@
         },
         {
           "player_id": "138546",
+          "athlete_id": "5865",
           "name": "Luis Alberto",
           "name_ar": "لويس البيرتو",
           "team_id": "al-wakrah",
@@ -5398,6 +5672,7 @@
         },
         {
           "player_id": "66641438",
+          "athlete_id": "117347",
           "name": "Amine Zouhzouh",
           "name_ar": "أمين زحزوح",
           "team_id": "al-wakrah",
@@ -5433,6 +5708,7 @@
         },
         {
           "player_id": "66405863",
+          "athlete_id": "128270",
           "name": "Nasser Al Yazidi",
           "name_ar": "ناصر صالح اليزيدي",
           "team_id": "al-wakrah",
@@ -5468,6 +5744,7 @@
         },
         {
           "player_id": "426536",
+          "athlete_id": "12826",
           "name": "Almahdi Ali",
           "name_ar": "المهدي علي",
           "team_id": "al-wakrah",
@@ -5503,6 +5780,7 @@
         },
         {
           "player_id": "75401109",
+          "athlete_id": "177451",
           "name": "Mohamed Ibrahim simo",
           "name_ar": "محمد إبراهيم",
           "team_id": "al-wakrah",
@@ -5538,6 +5816,7 @@
         },
         {
           "player_id": "66398966",
+          "athlete_id": "116051",
           "name": "Jasem Al Hail",
           "name_ar": "جاسم عادل الهيل",
           "team_id": "al-arabi",
@@ -5573,6 +5852,7 @@
         },
         {
           "player_id": "70959684",
+          "athlete_id": "141156",
           "name": "Marwan Sherif",
           "name_ar": "مروان شريف",
           "team_id": "al-arabi",
@@ -5608,6 +5888,7 @@
         },
         {
           "player_id": "481827",
+          "athlete_id": "12474",
           "name": "Alexis Pérez",
           "name_ar": "أليكسيس بيريز",
           "team_id": "al-arabi",
@@ -5643,6 +5924,7 @@
         },
         {
           "player_id": "66222999",
+          "athlete_id": "116352",
           "name": "Simo Keddari",
           "name_ar": "سيمو قدري",
           "team_id": "al-arabi",
@@ -5678,6 +5960,7 @@
         },
         {
           "player_id": "66499958",
+          "athlete_id": "128255",
           "name": "Khatab Bauobida Ziadeh",
           "name_ar": "خطاب بوبيدة زيادة",
           "team_id": "al-arabi",
@@ -5713,6 +5996,7 @@
         },
         {
           "player_id": "29828294",
+          "athlete_id": "70637",
           "name": "Isaac Lihadji",
           "name_ar": "إسحاق الحاجي",
           "team_id": "al-arabi",
@@ -5748,6 +6032,7 @@
         },
         {
           "player_id": "333316",
+          "athlete_id": "2133",
           "name": "Jordan Veretout",
           "name_ar": "جوردان فيرتو",
           "team_id": "al-arabi",
@@ -5783,6 +6068,7 @@
         },
         {
           "player_id": "354181",
+          "athlete_id": "54230",
           "name": "Ahmed Fathi",
           "name_ar": "احمد فتحي",
           "team_id": "al-arabi",
@@ -5818,6 +6104,7 @@
         },
         {
           "player_id": "280286",
+          "athlete_id": "7451",
           "name": "Oussama Tannane",
           "name_ar": "أسامة طنان",
           "team_id": "al-arabi",
@@ -5853,6 +6140,7 @@
         },
         {
           "player_id": "1383831",
+          "athlete_id": "51343",
           "name": "Michael Olunga",
           "name_ar": "ميكاييل أولونجا",
           "team_id": "al-arabi",
@@ -5888,6 +6176,7 @@
         },
         {
           "player_id": "95490",
+          "athlete_id": "5934",
           "name": "Pablo Sarabia",
           "name_ar": "بابلو سارابيا",
           "team_id": "al-arabi",
@@ -5923,6 +6212,7 @@
         },
         {
           "player_id": "67874355",
+          "athlete_id": "129717",
           "name": "Mohamed Khaled Ibrahim",
           "name_ar": "محمد خالد إبراهيم",
           "team_id": "al-arabi",
@@ -5958,6 +6248,7 @@
         },
         {
           "player_id": "75519715",
+          "athlete_id": "181780",
           "name": "Issa Laye",
           "name_ar": "عيسى لاي",
           "team_id": "al-arabi",
@@ -5993,6 +6284,7 @@
         },
         {
           "player_id": "66405862",
+          "athlete_id": "115817",
           "name": "Lotfi Madjer",
           "name_ar": "لطفي رابح ماجر",
           "team_id": "al-arabi",
@@ -6028,6 +6320,7 @@
         },
         {
           "player_id": "67757772",
+          "athlete_id": "132055",
           "name": "Youssef Snana",
           "name_ar": "يوسف سنانة",
           "team_id": "al-arabi",
@@ -6127,6 +6420,34 @@
       "passes_final_third_away": 63,
       "key_passes_home": 16,
       "key_passes_away": 6,
+      "total_passes_home": 429,
+      "total_passes_away": 365,
+      "passes_own_half_home": 232,
+      "passes_own_half_away": 187,
+      "passes_opp_half_home": 210,
+      "passes_opp_half_away": 192,
+      "final_third_recoveries_home": 4,
+      "final_third_recoveries_away": 1,
+      "long_passes_home": 21,
+      "long_passes_away": 31,
+      "crosses_completed_home": 6,
+      "crosses_completed_away": 1,
+      "tackles_home": 6,
+      "tackles_away": 8,
+      "interceptions_home": 7,
+      "interceptions_away": 16,
+      "fouls_home": 11,
+      "fouls_away": 12,
+      "corners_home": 6,
+      "corners_away": 1,
+      "yellow_cards_home": 4,
+      "yellow_cards_away": 2,
+      "red_cards_home": 0,
+      "red_cards_away": 0,
+      "errors_leading_to_goal_home": null,
+      "errors_leading_to_goal_away": null,
+      "first_sub_minute_home": 85,
+      "first_sub_minute_away": 56,
       "formation_home": "4-4-2",
       "formation_away": "4-1-4-1",
       "goals": [
@@ -6190,6 +6511,7 @@
       "players": [
         {
           "player_id": "10347027",
+          "athlete_id": "67227",
           "name": "Salah Zakaria",
           "name_ar": "صلاح زكريا",
           "team_id": "al-duhail",
@@ -6225,6 +6547,7 @@
         },
         {
           "player_id": "681245",
+          "athlete_id": "55294",
           "name": "Sultan Al Brake",
           "name_ar": "سلطان البريك",
           "team_id": "al-duhail",
@@ -6260,6 +6583,7 @@
         },
         {
           "player_id": "690852",
+          "athlete_id": "54247",
           "name": "Bassam Al-Rawi",
           "name_ar": "بسام الراوي",
           "team_id": "al-duhail",
@@ -6295,6 +6619,7 @@
         },
         {
           "player_id": "51234002",
+          "athlete_id": "80693",
           "name": "Tuta",
           "name_ar": "لويس سيلفا ميلو",
           "team_id": "al-duhail",
@@ -6330,6 +6655,7 @@
         },
         {
           "player_id": "539531",
+          "athlete_id": "27665",
           "name": "Jean Charles Castelletto",
           "name_ar": "جيان تشارلز كاستيليتو",
           "team_id": "al-duhail",
@@ -6365,6 +6691,7 @@
         },
         {
           "player_id": "63129054",
+          "athlete_id": "105747",
           "name": "Sekou Yansané",
           "name_ar": "سيكو عمر يانساني",
           "team_id": "al-duhail",
@@ -6400,6 +6727,7 @@
         },
         {
           "player_id": "378938",
+          "athlete_id": "52734",
           "name": "Boubakary Soumare",
           "name_ar": "بوباكاري سوماري",
           "team_id": "al-duhail",
@@ -6435,6 +6763,7 @@
         },
         {
           "player_id": "3267923",
+          "athlete_id": "53047",
           "name": "Assim Madibo",
           "name_ar": "عاصم مدابو",
           "team_id": "al-duhail",
@@ -6470,6 +6799,7 @@
         },
         {
           "player_id": "681229",
+          "athlete_id": "54228",
           "name": "Almoez Ali",
           "name_ar": "المعز علي",
           "team_id": "al-duhail",
@@ -6505,6 +6835,7 @@
         },
         {
           "player_id": "64055964",
+          "athlete_id": "110346",
           "name": "Mubarak Shanan Hamza",
           "name_ar": "مبارك شنان حمزة",
           "team_id": "al-duhail",
@@ -6540,6 +6871,7 @@
         },
         {
           "player_id": "892128",
+          "athlete_id": "57965",
           "name": "Krzysztof Piątek",
           "name_ar": "كريستوف بياتيك",
           "team_id": "al-duhail",
@@ -6575,6 +6907,7 @@
         },
         {
           "player_id": "65019634",
+          "athlete_id": "110438",
           "name": "Ibrahima Bamba",
           "name_ar": "إبراهيم قادر بامبا",
           "team_id": "al-duhail",
@@ -6610,6 +6943,7 @@
         },
         {
           "player_id": "71327986",
+          "athlete_id": "152303",
           "name": "Amidou Doumbouya",
           "name_ar": "حميدو دومبويا",
           "team_id": "al-duhail",
@@ -6645,6 +6979,7 @@
         },
         {
           "player_id": "71899224",
+          "athlete_id": "184372",
           "name": "Arsha Shakouri",
           "name_ar": "آرشا شكوري",
           "team_id": "lusail",
@@ -6680,6 +7015,7 @@
         },
         {
           "player_id": "41063742",
+          "athlete_id": "73899",
           "name": "Ali Nemati",
           "name_ar": "علي نعمتي",
           "team_id": "lusail",
@@ -6715,6 +7051,7 @@
         },
         {
           "player_id": "47750680",
+          "athlete_id": "73967",
           "name": "Mohamed Emad Aiash",
           "name_ar": "محمد عماد عياش",
           "team_id": "lusail",
@@ -6750,6 +7087,7 @@
         },
         {
           "player_id": "8050353",
+          "athlete_id": "60618",
           "name": "Franco Russo",
           "name_ar": "فرانكو روسو",
           "team_id": "lusail",
@@ -6785,6 +7123,7 @@
         },
         {
           "player_id": "78275553",
+          "athlete_id": "242765",
           "name": "Amin Pilali",
           "name_ar": "أمين بلالي",
           "team_id": "lusail",
@@ -6820,6 +7159,7 @@
         },
         {
           "player_id": "480874",
+          "athlete_id": "12816",
           "name": "Omid Ebrahimi",
           "name_ar": "أوميد إبراهيم",
           "team_id": "lusail",
@@ -6855,6 +7195,7 @@
         },
         {
           "player_id": "50926064",
+          "athlete_id": "80504",
           "name": "Khaled Mansour",
           "name_ar": "خالد منصور",
           "team_id": "lusail",
@@ -6890,6 +7231,7 @@
         },
         {
           "player_id": "12515163",
+          "athlete_id": "62486",
           "name": "Khalid Mohammed",
           "name_ar": "خالد محمد",
           "team_id": "lusail",
@@ -6925,6 +7267,7 @@
         },
         {
           "player_id": "51879478",
+          "athlete_id": "91276",
           "name": "Naif Al Hadhrami",
           "name_ar": "نايف الحضرمي",
           "team_id": "lusail",
@@ -6960,6 +7303,7 @@
         },
         {
           "player_id": "78275558",
+          "athlete_id": "242771",
           "name": "Farhad Zavoshi",
           "name_ar": "فارهاد زافوشي",
           "team_id": "lusail",
@@ -6995,6 +7339,7 @@
         },
         {
           "player_id": "72994",
+          "athlete_id": "6794",
           "name": "Rodrigo Moreno",
           "name_ar": "رودريجو مورينو",
           "team_id": "lusail",
@@ -7030,6 +7375,7 @@
         },
         {
           "player_id": "78275555",
+          "athlete_id": "242767",
           "name": "Saud Jjbril",
           "name_ar": "سعود جبريل",
           "team_id": "lusail",
@@ -7065,6 +7411,7 @@
         },
         {
           "player_id": "78275557",
+          "athlete_id": "242770",
           "name": "Hamidreza Firouzi",
           "name_ar": "حميدرضا فيروزي",
           "team_id": "lusail",
@@ -7100,6 +7447,7 @@
         },
         {
           "player_id": "60228866",
+          "athlete_id": "115826",
           "name": "Mohamed Khaled",
           "name_ar": "محمد خالد",
           "team_id": "lusail",
@@ -7135,6 +7483,7 @@
         },
         {
           "player_id": "66399150",
+          "athlete_id": "116746",
           "name": "Taher Afridi",
           "name_ar": "محمد طاهر خان",
           "team_id": "lusail",

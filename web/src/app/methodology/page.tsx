@@ -13,6 +13,7 @@ export default function MethodologyPage() {
       matchesFinished={standings.matches_finished}
       matchesWithXg={standings.matches_with_xg}
       generatedAt={standings.generated_at}
+      modelValidation={standings.model_validation ?? null}
     />
   );
 }

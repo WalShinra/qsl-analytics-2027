@@ -3,8 +3,13 @@
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
-import { formatDateTime } from "@/lib/format";
-import type { QfaQuotaRule } from "@/lib/types";
+import {
+  formatDateTime,
+  formatDecimal,
+  formatPercent,
+  formatSignedDecimal,
+} from "@/lib/format";
+import type { ModelValidationMetrics, QfaQuotaRule } from "@/lib/types";
 
 export function MethodologyClient({
   season,
@@ -13,6 +18,7 @@ export function MethodologyClient({
   matchesFinished,
   matchesWithXg,
   generatedAt = null,
+  modelValidation = null,
 }: {
   season: string;
   league: string;
@@ -20,6 +26,7 @@ export function MethodologyClient({
   matchesFinished: number;
   matchesWithXg: number;
   generatedAt?: string | null;
+  modelValidation?: ModelValidationMetrics | null;
 }) {
   const { locale, t } = useLanguage();
 
@@ -269,7 +276,131 @@ export function MethodologyClient({
         </p>
       </section>
 
-      {/* Section 4: Platform Scope & Technical Reference */}
+      {/* Section 4: Empirical Model Calibration & Brier Score Validation */}
+      {modelValidation && modelValidation.matches_evaluated > 0 ? (
+        <section
+          data-testid="methodology-validation-section"
+          className="space-y-4 border-t border-[var(--border-subtle)] pt-8"
+        >
+          <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
+            {t.methodology.sections.validation.title}
+          </h2>
+          <p className="font-editorial text-base leading-relaxed text-[var(--text-primary)]">
+            {t.methodology.sections.validation.p1}
+          </p>
+
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-xs sm:grid-cols-4">
+            <div>
+              <dt className="font-medium text-[var(--text-secondary)]">
+                {t.methodology.sections.validation.matchesEvaluatedLabel}
+              </dt>
+              <dd className="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                <BidiNum>{modelValidation.matches_evaluated}</BidiNum>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-[var(--text-secondary)]">
+                {t.methodology.sections.validation.goalsVsXgLabel}
+              </dt>
+              <dd className="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                <BidiNum>
+                  {`${modelValidation.total_actual_goals} / ${formatDecimal(modelValidation.total_expected_goals, 1)}`}
+                </BidiNum>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-[var(--text-secondary)]">
+                {t.methodology.sections.validation.brierLabel}
+              </dt>
+              <dd className="mt-0.5 text-base font-bold text-[var(--accent-maroon)]">
+                {modelValidation.brier_score_1x2 !== null &&
+                modelValidation.brier_score_1x2 !== undefined ? (
+                  <BidiNum>
+                    {formatDecimal(modelValidation.brier_score_1x2, 4)}
+                  </BidiNum>
+                ) : (
+                  t.common.na
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-[var(--text-secondary)]">
+                {t.methodology.sections.validation.skillLabel}
+              </dt>
+              <dd className="mt-0.5 text-base font-bold text-[var(--data-positive)]">
+                {modelValidation.brier_skill_score_pct !== null &&
+                modelValidation.brier_skill_score_pct !== undefined ? (
+                  <BidiNum>
+                    {`${formatSignedDecimal(modelValidation.brier_skill_score_pct, 1)}%`}
+                  </BidiNum>
+                ) : (
+                  t.common.na
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          {modelValidation.calibration_bins.length > 0 ? (
+            <div className="overflow-x-auto border-y border-[var(--text-primary)]/20 bg-[var(--bg-surface)]">
+              <table className="w-full border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-xs font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
+                    <th scope="col" className="px-4 py-2.5 text-start">
+                      {t.methodology.sections.validation.binHeaders[0]}
+                    </th>
+                    <th scope="col" className="px-3 py-2.5 text-end">
+                      {t.methodology.sections.validation.binHeaders[1]}
+                    </th>
+                    <th scope="col" className="px-3 py-2.5 text-end">
+                      {t.methodology.sections.validation.binHeaders[2]}
+                    </th>
+                    <th scope="col" className="px-4 py-2.5 text-end">
+                      {t.methodology.sections.validation.binHeaders[3]}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)]">
+                  {modelValidation.calibration_bins.map((bin) => (
+                    <tr key={bin.label}>
+                      <th
+                        scope="row"
+                        className="px-4 py-2.5 text-start font-medium text-[var(--text-primary)]"
+                      >
+                        {t.methodology.sections.validation.bins[bin.label]}
+                      </th>
+                      <td className="px-3 py-2.5 text-end text-[var(--text-secondary)]">
+                        <BidiNum>{bin.predictions_count}</BidiNum>
+                      </td>
+                      <td className="px-3 py-2.5 text-end font-semibold text-[var(--text-primary)]">
+                        {bin.mean_predicted_pct !== null &&
+                        bin.mean_predicted_pct !== undefined ? (
+                          <BidiNum>
+                            {formatPercent(bin.mean_predicted_pct, 1)}
+                          </BidiNum>
+                        ) : (
+                          t.common.na
+                        )}
+                      </td>
+                      <td className="px-4 py-2.5 text-end font-bold text-[var(--accent-maroon)]">
+                        {bin.actual_hit_rate_pct !== null &&
+                        bin.actual_hit_rate_pct !== undefined ? (
+                          <BidiNum>
+                            {formatPercent(bin.actual_hit_rate_pct, 1)}
+                          </BidiNum>
+                        ) : (
+                          t.common.na
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      {/* Section 5: Platform Scope & Technical Reference */}
       <section className="space-y-4 border-t border-[var(--border-subtle)] pt-8">
         <h2 className="font-editorial text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
           {t.methodology.sections.colophon.title}

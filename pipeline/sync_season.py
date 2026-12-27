@@ -146,6 +146,7 @@ def select_target_rounds(
     *,
     round_number: Optional[int] = None,
     latest: bool = False,
+    include_upcoming: bool = False,
 ) -> list[int]:
     """Determine which round numbers to synchronize."""
     if round_number is not None:
@@ -156,6 +157,8 @@ def select_target_rounds(
         return [season.available_rounds[-1]] if season.available_rounds else []
     if not season.available_rounds:
         return []
+    if include_upcoming:
+        return list(season.available_rounds)
     if season.current_round is not None:
         return [r for r in season.available_rounds if r <= season.current_round]
     return list(season.available_rounds)
@@ -169,6 +172,7 @@ def sync_with_source(
     season_label: str = "2026-2027",
     round_number: Optional[int] = None,
     latest: bool = False,
+    include_upcoming: bool = False,
     force: bool = False,
     run_build: bool = True,
     season: Optional[SeasonContext] = None,
@@ -179,6 +183,7 @@ def sync_with_source(
         resolved_season,
         round_number=round_number,
         latest=latest,
+        include_upcoming=include_upcoming,
     )
 
     report = SyncReport(source_used=source.source_name)
@@ -350,6 +355,11 @@ def main(
         help=f"Optional QFA category override JSON path (default: {DEFAULT_QFA_OVERRIDES_PATH}).",
     )
     parser.add_argument(
+        "--include-upcoming",
+        action="store_true",
+        help="Also synchronize scheduled future rounds for pre-match previews and Monte Carlo forecasts.",
+    )
+    parser.add_argument(
         "--headed",
         action="store_true",
         help="Launch Chromium in visible (non-headless) mode if Playwright fallback is triggered.",
@@ -391,6 +401,7 @@ def main(
                     season_label=args.season,
                     round_number=args.round_number,
                     latest=args.latest,
+                    include_upcoming=args.include_upcoming,
                     force=args.force,
                     run_build=not args.no_build,
                 )

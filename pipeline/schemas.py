@@ -64,6 +64,7 @@ class PlayerAppearance(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     player_id: str = Field(min_length=1)
+    athlete_id: Optional[str] = None
     name: str = Field(min_length=1)
     name_ar: Optional[str] = None
     team_id: str = Field(min_length=1)
@@ -136,6 +137,34 @@ class MatchInput(BaseModel):
     passes_final_third_away: Optional[int] = Field(default=None, ge=0)
     key_passes_home: Optional[int] = Field(default=None, ge=0)
     key_passes_away: Optional[int] = Field(default=None, ge=0)
+    total_passes_home: Optional[int] = Field(default=None, ge=0)
+    total_passes_away: Optional[int] = Field(default=None, ge=0)
+    passes_own_half_home: Optional[int] = Field(default=None, ge=0)
+    passes_own_half_away: Optional[int] = Field(default=None, ge=0)
+    passes_opp_half_home: Optional[int] = Field(default=None, ge=0)
+    passes_opp_half_away: Optional[int] = Field(default=None, ge=0)
+    final_third_recoveries_home: Optional[int] = Field(default=None, ge=0)
+    final_third_recoveries_away: Optional[int] = Field(default=None, ge=0)
+    long_passes_home: Optional[int] = Field(default=None, ge=0)
+    long_passes_away: Optional[int] = Field(default=None, ge=0)
+    crosses_completed_home: Optional[int] = Field(default=None, ge=0)
+    crosses_completed_away: Optional[int] = Field(default=None, ge=0)
+    tackles_home: Optional[int] = Field(default=None, ge=0)
+    tackles_away: Optional[int] = Field(default=None, ge=0)
+    interceptions_home: Optional[int] = Field(default=None, ge=0)
+    interceptions_away: Optional[int] = Field(default=None, ge=0)
+    fouls_home: Optional[int] = Field(default=None, ge=0)
+    fouls_away: Optional[int] = Field(default=None, ge=0)
+    corners_home: Optional[int] = Field(default=None, ge=0)
+    corners_away: Optional[int] = Field(default=None, ge=0)
+    yellow_cards_home: Optional[int] = Field(default=None, ge=0)
+    yellow_cards_away: Optional[int] = Field(default=None, ge=0)
+    red_cards_home: Optional[int] = Field(default=None, ge=0)
+    red_cards_away: Optional[int] = Field(default=None, ge=0)
+    errors_leading_to_goal_home: Optional[int] = Field(default=None, ge=0)
+    errors_leading_to_goal_away: Optional[int] = Field(default=None, ge=0)
+    first_sub_minute_home: Optional[int] = Field(default=None, ge=1, le=130)
+    first_sub_minute_away: Optional[int] = Field(default=None, ge=1, le=130)
     formation_home: Optional[str] = None
     formation_away: Optional[str] = None
     goals: list[GoalEvent] = Field(default_factory=list)
@@ -287,16 +316,74 @@ class ClubStanding(BaseModel):
     form: list[Literal["W", "D", "L"]] = Field(default_factory=list)
 
 
+class UpcomingFixturePill(BaseModel):
+    round_number: int = Field(ge=1)
+    match_id: str
+    opponent_id: str
+    opponent_name: LocalizedText
+    opponent_short_name: Optional[LocalizedText] = None
+    is_home: bool
+    difficulty_tier: Literal[1, 2, 3, 4, 5] = 3
+    win_prob_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+
+
+class ClubForecastRow(BaseModel):
+    club_id: str
+    current_rank: int
+    current_points: int
+    remaining_matches: int = Field(default=0, ge=0)
+    projected_points_mean: float
+    projected_points_p10: int
+    projected_points_median: int
+    projected_points_p90: int
+    title_prob_pct: float = Field(ge=0.0, le=100.0)
+    top3_prob_pct: float = Field(ge=0.0, le=100.0)
+    bottom2_prob_pct: float = Field(ge=0.0, le=100.0)
+    fdr_next_5: Optional[float] = Field(default=None, ge=1.0, le=5.0)
+    upcoming: list[UpcomingFixturePill] = Field(default_factory=list)
+
+
+class SeasonForecast(BaseModel):
+    simulations: int = 10000
+    remaining_matches: int = Field(default=0, ge=0)
+    next_round_number: Optional[int] = None
+    clubs: list[ClubForecastRow] = Field(default_factory=list)
+
+
+class CalibrationBin(BaseModel):
+    label: Literal["underdog_lt30", "balanced_30_55", "favorite_gt55"]
+    predictions_count: int = Field(default=0, ge=0)
+    mean_predicted_pct: Optional[float] = None
+    actual_hit_rate_pct: Optional[float] = None
+
+
+class ModelValidationMetrics(BaseModel):
+    matches_evaluated: int = Field(default=0, ge=0)
+    total_actual_goals: int = Field(default=0, ge=0)
+    total_expected_goals: float = 0.0
+    goals_minus_xg_total: float = 0.0
+    xg_per_goal_ratio: Optional[float] = None
+    brier_score_1x2: Optional[float] = None
+    brier_baseline_climatology: Optional[float] = None
+    brier_skill_score_pct: Optional[float] = None
+    log_loss_1x2: Optional[float] = None
+    calibration_bins: list[CalibrationBin] = Field(default_factory=list)
+
+
 class StandingsOutput(BaseModel):
     season: str
     league: str
     generated_at: datetime
     rounds_processed: int
+    rounds_completed: int = 0
     clubs_count: int
     matches_finished: int
+    matches_scheduled: int = 0
     matches_with_xg: int
     xg_source: Optional[AggregateXgSource] = None
     standings: list[ClubStanding] = Field(default_factory=list)
+    forecast: Optional[SeasonForecast] = None
+    model_validation: Optional[ModelValidationMetrics] = None
 
 
 class QfaQuotaRule(BaseModel):
@@ -414,6 +501,15 @@ class ClubTacticalSummary(BaseModel):
     big_chances_missed_per_match: Optional[float] = None
     passes_final_third_per_match: Optional[float] = None
     avg_possession: Optional[float] = None
+    field_tilt_pct: Optional[float] = None
+    ppda_proxy: Optional[float] = None
+    high_turnovers_per_match: Optional[float] = None
+    long_pass_share_pct: Optional[float] = None
+    crosses_per_match: Optional[float] = None
+    avg_first_sub_minute: Optional[float] = None
+    yellow_cards: int = 0
+    red_cards: int = 0
+    errors_leading_to_goal: int = 0
 
 
 class LeagueTacticalAverages(BaseModel):
@@ -422,6 +518,9 @@ class LeagueTacticalAverages(BaseModel):
     avg_possession: Optional[float] = None
     passes_final_third_per_match: Optional[float] = None
     big_chances_per_match: Optional[float] = None
+    field_tilt_pct: Optional[float] = None
+    ppda_proxy: Optional[float] = None
+    high_turnovers_per_match: Optional[float] = None
 
 
 class ClubYouthRoundPoint(BaseModel):
@@ -465,6 +564,9 @@ class ClubProfile(BaseModel):
     avg_possession: Optional[float] = None
     passes_final_third_per_match: Optional[float] = None
     big_chances_per_match: Optional[float] = None
+    field_tilt_pct: Optional[float] = None
+    ppda_proxy: Optional[float] = None
+    high_turnovers_per_match: Optional[float] = None
     summary: ClubSummary
     goal_events_matches_available: int
     goal_intervals: list[GoalIntervalBucket]
@@ -564,6 +666,22 @@ class MatchTeamStats(BaseModel):
     passes_final_third_away: Optional[int] = None
     key_passes_home: Optional[int] = None
     key_passes_away: Optional[int] = None
+    passes_opp_half_home: Optional[int] = None
+    passes_opp_half_away: Optional[int] = None
+    final_third_recoveries_home: Optional[int] = None
+    final_third_recoveries_away: Optional[int] = None
+    field_tilt_home_pct: Optional[float] = None
+    field_tilt_away_pct: Optional[float] = None
+    corners_home: Optional[int] = None
+    corners_away: Optional[int] = None
+    fouls_home: Optional[int] = None
+    fouls_away: Optional[int] = None
+    yellow_cards_home: Optional[int] = None
+    yellow_cards_away: Optional[int] = None
+    red_cards_home: Optional[int] = None
+    red_cards_away: Optional[int] = None
+    first_sub_minute_home: Optional[int] = None
+    first_sub_minute_away: Optional[int] = None
 
 
 class MatchLineupPlayer(BaseModel):
@@ -592,6 +710,14 @@ class MatchLineups(BaseModel):
     best_rating_player_ids: list[str] = Field(default_factory=list)
 
 
+class MatchPreMatchPrediction(BaseModel):
+    projected_xg_home: float = Field(ge=0.0)
+    projected_xg_away: float = Field(ge=0.0)
+    win_prob_home: float = Field(ge=0.0, le=1.0)
+    draw_prob: float = Field(ge=0.0, le=1.0)
+    win_prob_away: float = Field(ge=0.0, le=1.0)
+
+
 class MatchCard(BaseModel):
     match_id: str
     round_number: int
@@ -603,6 +729,7 @@ class MatchCard(BaseModel):
     score: MatchScore
     xg: MatchXgStats
     expected_outcome: Optional[MatchExpectedOutcome] = None
+    pre_match_prediction: Optional[MatchPreMatchPrediction] = None
     formation_home: Optional[str] = None
     formation_away: Optional[str] = None
     stats: MatchTeamStats = Field(default_factory=MatchTeamStats)
@@ -690,6 +817,7 @@ class PlayerHeatmap(BaseModel):
 
 class PlayerSeasonStats(BaseModel):
     player_id: str
+    alias_ids: list[str] = Field(default_factory=list)
     name: str
     name_ar: Optional[str] = None
     photo_url: Optional[str] = None

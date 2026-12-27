@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayersTable } from "@/components/PlayersTable";
@@ -8,6 +8,7 @@ import { SuperSubsAside } from "@/components/SuperSubsAside";
 import { getLocalizedText } from "@/lib/format";
 import {
   ADVANCED_SORT_KEYS,
+  buildPlayersCsv,
   DEFAULT_PLAYERS_QUERY,
   filterAndSortPlayers,
   MIN_MINUTES_OPTIONS,
@@ -15,6 +16,7 @@ import {
   type AgeBandFilter,
   type CategoryFilter,
   type PlayersTableView,
+  type PositionFilter,
   type SortKey,
 } from "@/lib/players";
 import type { LocalizedText, PlayerStat } from "@/lib/types";
@@ -27,6 +29,77 @@ export interface PlayerClubOption {
 const INITIAL_VISIBLE = 50;
 const PAGE_STEP = 50;
 
+const VALID_CATEGORIES = new Set<CategoryFilter>([
+  "all",
+  "local",
+  "talented",
+  "foreign",
+]);
+const VALID_POSITIONS = new Set<PositionFilter>([
+  "all",
+  "FWD",
+  "MID",
+  "DEF",
+  "GK",
+]);
+const VALID_AGE_BANDS = new Set<AgeBandFilter>(["all", "u23", "u21"]);
+const VALID_SORTS = new Set<SortKey>([
+  "impact90",
+  "goals",
+  "assists",
+  "bench",
+  "rating",
+  "keyPasses90",
+  "tackles90",
+  "npg90",
+  "shotConversion",
+  "dribbles90",
+  "interceptions90",
+  "passAccuracy",
+]);
+
+function parseUrlFilters(clubs: readonly PlayerClubOption[]) {
+  const defaults = {
+    category: DEFAULT_PLAYERS_QUERY.category,
+    position: (DEFAULT_PLAYERS_QUERY.position ?? "all") as PositionFilter,
+    ageBand: (DEFAULT_PLAYERS_QUERY.ageBand ?? "all") as AgeBandFilter,
+    clubId: DEFAULT_PLAYERS_QUERY.clubId,
+    minMinutes: DEFAULT_PLAYERS_QUERY.minMinutes,
+    sort: DEFAULT_PLAYERS_QUERY.sort,
+    tableView: "summary" as PlayersTableView,
+    searchQuery: "",
+  };
+  if (typeof window === "undefined") return defaults;
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get("cat") as CategoryFilter | null;
+  if (cat && VALID_CATEGORIES.has(cat)) defaults.category = cat;
+  const pos = params.get("pos") as PositionFilter | null;
+  if (pos && VALID_POSITIONS.has(pos)) defaults.position = pos;
+  const age = params.get("age") as AgeBandFilter | null;
+  if (age && VALID_AGE_BANDS.has(age)) defaults.ageBand = age;
+  const club = params.get("club");
+  if (club && (club === "all" || clubs.some((c) => c.club_id === club))) {
+    defaults.clubId = club;
+  }
+  const minRaw = params.get("min");
+  if (minRaw !== null && minRaw !== "") {
+    const parsedMin = Number(minRaw);
+    if ((MIN_MINUTES_OPTIONS as readonly number[]).includes(parsedMin)) {
+      defaults.minMinutes = parsedMin;
+    }
+  }
+  const srt = params.get("sort") as SortKey | null;
+  if (srt && VALID_SORTS.has(srt)) {
+    defaults.sort = srt;
+    if (ADVANCED_SORT_KEYS.has(srt)) defaults.tableView = "advanced";
+  }
+  const vw = params.get("view");
+  if (vw === "summary" || vw === "advanced") defaults.tableView = vw;
+  const q = params.get("q");
+  if (q) defaults.searchQuery = q;
+  return defaults;
+}
+
 export function PlayersClient({
   players,
   clubs,
@@ -35,32 +108,76 @@ export function PlayersClient({
   clubs: PlayerClubOption[];
 }) {
   const { locale, t } = useLanguage();
-  const [category, setCategory] = useState<CategoryFilter>(
-    DEFAULT_PLAYERS_QUERY.category,
+  const [initialUrl] = useState(() => parseUrlFilters(clubs));
+  const [category, setCategory] = useState<CategoryFilter>(initialUrl.category);
+  const [position, setPosition] = useState<PositionFilter>(initialUrl.position);
+  const [ageBand, setAgeBand] = useState<AgeBandFilter>(initialUrl.ageBand);
+  const [clubId, setClubId] = useState<string>(initialUrl.clubId);
+  const [minMinutes, setMinMinutes] = useState<number>(initialUrl.minMinutes);
+  const [sort, setSort] = useState<SortKey>(initialUrl.sort);
+  const [tableView, setTableView] = useState<PlayersTableView>(
+    initialUrl.tableView,
   );
-  const [ageBand, setAgeBand] = useState<AgeBandFilter>(
-    DEFAULT_PLAYERS_QUERY.ageBand ?? "all",
+  const [searchQuery, setSearchQuery] = useState<string>(
+    initialUrl.searchQuery,
   );
-  const [clubId, setClubId] = useState<string>(DEFAULT_PLAYERS_QUERY.clubId);
-  const [minMinutes, setMinMinutes] = useState<number>(
-    DEFAULT_PLAYERS_QUERY.minMinutes,
-  );
-  const [sort, setSort] = useState<SortKey>(DEFAULT_PLAYERS_QUERY.sort);
-  const [tableView, setTableView] = useState<PlayersTableView>("summary");
-  const [searchQuery, setSearchQuery] = useState<string>("");
   const [visibleLimit, setVisibleLimit] = useState<number>(INITIAL_VISIBLE);
+  const isFirstRenderRef = useRef(true);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPopState = () => {
+      const next = parseUrlFilters(clubs);
+      setCategory(next.category);
+      setPosition(next.position);
+      setAgeBand(next.ageBand);
+      setClubId(next.clubId);
+      setMinMinutes(next.minMinutes);
+      setSort(next.sort);
+      setTableView(next.tableView);
+      setSearchQuery(next.searchQuery);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [clubs]);
+
+  // Keep URL query parameters synchronized for shareable scouting shortlists
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const setOrDel = (k: string, val: string, def: string) => {
+      if (val && val !== def) params.set(k, val);
+      else params.delete(k);
+    };
+    setOrDel("cat", category, "all");
+    setOrDel("pos", position, "all");
+    setOrDel("age", ageBand, "all");
+    setOrDel("club", clubId, "all");
+    setOrDel("min", String(minMinutes), String(DEFAULT_PLAYERS_QUERY.minMinutes));
+    setOrDel("sort", sort, DEFAULT_PLAYERS_QUERY.sort);
+    setOrDel("view", tableView, "summary");
+    setOrDel("q", searchQuery.trim(), "");
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+    window.history.replaceState(window.history.state, "", nextUrl);
+  }, [category, position, ageBand, clubId, minMinutes, sort, tableView, searchQuery]);
 
   const filteredPlayers = useMemo(
     () =>
       filterAndSortPlayers(players, {
         category,
+        position,
         ageBand,
         clubId,
         minMinutes,
         sort,
         search: searchQuery,
       }),
-    [players, category, ageBand, clubId, minMinutes, sort, searchQuery],
+    [players, category, position, ageBand, clubId, minMinutes, sort, searchQuery],
   );
 
   const superSubs = useMemo(
@@ -84,6 +201,7 @@ export function PlayersClient({
 
   const resetFilters = () => {
     setCategory(DEFAULT_PLAYERS_QUERY.category);
+    setPosition(DEFAULT_PLAYERS_QUERY.position ?? "all");
     setAgeBand(DEFAULT_PLAYERS_QUERY.ageBand ?? "all");
     setClubId(DEFAULT_PLAYERS_QUERY.clubId);
     setMinMinutes(DEFAULT_PLAYERS_QUERY.minMinutes);
@@ -91,6 +209,20 @@ export function PlayersClient({
     setTableView("summary");
     setSearchQuery("");
     setVisibleLimit(INITIAL_VISIBLE);
+  };
+
+  const handleExportCsv = () => {
+    if (typeof window === "undefined" || filteredPlayers.length === 0) return;
+    const csv = buildPlayersCsv(filteredPlayers, locale, t.common.na);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `qsl-2026-27-scouting-${category}-${position}-${locale}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const handleSortChange = (next: SortKey) => {
@@ -220,6 +352,27 @@ export function PlayersClient({
 
             <label className="flex items-center gap-2">
               <span className="shrink-0 font-medium">
+                {t.players.filters.positionLabel}
+              </span>
+              <select
+                aria-label={t.players.filters.positionLabel}
+                value={position}
+                onChange={(e) => {
+                  setPosition(e.target.value as PositionFilter);
+                  setVisibleLimit(INITIAL_VISIBLE);
+                }}
+                className="min-h-10 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+              >
+                <option value="all">{t.players.filters.allPositions}</option>
+                <option value="FWD">{t.player.positions.FWD}</option>
+                <option value="MID">{t.player.positions.MID}</option>
+                <option value="DEF">{t.player.positions.DEF}</option>
+                <option value="GK">{t.player.positions.GK}</option>
+              </select>
+            </label>
+
+            <label className="flex items-center gap-2">
+              <span className="shrink-0 font-medium">
                 {t.players.filters.ageBandLabel}
               </span>
               <select
@@ -296,6 +449,7 @@ export function PlayersClient({
                   : t.players.countLabel}
               </p>
               {(category !== "all" ||
+                position !== "all" ||
                 ageBand !== "all" ||
                 clubId !== "all" ||
                 minMinutes !== DEFAULT_PLAYERS_QUERY.minMinutes ||
@@ -311,36 +465,47 @@ export function PlayersClient({
               )}
             </div>
 
-            {/* Compact Overview / Advanced view switcher */}
-            <div
-              role="radiogroup"
-              aria-label={t.players.views.label}
-              className="inline-flex items-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs"
-            >
-              {(
-                [
-                  { id: "summary", label: t.players.views.summary },
-                  { id: "advanced", label: t.players.views.advanced },
-                ] as const
-              ).map((opt) => {
-                const active = tableView === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setTableView(opt.id)}
-                    className={`min-h-7 rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
-                      active
-                        ? "bg-[var(--accent-maroon)] font-semibold text-white"
-                        : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={filteredPlayers.length === 0}
+                onClick={handleExportCsv}
+                className="min-h-8 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {t.players.exportCsv}
+              </button>
+
+              {/* Compact Overview / Advanced view switcher */}
+              <div
+                role="radiogroup"
+                aria-label={t.players.views.label}
+                className="inline-flex items-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs"
+              >
+                {(
+                  [
+                    { id: "summary", label: t.players.views.summary },
+                    { id: "advanced", label: t.players.views.advanced },
+                  ] as const
+                ).map((opt) => {
+                  const active = tableView === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setTableView(opt.id)}
+                      className={`min-h-7 rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
+                        active
+                          ? "bg-[var(--accent-maroon)] font-semibold text-white"
+                          : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

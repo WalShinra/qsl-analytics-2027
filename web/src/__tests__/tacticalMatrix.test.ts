@@ -14,6 +14,8 @@ function makeClub(
   xgAgainst: number | null,
   poss: number | null = 50,
   passes: number | null = 70,
+  fieldTilt: number | null = 52,
+  ppda: number | null = 10.5,
 ): ClubProfile {
   return {
     club_id: id,
@@ -24,6 +26,8 @@ function makeClub(
     xg_against_per_match: xgAgainst,
     avg_possession: poss,
     passes_final_third_per_match: passes,
+    field_tilt_pct: fieldTilt,
+    ppda_proxy: ppda,
     summary: {
       rank: 1,
       expected_rank: 1,
@@ -117,5 +121,26 @@ describe("tacticalMatrix helpers", () => {
     const projected = points.map((p) => ({ ...p, px: 200, py: 150 }));
     const resolved = resolveCollisions(projected, { markerWidth: 36, markerHeight: 44, rect });
     expect(Math.abs(resolved[0].renderX - resolved[1].renderX)).toBeGreaterThanOrEqual(35);
+  });
+
+  it("extracts field_tilt_pct and ppda_proxy in pressing mode with inverted PPDA Y axis", () => {
+    const duh = makeClub("al-duhail", 2.0, 1.0, 60, 105, 64.0, 7.97);
+    const low = makeClub("low-block", 1.2, 1.9, 41, 52, 38.5, 14.8);
+    const missing = makeClub("missing-press", 1.4, 1.5, 48, 60, null, 11.2);
+
+    const { points, excluded } = buildMatrixPoints([duh, low, missing], "pressing");
+    expect(points.map((p) => p.club.club_id)).toEqual(["al-duhail", "low-block"]);
+    expect(excluded.map((c) => c.club_id)).toEqual(["missing-press"]);
+    expect(resolveLeagueMean(points, null, "pressing")).toEqual({
+      x: (64.0 + 38.5) / 2,
+      y: (7.97 + 14.8) / 2,
+    });
+
+    const rect = { left: 50, top: 20, width: 400, height: 300 };
+    const xAxis = buildAxisScale([38.5, 64.0], 50.0, false);
+    const yAxis = buildAxisScale([7.97, 14.8], 11.2, true);
+    const highPressPt = projectPoint(64.0, 7.97, xAxis, yAxis, rect);
+    const passivePt = projectPoint(38.5, 14.8, xAxis, yAxis, rect);
+    expect(highPressPt.py).toBeLessThan(passivePt.py);
   });
 });

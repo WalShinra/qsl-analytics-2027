@@ -19,6 +19,7 @@ import {
   getPlayerDisplayName,
 } from "@/lib/format";
 import type {
+  ClubForecastRow,
   ClubProfile,
   LocalizedText,
   MatchCard,
@@ -37,12 +38,14 @@ export function ClubProfileClient({
   qfaRule,
   clubMatches,
   clubPlayers = [],
+  clubForecast = null,
 }: {
   club: ClubProfile | null;
   allClubs: ClubNavOption[];
   qfaRule: QfaQuotaRule;
   clubMatches: MatchCard[];
   clubPlayers?: PlayerStat[];
+  clubForecast?: ClubForecastRow | null;
 }) {
   const { locale, t } = useLanguage();
   const router = useRouter();
@@ -447,8 +450,8 @@ export function ClubProfileClient({
             </div>
           )}
 
-          {/* Compact single-row key indicators */}
-          <dl className="grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-4">
+          {/* Compact tactical indicators (Clean sheets, Big chances, Final-3rd passes, Field tilt, PPDA, High turnovers, Long-ball %, 1st sub, Cards) */}
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-3">
             <div>
               <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
                 {t.club.keyMetrics.cleanSheets}
@@ -491,7 +494,117 @@ export function ClubProfileClient({
                 )}
               </dd>
             </div>
+            {club.field_tilt_pct !== null &&
+            club.field_tilt_pct !== undefined ? (
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.keyMetrics.fieldTiltPct}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-[var(--accent-maroon)]">
+                  <BidiNum>{formatPercent(club.field_tilt_pct, 1)}</BidiNum>
+                </dd>
+              </div>
+            ) : null}
+            {club.ppda_proxy !== null && club.ppda_proxy !== undefined ? (
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.keyMetrics.ppdaProxy}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>{formatDecimal(club.ppda_proxy, 2)}</BidiNum>
+                </dd>
+              </div>
+            ) : null}
+            {club.high_turnovers_per_match !== null &&
+            club.high_turnovers_per_match !== undefined ? (
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.keyMetrics.highTurnoversPerMatch}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {formatDecimal(club.high_turnovers_per_match, 2)}
+                  </BidiNum>
+                </dd>
+              </div>
+            ) : null}
+            {club.tactical_summary?.long_pass_share_pct !== null &&
+            club.tactical_summary?.long_pass_share_pct !== undefined ? (
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.keyMetrics.longPassSharePct}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {formatPercent(
+                      club.tactical_summary.long_pass_share_pct,
+                      1,
+                    )}
+                  </BidiNum>
+                </dd>
+              </div>
+            ) : null}
+            {club.tactical_summary?.avg_first_sub_minute !== null &&
+            club.tactical_summary?.avg_first_sub_minute !== undefined ? (
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.keyMetrics.avgFirstSubMinute}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {`${formatDecimal(club.tactical_summary.avg_first_sub_minute, 0)}'`}
+                  </BidiNum>
+                </dd>
+              </div>
+            ) : null}
+            {club.tactical_summary?.yellow_cards !== undefined ? (
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.keyMetrics.disciplineCards}
+                </dt>
+                <dd className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {`${club.tactical_summary.yellow_cards} / ${club.tactical_summary.red_cards ?? 0}`}
+                  </BidiNum>
+                </dd>
+              </div>
+            ) : null}
           </dl>
+
+          {clubForecast ? (
+            <dl className="grid grid-cols-3 gap-3 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-3 text-xs">
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.forecastProjPtsLabel}
+                </dt>
+                <dd className="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {formatDecimal(clubForecast.projected_points_mean, 1)}
+                  </BidiNum>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.forecastTitleLabel}
+                </dt>
+                <dd className="mt-0.5 text-base font-bold text-[var(--accent-maroon)]">
+                  <BidiNum>
+                    {formatPercent(clubForecast.title_prob_pct, 1)}
+                  </BidiNum>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                  {t.club.forecastTop3Label}
+                </dt>
+                <dd className="mt-0.5 text-base font-bold text-[var(--text-primary)]">
+                  <BidiNum>
+                    {formatPercent(clubForecast.top3_prob_pct, 1)}
+                  </BidiNum>
+                </dd>
+              </div>
+            </dl>
+          ) : null}
         </section>
       </div>
 

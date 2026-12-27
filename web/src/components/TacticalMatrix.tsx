@@ -170,10 +170,24 @@ function MatrixPlotScene({
     ],
   );
 
-  const xLabel = mode === "efficiency" ? m.xEfficiency : m.xStyle;
-  const yLabel = mode === "efficiency" ? m.yEfficiency : m.yStyle;
+  const xLabel =
+    mode === "efficiency"
+      ? m.xEfficiency
+      : mode === "style"
+        ? m.xStyle
+        : m.xPressing;
+  const yLabel =
+    mode === "efficiency"
+      ? m.yEfficiency
+      : mode === "style"
+        ? m.yStyle
+        : m.yPressing;
   const quads =
-    mode === "efficiency" ? m.efficiencyQuadrants : m.styleQuadrants;
+    mode === "efficiency"
+      ? m.efficiencyQuadrants
+      : mode === "style"
+        ? m.styleQuadrants
+        : m.pressingQuadrants;
 
   const tickFontSize = exportMode ? 16 : width < 480 ? 10 : 11;
   const quadFontSize = exportMode ? 16 : width < 480 ? 9.5 : 11;
@@ -196,7 +210,11 @@ function MatrixPlotScene({
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={
-          mode === "efficiency" ? m.modeEfficiencyFull : m.modeStyleFull
+          mode === "efficiency"
+            ? m.modeEfficiencyFull
+            : mode === "style"
+              ? m.modeStyleFull
+              : m.modePressingFull
         }
         style={{ display: "block", width: "100%", height: "100%" }}
       >
@@ -637,11 +655,30 @@ export function TacticalMatrix({
       ? points.find((p) => p.club.club_id === activeClubId) ?? null
       : null;
 
-  const xLabel = mode === "efficiency" ? m.xEfficiency : m.xStyle;
-  const yLabel = mode === "efficiency" ? m.yEfficiency : m.yStyle;
+  const xLabel =
+    mode === "efficiency"
+      ? m.xEfficiency
+      : mode === "style"
+        ? m.xStyle
+        : m.xPressing;
+  const yLabel =
+    mode === "efficiency"
+      ? m.yEfficiency
+      : mode === "style"
+        ? m.yStyle
+        : m.yPressing;
   const modeFullLabel =
-    mode === "efficiency" ? m.modeEfficiencyFull : m.modeStyleFull;
-  const readNote = mode === "efficiency" ? m.readEfficiency : m.readStyle;
+    mode === "efficiency"
+      ? m.modeEfficiencyFull
+      : mode === "style"
+        ? m.modeStyleFull
+        : m.modePressingFull;
+  const readNote =
+    mode === "efficiency"
+      ? m.readEfficiency
+      : mode === "style"
+        ? m.readStyle
+        : m.readPressing;
 
   const xDelta =
     activePoint && mean.x !== null ? activePoint.x - mean.x : null;
@@ -704,6 +741,22 @@ export function TacticalMatrix({
             }`}
           >
             {m.modeStyle}
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "pressing"}
+            aria-label={m.modePressingFull}
+            onClick={() => {
+              setMode("pressing");
+              setActiveClubId(null);
+            }}
+            className={`min-h-8 border-b-2 pb-1 whitespace-nowrap transition-colors ${
+              mode === "pressing"
+                ? "border-[var(--accent-maroon)] font-semibold text-[var(--text-primary)]"
+                : "border-transparent font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            }`}
+          >
+            {m.modePressing}
           </button>
         </div>
 
@@ -1033,7 +1086,11 @@ export function TacticalMatrix({
                 lineHeight: 1.15,
               }}
             >
-              {mode === "efficiency" ? m.modeEfficiency : m.modeStyle}
+              {mode === "efficiency"
+                ? m.modeEfficiency
+                : mode === "style"
+                  ? m.modeStyle
+                  : m.modePressing}
             </div>
             <div
               style={{

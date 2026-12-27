@@ -56,16 +56,74 @@ export interface ClubStanding {
   form: MatchResultCode[];
 }
 
+export interface UpcomingFixturePill {
+  round_number: number;
+  match_id: string;
+  opponent_id: string;
+  opponent_name: LocalizedText;
+  opponent_short_name?: LocalizedText | null;
+  is_home: boolean;
+  difficulty_tier: 1 | 2 | 3 | 4 | 5;
+  win_prob_pct?: number | null;
+}
+
+export interface ClubForecastRow {
+  club_id: string;
+  current_rank: number;
+  current_points: number;
+  remaining_matches: number;
+  projected_points_mean: number;
+  projected_points_p10: number;
+  projected_points_median: number;
+  projected_points_p90: number;
+  title_prob_pct: number;
+  top3_prob_pct: number;
+  bottom2_prob_pct: number;
+  fdr_next_5?: number | null;
+  upcoming: UpcomingFixturePill[];
+}
+
+export interface SeasonForecast {
+  simulations: number;
+  remaining_matches: number;
+  next_round_number?: number | null;
+  clubs: ClubForecastRow[];
+}
+
+export interface CalibrationBin {
+  label: "underdog_lt30" | "balanced_30_55" | "favorite_gt55";
+  predictions_count: number;
+  mean_predicted_pct?: number | null;
+  actual_hit_rate_pct?: number | null;
+}
+
+export interface ModelValidationMetrics {
+  matches_evaluated: number;
+  total_actual_goals: number;
+  total_expected_goals: number;
+  goals_minus_xg_total: number;
+  xg_per_goal_ratio?: number | null;
+  brier_score_1x2?: number | null;
+  brier_baseline_climatology?: number | null;
+  brier_skill_score_pct?: number | null;
+  log_loss_1x2?: number | null;
+  calibration_bins: CalibrationBin[];
+}
+
 export interface StandingsOutput {
   season: string;
   league: string;
   generated_at: string | null;
   rounds_processed: number;
+  rounds_completed?: number;
   clubs_count: number;
   matches_finished: number;
+  matches_scheduled?: number;
   matches_with_xg: number;
   xg_source?: AggregateXgSource | null;
   standings: ClubStanding[];
+  forecast?: SeasonForecast | null;
+  model_validation?: ModelValidationMetrics | null;
 }
 
 export interface QfaQuotaRule {
@@ -222,6 +280,7 @@ export interface PlayerHeatmapData {
 
 export interface PlayerStat {
   player_id: string;
+  alias_ids?: string[];
   name: string;
   name_ar?: string | null;
   photo_url?: string | null;
@@ -287,6 +346,9 @@ export interface LeagueTacticalAverages {
   avg_possession: number | null;
   passes_final_third_per_match: number | null;
   big_chances_per_match: number | null;
+  field_tilt_pct?: number | null;
+  ppda_proxy?: number | null;
+  high_turnovers_per_match?: number | null;
 }
 
 export interface ClubMatchTrendPoint {
@@ -327,6 +389,15 @@ export interface ClubTacticalSummary {
   big_chances_missed_per_match?: number | null;
   passes_final_third_per_match: number | null;
   avg_possession?: number | null;
+  field_tilt_pct?: number | null;
+  ppda_proxy?: number | null;
+  high_turnovers_per_match?: number | null;
+  long_pass_share_pct?: number | null;
+  crosses_per_match?: number | null;
+  avg_first_sub_minute?: number | null;
+  yellow_cards?: number;
+  red_cards?: number;
+  errors_leading_to_goal?: number;
 }
 
 export interface ClubYouthRoundPoint {
@@ -370,6 +441,9 @@ export interface ClubProfile {
   avg_possession?: number | null;
   passes_final_third_per_match?: number | null;
   big_chances_per_match?: number | null;
+  field_tilt_pct?: number | null;
+  ppda_proxy?: number | null;
+  high_turnovers_per_match?: number | null;
   summary: ClubSummary;
   goal_events_matches_available: number;
   goal_intervals: GoalIntervalBucket[];
@@ -408,6 +482,14 @@ export interface MatchXgStats {
   diff_home: number | null;
   goals_minus_xg_home: number | null;
   goals_minus_xg_away: number | null;
+}
+
+export interface MatchPreMatchPrediction {
+  projected_xg_home: number;
+  projected_xg_away: number;
+  win_prob_home: number;
+  draw_prob: number;
+  win_prob_away: number;
 }
 
 export interface MatchExpectedOutcome {
@@ -469,6 +551,22 @@ export interface MatchTeamStats {
   passes_final_third_away?: number | null;
   key_passes_home?: number | null;
   key_passes_away?: number | null;
+  passes_opp_half_home?: number | null;
+  passes_opp_half_away?: number | null;
+  final_third_recoveries_home?: number | null;
+  final_third_recoveries_away?: number | null;
+  field_tilt_home_pct?: number | null;
+  field_tilt_away_pct?: number | null;
+  corners_home?: number | null;
+  corners_away?: number | null;
+  fouls_home?: number | null;
+  fouls_away?: number | null;
+  yellow_cards_home?: number | null;
+  yellow_cards_away?: number | null;
+  red_cards_home?: number | null;
+  red_cards_away?: number | null;
+  first_sub_minute_home?: number | null;
+  first_sub_minute_away?: number | null;
 }
 
 export interface MatchLineupPlayer {
@@ -508,6 +606,7 @@ export interface MatchCard {
   score: MatchScore;
   xg: MatchXgStats;
   expected_outcome: MatchExpectedOutcome | null;
+  pre_match_prediction?: MatchPreMatchPrediction | null;
   formation_home?: string | null;
   formation_away?: string | null;
   stats?: MatchTeamStats;

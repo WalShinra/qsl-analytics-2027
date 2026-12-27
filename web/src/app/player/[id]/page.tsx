@@ -9,7 +9,14 @@ import type { ClubRef } from "@/lib/types";
 
 export function generateStaticParams(): Array<{ id: string }> {
   const players = loadPlayers().players;
-  const uniqueIds = [...new Set(players.map((p) => p.player_id))];
+  const allIds: string[] = [];
+  for (const p of players) {
+    allIds.push(p.player_id);
+    for (const alias of p.alias_ids ?? []) {
+      allIds.push(alias);
+    }
+  }
+  const uniqueIds = [...new Set(allIds)];
   if (uniqueIds.length === 0) {
     return [{ id: "unavailable" }];
   }
@@ -22,9 +29,16 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const player = loadPlayers().players.find((p) => p.player_id === id);
+  const player = loadPlayers().players.find(
+    (p) => p.player_id === id || (p.alias_ids ?? []).includes(id),
+  );
+  if (!player) {
+    return { title: "Player · QSL Analytics" };
+  }
+  const desc = `${player.name}${player.name_ar ? ` (${player.name_ar})` : ""} · ${player.club_name.en} · ${player.minutes_played} min, ${player.goals}G ${player.assists}A · Doha Bank Stars League 2026-2027 scouting profile.`;
   return {
-    title: player ? `${player.name} · QSL Analytics` : "Player · QSL Analytics",
+    title: `${player.name} (${player.club_name.en})`,
+    description: desc,
   };
 }
 
@@ -50,7 +64,10 @@ export default async function PlayerPage({
     clubLookup[c.club_id] = ref;
   }
 
-  const player = playersData.players.find((p) => p.player_id === id) ?? null;
+  const player =
+    playersData.players.find(
+      (p) => p.player_id === id || (p.alias_ids ?? []).includes(id),
+    ) ?? null;
 
   if (!player) {
     return (

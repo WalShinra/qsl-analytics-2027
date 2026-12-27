@@ -4,11 +4,29 @@ import { loadMatches } from "@/lib/load-data";
 
 export const dynamicParams = false;
 
-export const metadata: Metadata = {
-  title: "Match Card · QSL Analytics",
-  description:
-    "Match stats, tactical lineups, and PNG cards for the Qatar Stars League 2026-2027.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const match = loadMatches().matches.find((m) => m.match_id === id);
+  if (!match) {
+    return {
+      title: "Match Card · QSL Analytics",
+      description:
+        "Match stats, tactical lineups, and PNG cards for the Qatar Stars League 2026-2027.",
+    };
+  }
+  const hasScore = match.score.home !== null && match.score.away !== null;
+  const headline = hasScore
+    ? `${match.home_team.name.en} ${match.score.home}-${match.score.away} ${match.away_team.name.en}`
+    : `${match.home_team.name.en} vs ${match.away_team.name.en}`;
+  return {
+    title: `${headline} · R${match.round_number}`,
+    description: `${headline} (Round ${match.round_number}, Doha Bank Stars League 2026-2027): tactical stats, xG, 11v11 starting formations, and broadcast cards.`,
+  };
+}
 
 export function generateStaticParams(): Array<{ id: string }> {
   const matchesData = loadMatches();

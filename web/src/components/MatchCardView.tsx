@@ -122,39 +122,96 @@ export function MatchCardView({
           </span>
         </div>
 
-        {/* xG & xPTS strip */}
-        <div className="grid grid-cols-2 gap-2 border-y border-[var(--border-subtle)] py-2 text-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[var(--text-secondary)]">
-              {t.dashboard.matches.xgLabel}
-            </span>
-            <ScorePair
-              home={xgHome}
-              away={xgAway}
-              naLabel={t.common.na}
-              className={
-                match.xg.available
-                  ? "font-semibold text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)]"
-              }
-            />
+        {/* xG & xPTS strip (or Pre-Match Poisson projection for scheduled fixtures) */}
+        {match.status !== "finished" && match.pre_match_prediction ? (
+          <div className="space-y-2 border-y border-[var(--border-subtle)] py-2 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[var(--text-secondary)]">
+                {t.matchStudio.preMatch.projXgLabel}
+              </span>
+              <ScorePair
+                home={formatDecimal(
+                  match.pre_match_prediction.projected_xg_home,
+                )}
+                away={formatDecimal(
+                  match.pre_match_prediction.projected_xg_away,
+                )}
+                naLabel={t.common.na}
+                className="font-semibold text-[var(--text-primary)]"
+              />
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center justify-between font-mono text-[0.6875rem] tabular-nums">
+                <span className="font-semibold text-[var(--accent-maroon)]">
+                  <BidiNum>{`${Math.round(match.pre_match_prediction.win_prob_home * 100)}%`}</BidiNum>
+                </span>
+                <span className="text-[var(--text-secondary)]">
+                  <BidiNum>{`${Math.round(match.pre_match_prediction.draw_prob * 100)}%`}</BidiNum>
+                </span>
+                <span className="font-semibold text-[var(--accent-sand)]">
+                  <BidiNum>{`${Math.round(match.pre_match_prediction.win_prob_away * 100)}%`}</BidiNum>
+                </span>
+              </div>
+              <div
+                dir="ltr"
+                aria-hidden="true"
+                className="flex h-[3px] w-full overflow-hidden bg-[var(--border-subtle)]"
+              >
+                <div
+                  className="h-full bg-[var(--accent-maroon)]"
+                  style={{
+                    width: `${(match.pre_match_prediction.win_prob_home * 100).toFixed(1)}%`,
+                  }}
+                />
+                <div
+                  className="h-full bg-[var(--border-strong)]"
+                  style={{
+                    width: `${(match.pre_match_prediction.draw_prob * 100).toFixed(1)}%`,
+                  }}
+                />
+                <div
+                  className="h-full bg-[var(--accent-sand)]"
+                  style={{
+                    width: `${(match.pre_match_prediction.win_prob_away * 100).toFixed(1)}%`,
+                  }}
+                />
+              </div>
+            </div>
           </div>
-          <div className="flex items-center justify-between gap-2 border-s border-[var(--border-subtle)] ps-2">
-            <span className="text-[var(--text-secondary)]">
-              {t.dashboard.matches.xptsLabel}
-            </span>
-            <ScorePair
-              home={xptsHome}
-              away={xptsAway}
-              naLabel={t.common.na}
-              className={
-                match.expected_outcome
-                  ? "font-semibold text-[var(--accent-sand)]"
-                  : "text-[var(--text-secondary)]"
-              }
-            />
+        ) : (
+          <div className="grid grid-cols-2 gap-2 border-y border-[var(--border-subtle)] py-2 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[var(--text-secondary)]">
+                {t.dashboard.matches.xgLabel}
+              </span>
+              <ScorePair
+                home={xgHome}
+                away={xgAway}
+                naLabel={t.common.na}
+                className={
+                  match.xg.available
+                    ? "font-semibold text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)]"
+                }
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 border-s border-[var(--border-subtle)] ps-2">
+              <span className="text-[var(--text-secondary)]">
+                {t.dashboard.matches.xptsLabel}
+              </span>
+              <ScorePair
+                home={xptsHome}
+                away={xptsAway}
+                naLabel={t.common.na}
+                className={
+                  match.expected_outcome
+                    ? "font-semibold text-[var(--accent-sand)]"
+                    : "text-[var(--text-secondary)]"
+                }
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Optional timestamped goal pills (Club match log) */}
         {showGoals && match.goals.length > 0 ? (

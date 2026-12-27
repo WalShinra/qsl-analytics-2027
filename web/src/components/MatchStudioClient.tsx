@@ -12,7 +12,12 @@ import { ExportStage } from "@/components/studio/ExportStage";
 import { ExportToolbar } from "@/components/studio/ExportToolbar";
 import { LineupCanvas } from "@/components/studio/LineupCanvas";
 import { useExportPng } from "@/components/studio/useExportPng";
-import { formatDateTime, getLocalizedText } from "@/lib/format";
+import {
+  formatDateTime,
+  formatDecimal,
+  formatPercent,
+  getLocalizedText,
+} from "@/lib/format";
 import type { LocalizedText, MatchCard } from "@/lib/types";
 
 export interface MatchNavOption {
@@ -250,8 +255,111 @@ export function MatchStudioClient({
           </p>
         </section>
       ) : viewMode === "read" ? (
-        /* Default Web Reading View: 7/5 layout fitting on 1280px screen */
-        <MatchLineups match={match} />
+        <div className="space-y-6">
+          {match.status !== "finished" && match.pre_match_prediction ? (
+            <section
+              data-testid="pre-match-projection-banner"
+              className="space-y-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] p-4 sm:p-5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <span className="text-xs font-semibold tracking-wide text-[var(--accent-maroon)] uppercase">
+                    {t.matchStudio.preMatch.badge}
+                  </span>
+                  <span className="text-xs text-[var(--text-secondary)]">
+                    {t.matchStudio.preMatch.projXgLabel}:{" "}
+                    <BidiNum className="font-semibold text-[var(--text-primary)]">
+                      {`${formatDecimal(match.pre_match_prediction.projected_xg_home, 2)} – ${formatDecimal(match.pre_match_prediction.projected_xg_away, 2)}`}
+                    </BidiNum>
+                  </span>
+                </div>
+
+                <Link
+                  href={`/compare/?a=${match.home_team.id}&b=${match.away_team.id}`}
+                  className="text-xs font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+                >
+                  {t.matchStudio.preMatch.compareCta}
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-xs">
+                <div>
+                  <p className="text-[var(--text-secondary)]">
+                    {t.matchStudio.preMatch.winHomeLabel} (
+                    {getLocalizedText(match.home_team.name, locale)})
+                  </p>
+                  <p className="mt-0.5 text-lg font-bold text-[var(--accent-maroon)]">
+                    <BidiNum>
+                      {formatPercent(
+                        match.pre_match_prediction.win_prob_home * 100,
+                        1,
+                      )}
+                    </BidiNum>
+                  </p>
+                </div>
+                <div className="text-center">
+                  <p className="text-[var(--text-secondary)]">
+                    {t.matchStudio.preMatch.drawLabel}
+                  </p>
+                  <p className="mt-0.5 text-lg font-bold text-[var(--text-primary)]">
+                    <BidiNum>
+                      {formatPercent(
+                        match.pre_match_prediction.draw_prob * 100,
+                        1,
+                      )}
+                    </BidiNum>
+                  </p>
+                </div>
+                <div className="text-end">
+                  <p className="text-[var(--text-secondary)]">
+                    {t.matchStudio.preMatch.winAwayLabel} (
+                    {getLocalizedText(match.away_team.name, locale)})
+                  </p>
+                  <p className="mt-0.5 text-lg font-bold text-[var(--accent-sand)]">
+                    <BidiNum>
+                      {formatPercent(
+                        match.pre_match_prediction.win_prob_away * 100,
+                        1,
+                      )}
+                    </BidiNum>
+                  </p>
+                </div>
+              </div>
+
+              <div
+                dir="ltr"
+                aria-hidden="true"
+                className="flex h-[3px] w-full overflow-hidden bg-[var(--border-subtle)]"
+              >
+                <div
+                  className="h-full bg-[var(--accent-maroon)]"
+                  style={{
+                    width: `${(match.pre_match_prediction.win_prob_home * 100).toFixed(1)}%`,
+                  }}
+                />
+                <div
+                  className="h-full bg-[var(--border-strong)]"
+                  style={{
+                    width: `${(match.pre_match_prediction.draw_prob * 100).toFixed(1)}%`,
+                  }}
+                />
+                <div
+                  className="h-full bg-[var(--accent-sand)]"
+                  style={{
+                    width: `${(match.pre_match_prediction.win_prob_away * 100).toFixed(1)}%`,
+                  }}
+                />
+              </div>
+
+              <p className="text-[0.6875rem] text-[var(--text-secondary)]">
+                {t.matchStudio.preMatch.note}
+              </p>
+            </section>
+          ) : null}
+
+          {/* Default Web Reading View: 7/5 layout fitting on 1280px screen */}
+          <MatchLineups match={match} />
+        </div>
       ) : (
         /* Separate PNG Export Studio (Social 1080×1350, Broadcast TV 1920×1080, Lineup 1080×1350) */
         <section

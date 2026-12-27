@@ -1071,6 +1071,7 @@ class SofascoreQSLCollector(LeagueDataSource):
                 players.append(
                     PlayerAppearance(
                         player_id=player_id,
+                        athlete_id=player_id,
                         name=name,
                         team_id=team_id,
                         category=category,
@@ -1452,12 +1453,14 @@ class Scores365QSLCollector(LeagueDataSource):
                 kickoff_utc = kickoff_utc.replace(tzinfo=timezone.utc)
 
             if status != MatchStatus.FINISHED:
+                sched_venue = (g.get("venue") or {}).get("name") if isinstance(g.get("venue"), dict) else None
                 matches.append(
                     MatchInput(
                         match_id=match_id,
                         round_number=round_number,
                         kickoff_utc=kickoff_utc,
                         status=status,
+                        stadium=resolve_stadium(sched_venue),
                         home_team=home_team,
                         away_team=away_team,
                     )
@@ -1521,6 +1524,24 @@ class Scores365QSLCollector(LeagueDataSource):
                 warnings,
             )
 
+            # Parse earliest substitution minute per side (eventType.id == 1000)
+            first_sub_home: Optional[int] = None
+            first_sub_away: Optional[int] = None
+            for ev in detail_game.get("events") or []:
+                ev_type = ev.get("eventType") or {}
+                if _parse_int(ev_type.get("id")) != 1000:
+                    continue
+                sub_min = _parse_int(ev.get("gameTime"))
+                if sub_min is None or not (1 <= sub_min <= 130):
+                    continue
+                ev_cid = _parse_int(ev.get("competitorId"))
+                if ev_cid == home_comp_id:
+                    if first_sub_home is None or sub_min < first_sub_home:
+                        first_sub_home = sub_min
+                elif ev_cid == away_comp_id:
+                    if first_sub_away is None or sub_min < first_sub_away:
+                        first_sub_away = sub_min
+
             # Parse lineups & QFA classification
             home_lu = (detail_game.get("homeCompetitor") or {}).get("lineups") or {}
             away_lu = (detail_game.get("awayCompetitor") or {}).get("lineups") or {}
@@ -1573,6 +1594,34 @@ class Scores365QSLCollector(LeagueDataSource):
                     passes_final_third_away=stats_map["passes_final_third_away"],
                     key_passes_home=stats_map["key_passes_home"],
                     key_passes_away=stats_map["key_passes_away"],
+                    total_passes_home=stats_map["total_passes_home"],
+                    total_passes_away=stats_map["total_passes_away"],
+                    passes_own_half_home=stats_map["passes_own_half_home"],
+                    passes_own_half_away=stats_map["passes_own_half_away"],
+                    passes_opp_half_home=stats_map["passes_opp_half_home"],
+                    passes_opp_half_away=stats_map["passes_opp_half_away"],
+                    final_third_recoveries_home=stats_map["final_third_recoveries_home"],
+                    final_third_recoveries_away=stats_map["final_third_recoveries_away"],
+                    long_passes_home=stats_map["long_passes_home"],
+                    long_passes_away=stats_map["long_passes_away"],
+                    crosses_completed_home=stats_map["crosses_completed_home"],
+                    crosses_completed_away=stats_map["crosses_completed_away"],
+                    tackles_home=stats_map["tackles_home"],
+                    tackles_away=stats_map["tackles_away"],
+                    interceptions_home=stats_map["interceptions_home"],
+                    interceptions_away=stats_map["interceptions_away"],
+                    fouls_home=stats_map["fouls_home"],
+                    fouls_away=stats_map["fouls_away"],
+                    corners_home=stats_map["corners_home"],
+                    corners_away=stats_map["corners_away"],
+                    yellow_cards_home=stats_map["yellow_cards_home"],
+                    yellow_cards_away=stats_map["yellow_cards_away"],
+                    red_cards_home=stats_map["red_cards_home"],
+                    red_cards_away=stats_map["red_cards_away"],
+                    errors_leading_to_goal_home=stats_map["errors_leading_to_goal_home"],
+                    errors_leading_to_goal_away=stats_map["errors_leading_to_goal_away"],
+                    first_sub_minute_home=first_sub_home,
+                    first_sub_minute_away=first_sub_away,
                     formation_home=formation_home,
                     formation_away=formation_away,
                     goals=goals,
@@ -1618,6 +1667,32 @@ class Scores365QSLCollector(LeagueDataSource):
             "passes_final_third_away": None,
             "key_passes_home": None,
             "key_passes_away": None,
+            "total_passes_home": None,
+            "total_passes_away": None,
+            "passes_own_half_home": None,
+            "passes_own_half_away": None,
+            "passes_opp_half_home": None,
+            "passes_opp_half_away": None,
+            "final_third_recoveries_home": None,
+            "final_third_recoveries_away": None,
+            "long_passes_home": None,
+            "long_passes_away": None,
+            "crosses_completed_home": None,
+            "crosses_completed_away": None,
+            "tackles_home": None,
+            "tackles_away": None,
+            "interceptions_home": None,
+            "interceptions_away": None,
+            "fouls_home": None,
+            "fouls_away": None,
+            "corners_home": None,
+            "corners_away": None,
+            "yellow_cards_home": None,
+            "yellow_cards_away": None,
+            "red_cards_home": None,
+            "red_cards_away": None,
+            "errors_leading_to_goal_home": None,
+            "errors_leading_to_goal_away": None,
         }
         try:
             payload = self.http.get_json(
@@ -1657,6 +1732,32 @@ class Scores365QSLCollector(LeagueDataSource):
                 result[f"passes_final_third_{side}"] = _parse_nonneg_int(val)
             elif sid == 46 or name == "key passes":
                 result[f"key_passes_{side}"] = _parse_nonneg_int(val)
+            elif sid == 21 or name == "total passes":
+                result[f"total_passes_{side}"] = _parse_nonneg_int(val)
+            elif sid == 148 or name == "passes own half":
+                result[f"passes_own_half_{side}"] = _parse_nonneg_int(val)
+            elif sid == 149 or name == "passes opposition half":
+                result[f"passes_opp_half_{side}"] = _parse_nonneg_int(val)
+            elif sid == 84 or name == "final third possession won":
+                result[f"final_third_recoveries_{side}"] = _parse_nonneg_int(val)
+            elif sid == 53 or name == "long passes completed":
+                result[f"long_passes_{side}"] = _parse_nonneg_int(val)
+            elif sid == 52 or name == "crosses completed":
+                result[f"crosses_completed_{side}"] = _parse_nonneg_int(val)
+            elif sid in (51, 39) or name in {"tackles won", "tackles"}:
+                result[f"tackles_{side}"] = _parse_nonneg_int(val)
+            elif sid == 41 or name == "interceptions":
+                result[f"interceptions_{side}"] = _parse_nonneg_int(val)
+            elif sid == 12 or name == "fouls":
+                result[f"fouls_{side}"] = _parse_nonneg_int(val)
+            elif sid == 8 or name == "corners":
+                result[f"corners_{side}"] = _parse_nonneg_int(val)
+            elif sid == 1 or name == "yellow cards":
+                result[f"yellow_cards_{side}"] = _parse_nonneg_int(val)
+            elif sid == 2 or name == "red cards":
+                result[f"red_cards_{side}"] = _parse_nonneg_int(val)
+            elif sid == 66 or name == "error led to goal":
+                result[f"errors_leading_to_goal_{side}"] = _parse_nonneg_int(val)
 
         return result
 
@@ -1971,10 +2072,15 @@ class Scores365QSLCollector(LeagueDataSource):
                     overrides=self.overrides,
                 )
 
+                canonical_aid = athlete_id
+                if canonical_aid is None and squad_ath is not None:
+                    canonical_aid = _parse_int(squad_ath.get("id"))
+
                 seen.add(dedup_key)
                 players.append(
                     PlayerAppearance(
                         player_id=player_id,
+                        athlete_id=str(canonical_aid) if canonical_aid is not None else None,
                         name=name,
                         name_ar=name_ar,
                         team_id=team_id,

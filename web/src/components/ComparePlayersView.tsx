@@ -4,9 +4,15 @@ import React from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
+import {
+  canOverlayPlayerRadars,
+  DualPlayerRadarSvg,
+} from "@/components/DualPlayerRadar";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerLink } from "@/components/PlayerLink";
+import { ComparePlayersCanvas } from "@/components/studio/ComparePlayersCanvas";
+import { useExportPng } from "@/components/studio/useExportPng";
 import { getClubAbbr } from "@/lib/club-branding";
 import {
   formatDecimal,
@@ -15,7 +21,12 @@ import {
   getPlayerDisplayName,
 } from "@/lib/format";
 import { resolvePositionGroup } from "@/lib/player-profile";
-import type { ClubRef, PlayerCategory, PlayerStat } from "@/lib/types";
+import type {
+  ClubRef,
+  PlayerCategory,
+  PlayerHeatmapData,
+  PlayerStat,
+} from "@/lib/types";
 
 function CategoryTag({
   category,
@@ -51,10 +62,152 @@ interface MetricRowSpec {
   valA: number | null | undefined;
   valB: number | null | undefined;
   format: (v: number) => string;
+  lowerIsBetter?: boolean;
 }
 
 function isFiniteNum(v: number | null | undefined): v is number {
   return v !== null && v !== undefined && Number.isFinite(v);
+}
+
+function CompactComparisonHeatmap({
+  playerName,
+  heatmap,
+  accentColor,
+  corridorLabels,
+  colLabels,
+  naLabel,
+  emptyLabel,
+}: {
+  playerName: string;
+  heatmap?: PlayerHeatmapData | null;
+  accentColor: "#8A1538" | "#B8935A";
+  corridorLabels: readonly [string, string, string];
+  colLabels: readonly [string, string, string, string, string];
+  naLabel: string;
+  emptyLabel: string;
+}) {
+  if (!heatmap?.available || !heatmap.zones || heatmap.zones.length !== 15) {
+    return (
+      <div className="space-y-2">
+        <p className="text-xs font-semibold text-[var(--text-primary)]">
+          <bdi>{playerName}</bdi>
+        </p>
+        <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-8 text-center text-xs text-[var(--text-secondary)]">
+          {emptyLabel}
+        </div>
+      </div>
+    );
+  }
+
+  const zones = heatmap.zones;
+  const maxZ = Math.max(...zones, 1);
+  const pRow = heatmap.primary_zone_row ?? 1;
+  const pCol = heatmap.primary_zone_col ?? 2;
+  const pIdx = pRow * 5 + pCol;
+  const W = 400;
+  const H = 228;
+  const px = 10;
+  const py = 10;
+  const pw = W - 20;
+  const ph = H - 20;
+  const cw = pw / 5;
+  const ch = ph / 3;
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+        <span
+          className="font-semibold"
+          style={{ color: accentColor === "#8A1538" ? "#8A1538" : "#181414" }}
+        >
+          <bdi>{playerName}</bdi>
+        </span>
+        <span className="text-[0.6875rem] text-[var(--text-secondary)]">
+          {corridorLabels[pRow]} · {colLabels[pCol]} (
+          <BidiNum className="font-semibold text-[var(--text-primary)]">
+            {zones[pIdx] !== undefined ? formatPercent(zones[pIdx], 1) : naLabel}
+          </BidiNum>
+          )
+        </span>
+      </div>
+
+      <div
+        dir="ltr"
+        className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5"
+      >
+        <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full">
+          <rect x={0} y={0} width={W} height={H} fill="#FAF8F5" />
+          <rect x={px} y={py} width={pw} height={ph} fill="#FFFFFF" />
+          {zones.map((pct, idx) => {
+            const r = Math.floor(idx / 5);
+            const c = idx % 5;
+            const zx = px + c * cw;
+            const zy = py + r * ch;
+            const ratio = pct / maxZ;
+            const op =
+              pct < 1.5
+                ? 0
+                : Number((0.08 + 0.7 * Math.pow(ratio, 0.85)).toFixed(3));
+            const highOp = op >= 0.48 && accentColor === "#8A1538";
+            return (
+              <g key={`cmp-hm-${idx}`}>
+                {op > 0 ? (
+                  <rect
+                    x={zx + 0.5}
+                    y={zy + 0.5}
+                    width={cw - 1}
+                    height={ch - 1}
+                    fill={accentColor}
+                    fillOpacity={op}
+                  />
+                ) : null}
+                {idx === pIdx ? (
+                  <rect
+                    x={zx + 1.5}
+                    y={zy + 1.5}
+                    width={cw - 3}
+                    height={ch - 3}
+                    fill="none"
+                    stroke="#181414"
+                    strokeWidth={1.5}
+                  />
+                ) : null}
+                {pct >= 3.0 ? (
+                  <text
+                    x={zx + cw / 2}
+                    y={zy + ch / 2 + 1}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={highOp ? "#FFFFFF" : "#181414"}
+                    style={{
+                      fontFamily:
+                        "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
+                      fontSize: "10.5px",
+                      fontWeight: idx === pIdx ? 700 : 600,
+                    }}
+                  >
+                    {`${pct.toFixed(0)}%`}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
+          <g fill="none" stroke="#C9C0B5" strokeWidth={1.1}>
+            <rect x={px} y={py} width={pw} height={ph} />
+            <line x1={px + pw / 2} y1={py} x2={px + pw / 2} y2={py + ph} />
+            <circle cx={px + pw / 2} cy={py + ph / 2} r={26} />
+            <rect x={px} y={py + ph * 0.21} width={pw * 0.16} height={ph * 0.58} />
+            <rect
+              x={px + pw * 0.84}
+              y={py + ph * 0.21}
+              width={pw * 0.16}
+              height={ph * 0.58}
+            />
+          </g>
+        </svg>
+      </div>
+    </div>
+  );
 }
 
 export function ComparePlayersView({
@@ -73,6 +226,28 @@ export function ComparePlayersView({
   onSelectB: (id: string) => void;
 }) {
   const { locale, t } = useLanguage();
+
+  const duelSlug =
+    playerA && playerB
+      ? `${playerA.player_id}-vs-${playerB.player_id}`
+      : "players-duel";
+
+  const {
+    isExporting,
+    exportStatus,
+    exportError,
+    exportedResult,
+    canvasRef,
+    handleExport,
+  } = useExportPng({
+    kind: "player",
+    slug: duelSlug,
+    locale,
+    initialPreset: "player",
+    exportingMessage: t.compare.exporting,
+    successMessage: t.compare.exportSuccess,
+    errorMessage: t.compare.exportError,
+  });
 
   const resolveClubRef = (player: PlayerStat): ClubRef => {
     const found = clubMap.get(player.club_id);
@@ -99,93 +274,168 @@ export function ComparePlayersView({
   const abbrB = getClubAbbr(clubB, locale);
   const posA = resolvePositionGroup(playerA.position_group);
   const posB = resolvePositionGroup(playerB.position_group);
+  const bothGk = posA === "GK" && posB === "GK";
+  const displayNameA = getPlayerDisplayName(
+    playerA.name,
+    playerA.name_ar,
+    locale,
+    t.common.na,
+  );
+  const displayNameB = getPlayerDisplayName(
+    playerB.name,
+    playerB.name_ar,
+    locale,
+    t.common.na,
+  );
 
-  const metricRows: MetricRowSpec[] = [
-    {
-      key: "minutes",
-      label: t.player.minutesLabel,
-      valA: playerA.minutes_played,
-      valB: playerB.minutes_played,
-      format: (v) => String(v),
-    },
-    {
-      key: "rating",
-      label: t.player.ratingLabel,
-      valA: playerA.avg_rating,
-      valB: playerB.avg_rating,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "goals",
-      label: t.players.columns.goals,
-      valA: playerA.goals,
-      valB: playerB.goals,
-      format: (v) => String(v),
-    },
-    {
-      key: "assists",
-      label: t.players.columns.assists,
-      valA: playerA.assists,
-      valB: playerB.assists,
-      format: (v) => String(v),
-    },
-    {
-      key: "gi90",
-      label: t.players.columns.impact90,
-      valA: playerA.gi_per_90,
-      valB: playerB.gi_per_90,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "npg90",
-      label: t.player.detailedStats.npgPer90,
-      valA: playerA.npg_per_90,
-      valB: playerB.npg_per_90,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "shotConv",
-      label: t.player.detailedStats.shotConversionPct,
-      valA: playerA.shot_conversion_pct,
-      valB: playerB.shot_conversion_pct,
-      format: (v) => formatPercent(v, 1),
-    },
-    {
-      key: "keyPasses90",
-      label: t.players.columns.keyPasses90,
-      valA: playerA.key_passes_per_90,
-      valB: playerB.key_passes_per_90,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "dribbles90",
-      label: t.player.detailedStats.dribblesWonPer90,
-      valA: playerA.dribbles_won_per_90,
-      valB: playerB.dribbles_won_per_90,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "tackles90",
-      label: t.players.columns.tackles90,
-      valA: playerA.tackles_per_90,
-      valB: playerB.tackles_per_90,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "interceptions90",
-      label: t.player.detailedStats.interceptionsPer90,
-      valA: playerA.interceptions_per_90,
-      valB: playerB.interceptions_per_90,
-      format: (v) => formatDecimal(v, 2),
-    },
-    {
-      key: "passAcc",
-      label: t.player.detailedStats.passAccuracyPct,
-      valA: playerA.avg_pass_accuracy,
-      valB: playerB.avg_pass_accuracy,
-      format: (v) => formatPercent(v, 1),
-    },
-  ];
+  const radarOverlay = canOverlayPlayerRadars(playerA, playerB);
+
+  const metricRows: MetricRowSpec[] = bothGk
+    ? [
+        {
+          key: "minutes",
+          label: t.player.minutesLabel,
+          valA: playerA.minutes_played,
+          valB: playerB.minutes_played,
+          format: (v) => String(v),
+        },
+        {
+          key: "rating",
+          label: t.player.ratingLabel,
+          valA: playerA.avg_rating,
+          valB: playerB.avg_rating,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "saves90",
+          label: t.player.gkPizza.axes.saves_per_90,
+          valA: playerA.saves_per_90,
+          valB: playerB.saves_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "savePct",
+          label: t.player.gkPizza.axes.save_pct,
+          valA: playerA.save_pct,
+          valB: playerB.save_pct,
+          format: (v) => formatPercent(v, 1),
+        },
+        {
+          key: "conceded90",
+          label: t.player.gkPizza.axes.goals_conceded_per_90,
+          valA: playerA.goals_conceded_per_90,
+          valB: playerB.goals_conceded_per_90,
+          format: (v) => formatDecimal(v, 2),
+          lowerIsBetter: true,
+        },
+        {
+          key: "cleanSheetPct",
+          label: t.player.gkPizza.axes.clean_sheet_pct,
+          valA: playerA.clean_sheet_pct,
+          valB: playerB.clean_sheet_pct,
+          format: (v) => formatPercent(v, 1),
+        },
+        {
+          key: "passes90",
+          label: t.player.gkPizza.axes.passes_completed_per_90,
+          valA: playerA.passes_completed_per_90,
+          valB: playerB.passes_completed_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "passAcc",
+          label: t.player.detailedStats.passAccuracyPct,
+          valA: playerA.avg_pass_accuracy,
+          valB: playerB.avg_pass_accuracy,
+          format: (v) => formatPercent(v, 1),
+        },
+      ]
+    : [
+        {
+          key: "minutes",
+          label: t.player.minutesLabel,
+          valA: playerA.minutes_played,
+          valB: playerB.minutes_played,
+          format: (v) => String(v),
+        },
+        {
+          key: "rating",
+          label: t.player.ratingLabel,
+          valA: playerA.avg_rating,
+          valB: playerB.avg_rating,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "goals",
+          label: t.players.columns.goals,
+          valA: playerA.goals,
+          valB: playerB.goals,
+          format: (v) => String(v),
+        },
+        {
+          key: "assists",
+          label: t.players.columns.assists,
+          valA: playerA.assists,
+          valB: playerB.assists,
+          format: (v) => String(v),
+        },
+        {
+          key: "gi90",
+          label: t.players.columns.impact90,
+          valA: playerA.gi_per_90,
+          valB: playerB.gi_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "npg90",
+          label: t.player.detailedStats.npgPer90,
+          valA: playerA.npg_per_90,
+          valB: playerB.npg_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "shotConv",
+          label: t.player.detailedStats.shotConversionPct,
+          valA: playerA.shot_conversion_pct,
+          valB: playerB.shot_conversion_pct,
+          format: (v) => formatPercent(v, 1),
+        },
+        {
+          key: "keyPasses90",
+          label: t.players.columns.keyPasses90,
+          valA: playerA.key_passes_per_90,
+          valB: playerB.key_passes_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "dribbles90",
+          label: t.player.detailedStats.dribblesWonPer90,
+          valA: playerA.dribbles_won_per_90,
+          valB: playerB.dribbles_won_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "tackles90",
+          label: t.players.columns.tackles90,
+          valA: playerA.tackles_per_90,
+          valB: playerB.tackles_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "interceptions90",
+          label: t.player.detailedStats.interceptionsPer90,
+          valA: playerA.interceptions_per_90,
+          valB: playerB.interceptions_per_90,
+          format: (v) => formatDecimal(v, 2),
+        },
+        {
+          key: "passAcc",
+          label: t.player.detailedStats.passAccuracyPct,
+          valA: playerA.avg_pass_accuracy,
+          valB: playerB.avg_pass_accuracy,
+          format: (v) => formatPercent(v, 1),
+        },
+      ];
 
   const renderPlayerCard = (
     player: PlayerStat,
@@ -203,7 +453,7 @@ export function ComparePlayersView({
           nameAr={player.name_ar}
           photoUrl={player.photo_url}
           locale={locale}
-          size={50}
+          size={52}
           category={player.category}
         />
         <div className="min-w-0">
@@ -265,81 +515,145 @@ export function ComparePlayersView({
   );
 
   return (
-    <div className="space-y-6">
-      {/* Mirrored Player Selectors with Club Logos */}
-      <div className="grid grid-cols-1 items-end gap-4 border-b border-[var(--border-subtle)] pb-4 sm:grid-cols-[1fr_auto_1fr]">
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
-          <span>{t.compare.selectPlayerA}</span>
-          <div className="flex items-center gap-2.5">
-            <ClubCrest
-              club={clubA}
-              locale={locale}
-              size={34}
-              framed
-              decorative
-            />
-            <select
-              aria-label={t.compare.selectPlayerA}
-              value={playerA.player_id}
-              onChange={(e) => onSelectA(e.target.value)}
-              className="min-h-10 w-full rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-primary)]"
-            >
-              {players.map((p) => {
-                const c = resolveClubRef(p);
-                return (
-                  <option
-                    key={`pa-${p.player_id}-${p.club_id}`}
-                    value={p.player_id}
-                    disabled={p.player_id === playerB.player_id}
-                  >
-                    {getPlayerDisplayName(p.name, p.name_ar, locale, t.common.na)} ·{" "}
-                    {getClubAbbr(c, locale)}
-                  </option>
-                );
-              })}
-            </select>
-          </div>
-        </label>
+    <div className="space-y-8">
+      {/* Mirrored Player Selectors with Club Logos + 1080x1350 Duel PNG Export */}
+      <div className="space-y-3 border-b border-[var(--border-subtle)] pb-4">
+        <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_auto_1fr]">
+          <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span>{t.compare.selectPlayerA}</span>
+            <div className="flex items-center gap-2.5">
+              <ClubCrest
+                club={clubA}
+                locale={locale}
+                size={34}
+                framed
+                decorative
+              />
+              <select
+                aria-label={t.compare.selectPlayerA}
+                value={playerA.player_id}
+                onChange={(e) => onSelectA(e.target.value)}
+                className="min-h-10 w-full rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-primary)]"
+              >
+                {players.map((p) => {
+                  const c = resolveClubRef(p);
+                  return (
+                    <option
+                      key={`pa-${p.player_id}-${p.club_id}`}
+                      value={p.player_id}
+                      disabled={p.player_id === playerB.player_id}
+                    >
+                      {getPlayerDisplayName(
+                        p.name,
+                        p.name_ar,
+                        locale,
+                        t.common.na,
+                      )}{" "}
+                      · {getClubAbbr(c, locale)}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          </label>
 
-        <span
-          aria-hidden="true"
-          className="hidden pb-2 text-xs font-semibold text-[var(--text-secondary)] sm:inline"
-        >
-          {t.common.vs}
-        </span>
+          <span
+            aria-hidden="true"
+            className="hidden pb-2 text-xs font-semibold text-[var(--text-secondary)] sm:inline"
+          >
+            {t.common.vs}
+          </span>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
-          <span>{t.compare.selectPlayerB}</span>
-          <div className="flex items-center gap-2.5">
-            <select
-              aria-label={t.compare.selectPlayerB}
-              value={playerB.player_id}
-              onChange={(e) => onSelectB(e.target.value)}
-              className="min-h-10 w-full rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-sand)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-primary)]"
-            >
-              {players.map((p) => {
-                const c = resolveClubRef(p);
-                return (
-                  <option
-                    key={`pb-${p.player_id}-${p.club_id}`}
-                    value={p.player_id}
-                    disabled={p.player_id === playerA.player_id}
-                  >
-                    {getPlayerDisplayName(p.name, p.name_ar, locale, t.common.na)} ·{" "}
-                    {getClubAbbr(c, locale)}
-                  </option>
-                );
-              })}
-            </select>
-            <ClubCrest
-              club={clubB}
-              locale={locale}
-              size={34}
-              framed
-              decorative
-            />
+          <label className="flex flex-col gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span>{t.compare.selectPlayerB}</span>
+            <div className="flex items-center gap-2.5">
+              <select
+                aria-label={t.compare.selectPlayerB}
+                value={playerB.player_id}
+                onChange={(e) => onSelectB(e.target.value)}
+                className="min-h-10 w-full rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--accent-sand)] bg-[var(--bg-surface)] px-3 text-sm font-semibold text-[var(--text-primary)]"
+              >
+                {players.map((p) => {
+                  const c = resolveClubRef(p);
+                  return (
+                    <option
+                      key={`pb-${p.player_id}-${p.club_id}`}
+                      value={p.player_id}
+                      disabled={p.player_id === playerA.player_id}
+                    >
+                      {getPlayerDisplayName(
+                        p.name,
+                        p.name_ar,
+                        locale,
+                        t.common.na,
+                      )}{" "}
+                      · {getClubAbbr(c, locale)}
+                    </option>
+                  );
+                })}
+              </select>
+              <ClubCrest
+                club={clubB}
+                locale={locale}
+                size={34}
+                framed
+                decorative
+              />
+            </div>
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+          <button
+            type="button"
+            disabled={isExporting}
+            onClick={handleExport}
+            className="min-h-9 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isExporting ? t.compare.exporting : t.compare.exportPlayersPng}
+          </button>
+          <div role="status" aria-live="polite" className="sr-only-live">
+            {exportStatus}
           </div>
-        </label>
+          {exportError ? (
+            <p className="text-xs font-medium text-[var(--data-negative)]">
+              {exportError}
+            </p>
+          ) : null}
+        </div>
+
+        {exportedResult ? (
+          <div
+            data-testid="player-duel-export-banner"
+            className="flex flex-col gap-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--data-positive)] bg-[var(--bg-surface)] p-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="min-w-0 text-xs">
+              <p className="font-semibold text-[var(--data-positive)]">
+                {t.compare.exportedPreviewTitle}
+              </p>
+              <p className="mt-0.5 text-[var(--text-secondary)]">
+                <BidiNum className="font-semibold text-[var(--text-primary)]">
+                  {`${exportedResult.filename} · ${exportedResult.width}×${exportedResult.height}`}
+                </BidiNum>
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={exportedResult.dataUrl}
+                alt={`${playerA.name} vs ${playerB.name}`}
+                className="h-16 w-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] object-contain"
+              />
+              <a
+                href={exportedResult.dataUrl}
+                download={exportedResult.filename}
+                className="inline-flex min-h-8 shrink-0 items-center rounded-[2px] border border-[var(--accent-maroon)] px-3 py-1 text-xs font-semibold text-[var(--accent-maroon)] hover:bg-[var(--accent-maroon)] hover:text-white"
+              >
+                {t.compare.downloadAgain}
+              </a>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {/* Selected Player Identity Cards */}
@@ -358,6 +672,92 @@ export function ComparePlayersView({
           posB,
           "border-s-[var(--accent-sand)]",
         )}
+      </div>
+
+      {/* Asymmetric 5/7 Band: Overlaid Positional Percentile Radar | Side-by-Side 15-Zone Tactical Heatmaps */}
+      <div className="grid grid-cols-1 gap-8 border-y border-[var(--border-subtle)] py-8 lg:grid-cols-12 lg:gap-0">
+        <section
+          aria-labelledby="compare-dual-radar-heading"
+          className="min-w-0 space-y-3 lg:col-span-5 lg:border-e lg:border-[var(--border-subtle)] lg:pe-8"
+        >
+          <div>
+            <h2
+              id="compare-dual-radar-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.compare.dualRadarHeading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              {t.compare.dualRadarSubheading}
+            </p>
+          </div>
+
+          {radarOverlay.ready ? (
+            <div
+              dir="ltr"
+              className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2"
+            >
+              <DualPlayerRadarSvg
+                slicesA={radarOverlay.slicesA}
+                slicesB={radarOverlay.slicesB}
+                labelA={displayNameA}
+                labelB={displayNameB}
+                locale={locale}
+                ariaLabel={t.compare.dualRadarHeading}
+              />
+            </div>
+          ) : (
+            <div className="rounded-[2px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
+              {t.compare.dualRadarUnavailable}
+            </div>
+          )}
+        </section>
+
+        <section
+          aria-labelledby="compare-dual-heatmap-heading"
+          className="min-w-0 space-y-4 border-t border-[var(--border-subtle)] pt-6 lg:col-span-7 lg:border-t-0 lg:ps-8 lg:pt-0"
+        >
+          <div>
+            <h2
+              id="compare-dual-heatmap-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.compare.dualHeatmapHeading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              {t.compare.dualHeatmapSubheading}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <CompactComparisonHeatmap
+              playerName={displayNameA}
+              heatmap={playerA.heatmap}
+              accentColor="#8A1538"
+              corridorLabels={[
+                t.player.heatmap.corridorLeft,
+                t.player.heatmap.corridorCenter,
+                t.player.heatmap.corridorRight,
+              ]}
+              colLabels={t.player.heatmap.cols}
+              naLabel={t.common.na}
+              emptyLabel={t.player.heatmap.empty}
+            />
+            <CompactComparisonHeatmap
+              playerName={displayNameB}
+              heatmap={playerB.heatmap}
+              accentColor="#B8935A"
+              corridorLabels={[
+                t.player.heatmap.corridorLeft,
+                t.player.heatmap.corridorCenter,
+                t.player.heatmap.corridorRight,
+              ]}
+              colLabels={t.player.heatmap.cols}
+              naLabel={t.common.na}
+              emptyLabel={t.player.heatmap.empty}
+            />
+          </div>
+        </section>
       </div>
 
       {/* Mirrored Comparison Table with Bars */}
@@ -385,7 +785,7 @@ export function ComparePlayersView({
         >
           <table className="w-full min-w-[24rem] border-collapse text-sm">
             <caption className="sr-only">
-              {`${getPlayerDisplayName(playerA.name, playerA.name_ar, locale, t.common.na)} ${t.common.vs} ${getPlayerDisplayName(playerB.name, playerB.name_ar, locale, t.common.na)}`}
+              {`${displayNameA} ${t.common.vs} ${displayNameB}`}
             </caption>
             <thead>
               <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-xs text-[var(--text-secondary)]">
@@ -402,12 +802,7 @@ export function ComparePlayersView({
                     />
                     <PlayerLink
                       playerId={playerA.player_id}
-                      name={getPlayerDisplayName(
-                        playerA.name,
-                        playerA.name_ar,
-                        locale,
-                        t.common.na,
-                      )}
+                      name={displayNameA}
                       className="text-[var(--accent-maroon)]"
                     />
                   </span>
@@ -419,12 +814,7 @@ export function ComparePlayersView({
                   <span className="inline-flex items-center justify-end gap-2">
                     <PlayerLink
                       playerId={playerB.player_id}
-                      name={getPlayerDisplayName(
-                        playerB.name,
-                        playerB.name_ar,
-                        locale,
-                        t.common.na,
-                      )}
+                      name={displayNameB}
                       className="text-[var(--text-primary)]"
                     />
                     <ClubCrest
@@ -456,8 +846,14 @@ export function ComparePlayersView({
                   numB !== null && maxVal > 0
                     ? Math.min(100, (numB / maxVal) * 100)
                     : 0;
-                const aHigher = numA !== null && numB !== null && numA > numB;
-                const bHigher = numA !== null && numB !== null && numB > numA;
+                const aBetter =
+                  numA !== null &&
+                  numB !== null &&
+                  (row.lowerIsBetter ? numA < numB : numA > numB);
+                const bBetter =
+                  numA !== null &&
+                  numB !== null &&
+                  (row.lowerIsBetter ? numB < numA : numB > numA);
 
                 return (
                   <tr key={row.key}>
@@ -466,7 +862,7 @@ export function ComparePlayersView({
                         {numA !== null ? (
                           <BidiNum
                             className={
-                              aHigher
+                              aBetter
                                 ? "font-bold text-[var(--accent-maroon)]"
                                 : "font-medium text-[var(--text-primary)]"
                             }
@@ -503,7 +899,7 @@ export function ComparePlayersView({
                         {numB !== null ? (
                           <BidiNum
                             className={
-                              bHigher
+                              bBetter
                                 ? "font-bold text-[var(--text-primary)]"
                                 : "font-medium text-[var(--text-primary)]"
                             }
@@ -534,6 +930,27 @@ export function ComparePlayersView({
           </table>
         </div>
       </section>
+
+      {/* Off-screen 1080x1350 Scouting Head-to-Head PNG export canvas */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          left: "-99999px",
+          top: 0,
+          pointerEvents: "none",
+          zIndex: -1,
+        }}
+      >
+        <ComparePlayersCanvas
+          ref={canvasRef}
+          playerA={playerA}
+          playerB={playerB}
+          clubA={clubA}
+          clubB={clubB}
+          locale={locale}
+        />
+      </div>
     </div>
   );
 }

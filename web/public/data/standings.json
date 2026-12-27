@@ -1,10 +1,12 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-27T15:28:40.262523Z",
-  "rounds_processed": 12,
+  "generated_at": "2026-12-27T21:31:33.059058Z",
+  "rounds_processed": 20,
+  "rounds_completed": 12,
   "clubs_count": 12,
   "matches_finished": 72,
+  "matches_scheduled": 48,
   "matches_with_xg": 72,
   "xg_source": "model",
   "standings": [
@@ -512,5 +514,1315 @@
         "L"
       ]
     }
-  ]
+  ],
+  "forecast": {
+    "simulations": 10000,
+    "remaining_matches": 48,
+    "next_round_number": 13,
+    "clubs": [
+      {
+        "club_id": "al-rayyan",
+        "current_rank": 1,
+        "current_points": 28,
+        "remaining_matches": 8,
+        "projected_points_mean": 42.4,
+        "projected_points_p10": 38,
+        "projected_points_median": 43,
+        "projected_points_p90": 47,
+        "title_prob_pct": 51.8,
+        "top3_prob_pct": 99.3,
+        "bottom2_prob_pct": 0.0,
+        "fdr_next_5": 1.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-rayyan-al-wakrah",
+            "opponent_id": "al-wakrah",
+            "opponent_name": {
+              "ar": "الوكرة",
+              "en": "Al-Wakrah",
+              "fr": "Al-Wakrah"
+            },
+            "opponent_short_name": {
+              "ar": "وكرة",
+              "en": "WAK",
+              "fr": "WAK"
+            },
+            "is_home": true,
+            "difficulty_tier": 2,
+            "win_prob_pct": 49.2
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-duhail-al-rayyan",
+            "opponent_id": "al-duhail",
+            "opponent_name": {
+              "ar": "الدحيل",
+              "en": "Al-Duhail",
+              "fr": "Al-Duhail"
+            },
+            "opponent_short_name": {
+              "ar": "دحيل",
+              "en": "DUH",
+              "fr": "DUH"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 35.7
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-ahli-al-rayyan",
+            "opponent_id": "al-ahli",
+            "opponent_name": {
+              "ar": "الأهلي",
+              "en": "Al-Ahli",
+              "fr": "Al-Ahli"
+            },
+            "opponent_short_name": {
+              "ar": "أهلي",
+              "en": "AHL",
+              "fr": "AHL"
+            },
+            "is_home": false,
+            "difficulty_tier": 1,
+            "win_prob_pct": 63.5
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-rayyan-qatar-sc",
+            "opponent_id": "qatar-sc",
+            "opponent_name": {
+              "ar": "قطر",
+              "en": "Qatar SC",
+              "fr": "Qatar SC"
+            },
+            "opponent_short_name": {
+              "ar": "قطر",
+              "en": "QSC",
+              "fr": "QSC"
+            },
+            "is_home": true,
+            "difficulty_tier": 1,
+            "win_prob_pct": 63.1
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-rayyan-al-gharafa",
+            "opponent_id": "al-gharafa",
+            "opponent_name": {
+              "ar": "الغرافة",
+              "en": "Al-Gharafa",
+              "fr": "Al-Gharafa"
+            },
+            "opponent_short_name": {
+              "ar": "غرافة",
+              "en": "GHA",
+              "fr": "GHA"
+            },
+            "is_home": true,
+            "difficulty_tier": 2,
+            "win_prob_pct": 54.9
+          }
+        ]
+      },
+      {
+        "club_id": "al-duhail",
+        "current_rank": 2,
+        "current_points": 27,
+        "remaining_matches": 8,
+        "projected_points_mean": 42.0,
+        "projected_points_p10": 37,
+        "projected_points_median": 42,
+        "projected_points_p90": 46,
+        "title_prob_pct": 42.0,
+        "top3_prob_pct": 98.7,
+        "bottom2_prob_pct": 0.0,
+        "fdr_next_5": 2.2,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-arabi-al-duhail",
+            "opponent_id": "al-arabi",
+            "opponent_name": {
+              "ar": "العربي",
+              "en": "Al-Arabi",
+              "fr": "Al-Arabi"
+            },
+            "opponent_short_name": {
+              "ar": "عربي",
+              "en": "ARA",
+              "fr": "ARA"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 55.8
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-duhail-al-rayyan",
+            "opponent_id": "al-rayyan",
+            "opponent_name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "opponent_short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "is_home": true,
+            "difficulty_tier": 3,
+            "win_prob_pct": 38.5
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-shahaniya-al-duhail",
+            "opponent_id": "al-shahaniya",
+            "opponent_name": {
+              "ar": "الشحانية",
+              "en": "Al-Shahaniya",
+              "fr": "Al-Shahaniya"
+            },
+            "opponent_short_name": {
+              "ar": "شحانية",
+              "en": "SHH",
+              "fr": "SHH"
+            },
+            "is_home": false,
+            "difficulty_tier": 1,
+            "win_prob_pct": 69.8
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-duhail-al-shamal",
+            "opponent_id": "al-shamal",
+            "opponent_name": {
+              "ar": "الشمال",
+              "en": "Al-Shamal",
+              "fr": "Al-Shamal"
+            },
+            "opponent_short_name": {
+              "ar": "شمال",
+              "en": "SHM",
+              "fr": "SHM"
+            },
+            "is_home": true,
+            "difficulty_tier": 2,
+            "win_prob_pct": 50.5
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-duhail-al-sadd",
+            "opponent_id": "al-sadd",
+            "opponent_name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "opponent_short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "is_home": true,
+            "difficulty_tier": 3,
+            "win_prob_pct": 45.4
+          }
+        ]
+      },
+      {
+        "club_id": "al-sadd",
+        "current_rank": 3,
+        "current_points": 22,
+        "remaining_matches": 8,
+        "projected_points_mean": 36.2,
+        "projected_points_p10": 32,
+        "projected_points_median": 36,
+        "projected_points_p90": 41,
+        "title_prob_pct": 6.0,
+        "top3_prob_pct": 84.6,
+        "bottom2_prob_pct": 0.0,
+        "fdr_next_5": 2.0,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-sadd-qatar-sc",
+            "opponent_id": "qatar-sc",
+            "opponent_name": {
+              "ar": "قطر",
+              "en": "Qatar SC",
+              "fr": "Qatar SC"
+            },
+            "opponent_short_name": {
+              "ar": "قطر",
+              "en": "QSC",
+              "fr": "QSC"
+            },
+            "is_home": true,
+            "difficulty_tier": 1,
+            "win_prob_pct": 61.9
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-gharafa-al-sadd",
+            "opponent_id": "al-gharafa",
+            "opponent_name": {
+              "ar": "الغرافة",
+              "en": "Al-Gharafa",
+              "fr": "Al-Gharafa"
+            },
+            "opponent_short_name": {
+              "ar": "غرافة",
+              "en": "GHA",
+              "fr": "GHA"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 60.4
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-sadd-al-sailiya",
+            "opponent_id": "al-sailiya",
+            "opponent_name": {
+              "ar": "السيلية",
+              "en": "Al-Sailiya",
+              "fr": "Al-Sailiya"
+            },
+            "opponent_short_name": {
+              "ar": "سيلية",
+              "en": "SAI",
+              "fr": "SAI"
+            },
+            "is_home": true,
+            "difficulty_tier": 1,
+            "win_prob_pct": 71.5
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-arabi-al-sadd",
+            "opponent_id": "al-arabi",
+            "opponent_name": {
+              "ar": "العربي",
+              "en": "Al-Arabi",
+              "fr": "Al-Arabi"
+            },
+            "opponent_short_name": {
+              "ar": "عربي",
+              "en": "ARA",
+              "fr": "ARA"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 50.7
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-duhail-al-sadd",
+            "opponent_id": "al-duhail",
+            "opponent_name": {
+              "ar": "الدحيل",
+              "en": "Al-Duhail",
+              "fr": "Al-Duhail"
+            },
+            "opponent_short_name": {
+              "ar": "دحيل",
+              "en": "DUH",
+              "fr": "DUH"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 32.4
+          }
+        ]
+      },
+      {
+        "club_id": "al-shamal",
+        "current_rank": 4,
+        "current_points": 17,
+        "remaining_matches": 8,
+        "projected_points_mean": 29.9,
+        "projected_points_p10": 25,
+        "projected_points_median": 30,
+        "projected_points_p90": 35,
+        "title_prob_pct": 0.1,
+        "top3_prob_pct": 11.5,
+        "bottom2_prob_pct": 0.2,
+        "fdr_next_5": 2.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-shamal-al-gharafa",
+            "opponent_id": "al-gharafa",
+            "opponent_name": {
+              "ar": "الغرافة",
+              "en": "Al-Gharafa",
+              "fr": "Al-Gharafa"
+            },
+            "opponent_short_name": {
+              "ar": "غرافة",
+              "en": "GHA",
+              "fr": "GHA"
+            },
+            "is_home": true,
+            "difficulty_tier": 3,
+            "win_prob_pct": 44.0
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-shahaniya-al-shamal",
+            "opponent_id": "al-shahaniya",
+            "opponent_name": {
+              "ar": "الشحانية",
+              "en": "Al-Shahaniya",
+              "fr": "Al-Shahaniya"
+            },
+            "opponent_short_name": {
+              "ar": "شحانية",
+              "en": "SHH",
+              "fr": "SHH"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 57.2
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-wakrah-al-shamal",
+            "opponent_id": "al-wakrah",
+            "opponent_name": {
+              "ar": "الوكرة",
+              "en": "Al-Wakrah",
+              "fr": "Al-Wakrah"
+            },
+            "opponent_short_name": {
+              "ar": "وكرة",
+              "en": "WAK",
+              "fr": "WAK"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 45.4
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-duhail-al-shamal",
+            "opponent_id": "al-duhail",
+            "opponent_name": {
+              "ar": "الدحيل",
+              "en": "Al-Duhail",
+              "fr": "Al-Duhail"
+            },
+            "opponent_short_name": {
+              "ar": "دحيل",
+              "en": "DUH",
+              "fr": "DUH"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 26.5
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-shamal-lusail",
+            "opponent_id": "lusail",
+            "opponent_name": {
+              "ar": "لوسيل",
+              "en": "Lusail SC",
+              "fr": "Lusail SC"
+            },
+            "opponent_short_name": {
+              "ar": "لوسيل",
+              "en": "LUS",
+              "fr": "LUS"
+            },
+            "is_home": true,
+            "difficulty_tier": 2,
+            "win_prob_pct": 46.3
+          }
+        ]
+      },
+      {
+        "club_id": "al-wakrah",
+        "current_rank": 7,
+        "current_points": 15,
+        "remaining_matches": 8,
+        "projected_points_mean": 25.9,
+        "projected_points_p10": 21,
+        "projected_points_median": 26,
+        "projected_points_p90": 31,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 1.3,
+        "bottom2_prob_pct": 3.9,
+        "fdr_next_5": 3.2,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-rayyan-al-wakrah",
+            "opponent_id": "al-rayyan",
+            "opponent_name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "opponent_short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 28.2
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-wakrah-lusail",
+            "opponent_id": "lusail",
+            "opponent_name": {
+              "ar": "لوسيل",
+              "en": "Lusail SC",
+              "fr": "Lusail SC"
+            },
+            "opponent_short_name": {
+              "ar": "لوسيل",
+              "en": "LUS",
+              "fr": "LUS"
+            },
+            "is_home": true,
+            "difficulty_tier": 3,
+            "win_prob_pct": 43.1
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-wakrah-al-shamal",
+            "opponent_id": "al-shamal",
+            "opponent_name": {
+              "ar": "الشمال",
+              "en": "Al-Shamal",
+              "fr": "Al-Shamal"
+            },
+            "opponent_short_name": {
+              "ar": "شمال",
+              "en": "SHM",
+              "fr": "SHM"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 32.9
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-gharafa-al-wakrah",
+            "opponent_id": "al-gharafa",
+            "opponent_name": {
+              "ar": "الغرافة",
+              "en": "Al-Gharafa",
+              "fr": "Al-Gharafa"
+            },
+            "opponent_short_name": {
+              "ar": "غرافة",
+              "en": "GHA",
+              "fr": "GHA"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 47.8
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-wakrah-al-ahli",
+            "opponent_id": "al-ahli",
+            "opponent_name": {
+              "ar": "الأهلي",
+              "en": "Al-Ahli",
+              "fr": "Al-Ahli"
+            },
+            "opponent_short_name": {
+              "ar": "أهلي",
+              "en": "AHL",
+              "fr": "AHL"
+            },
+            "is_home": true,
+            "difficulty_tier": 3,
+            "win_prob_pct": 41.9
+          }
+        ]
+      },
+      {
+        "club_id": "al-arabi",
+        "current_rank": 8,
+        "current_points": 14,
+        "remaining_matches": 8,
+        "projected_points_mean": 25.8,
+        "projected_points_p10": 21,
+        "projected_points_median": 26,
+        "projected_points_p90": 30,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 1.7,
+        "bottom2_prob_pct": 3.5,
+        "fdr_next_5": 2.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-arabi-al-duhail",
+            "opponent_id": "al-duhail",
+            "opponent_name": {
+              "ar": "الدحيل",
+              "en": "Al-Duhail",
+              "fr": "Al-Duhail"
+            },
+            "opponent_short_name": {
+              "ar": "دحيل",
+              "en": "DUH",
+              "fr": "DUH"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 21.3
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-arabi-al-sailiya",
+            "opponent_id": "al-sailiya",
+            "opponent_name": {
+              "ar": "السيلية",
+              "en": "Al-Sailiya",
+              "fr": "Al-Sailiya"
+            },
+            "opponent_short_name": {
+              "ar": "سيلية",
+              "en": "SAI",
+              "fr": "SAI"
+            },
+            "is_home": true,
+            "difficulty_tier": 1,
+            "win_prob_pct": 60.4
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-qatar-sc-al-arabi",
+            "opponent_id": "qatar-sc",
+            "opponent_name": {
+              "ar": "قطر",
+              "en": "Qatar SC",
+              "fr": "Qatar SC"
+            },
+            "opponent_short_name": {
+              "ar": "قطر",
+              "en": "QSC",
+              "fr": "QSC"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 57.8
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-arabi-al-sadd",
+            "opponent_id": "al-sadd",
+            "opponent_name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "opponent_short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 29.0
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-arabi-al-shahaniya",
+            "opponent_id": "al-shahaniya",
+            "opponent_name": {
+              "ar": "الشحانية",
+              "en": "Al-Shahaniya",
+              "fr": "Al-Shahaniya"
+            },
+            "opponent_short_name": {
+              "ar": "شحانية",
+              "en": "SHH",
+              "fr": "SHH"
+            },
+            "is_home": true,
+            "difficulty_tier": 2,
+            "win_prob_pct": 48.3
+          }
+        ]
+      },
+      {
+        "club_id": "al-ahli",
+        "current_rank": 9,
+        "current_points": 14,
+        "remaining_matches": 8,
+        "projected_points_mean": 25.2,
+        "projected_points_p10": 21,
+        "projected_points_median": 25,
+        "projected_points_p90": 30,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 0.8,
+        "bottom2_prob_pct": 5.9,
+        "fdr_next_5": 2.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-lusail-al-ahli",
+            "opponent_id": "lusail",
+            "opponent_name": {
+              "ar": "لوسيل",
+              "en": "Lusail SC",
+              "fr": "Lusail SC"
+            },
+            "opponent_short_name": {
+              "ar": "لوسيل",
+              "en": "LUS",
+              "fr": "LUS"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 45.6
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-qatar-sc-al-ahli",
+            "opponent_id": "qatar-sc",
+            "opponent_name": {
+              "ar": "قطر",
+              "en": "Qatar SC",
+              "fr": "Qatar SC"
+            },
+            "opponent_short_name": {
+              "ar": "قطر",
+              "en": "QSC",
+              "fr": "QSC"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 52.0
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-ahli-al-rayyan",
+            "opponent_id": "al-rayyan",
+            "opponent_name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "opponent_short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 18.5
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-sailiya-al-ahli",
+            "opponent_id": "al-sailiya",
+            "opponent_name": {
+              "ar": "السيلية",
+              "en": "Al-Sailiya",
+              "fr": "Al-Sailiya"
+            },
+            "opponent_short_name": {
+              "ar": "سيلية",
+              "en": "SAI",
+              "fr": "SAI"
+            },
+            "is_home": false,
+            "difficulty_tier": 1,
+            "win_prob_pct": 62.8
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-wakrah-al-ahli",
+            "opponent_id": "al-wakrah",
+            "opponent_name": {
+              "ar": "الوكرة",
+              "en": "Al-Wakrah",
+              "fr": "Al-Wakrah"
+            },
+            "opponent_short_name": {
+              "ar": "وكرة",
+              "en": "WAK",
+              "fr": "WAK"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 37.4
+          }
+        ]
+      },
+      {
+        "club_id": "lusail",
+        "current_rank": 5,
+        "current_points": 15,
+        "remaining_matches": 8,
+        "projected_points_mean": 25.1,
+        "projected_points_p10": 20,
+        "projected_points_median": 25,
+        "projected_points_p90": 30,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 0.8,
+        "bottom2_prob_pct": 5.6,
+        "fdr_next_5": 3.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-lusail-al-ahli",
+            "opponent_id": "al-ahli",
+            "opponent_name": {
+              "ar": "الأهلي",
+              "en": "Al-Ahli",
+              "fr": "Al-Ahli"
+            },
+            "opponent_short_name": {
+              "ar": "أهلي",
+              "en": "AHL",
+              "fr": "AHL"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 32.8
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-wakrah-lusail",
+            "opponent_id": "al-wakrah",
+            "opponent_name": {
+              "ar": "الوكرة",
+              "en": "Al-Wakrah",
+              "fr": "Al-Wakrah"
+            },
+            "opponent_short_name": {
+              "ar": "وكرة",
+              "en": "WAK",
+              "fr": "WAK"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 33.5
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-lusail-al-gharafa",
+            "opponent_id": "al-gharafa",
+            "opponent_name": {
+              "ar": "الغرافة",
+              "en": "Al-Gharafa",
+              "fr": "Al-Gharafa"
+            },
+            "opponent_short_name": {
+              "ar": "غرافة",
+              "en": "GHA",
+              "fr": "GHA"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 32.0
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-lusail-al-shahaniya",
+            "opponent_id": "al-shahaniya",
+            "opponent_name": {
+              "ar": "الشحانية",
+              "en": "Al-Shahaniya",
+              "fr": "Al-Shahaniya"
+            },
+            "opponent_short_name": {
+              "ar": "شحانية",
+              "en": "SHH",
+              "fr": "SHH"
+            },
+            "is_home": true,
+            "difficulty_tier": 3,
+            "win_prob_pct": 37.2
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-shamal-lusail",
+            "opponent_id": "al-shamal",
+            "opponent_name": {
+              "ar": "الشمال",
+              "en": "Al-Shamal",
+              "fr": "Al-Shamal"
+            },
+            "opponent_short_name": {
+              "ar": "شمال",
+              "en": "SHM",
+              "fr": "SHM"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 31.0
+          }
+        ]
+      },
+      {
+        "club_id": "al-gharafa",
+        "current_rank": 6,
+        "current_points": 15,
+        "remaining_matches": 8,
+        "projected_points_mean": 25.0,
+        "projected_points_p10": 20,
+        "projected_points_median": 25,
+        "projected_points_p90": 30,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 1.0,
+        "bottom2_prob_pct": 6.2,
+        "fdr_next_5": 3.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-shamal-al-gharafa",
+            "opponent_id": "al-shamal",
+            "opponent_name": {
+              "ar": "الشمال",
+              "en": "Al-Shamal",
+              "fr": "Al-Shamal"
+            },
+            "opponent_short_name": {
+              "ar": "شمال",
+              "en": "SHM",
+              "fr": "SHM"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 35.0
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-gharafa-al-sadd",
+            "opponent_id": "al-sadd",
+            "opponent_name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "opponent_short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 22.3
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-lusail-al-gharafa",
+            "opponent_id": "lusail",
+            "opponent_name": {
+              "ar": "لوسيل",
+              "en": "Lusail SC",
+              "fr": "Lusail SC"
+            },
+            "opponent_short_name": {
+              "ar": "لوسيل",
+              "en": "LUS",
+              "fr": "LUS"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 45.7
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-gharafa-al-wakrah",
+            "opponent_id": "al-wakrah",
+            "opponent_name": {
+              "ar": "الوكرة",
+              "en": "Al-Wakrah",
+              "fr": "Al-Wakrah"
+            },
+            "opponent_short_name": {
+              "ar": "وكرة",
+              "en": "WAK",
+              "fr": "WAK"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 31.2
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-rayyan-al-gharafa",
+            "opponent_id": "al-rayyan",
+            "opponent_name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "opponent_short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 24.3
+          }
+        ]
+      },
+      {
+        "club_id": "al-shahaniya",
+        "current_rank": 10,
+        "current_points": 14,
+        "remaining_matches": 8,
+        "projected_points_mean": 23.1,
+        "projected_points_p10": 19,
+        "projected_points_median": 23,
+        "projected_points_p90": 28,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 0.3,
+        "bottom2_prob_pct": 14.7,
+        "fdr_next_5": 3.6,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-sailiya-al-shahaniya",
+            "opponent_id": "al-sailiya",
+            "opponent_name": {
+              "ar": "السيلية",
+              "en": "Al-Sailiya",
+              "fr": "Al-Sailiya"
+            },
+            "opponent_short_name": {
+              "ar": "سيلية",
+              "en": "SAI",
+              "fr": "SAI"
+            },
+            "is_home": false,
+            "difficulty_tier": 2,
+            "win_prob_pct": 56.8
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-shahaniya-al-shamal",
+            "opponent_id": "al-shamal",
+            "opponent_name": {
+              "ar": "الشمال",
+              "en": "Al-Shamal",
+              "fr": "Al-Shamal"
+            },
+            "opponent_short_name": {
+              "ar": "شمال",
+              "en": "SHM",
+              "fr": "SHM"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 23.7
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-shahaniya-al-duhail",
+            "opponent_id": "al-duhail",
+            "opponent_name": {
+              "ar": "الدحيل",
+              "en": "Al-Duhail",
+              "fr": "Al-Duhail"
+            },
+            "opponent_short_name": {
+              "ar": "دحيل",
+              "en": "DUH",
+              "fr": "DUH"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 13.2
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-lusail-al-shahaniya",
+            "opponent_id": "lusail",
+            "opponent_name": {
+              "ar": "لوسيل",
+              "en": "Lusail SC",
+              "fr": "Lusail SC"
+            },
+            "opponent_short_name": {
+              "ar": "لوسيل",
+              "en": "LUS",
+              "fr": "LUS"
+            },
+            "is_home": false,
+            "difficulty_tier": 3,
+            "win_prob_pct": 40.2
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-al-arabi-al-shahaniya",
+            "opponent_id": "al-arabi",
+            "opponent_name": {
+              "ar": "العربي",
+              "en": "Al-Arabi",
+              "fr": "Al-Arabi"
+            },
+            "opponent_short_name": {
+              "ar": "عربي",
+              "en": "ARA",
+              "fr": "ARA"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 30.0
+          }
+        ]
+      },
+      {
+        "club_id": "qatar-sc",
+        "current_rank": 11,
+        "current_points": 11,
+        "remaining_matches": 8,
+        "projected_points_mean": 19.1,
+        "projected_points_p10": 15,
+        "projected_points_median": 19,
+        "projected_points_p90": 24,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 0.1,
+        "bottom2_prob_pct": 60.4,
+        "fdr_next_5": 4.2,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-sadd-qatar-sc",
+            "opponent_id": "al-sadd",
+            "opponent_name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "opponent_short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "is_home": false,
+            "difficulty_tier": 5,
+            "win_prob_pct": 21.3
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-qatar-sc-al-ahli",
+            "opponent_id": "al-ahli",
+            "opponent_name": {
+              "ar": "الأهلي",
+              "en": "Al-Ahli",
+              "fr": "Al-Ahli"
+            },
+            "opponent_short_name": {
+              "ar": "أهلي",
+              "en": "AHL",
+              "fr": "AHL"
+            },
+            "is_home": true,
+            "difficulty_tier": 4,
+            "win_prob_pct": 29.1
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-qatar-sc-al-arabi",
+            "opponent_id": "al-arabi",
+            "opponent_name": {
+              "ar": "العربي",
+              "en": "Al-Arabi",
+              "fr": "Al-Arabi"
+            },
+            "opponent_short_name": {
+              "ar": "عربي",
+              "en": "ARA",
+              "fr": "ARA"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 22.5
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-rayyan-qatar-sc",
+            "opponent_id": "al-rayyan",
+            "opponent_name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "opponent_short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "is_home": false,
+            "difficulty_tier": 5,
+            "win_prob_pct": 18.4
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-qatar-sc-al-sailiya",
+            "opponent_id": "al-sailiya",
+            "opponent_name": {
+              "ar": "السيلية",
+              "en": "Al-Sailiya",
+              "fr": "Al-Sailiya"
+            },
+            "opponent_short_name": {
+              "ar": "سيلية",
+              "en": "SAI",
+              "fr": "SAI"
+            },
+            "is_home": true,
+            "difficulty_tier": 2,
+            "win_prob_pct": 48.0
+          }
+        ]
+      },
+      {
+        "club_id": "al-sailiya",
+        "current_rank": 12,
+        "current_points": 4,
+        "remaining_matches": 8,
+        "projected_points_mean": 10.3,
+        "projected_points_p10": 6,
+        "projected_points_median": 10,
+        "projected_points_p90": 14,
+        "title_prob_pct": 0.0,
+        "top3_prob_pct": 0.0,
+        "bottom2_prob_pct": 99.5,
+        "fdr_next_5": 4.8,
+        "upcoming": [
+          {
+            "round_number": 13,
+            "match_id": "qsl-2026-27-r13-al-sailiya-al-shahaniya",
+            "opponent_id": "al-shahaniya",
+            "opponent_name": {
+              "ar": "الشحانية",
+              "en": "Al-Shahaniya",
+              "fr": "Al-Shahaniya"
+            },
+            "opponent_short_name": {
+              "ar": "شحانية",
+              "en": "SHH",
+              "fr": "SHH"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 22.8
+          },
+          {
+            "round_number": 14,
+            "match_id": "qsl-2026-27-r14-al-arabi-al-sailiya",
+            "opponent_id": "al-arabi",
+            "opponent_name": {
+              "ar": "العربي",
+              "en": "Al-Arabi",
+              "fr": "Al-Arabi"
+            },
+            "opponent_short_name": {
+              "ar": "عربي",
+              "en": "ARA",
+              "fr": "ARA"
+            },
+            "is_home": false,
+            "difficulty_tier": 5,
+            "win_prob_pct": 18.9
+          },
+          {
+            "round_number": 15,
+            "match_id": "qsl-2026-27-r15-al-sadd-al-sailiya",
+            "opponent_id": "al-sadd",
+            "opponent_name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "opponent_short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "is_home": false,
+            "difficulty_tier": 5,
+            "win_prob_pct": 13.4
+          },
+          {
+            "round_number": 16,
+            "match_id": "qsl-2026-27-r16-al-sailiya-al-ahli",
+            "opponent_id": "al-ahli",
+            "opponent_name": {
+              "ar": "الأهلي",
+              "en": "Al-Ahli",
+              "fr": "Al-Ahli"
+            },
+            "opponent_short_name": {
+              "ar": "أهلي",
+              "en": "AHL",
+              "fr": "AHL"
+            },
+            "is_home": true,
+            "difficulty_tier": 5,
+            "win_prob_pct": 19.0
+          },
+          {
+            "round_number": 17,
+            "match_id": "qsl-2026-27-r17-qatar-sc-al-sailiya",
+            "opponent_id": "qatar-sc",
+            "opponent_name": {
+              "ar": "قطر",
+              "en": "Qatar SC",
+              "fr": "Qatar SC"
+            },
+            "opponent_short_name": {
+              "ar": "قطر",
+              "en": "QSC",
+              "fr": "QSC"
+            },
+            "is_home": false,
+            "difficulty_tier": 4,
+            "win_prob_pct": 30.3
+          }
+        ]
+      }
+    ]
+  },
+  "model_validation": {
+    "matches_evaluated": 72,
+    "total_actual_goals": 256,
+    "total_expected_goals": 261.88,
+    "goals_minus_xg_total": -5.88,
+    "xg_per_goal_ratio": 1.023,
+    "brier_score_1x2": 0.5531,
+    "brier_baseline_climatology": 0.662,
+    "brier_skill_score_pct": 16.46,
+    "log_loss_1x2": 0.9297,
+    "calibration_bins": [
+      {
+        "label": "underdog_lt30",
+        "predictions_count": 117,
+        "mean_predicted_pct": 17.6,
+        "actual_hit_rate_pct": 18.8
+      },
+      {
+        "label": "balanced_30_55",
+        "predictions_count": 59,
+        "mean_predicted_pct": 39.8,
+        "actual_hit_rate_pct": 37.3
+      },
+      {
+        "label": "favorite_gt55",
+        "predictions_count": 40,
+        "mean_predicted_pct": 69.6,
+        "actual_hit_rate_pct": 70.0
+      }
+    ]
+  }
 }

@@ -2020,4 +2020,292 @@ describe("Audit fixes verification", () => {
     );
     expect(printSpy).toHaveBeenCalledTimes(1);
   });
+
+  it("renders SeasonForecastSection, scheduled pre-match projection banner, Brier validation section, and GK-vs-GK / Dual Radar player comparison with PNG export", async () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+
+    const standingsWithForecast: StandingsOutput = {
+      ...PARTIAL_XG_STANDINGS,
+      rounds_processed: 20,
+      rounds_completed: 12,
+      matches_scheduled: 48,
+      forecast: {
+        simulations: 10000,
+        remaining_matches: 48,
+        next_round_number: 13,
+        clubs: [
+          {
+            club_id: "test_alpha",
+            current_rank: 1,
+            current_points: 28,
+            remaining_matches: 8,
+            projected_points_mean: 42.4,
+            projected_points_p10: 37,
+            projected_points_median: 42,
+            projected_points_p90: 48,
+            title_prob_pct: 51.8,
+            top3_prob_pct: 99.3,
+            bottom2_prob_pct: 0.0,
+            fdr_next_5: 1.8,
+            upcoming: [
+              {
+                match_id: "qsl-r13-1",
+                round_number: 13,
+                opponent_id: "test_beta",
+                opponent_name: { ar: "بيتا", en: "Beta Club", fr: "Beta Club" },
+                opponent_short_name: { ar: "بيت", en: "BET", fr: "BET" },
+                is_home: true,
+                win_prob_pct: 58.4,
+                difficulty_tier: 2,
+              },
+            ],
+          },
+        ],
+      },
+      model_validation: {
+        matches_evaluated: 72,
+        total_actual_goals: 256,
+        total_expected_goals: 261.9,
+        goals_minus_xg_total: -5.9,
+        xg_per_goal_ratio: 1.023,
+        brier_score_1x2: 0.5531,
+        brier_baseline_climatology: 0.662,
+        brier_skill_score_pct: 16.46,
+        log_loss_1x2: 0.9297,
+        calibration_bins: [
+          {
+            label: "underdog_lt30",
+            predictions_count: 117,
+            mean_predicted_pct: 17.6,
+            actual_hit_rate_pct: 18.8,
+          },
+          {
+            label: "balanced_30_55",
+            predictions_count: 59,
+            mean_predicted_pct: 39.8,
+            actual_hit_rate_pct: 37.3,
+          },
+          {
+            label: "favorite_gt55",
+            predictions_count: 40,
+            mean_predicted_pct: 69.6,
+            actual_hit_rate_pct: 70.0,
+          },
+        ],
+      },
+    };
+
+    renderWithLang(
+      <DashboardClient
+        standingsData={standingsWithForecast}
+        matchesData={PARTIAL_ROUND_MATCHES}
+      />,
+    );
+    expect(screen.getByTestId("season-forecast-section")).toBeInTheDocument();
+    expect(screen.getByText("42.4")).toBeInTheDocument();
+    expect(screen.getByText("51.8%")).toBeInTheDocument();
+    expect(screen.getByText("BET")).toBeInTheDocument();
+
+    cleanup();
+
+    // Scheduled MatchStudioClient with pre_match_prediction and xg.available = false
+    const scheduledMatch: MatchCard = {
+      match_id: "qsl-r13-1",
+      round_number: 13,
+      kickoff_utc: "2027-01-15T16:30:00Z",
+      status: "scheduled",
+      stadium: { ar: "استاد البيت", en: "Al Bayt Stadium", fr: "Al Bayt Stadium" },
+      home_team: {
+        id: "test_alpha",
+        name: { ar: "ألفا", en: "Alpha Club", fr: "Alpha Club" },
+        short_name: null,
+        logo_url: "/logos/test_alpha.png",
+      },
+      away_team: {
+        id: "test_beta",
+        name: { ar: "بيتا", en: "Beta Club", fr: "Beta Club" },
+        short_name: null,
+        logo_url: "/logos/test_beta.png",
+      },
+      score: { home: null, away: null, winner: null },
+      xg: {
+        home: null,
+        away: null,
+        available: false,
+        diff_home: null,
+        goals_minus_xg_home: null,
+        goals_minus_xg_away: null,
+      },
+      expected_outcome: null,
+      goals: [],
+      qfa_quota_match: { available: false, home: null, away: null },
+      pre_match_prediction: {
+        projected_xg_home: 1.84,
+        projected_xg_away: 1.12,
+        win_prob_home: 0.542,
+        draw_prob: 0.231,
+        win_prob_away: 0.227,
+      },
+    };
+    renderWithLang(<MatchStudioClient match={scheduledMatch} allMatches={[]} />);
+    expect(screen.getByTestId("pre-match-projection-banner")).toBeInTheDocument();
+    expect(screen.getByText(/1\.84 – 1\.12/)).toBeInTheDocument();
+    expect(screen.getByText("54.2%")).toBeInTheDocument();
+
+    cleanup();
+
+    // MethodologyClient Section 4 Empirical Validation
+    renderWithLang(
+      <MethodologyClient
+        season="2026-2027"
+        league="Qatar Stars League"
+        generatedAt="2026-12-27T12:00:00Z"
+        qfaRule={RULE_5_2}
+        matchesFinished={72}
+        matchesWithXg={72}
+        modelValidation={standingsWithForecast.model_validation ?? null}
+      />,
+    );
+    expect(screen.getByTestId("methodology-validation-section")).toBeInTheDocument();
+    expect(screen.getByText("0.5531")).toBeInTheDocument();
+    expect(screen.getByText("+16.5%")).toBeInTheDocument();
+    expect(screen.getByText("70.0%")).toBeInTheDocument();
+
+    cleanup();
+
+    // GK-vs-GK comparison with overlaid dual radar and 1080x1350 Duel PNG export
+    const gkClubs: ClubsOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-27T12:00:00Z",
+      qfa_quota_rule: RULE_5_2,
+      clubs_count: 2,
+      clubs: [
+        { ...TEST_CLUB_PROFILE, club_id: "test_alpha" },
+        { ...TEST_CLUB_PROFILE, club_id: "test_beta" },
+      ],
+    };
+    const gkPlayers: PlayersOutput = {
+      season: "2026-2027",
+      league: "Qatar Stars League",
+      generated_at: "2026-12-27T12:00:00Z",
+      players_count: 2,
+      players: [
+        {
+          player_id: "gk1",
+          name: "Keeper One",
+          club_id: "test_alpha",
+          club_name: gkClubs.clubs[0].name,
+          category: "local",
+          position_group: "GK",
+          matches_played: 10,
+          starts: 10,
+          sub_appearances: 0,
+          minutes_played: 900,
+          goals: 0,
+          assists: 0,
+          goal_involvements: 0,
+          goals_per_90: 0,
+          assists_per_90: 0,
+          gi_per_90: 0,
+          saves_per_90: 3.4,
+          save_pct: 77.5,
+          goals_conceded_per_90: 0.9,
+          clean_sheet_pct: 40.0,
+          passes_completed_per_90: 24.5,
+          avg_pass_accuracy: 83.2,
+          avg_rating: 7.4,
+          sub_goals: 0,
+          sub_assists: 0,
+          sub_goal_involvements: 0,
+          gk_percentiles: {
+            saves_per_90: 82,
+            save_pct: 88,
+            goals_conceded_per_90: 91,
+            clean_sheet_pct: 85,
+            avg_pass_accuracy: 79,
+            passes_completed_per_90: 76,
+            avg_rating: 86,
+          },
+          heatmap: {
+            available: true,
+            source: "lineup_coords",
+            appearances_tracked: 10,
+            minutes_tracked: 900,
+            grid_rows: 3,
+            grid_cols: 5,
+            zones: [42, 6, 1, 0, 0, 38, 8, 1, 0, 0, 4, 0, 0, 0, 0],
+            primary_zone_row: 0,
+            primary_zone_col: 0,
+            avg_depth_pct: 11,
+            avg_width_pct: 50,
+            corridor_shares: { left_pct: 10, center_pct: 80, right_pct: 10 },
+            third_shares: { defensive_pct: 96, middle_pct: 4, attacking_pct: 0 },
+          },
+        },
+        {
+          player_id: "gk2",
+          name: "Keeper Two",
+          club_id: "test_beta",
+          club_name: gkClubs.clubs[1].name,
+          category: "foreign",
+          position_group: "GK",
+          matches_played: 10,
+          starts: 10,
+          sub_appearances: 0,
+          minutes_played: 900,
+          goals: 0,
+          assists: 0,
+          goal_involvements: 0,
+          goals_per_90: 0,
+          assists_per_90: 0,
+          gi_per_90: 0,
+          saves_per_90: 2.8,
+          save_pct: 71.0,
+          goals_conceded_per_90: 1.4,
+          clean_sheet_pct: 20.0,
+          passes_completed_per_90: 28.0,
+          avg_pass_accuracy: 85.0,
+          avg_rating: 7.0,
+          sub_goals: 0,
+          sub_assists: 0,
+          sub_goal_involvements: 0,
+          gk_percentiles: {
+            saves_per_90: 61,
+            save_pct: 64,
+            goals_conceded_per_90: 55,
+            clean_sheet_pct: 48,
+            avg_pass_accuracy: 84,
+            passes_completed_per_90: 88,
+            avg_rating: 62,
+          },
+        },
+      ],
+    };
+
+    renderWithLang(
+      <CompareClient
+        dataset={buildCompareDataset(PARTIAL_XG_STANDINGS, gkClubs, gkPlayers)}
+      />,
+    );
+    fireEvent.click(screen.getByRole("tab", { name: "Joueurs" }));
+    expect(screen.getAllByText("Arrêts / 90").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Concédés / 90").length).toBeGreaterThanOrEqual(1);
+
+    vi.mocked(toPng).mockClear();
+    fireEvent.click(
+      screen.getByRole("button", { name: "Télécharger le duel joueurs PNG" }),
+    );
+    await waitFor(() => {
+      expect(toPng).toHaveBeenCalledWith(
+        expect.any(HTMLElement),
+        expect.objectContaining({
+          width: 1080,
+          height: 1350,
+          canvasWidth: 1080,
+          canvasHeight: 1350,
+        }),
+      );
+    });
+  });
 });

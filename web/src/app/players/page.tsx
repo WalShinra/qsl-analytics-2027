@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PlayersClient } from "@/components/PlayersClient";
 import { loadClubs, loadPlayers } from "@/lib/load-data";
 
 export const metadata: Metadata = {
   title: "Players · QSL Analytics",
   description:
-    "Player ratings, key passes, tackles, and bench impact across the Qatar Stars League 2026-2027.",
+    "Scouting radar, U23 & QFA quota filters, per-90 metrics, and CSV export across the Qatar Stars League 2026-2027.",
 };
 
 export default function PlayersPage() {
@@ -17,5 +18,26 @@ export default function PlayersPage() {
     name: c.name,
   }));
 
-  return <PlayersClient players={playersData.players} clubs={clubs} />;
+  // Strip heavy profile-only fields (heatmap, rating_history, similarity arrays, radars) -> ~75% smaller HTML hydration
+  const slimPlayers = playersData.players.map((p) => ({
+    ...p,
+    rating_history: undefined,
+    heatmap: undefined,
+    percentiles: undefined,
+    gk_percentiles: undefined,
+    similar_all: undefined,
+    similar_local_u21: undefined,
+  }));
+
+  return (
+    <Suspense
+      fallback={
+        <div className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-8 text-sm text-[var(--text-secondary)]">
+          Loading…
+        </div>
+      }
+    >
+      <PlayersClient players={slimPlayers} clubs={clubs} />
+    </Suspense>
+  );
 }

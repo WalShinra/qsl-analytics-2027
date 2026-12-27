@@ -2559,3 +2559,245 @@ class TestPlayerHeatmapAndPhotos:
         mystery = by_id["no_spatial"]
         assert mystery.heatmap is not None and mystery.heatmap.available is False
         assert mystery.heatmap.zones == []
+
+
+class TestDeduplicationPressingForecastAndCalibration:
+    def test_canonical_athlete_deduplication_merges_split_member_ids(
+        self, tmp_path: Path
+    ) -> None:
+        c1, c2 = TWELVE_CLUBS[0], TWELVE_CLUBS[1]
+        (tmp_path / "78937164.png").write_bytes(b"\x89PNG\r\n\x1a\n" + (b"\x00" * 150))
+
+        r1 = RoundFile(
+            round_number=1,
+            matches=[
+                _base_match(
+                    "m_dedup_1",
+                    1,
+                    c1,
+                    c2,
+                    players=[
+                        PlayerAppearance(
+                            player_id="66399150",
+                            athlete_id="184999",
+                            name="Taher Afridi",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            birth_year=2003,
+                            position_group="DEF",
+                            minutes_played=105,
+                            started=True,
+                            rating=7.1,
+                            tackles=4,
+                            interceptions=3,
+                        ),
+                        PlayerAppearance(
+                            player_id="def_peer",
+                            athlete_id="200001",
+                            name="Peer Defender",
+                            team_id=c2.id,
+                            category=PlayerCategory.FOREIGN,
+                            birth_year=1998,
+                            position_group="DEF",
+                            minutes_played=90,
+                            started=True,
+                            rating=6.8,
+                            tackles=2,
+                            interceptions=1,
+                        ),
+                    ],
+                    day=1,
+                )
+            ],
+        )
+        r2 = RoundFile(
+            round_number=2,
+            matches=[
+                _base_match(
+                    "m_dedup_2",
+                    2,
+                    c2,
+                    c1,
+                    players=[
+                        PlayerAppearance(
+                            player_id="78937164",
+                            athlete_id="184999",
+                            name="Taher Afridi",
+                            team_id=c1.id,
+                            category=PlayerCategory.LOCAL,
+                            birth_year=2003,
+                            position_group="DEF",
+                            minutes_played=90,
+                            started=True,
+                            rating=7.3,
+                            tackles=3,
+                            interceptions=2,
+                        ),
+                        PlayerAppearance(
+                            player_id="def_peer",
+                            athlete_id="200001",
+                            name="Peer Defender",
+                            team_id=c2.id,
+                            category=PlayerCategory.FOREIGN,
+                            birth_year=1998,
+                            position_group="DEF",
+                            minutes_played=90,
+                            started=True,
+                            rating=6.9,
+                            tackles=2,
+                            interceptions=2,
+                        ),
+                    ],
+                    day=8,
+                )
+            ],
+        )
+
+        players_out = build_players([r1, r2], generated_at=FIXED_TS, players_photo_dir=tmp_path)
+        assert players_out.players_count == 2
+        taher = next(p for p in players_out.players if p.name == "Taher Afridi")
+        assert taher.player_id == "66399150"
+        assert taher.alias_ids == ["78937164"]
+        assert taher.minutes_played == 195  # Merged across both member IDs (>= 180!)
+        assert taher.percentiles is not None
+        assert len(taher.similar_all) == 1
+        assert taher.photo_url == "/players/78937164.png"
+
+        clubs_out = build_clubs([r1, r2], generated_at=FIXED_TS)
+        c1_prof = next(c for c in clubs_out.clubs if c.club_id == c1.id)
+        assert c1_prof.qfa_quota.by_category["local"].unique_players == 1
+        assert c1_prof.youth_development is not None
+        assert c1_prof.youth_development.u23_unique_players == 1
+
+    def test_pressing_field_tilt_monte_carlo_forecast_and_brier_validation(self) -> None:
+        c1, c2, c3, c4 = TWELVE_CLUBS[:4]
+        r1 = RoundFile(
+            round_number=1,
+            matches=[
+                MatchInput(
+                    match_id="r1_m1",
+                    round_number=1,
+                    kickoff_utc=datetime(2026, 8, 10, 17, 0, tzinfo=timezone.utc),
+                    status=MatchStatus.FINISHED,
+                    home_team=c1,
+                    away_team=c2,
+                    home_goals=3,
+                    away_goals=0,
+                    xg_home=2.4,
+                    xg_away=0.5,
+                    total_passes_home=520,
+                    total_passes_away=310,
+                    passes_own_half_home=220,
+                    passes_own_half_away=210,
+                    passes_opp_half_home=300,
+                    passes_opp_half_away=100,
+                    final_third_recoveries_home=9,
+                    final_third_recoveries_away=3,
+                    long_passes_home=26,
+                    long_passes_away=45,
+                    crosses_completed_home=7,
+                    crosses_completed_away=2,
+                    tackles_home=18,
+                    tackles_away=11,
+                    interceptions_home=12,
+                    interceptions_away=8,
+                    fouls_home=10,
+                    fouls_away=11,
+                    yellow_cards_home=1,
+                    yellow_cards_away=3,
+                    red_cards_home=0,
+                    red_cards_away=1,
+                    errors_leading_to_goal_home=0,
+                    errors_leading_to_goal_away=1,
+                    first_sub_minute_home=62,
+                    first_sub_minute_away=46,
+                ),
+                _base_match("r1_m2", 1, c3, c4, home_goals=1, away_goals=1, xg_home=1.1, xg_away=1.0, day=1),
+            ],
+        )
+        r2 = RoundFile(
+            round_number=2,
+            matches=[
+                _base_match("r2_m1", 2, c1, c3, home_goals=2, away_goals=0, xg_home=2.1, xg_away=0.7, day=8),
+                _base_match("r2_m2", 2, c4, c2, home_goals=1, away_goals=0, xg_home=1.4, xg_away=0.8, day=8),
+            ],
+        )
+        r3 = RoundFile(
+            round_number=3,
+            matches=[
+                _base_match("r3_m1", 3, c4, c1, home_goals=0, away_goals=2, xg_home=0.6, xg_away=2.2, day=15),
+                _base_match("r3_m2", 3, c2, c3, home_goals=0, away_goals=1, xg_home=0.7, xg_away=1.5, day=15),
+            ],
+        )
+        r4_sched = RoundFile(
+            round_number=4,
+            matches=[
+                _base_match(
+                    "r4_m1",
+                    4,
+                    c2,
+                    c1,
+                    home_goals=None,
+                    away_goals=None,
+                    xg_home=None,
+                    xg_away=None,
+                    status=MatchStatus.SCHEDULED,
+                    day=22,
+                ),
+                _base_match(
+                    "r4_m2",
+                    4,
+                    c3,
+                    c4,
+                    home_goals=None,
+                    away_goals=None,
+                    xg_home=None,
+                    xg_away=None,
+                    status=MatchStatus.SCHEDULED,
+                    day=22,
+                ),
+            ],
+        )
+
+        rounds = [r1, r2, r3, r4_sched]
+        standings = build_standings(rounds, generated_at=FIXED_TS)
+        clubs = build_clubs(rounds, standings=standings, generated_at=FIXED_TS)
+        matches = build_matches(rounds, generated_at=FIXED_TS)
+
+        assert standings.rounds_processed == 4
+        assert standings.rounds_completed == 3
+        assert standings.matches_finished == 6
+        assert standings.matches_scheduled == 2
+
+        # Monte Carlo Forecast checks
+        assert standings.forecast is not None
+        assert standings.forecast.simulations == 10000
+        assert standings.forecast.remaining_matches == 2
+        assert standings.forecast.next_round_number == 4
+        fc_by_id = {r.club_id: r for r in standings.forecast.clubs}
+        assert fc_by_id[c1.id].title_prob_pct > fc_by_id[c2.id].title_prob_pct
+        assert fc_by_id[c1.id].projected_points_p10 <= fc_by_id[c1.id].projected_points_median <= fc_by_id[c1.id].projected_points_p90
+        assert fc_by_id[c2.id].fdr_next_5 is not None
+        assert len(fc_by_id[c2.id].upcoming) == 1
+
+        # Empirical Model Calibration & Multiclass Brier Score checks
+        mv = standings.model_validation
+        assert mv is not None
+        assert mv.matches_evaluated == 6
+        assert mv.brier_score_1x2 is not None and 0.0 <= mv.brier_score_1x2 <= 1.0
+        assert mv.log_loss_1x2 is not None and mv.log_loss_1x2 > 0.0
+        assert len(mv.calibration_bins) == 3
+
+        # Pressing & Field Tilt checks
+        c1_club = next(c for c in clubs.clubs if c.club_id == c1.id)
+        assert c1_club.field_tilt_pct == 75.0  # 300 / (300 + 100)
+        assert c1_club.high_turnovers_per_match == 9.0
+        assert c1_club.ppda_proxy == 6.5  # (210 + 0.5*100) / (18 + 12 + 10) = 260 / 40 = 6.5
+        assert c1_club.tactical_summary.long_pass_share_pct == 5.0  # 26 / 520
+        assert c1_club.tactical_summary.avg_first_sub_minute == 62.0
+
+        # Pre-match prediction on scheduled match (while xg.available stays strictly False)
+        sched_card = next(m for m in matches.matches if m.match_id == "r4_m1")
+        assert sched_card.xg.available is False
+        assert sched_card.pre_match_prediction is not None
+        assert sched_card.pre_match_prediction.win_prob_away > sched_card.pre_match_prediction.win_prob_home

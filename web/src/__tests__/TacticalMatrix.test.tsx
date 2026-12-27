@@ -24,6 +24,8 @@ function club(
   xga: number | null,
   poss: number | null,
   p3: number | null,
+  fieldTilt: number | null = 52.0,
+  ppda: number | null = 10.5,
 ): ClubProfile {
   return {
     club_id: id,
@@ -34,6 +36,8 @@ function club(
     xg_against_per_match: xga,
     avg_possession: poss,
     passes_final_third_per_match: p3,
+    field_tilt_pct: fieldTilt,
+    ppda_proxy: ppda,
     summary: {
       rank: 1,
       expected_rank: 1,
@@ -68,10 +72,10 @@ function club(
 }
 
 const SAMPLE_CLUBS: ClubProfile[] = [
-  club("al-rayyan", "RAY", "ريان", 2.1, 1.18, 50.5, 71.58),
-  club("al-duhail", "DUH", "دحيل", 2.06, 0.94, 60.33, 105.42),
-  club("al-sadd", "SAD", "السد", 2.6, 1.79, 57.17, 101.75),
-  club("al-sailiya", "SAI", "سيلية", null, null, 39.17, 48.08),
+  club("al-rayyan", "RAY", "ريان", 2.1, 1.18, 50.5, 71.58, 54.2, 9.8),
+  club("al-duhail", "DUH", "دحيل", 2.06, 0.94, 60.33, 105.42, 64.0, 7.97),
+  club("al-sadd", "SAD", "السد", 2.6, 1.79, 57.17, 101.75, 61.1, 9.2),
+  club("al-sailiya", "SAI", "سيلية", null, null, 39.17, 48.08, 37.8, 15.1),
 ];
 
 const LEAGUE_AVG: LeagueTacticalAverages = {
@@ -80,6 +84,8 @@ const LEAGUE_AVG: LeagueTacticalAverages = {
   avg_possession: 50,
   passes_final_third_per_match: 73.85,
   big_chances_per_match: 2.71,
+  field_tilt_pct: 50,
+  ppda_proxy: 11.2,
 };
 
 describe("TacticalMatrix", () => {
@@ -108,6 +114,12 @@ describe("TacticalMatrix", () => {
     fireEvent.click(screen.getByRole("button", { name: /Style de jeu ·/ }));
     expect(
       screen.getAllByText(/Possession % vs passes dernier tiers/).length,
+    ).toBeGreaterThanOrEqual(1);
+
+    // Switch to Pressing & territory mode
+    fireEvent.click(screen.getByRole("button", { name: /Pressing & territoire ·/ }));
+    expect(
+      screen.getAllByText(/Field tilt % vs indice de pressing PPDA/).length,
     ).toBeGreaterThanOrEqual(1);
 
     // Trigger PNG export

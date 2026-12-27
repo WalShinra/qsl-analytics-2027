@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildPlayersCsv,
   DEFAULT_PLAYERS_QUERY,
   filterAndSortPlayers,
   selectSuperSubs,
@@ -357,5 +358,28 @@ describe("players selectors", () => {
         search: "اكرم",
       }).map((p) => p.player_id),
     ).toEqual(["p1"]);
+  });
+
+  it("filters by position group and builds UTF-8 BOM CSV preserving Arabic names and N/A", () => {
+    const withPos: PlayerStat[] = [
+      { ...FIXTURE_PLAYERS[0], position_group: "FWD", name_ar: "أكرم عفيف", age: 30 },
+      { ...FIXTURE_PLAYERS[1], position_group: "MID", name_ar: "جاسم جابر", age: 22 },
+      { ...FIXTURE_PLAYERS[2], position_group: "GK", name_ar: null, age: null },
+    ];
+
+    expect(
+      filterAndSortPlayers(withPos, {
+        category: "all",
+        position: "MID",
+        clubId: "all",
+        minMinutes: 0,
+        sort: "goals",
+      }).map((p) => p.player_id),
+    ).toEqual(["p2"]);
+
+    const csv = buildPlayersCsv(withPos, "ar", "غير متاح");
+    expect(csv.startsWith("\uFEFFRank,Player_ID,Player,Player_AR")).toBe(true);
+    expect(csv).toContain("أكرم عفيف");
+    expect(csv).toContain("غير متاح");
   });
 });

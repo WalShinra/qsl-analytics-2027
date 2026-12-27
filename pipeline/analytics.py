@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import math
+import random
+import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Literal, Optional, Sequence
+from typing import Any, Literal, Optional, Sequence
 
 from pipeline.schemas import (
     AggregateXgSource,
+    CalibrationBin,
     ClubBenchImpact,
+    ClubForecastRow,
     ClubGameState,
     ClubHomeAwaySplit,
     ClubMatchTrendPoint,
@@ -34,6 +39,7 @@ from pipeline.schemas import (
     MatchInput,
     MatchLineupPlayer,
     MatchLineups,
+    MatchPreMatchPrediction,
     MatchQuotaBlock,
     MatchScore,
     MatchStatus,
@@ -42,6 +48,7 @@ from pipeline.schemas import (
     MatchTeamStats,
     MatchXgSource,
     MatchXgStats,
+    ModelValidationMetrics,
     PlayerAppearance,
     PlayerCategory,
     PlayerCorridorShares,
@@ -58,8 +65,10 @@ from pipeline.schemas import (
     QuotaGroupVsLocal,
     QuotaUsageStats,
     RoundFile,
+    SeasonForecast,
     SimilarPlayerMatch,
     StandingsOutput,
+    UpcomingFixturePill,
 )
 
 IntervalLabel = Literal["0-15", "16-30", "31-45+", "46-60", "61-75", "76-90+"]
@@ -320,6 +329,448 @@ def _season_reference_year(season: str) -> int:
     return 2026
 
 
+def _normalize_entity_name(raw: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", raw or "")
+    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", stripped.lower()).strip()
+
+
+def _build_player_canonical_map(
+    matches: Sequence[MatchInput],
+) -> tuple[dict[tuple[str, str], str], dict[tuple[str, str], list[str]]]:
+    """Resolve duplicate provider member IDs within the same club to one canonical ``player_id``.
+
+    Merges two ``player_id``s on the same ``team_id`` only when they share a non-empty
+    ``athlete_id`` OR identical ``(normalized_name, birth_year)`` with a verified birth year.
+    Returns ``(pid_to_canonical, canonical_to_aliases)``.
+    """
+    minutes_by_key: dict[tuple[str, str], int] = {}
+    first_seen: dict[tuple[str, str], int] = {}
+    athlete_by_key: dict[tuple[str, str], str] = {}
+    name_dob_by_key: dict[tuple[str, str], tuple[str, int]] = {}
+    order_counter = 0
+
+    for match in matches:
+        if match.status != MatchStatus.FINISHED or not match.players:
+            continue
+        for p in match.players:
+            if p.minutes_played <= 0:
+                continue
+            key = (p.team_id, p.player_id)
+            minutes_by_key[key] = minutes_by_key.get(key, 0) + p.minutes_played
+            if key not in first_seen:
+                first_seen[key] = order_counter
+                order_counter += 1
+            if p.athlete_id and p.athlete_id.strip():
+                athlete_by_key[key] = p.athlete_id.strip()
+            if p.birth_year is not None:
+                norm_nm = _normalize_entity_name(p.name)
+                if norm_nm:
+                    name_dob_by_key[key] = (norm_nm, p.birth_year)
+
+    parent: dict[tuple[str, str], tuple[str, str]] = {k: k for k in minutes_by_key}
+
+    def _find(x: tuple[str, str]) -> tuple[str, str]:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def _union(a: tuple[str, str], b: tuple[str, str]) -> None:
+        ra, rb = _find(a), _find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    by_aid: dict[tuple[str, str], tuple[str, str]] = {}
+    for key, aid in athlete_by_key.items():
+        ak = (key[0], aid)
+        if ak in by_aid:
+            _union(by_aid[ak], key)
+        else:
+            by_aid[ak] = key
+
+    by_name_dob: dict[tuple[str, str, int], tuple[str, str]] = {}
+    for key, (norm_nm, byear) in name_dob_by_key.items():
+        ndk = (key[0], norm_nm, byear)
+        if ndk in by_name_dob:
+            _union(by_name_dob[ndk], key)
+        else:
+            by_name_dob[ndk] = key
+
+    groups: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for key in minutes_by_key:
+        groups.setdefault(_find(key), []).append(key)
+
+    pid_to_canonical: dict[tuple[str, str], str] = {}
+    canonical_to_aliases: dict[tuple[str, str], list[str]] = {}
+    for members in groups.values():
+        primary = max(
+            members,
+            key=lambda k: (minutes_by_key[k], -first_seen[k]),
+        )
+        canon_pid = primary[1]
+        aliases = sorted(k[1] for k in members if k[1] != canon_pid)
+        canonical_to_aliases[(primary[0], canon_pid)] = aliases
+        for k in members:
+            pid_to_canonical[k] = canon_pid
+
+    return pid_to_canonical, canonical_to_aliases
+
+
+@dataclass
+class _StrengthModel:
+    mu_home: float
+    mu_away: float
+    mu_overall: float
+    attack_ratio: dict[str, float]
+    defense_ratio: dict[str, float]
+
+    def predict_lambdas(self, home_id: str, away_id: str) -> tuple[float, float]:
+        att_h = self.attack_ratio.get(home_id, 1.0)
+        def_h = self.defense_ratio.get(home_id, 1.0)
+        att_a = self.attack_ratio.get(away_id, 1.0)
+        def_a = self.defense_ratio.get(away_id, 1.0)
+        lam_h = max(0.18, min(4.6, self.mu_home * att_h * def_a))
+        lam_a = max(0.18, min(4.6, self.mu_away * att_a * def_h))
+        return lam_h, lam_a
+
+
+def _fit_strength_model(
+    matches: Sequence[MatchInput],
+    min_xg_matches: int = 6,
+    prior_matches: float = 3.0,
+) -> Optional[_StrengthModel]:
+    xg_home_sum = 0.0
+    xg_away_sum = 0.0
+    n_matches = 0
+    club_xgf: dict[str, float] = {}
+    club_xga: dict[str, float] = {}
+    club_n: dict[str, int] = {}
+
+    for m in matches:
+        if m.status != MatchStatus.FINISHED:
+            continue
+        xh, xa, _ = resolve_match_xg(m)
+        if xh is None or xa is None:
+            continue
+        n_matches += 1
+        xg_home_sum += xh
+        xg_away_sum += xa
+        hid, aid = m.home_team.id, m.away_team.id
+        club_xgf[hid] = club_xgf.get(hid, 0.0) + xh
+        club_xga[hid] = club_xga.get(hid, 0.0) + xa
+        club_n[hid] = club_n.get(hid, 0) + 1
+        club_xgf[aid] = club_xgf.get(aid, 0.0) + xa
+        club_xga[aid] = club_xga.get(aid, 0.0) + xh
+        club_n[aid] = club_n.get(aid, 0) + 1
+
+    if n_matches < min_xg_matches:
+        return None
+
+    mu_home = max(0.25, xg_home_sum / n_matches)
+    mu_away = max(0.25, xg_away_sum / n_matches)
+    mu_overall = max(0.25, 0.5 * (mu_home + mu_away))
+
+    att_ratio: dict[str, float] = {}
+    def_ratio: dict[str, float] = {}
+    for cid, cnt in club_n.items():
+        shrunk_gf = (club_xgf[cid] + prior_matches * mu_overall) / (cnt + prior_matches)
+        shrunk_ga = (club_xga[cid] + prior_matches * mu_overall) / (cnt + prior_matches)
+        att_ratio[cid] = shrunk_gf / mu_overall
+        def_ratio[cid] = shrunk_ga / mu_overall
+
+    return _StrengthModel(
+        mu_home=mu_home,
+        mu_away=mu_away,
+        mu_overall=mu_overall,
+        attack_ratio=att_ratio,
+        defense_ratio=def_ratio,
+    )
+
+
+def _difficulty_tier_from_xpts(team_xpts: float) -> Literal[1, 2, 3, 4, 5]:
+    if team_xpts >= 2.00:
+        return 1
+    if team_xpts >= 1.60:
+        return 2
+    if team_xpts >= 1.25:
+        return 3
+    if team_xpts >= 0.90:
+        return 4
+    return 5
+
+
+def _build_season_forecast(
+    standings_rows: Sequence[ClubStanding],
+    matches: Sequence[MatchInput],
+    strength: Optional[_StrengthModel],
+    simulations: int = 10000,
+) -> Optional[SeasonForecast]:
+    if strength is None or not standings_rows:
+        return None
+
+    remaining = [m for m in matches if m.status != MatchStatus.FINISHED]
+    if not remaining:
+        return None
+
+    club_ids = [r.club_id for r in standings_rows]
+    club_index = {cid: idx for idx, cid in enumerate(club_ids)}
+    n_clubs = len(club_ids)
+    base_pts = [r.points for r in standings_rows]
+    base_gd = [r.goal_difference for r in standings_rows]
+    base_gf = [r.goals_for for r in standings_rows]
+    current_rank_map = {r.club_id: r.rank for r in standings_rows}
+
+    fixture_specs: list[tuple[int, int, list[float], list[float]]] = []
+    upcoming_by_club: dict[str, list[UpcomingFixturePill]] = {cid: [] for cid in club_ids}
+    rem_count_by_club: dict[str, int] = {cid: 0 for cid in club_ids}
+    cdf_cache: dict[float, list[float]] = {}
+
+    def _get_cdf(lam: float) -> list[float]:
+        rounded = round(lam, 4)
+        cached = cdf_cache.get(rounded)
+        if cached is not None:
+            return cached
+        pmf = _poisson_pmf_array(rounded, 14)
+        cdf: list[float] = []
+        running = 0.0
+        for p in pmf:
+            running += p
+            cdf.append(min(1.0, running))
+        cdf[-1] = 1.0
+        cdf_cache[rounded] = cdf
+        return cdf
+
+    for m in remaining:
+        hid, aid = m.home_team.id, m.away_team.id
+        if hid not in club_index or aid not in club_index:
+            continue
+        rem_count_by_club[hid] += 1
+        rem_count_by_club[aid] += 1
+        lam_h, lam_a = strength.predict_lambdas(hid, aid)
+        fixture_specs.append((club_index[hid], club_index[aid], _get_cdf(lam_h), _get_cdf(lam_a)))
+
+        pm = compute_poisson_match_probabilities(lam_h, lam_a)
+        if len(upcoming_by_club[hid]) < 5:
+            h_tier = _difficulty_tier_from_xpts(pm.xpts_home if pm else 1.35)
+            upcoming_by_club[hid].append(
+                UpcomingFixturePill(
+                    round_number=m.round_number,
+                    match_id=m.match_id,
+                    opponent_id=aid,
+                    opponent_name=m.away_team.name,
+                    opponent_short_name=m.away_team.short_name or m.away_team.name,
+                    is_home=True,
+                    difficulty_tier=h_tier,
+                    win_prob_pct=round(pm.win_prob_home * 100.0, 1) if pm else None,
+                )
+            )
+        if len(upcoming_by_club[aid]) < 5:
+            a_tier = _difficulty_tier_from_xpts(pm.xpts_away if pm else 1.35)
+            upcoming_by_club[aid].append(
+                UpcomingFixturePill(
+                    round_number=m.round_number,
+                    match_id=m.match_id,
+                    opponent_id=hid,
+                    opponent_name=m.home_team.name,
+                    opponent_short_name=m.home_team.short_name or m.home_team.name,
+                    is_home=False,
+                    difficulty_tier=a_tier,
+                    win_prob_pct=round(pm.win_prob_away * 100.0, 1) if pm else None,
+                )
+            )
+
+    if not fixture_specs:
+        return None
+
+    rng = random.Random(20262027)
+    rand = rng.random
+    pts_samples: list[list[int]] = [[] for _ in range(n_clubs)]
+    title_hits = [0] * n_clubs
+    top3_hits = [0] * n_clubs
+    bottom2_hits = [0] * n_clubs
+    order_indices = list(range(n_clubs))
+
+    for _ in range(simulations):
+        sim_pts = base_pts.copy()
+        sim_gd = base_gd.copy()
+        sim_gf = base_gf.copy()
+
+        for hi, ai, cdf_h, cdf_a in fixture_specs:
+            uh = rand()
+            gh = 0
+            while gh < 14 and uh > cdf_h[gh]:
+                gh += 1
+            ua = rand()
+            ga = 0
+            while ga < 14 and ua > cdf_a[ga]:
+                ga += 1
+
+            sim_gf[hi] += gh
+            sim_gf[ai] += ga
+            diff = gh - ga
+            sim_gd[hi] += diff
+            sim_gd[ai] -= diff
+            if diff > 0:
+                sim_pts[hi] += 3
+            elif diff < 0:
+                sim_pts[ai] += 3
+            else:
+                sim_pts[hi] += 1
+                sim_pts[ai] += 1
+
+        for idx in range(n_clubs):
+            pts_samples[idx].append(sim_pts[idx])
+
+        ranked = sorted(
+            order_indices,
+            key=lambda i: (-sim_pts[i], -sim_gd[i], -sim_gf[i], club_ids[i]),
+        )
+        title_hits[ranked[0]] += 1
+        for r_pos, c_idx in enumerate(ranked, start=1):
+            if r_pos <= 3:
+                top3_hits[c_idx] += 1
+            if n_clubs >= 4 and r_pos >= n_clubs - 1:
+                bottom2_hits[c_idx] += 1
+
+    forecast_rows: list[ClubForecastRow] = []
+    for idx, cid in enumerate(club_ids):
+        samples = sorted(pts_samples[idx])
+        mean_pts = round(sum(samples) / simulations, 1)
+        p10 = samples[min(simulations - 1, max(0, int(0.10 * simulations)))]
+        med = samples[simulations // 2]
+        p90 = samples[min(simulations - 1, max(0, int(0.90 * simulations)))]
+        up_list = upcoming_by_club[cid]
+        fdr = (
+            round(sum(item.difficulty_tier for item in up_list) / len(up_list), 2)
+            if up_list
+            else None
+        )
+        forecast_rows.append(
+            ClubForecastRow(
+                club_id=cid,
+                current_rank=current_rank_map[cid],
+                current_points=base_pts[idx],
+                remaining_matches=rem_count_by_club[cid],
+                projected_points_mean=mean_pts,
+                projected_points_p10=p10,
+                projected_points_median=med,
+                projected_points_p90=p90,
+                title_prob_pct=round(100.0 * title_hits[idx] / simulations, 1),
+                top3_prob_pct=round(100.0 * top3_hits[idx] / simulations, 1),
+                bottom2_prob_pct=round(100.0 * bottom2_hits[idx] / simulations, 1),
+                fdr_next_5=fdr,
+                upcoming=up_list,
+            )
+        )
+
+    forecast_rows.sort(
+        key=lambda r: (-r.projected_points_mean, -r.title_prob_pct, r.current_rank)
+    )
+    next_rnd = min(m.round_number for m in remaining)
+    return SeasonForecast(
+        simulations=simulations,
+        remaining_matches=len(fixture_specs),
+        next_round_number=next_rnd,
+        clubs=forecast_rows,
+    )
+
+
+def _compute_model_validation(
+    matches: Sequence[MatchInput],
+) -> Optional[ModelValidationMetrics]:
+    """Compute empirical goal calibration, multiclass 1X2 Brier Score, Skill Score, and Log-Loss."""
+    evaluated: list[tuple[int, int, float, float, PoissonMatchResult]] = []
+    for m in matches:
+        if m.status != MatchStatus.FINISHED or m.home_goals is None or m.away_goals is None:
+            continue
+        xh, xa, _ = resolve_match_xg(m)
+        pm = compute_poisson_match_probabilities(xh, xa)
+        if pm is not None and xh is not None and xa is not None:
+            evaluated.append((m.home_goals, m.away_goals, xh, xa, pm))
+
+    n = len(evaluated)
+    if n == 0:
+        return None
+
+    total_goals = 0
+    total_xg = 0.0
+    brier_sum = 0.0
+    logloss_sum = 0.0
+    outcomes: list[tuple[float, float, float]] = []
+    bins_raw: dict[str, list[tuple[float, float]]] = {
+        "underdog_lt30": [],
+        "balanced_30_55": [],
+        "favorite_gt55": [],
+    }
+
+    for hg, ag, xh, xa, pm in evaluated:
+        total_goals += hg + ag
+        total_xg += xh + xa
+        yh = 1.0 if hg > ag else 0.0
+        yd = 1.0 if hg == ag else 0.0
+        ya = 1.0 if hg < ag else 0.0
+        outcomes.append((yh, yd, ya))
+
+        ph, pd, pa = pm.win_prob_home, pm.draw_prob, pm.win_prob_away
+        brier_sum += (ph - yh) ** 2 + (pd - yd) ** 2 + (pa - ya) ** 2
+        p_actual = ph if yh == 1.0 else (pd if yd == 1.0 else pa)
+        logloss_sum += -math.log(max(1e-9, p_actual))
+
+        for prob, hit in ((ph, yh), (pd, yd), (pa, ya)):
+            if prob < 0.30:
+                bins_raw["underdog_lt30"].append((prob, hit))
+            elif prob <= 0.55:
+                bins_raw["balanced_30_55"].append((prob, hit))
+            else:
+                bins_raw["favorite_gt55"].append((prob, hit))
+
+    brier = brier_sum / n
+    logloss = logloss_sum / n
+
+    base_h = sum(o[0] for o in outcomes) / n
+    base_d = sum(o[1] for o in outcomes) / n
+    base_a = sum(o[2] for o in outcomes) / n
+    clim_sum = sum(
+        (base_h - yh) ** 2 + (base_d - yd) ** 2 + (base_a - ya) ** 2
+        for yh, yd, ya in outcomes
+    )
+    brier_clim = clim_sum / n
+    skill_pct = (
+        round(100.0 * (1.0 - brier / brier_clim), 2) if brier_clim > 1e-9 else None
+    )
+
+    cal_bins: list[CalibrationBin] = []
+    for key in ("underdog_lt30", "balanced_30_55", "favorite_gt55"):
+        entries = bins_raw[key]
+        cnt = len(entries)
+        cal_bins.append(
+            CalibrationBin(
+                label=key,  # type: ignore[arg-type]
+                predictions_count=cnt,
+                mean_predicted_pct=(
+                    round(100.0 * sum(e[0] for e in entries) / cnt, 1) if cnt > 0 else None
+                ),
+                actual_hit_rate_pct=(
+                    round(100.0 * sum(e[1] for e in entries) / cnt, 1) if cnt > 0 else None
+                ),
+            )
+        )
+
+    return ModelValidationMetrics(
+        matches_evaluated=n,
+        total_actual_goals=total_goals,
+        total_expected_goals=round(total_xg, 2),
+        goals_minus_xg_total=round(total_goals - total_xg, 2),
+        xg_per_goal_ratio=round(total_xg / total_goals, 3) if total_goals > 0 else None,
+        brier_score_1x2=round(brier, 4),
+        brier_baseline_climatology=round(brier_clim, 4),
+        brier_skill_score_pct=skill_pct,
+        log_loss_1x2=round(logloss, 4),
+        calibration_bins=cal_bins,
+    )
+
+
 @dataclass
 class _StandingAcc:
     club: ClubRef
@@ -351,7 +802,9 @@ def build_standings(
 
     clubs: dict[str, _StandingAcc] = {}
     matches_finished = 0
+    matches_scheduled = 0
     matches_with_xg = 0
+    completed_rounds: set[int] = set()
     all_xg_sources: set[MatchXgSource] = set()
 
     for match in matches:
@@ -361,9 +814,11 @@ def build_standings(
             clubs[match.away_team.id] = _StandingAcc(club=match.away_team)
 
         if match.status != MatchStatus.FINISHED:
+            matches_scheduled += 1
             continue
 
         matches_finished += 1
+        completed_rounds.add(match.round_number)
         assert match.home_goals is not None and match.away_goals is not None
 
         home = clubs[match.home_team.id]
@@ -499,16 +954,24 @@ def build_standings(
             )
         )
 
+    strength_model = _fit_strength_model(matches)
+    forecast = _build_season_forecast(standings_rows, matches, strength_model)
+    model_validation = _compute_model_validation(matches)
+
     return StandingsOutput(
         season=season,
         league=league,
         generated_at=timestamp,
         rounds_processed=len(rounds),
+        rounds_completed=len(completed_rounds),
         clubs_count=len(standings_rows),
         matches_finished=matches_finished,
+        matches_scheduled=matches_scheduled,
         matches_with_xg=matches_with_xg,
         xg_source=_aggregate_xg_source(all_xg_sources),
         standings=standings_rows,
+        forecast=forecast,
+        model_validation=model_validation,
     )
 
 
@@ -520,9 +983,9 @@ class _QuotaBucketAcc:
     goals: int = 0
     assists: int = 0
 
-    def add(self, player: PlayerAppearance) -> None:
+    def add(self, player: PlayerAppearance, canonical_id: Optional[str] = None) -> None:
         if player.minutes_played > 0:
-            self.unique_players.add(player.player_id)
+            self.unique_players.add(canonical_id or player.player_id)
             self.appearances += 1
         self.minutes_played += player.minutes_played
         self.goals += player.goals
@@ -653,6 +1116,23 @@ class _ClubDetailAcc:
     big_chances_matches: int = 0
     big_chances_missed_sum: int = 0
     big_chances_missed_matches: int = 0
+    opp_half_passes_team_sum: int = 0
+    opp_half_passes_total_sum: int = 0
+    field_tilt_matches: int = 0
+    final_third_recoveries_sum: int = 0
+    final_third_recoveries_matches: int = 0
+    ppda_opp_passes_sum: float = 0.0
+    ppda_def_actions_sum: int = 0
+    ppda_matches: int = 0
+    long_passes_sum: int = 0
+    total_passes_for_long_sum: int = 0
+    crosses_sum: int = 0
+    crosses_matches: int = 0
+    first_sub_sum: int = 0
+    first_sub_matches: int = 0
+    yellow_cards: int = 0
+    red_cards: int = 0
+    errors_leading_to_goal: int = 0
     home_split: _SplitAcc = field(default_factory=_SplitAcc)
     away_split: _SplitAcc = field(default_factory=_SplitAcc)
     match_trend: list[ClubMatchTrendPoint] = field(default_factory=list)
@@ -679,6 +1159,7 @@ def build_clubs(
         standings = build_standings(rounds, generated_at=timestamp)
 
     matches = _ordered_matches(rounds)
+    pid_to_canonical, _ = _build_player_canonical_map(matches)
     details: dict[str, _ClubDetailAcc] = {}
 
     for match in matches:
@@ -792,6 +1273,90 @@ def build_clubs(
             away_detail.big_chances_missed_sum += match.big_chances_missed_away
             away_detail.big_chances_missed_matches += 1
 
+        if (
+            match.passes_opp_half_home is not None
+            and match.passes_opp_half_away is not None
+            and (match.passes_opp_half_home + match.passes_opp_half_away) > 0
+        ):
+            opp_half_tot = match.passes_opp_half_home + match.passes_opp_half_away
+            home_detail.opp_half_passes_team_sum += match.passes_opp_half_home
+            home_detail.opp_half_passes_total_sum += opp_half_tot
+            home_detail.field_tilt_matches += 1
+            away_detail.opp_half_passes_team_sum += match.passes_opp_half_away
+            away_detail.opp_half_passes_total_sum += opp_half_tot
+            away_detail.field_tilt_matches += 1
+
+        if match.final_third_recoveries_home is not None:
+            home_detail.final_third_recoveries_sum += match.final_third_recoveries_home
+            home_detail.final_third_recoveries_matches += 1
+        if match.final_third_recoveries_away is not None:
+            away_detail.final_third_recoveries_sum += match.final_third_recoveries_away
+            away_detail.final_third_recoveries_matches += 1
+
+        if (
+            match.passes_own_half_away is not None
+            and match.passes_opp_half_away is not None
+            and match.tackles_home is not None
+            and match.interceptions_home is not None
+        ):
+            h_def_act = match.tackles_home + match.interceptions_home + (match.fouls_home or 0)
+            if h_def_act > 0:
+                home_detail.ppda_opp_passes_sum += (
+                    match.passes_own_half_away + 0.5 * match.passes_opp_half_away
+                )
+                home_detail.ppda_def_actions_sum += h_def_act
+                home_detail.ppda_matches += 1
+
+        if (
+            match.passes_own_half_home is not None
+            and match.passes_opp_half_home is not None
+            and match.tackles_away is not None
+            and match.interceptions_away is not None
+        ):
+            a_def_act = match.tackles_away + match.interceptions_away + (match.fouls_away or 0)
+            if a_def_act > 0:
+                away_detail.ppda_opp_passes_sum += (
+                    match.passes_own_half_home + 0.5 * match.passes_opp_half_home
+                )
+                away_detail.ppda_def_actions_sum += a_def_act
+                away_detail.ppda_matches += 1
+
+        if (
+            match.long_passes_home is not None
+            and match.total_passes_home is not None
+            and match.total_passes_home > 0
+        ):
+            home_detail.long_passes_sum += match.long_passes_home
+            home_detail.total_passes_for_long_sum += match.total_passes_home
+        if (
+            match.long_passes_away is not None
+            and match.total_passes_away is not None
+            and match.total_passes_away > 0
+        ):
+            away_detail.long_passes_sum += match.long_passes_away
+            away_detail.total_passes_for_long_sum += match.total_passes_away
+
+        if match.crosses_completed_home is not None:
+            home_detail.crosses_sum += match.crosses_completed_home
+            home_detail.crosses_matches += 1
+        if match.crosses_completed_away is not None:
+            away_detail.crosses_sum += match.crosses_completed_away
+            away_detail.crosses_matches += 1
+
+        if match.first_sub_minute_home is not None:
+            home_detail.first_sub_sum += match.first_sub_minute_home
+            home_detail.first_sub_matches += 1
+        if match.first_sub_minute_away is not None:
+            away_detail.first_sub_sum += match.first_sub_minute_away
+            away_detail.first_sub_matches += 1
+
+        home_detail.yellow_cards += match.yellow_cards_home or 0
+        away_detail.yellow_cards += match.yellow_cards_away or 0
+        home_detail.red_cards += match.red_cards_home or 0
+        away_detail.red_cards += match.red_cards_away or 0
+        home_detail.errors_leading_to_goal += match.errors_leading_to_goal_home or 0
+        away_detail.errors_leading_to_goal += match.errors_leading_to_goal_away or 0
+
         if match.goals:
             sorted_goals = sorted(match.goals, key=lambda g: (g.minute, g.extra_minute or 0))
             first_goal = sorted_goals[0]
@@ -829,7 +1394,8 @@ def build_clubs(
                 rnd_has_birth = False
                 season_year = _season_reference_year(season)
                 for player in team_players:
-                    acc.quota_by_cat[player.category].add(player)
+                    canon_pid = pid_to_canonical.get((team_id, player.player_id), player.player_id)
+                    acc.quota_by_cat[player.category].add(player, canonical_id=canon_pid)
                     if player.started:
                         if player.category == PlayerCategory.FOREIGN:
                             foreign_starters += 1
@@ -841,19 +1407,19 @@ def build_clubs(
                             rnd_local_min += player.minutes_played
                         if player.birth_year is not None:
                             rnd_has_birth = True
-                            acc.players_with_birth_year.add(player.player_id)
+                            acc.players_with_birth_year.add(canon_pid)
                             player_age = season_year - player.birth_year
                             if 14 <= player_age <= 55:
                                 acc.age_weighted_minutes_sum += player_age * player.minutes_played
                                 acc.age_minutes_denom += player.minutes_played
                             if player.birth_year >= U23_MIN_BIRTH_YEAR:
-                                acc.u23_players.add(player.player_id)
+                                acc.u23_players.add(canon_pid)
                                 acc.u23_minutes += player.minutes_played
                                 acc.u23_goals += player.goals
                                 acc.u23_assists += player.assists
                                 rnd_u23_min += player.minutes_played
                                 if player.category == PlayerCategory.LOCAL:
-                                    acc.u23_local_players.add(player.player_id)
+                                    acc.u23_local_players.add(canon_pid)
                                     acc.u23_local_minutes += player.minutes_played
                         if player.category == PlayerCategory.FOREIGN:
                             foreign_used += 1
@@ -941,6 +1507,36 @@ def build_clubs(
             if acc.big_chances_missed_matches > 0
             else None
         )
+        field_tilt_pct = (
+            round(100.0 * acc.opp_half_passes_team_sum / acc.opp_half_passes_total_sum, 2)
+            if acc.field_tilt_matches > 0 and acc.opp_half_passes_total_sum > 0
+            else None
+        )
+        high_turnovers_per_match = (
+            _round2(acc.final_third_recoveries_sum / acc.final_third_recoveries_matches)
+            if acc.final_third_recoveries_matches > 0
+            else None
+        )
+        ppda_proxy = (
+            _round2(acc.ppda_opp_passes_sum / acc.ppda_def_actions_sum)
+            if acc.ppda_matches > 0 and acc.ppda_def_actions_sum > 0
+            else None
+        )
+        long_pass_share_pct = (
+            round(100.0 * acc.long_passes_sum / acc.total_passes_for_long_sum, 2)
+            if acc.total_passes_for_long_sum > 0
+            else None
+        )
+        crosses_per_match = (
+            _round2(acc.crosses_sum / acc.crosses_matches)
+            if acc.crosses_matches > 0
+            else None
+        )
+        avg_first_sub_minute = (
+            round(acc.first_sub_sum / acc.first_sub_matches, 1)
+            if acc.first_sub_matches > 0
+            else None
+        )
         home_split_rec = acc.home_split.to_record()
         away_split_rec = acc.away_split.to_record()
         total_clean_sheets = home_split_rec.clean_sheets + away_split_rec.clean_sheets
@@ -1010,6 +1606,9 @@ def build_clubs(
                 avg_possession=avg_possession,
                 passes_final_third_per_match=passes_final_third_per_match,
                 big_chances_per_match=big_chances_per_match,
+                field_tilt_pct=field_tilt_pct,
+                ppda_proxy=ppda_proxy,
+                high_turnovers_per_match=high_turnovers_per_match,
                 summary=ClubSummary(
                     rank=row.rank,
                     expected_rank=row.expected_rank,
@@ -1071,6 +1670,15 @@ def build_clubs(
                     big_chances_missed_per_match=big_chances_missed_per_match,
                     passes_final_third_per_match=passes_final_third_per_match,
                     avg_possession=avg_possession,
+                    field_tilt_pct=field_tilt_pct,
+                    ppda_proxy=ppda_proxy,
+                    high_turnovers_per_match=high_turnovers_per_match,
+                    long_pass_share_pct=long_pass_share_pct,
+                    crosses_per_match=crosses_per_match,
+                    avg_first_sub_minute=avg_first_sub_minute,
+                    yellow_cards=acc.yellow_cards,
+                    red_cards=acc.red_cards,
+                    errors_leading_to_goal=acc.errors_leading_to_goal,
                 ),
                 youth_development=youth_dev,
             )
@@ -1089,6 +1697,9 @@ def build_clubs(
             avg_possession=_mean_attr("avg_possession"),
             passes_final_third_per_match=_mean_attr("passes_final_third_per_match"),
             big_chances_per_match=_mean_attr("big_chances_per_match"),
+            field_tilt_pct=_mean_attr("field_tilt_pct"),
+            ppda_proxy=_mean_attr("ppda_proxy"),
+            high_turnovers_per_match=_mean_attr("high_turnovers_per_match"),
         )
         if clubs_list
         else None
@@ -1181,6 +1792,7 @@ def build_matches(
     """Build enriched match list ready for UI Match Cards."""
     season, league, timestamp = _resolve_metadata(rounds, generated_at)
     matches = _ordered_matches(rounds)
+    strength_model = _fit_strength_model(matches)
 
     cards: list[MatchCard] = []
     all_xg_sources: set[MatchXgSource] = set()
@@ -1236,6 +1848,32 @@ def build_matches(
             )
             expected_outcome = None
 
+        pre_match_pred: Optional[MatchPreMatchPrediction] = None
+        if match.status != MatchStatus.FINISHED and strength_model is not None:
+            lam_h, lam_a = strength_model.predict_lambdas(
+                match.home_team.id, match.away_team.id
+            )
+            pm_sched = compute_poisson_match_probabilities(lam_h, lam_a)
+            if pm_sched is not None:
+                pre_match_pred = MatchPreMatchPrediction(
+                    projected_xg_home=round(lam_h, 2),
+                    projected_xg_away=round(lam_a, 2),
+                    win_prob_home=round(pm_sched.win_prob_home, 4),
+                    draw_prob=round(pm_sched.draw_prob, 4),
+                    win_prob_away=round(pm_sched.win_prob_away, 4),
+                )
+
+        ft_home_pct: Optional[float] = None
+        ft_away_pct: Optional[float] = None
+        if (
+            match.passes_opp_half_home is not None
+            and match.passes_opp_half_away is not None
+            and (match.passes_opp_half_home + match.passes_opp_half_away) > 0
+        ):
+            opp_tot = match.passes_opp_half_home + match.passes_opp_half_away
+            ft_home_pct = round(100.0 * match.passes_opp_half_home / opp_tot, 1)
+            ft_away_pct = round(100.0 - ft_home_pct, 1)
+
         sorted_goals = sorted(match.goals, key=lambda g: (g.minute, g.extra_minute or 0))
         enriched_goals = [
             EnrichedGoalEvent(
@@ -1284,6 +1922,7 @@ def build_matches(
                 ),
                 xg=xg_block,
                 expected_outcome=expected_outcome,
+                pre_match_prediction=pre_match_pred,
                 formation_home=match.formation_home,
                 formation_away=match.formation_away,
                 stats=MatchTeamStats(
@@ -1313,6 +1952,22 @@ def build_matches(
                     passes_final_third_away=match.passes_final_third_away,
                     key_passes_home=match.key_passes_home,
                     key_passes_away=match.key_passes_away,
+                    passes_opp_half_home=match.passes_opp_half_home,
+                    passes_opp_half_away=match.passes_opp_half_away,
+                    final_third_recoveries_home=match.final_third_recoveries_home,
+                    final_third_recoveries_away=match.final_third_recoveries_away,
+                    field_tilt_home_pct=ft_home_pct,
+                    field_tilt_away_pct=ft_away_pct,
+                    corners_home=match.corners_home,
+                    corners_away=match.corners_away,
+                    fouls_home=match.fouls_home,
+                    fouls_away=match.fouls_away,
+                    yellow_cards_home=match.yellow_cards_home,
+                    yellow_cards_away=match.yellow_cards_away,
+                    red_cards_home=match.red_cards_home,
+                    red_cards_away=match.red_cards_away,
+                    first_sub_minute_home=match.first_sub_minute_home,
+                    first_sub_minute_away=match.first_sub_minute_away,
                 ),
                 goals=enriched_goals,
                 qfa_quota_match=quota_block,
@@ -1913,6 +2568,7 @@ def build_players(
     photo_dir = _Path(players_photo_dir) if players_photo_dir is not None else None
     season, league, timestamp = _resolve_metadata(rounds, generated_at)
     matches = _ordered_matches(rounds)
+    pid_to_canonical, canonical_to_aliases = _build_player_canonical_map(matches)
     acc_map: dict[tuple[str, str], _PlayerSeasonAcc] = {}
 
     for match in matches:
@@ -1940,11 +2596,14 @@ def build_players(
             if player.minutes_played <= 0:
                 continue
 
-            key = (player.team_id, player.player_id)
+            canon_pid = pid_to_canonical.get(
+                (player.team_id, player.player_id), player.player_id
+            )
+            key = (player.team_id, canon_pid)
             acc = acc_map.get(key)
             if acc is None:
                 acc = _PlayerSeasonAcc(
-                    player_id=player.player_id,
+                    player_id=canon_pid,
                     name=player.name,
                     name_ar=player.name_ar,
                     club_id=player.team_id,
@@ -2163,16 +2822,19 @@ def build_players(
             else None
         )
 
+        alias_ids = canonical_to_aliases.get((acc.club_id, acc.player_id), [])
         photo_url: Optional[str] = None
         if photo_dir is not None:
-            candidate_png = photo_dir / f"{acc.player_id}.png"
-            try:
-                if candidate_png.is_file() and candidate_png.stat().st_size > 100:
-                    with candidate_png.open("rb") as _fh:
-                        if _fh.read(8) == b"\x89PNG\r\n\x1a\n":
-                            photo_url = f"/players/{acc.player_id}.png"
-            except OSError:
-                photo_url = None
+            for candidate_id in (acc.player_id, *alias_ids):
+                candidate_png = photo_dir / f"{candidate_id}.png"
+                try:
+                    if candidate_png.is_file() and candidate_png.stat().st_size > 100:
+                        with candidate_png.open("rb") as _fh:
+                            if _fh.read(8) == b"\x89PNG\r\n\x1a\n":
+                                photo_url = f"/players/{candidate_id}.png"
+                                break
+                except OSError:
+                    continue
 
         heatmap = _compute_player_heatmap(
             acc.appearances,
@@ -2182,6 +2844,7 @@ def build_players(
         players_list.append(
             PlayerSeasonStats(
                 player_id=acc.player_id,
+                alias_ids=alias_ids,
                 name=acc.name,
                 name_ar=acc.name_ar,
                 photo_url=photo_url,

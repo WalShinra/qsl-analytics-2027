@@ -1,6 +1,12 @@
-import type { PlayerCategory, PlayerStat } from "@/lib/types";
+import type {
+  Locale,
+  PlayerCategory,
+  PlayerStat,
+  PositionGroup,
+} from "@/lib/types";
 
 export type CategoryFilter = "all" | PlayerCategory;
+export type PositionFilter = "all" | PositionGroup;
 export type AgeBandFilter = "all" | "u23" | "u21";
 export type PlayersTableView = "summary" | "advanced";
 export type SortKey =
@@ -27,6 +33,7 @@ export const ADVANCED_SORT_KEYS: ReadonlySet<SortKey> = new Set<SortKey>([
 
 export interface PlayersQuery {
   category: CategoryFilter;
+  position?: PositionFilter;
   ageBand?: AgeBandFilter;
   clubId: string | "all";
   minMinutes: number;
@@ -38,6 +45,7 @@ export const MIN_MINUTES_OPTIONS = [0, 90, 180, 360, 540] as const;
 
 export const DEFAULT_PLAYERS_QUERY: PlayersQuery = {
   category: "all",
+  position: "all",
   ageBand: "all",
   clubId: "all",
   minMinutes: 180,
@@ -162,9 +170,13 @@ export function filterAndSortPlayers(
 ): PlayerStat[] {
   const normalizedQuery = query.search ? normalizeSearch(query.search) : "";
   const ageBand = query.ageBand ?? "all";
+  const position = query.position ?? "all";
   return players
     .filter((p) => {
       if (query.category !== "all" && p.category !== query.category) {
+        return false;
+      }
+      if (position !== "all" && p.position_group !== position) {
         return false;
       }
       if (ageBand === "u23") {
@@ -212,4 +224,86 @@ export function selectSuperSubs(
     )
     .sort((a, b) => comparePlayersBySort(a, b, "bench"))
     .slice(0, limit);
+}
+
+function escapeCsvCell(value: string): string {
+  if (/[",\r\n]/.test(value)) {
+    return `"${value.replace(/"/g, '""')}"`;
+  }
+  return value;
+}
+
+function fmtCsvNum(
+  val: number | null | undefined,
+  decimals: number,
+  na: string,
+): string {
+  if (val === null || val === undefined || !Number.isFinite(val)) {
+    return na;
+  }
+  return val.toFixed(decimals);
+}
+
+export function buildPlayersCsv(
+  players: readonly PlayerStat[],
+  locale: Locale,
+  naLabel = "N/A",
+): string {
+  const headers = [
+    "Rank",
+    "Player_ID",
+    "Player",
+    "Player_AR",
+    "Club",
+    "Position",
+    "QFA_Category",
+    "Age",
+    "Matches",
+    "Starts",
+    "Minutes",
+    "Avg_Rating",
+    "Goals",
+    "Assists",
+    "GI_per_90",
+    "NPG_per_90",
+    "Shot_Conversion_Pct",
+    "Key_Passes_per_90",
+    "Dribbles_per_90",
+    "Tackles_per_90",
+    "Interceptions_per_90",
+    "Pass_Accuracy_Pct",
+  ];
+
+  const lines = [headers.join(",")];
+  players.forEach((p, idx) => {
+    const clubName = p.club_name[locale] || p.club_name.en;
+    const row = [
+      String(idx + 1),
+      p.player_id,
+      p.name,
+      p.name_ar ?? naLabel,
+      clubName,
+      p.position_group ?? naLabel,
+      p.category,
+      p.age !== null && p.age !== undefined ? String(p.age) : naLabel,
+      String(p.matches_played),
+      String(p.starts),
+      String(p.minutes_played),
+      fmtCsvNum(p.avg_rating, 2, naLabel),
+      String(p.goals),
+      String(p.assists),
+      fmtCsvNum(p.gi_per_90, 2, naLabel),
+      fmtCsvNum(p.npg_per_90, 2, naLabel),
+      fmtCsvNum(p.shot_conversion_pct, 1, naLabel),
+      fmtCsvNum(p.key_passes_per_90, 2, naLabel),
+      fmtCsvNum(p.dribbles_won_per_90, 2, naLabel),
+      fmtCsvNum(p.tackles_per_90, 2, naLabel),
+      fmtCsvNum(p.interceptions_per_90, 2, naLabel),
+      fmtCsvNum(p.avg_pass_accuracy, 1, naLabel),
+    ];
+    lines.push(row.map(escapeCsvCell).join(","));
+  });
+
+  // Prepend UTF-8 BOM so Excel opens Arabic script cleanly.
+  return `\uFEFF${lines.join("\r\n")}\r\n`;
 }

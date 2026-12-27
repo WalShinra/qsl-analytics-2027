@@ -1,13 +1,15 @@
 import type { ClubProfile, ClubRef, LeagueTacticalAverages } from "@/lib/types";
 
-export type MatrixMode = "efficiency" | "style";
+export type MatrixMode = "efficiency" | "style" | "pressing";
 
 export interface MatrixAxisSpec {
   field:
     | "xg_for_per_match"
     | "xg_against_per_match"
     | "avg_possession"
-    | "passes_final_third_per_match";
+    | "passes_final_third_per_match"
+    | "field_tilt_pct"
+    | "ppda_proxy";
   decimals: number;
   invert: boolean;
   suffix?: string;
@@ -32,6 +34,11 @@ export const MATRIX_MODES: Record<MatrixMode, MatrixModeSpec> = {
     x: { field: "avg_possession", decimals: 1, invert: false, suffix: "%" },
     y: { field: "passes_final_third_per_match", decimals: 0, invert: false },
     avg: { x: "avg_possession", y: "passes_final_third_per_match" },
+  },
+  pressing: {
+    x: { field: "field_tilt_pct", decimals: 1, invert: false, suffix: "%" },
+    y: { field: "ppda_proxy", decimals: 1, invert: true },
+    avg: { x: "field_tilt_pct", y: "ppda_proxy" },
   },
 };
 

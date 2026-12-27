@@ -29,10 +29,36 @@ export function MatchesClient({
     return [...set].sort((a, b) => a - b);
   }, [matches]);
 
+  const completedRounds = useMemo(() => {
+    const set = new Set<number>();
+    for (const m of matches) {
+      if (m.status === "finished") {
+        set.add(m.round_number);
+      }
+    }
+    return [...set].sort((a, b) => a - b);
+  }, [matches]);
+
+  const scheduledRounds = useMemo(() => {
+    const set = new Set<number>();
+    for (const m of matches) {
+      if (m.status !== "finished") {
+        set.add(m.round_number);
+      }
+    }
+    return [...set].sort((a, b) => a - b);
+  }, [matches]);
+
   const latestRound =
-    availableRounds.length > 0
-      ? availableRounds[availableRounds.length - 1]
-      : null;
+    completedRounds.length > 0
+      ? completedRounds[completedRounds.length - 1]
+      : availableRounds.length > 0
+        ? availableRounds[0]
+        : null;
+
+  const nextScheduledRound =
+    scheduledRounds.find((r) => latestRound === null || r > latestRound) ??
+    (scheduledRounds.length > 0 ? scheduledRounds[0] : null);
 
   const [selectedRound, setSelectedRound] = useState<string>(
     latestRound !== null ? String(latestRound) : "all",
@@ -170,6 +196,39 @@ export function MatchesClient({
                   >
                     <span aria-hidden="true">{nextGlyph}</span>
                   </button>
+                ) : null}
+
+                {latestRound !== null && nextScheduledRound !== null ? (
+                  <div className="ms-1 inline-flex items-center rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedRound(String(latestRound))}
+                      className={`min-h-9 rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
+                        Number(selectedRound) === latestRound
+                          ? "bg-[var(--accent-maroon)] font-semibold text-white"
+                          : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {t.matchesPage.jumpLatestCompleted} (
+                      {t.matchStudio.roundShortPrefix}
+                      {latestRound})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedRound(String(nextScheduledRound))
+                      }
+                      className={`min-h-9 rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
+                        Number(selectedRound) === nextScheduledRound
+                          ? "bg-[var(--accent-maroon)] font-semibold text-white"
+                          : "font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {t.matchesPage.jumpNextScheduled} (
+                      {t.matchStudio.roundShortPrefix}
+                      {nextScheduledRound})
+                    </button>
+                  </div>
                 ) : null}
               </div>
             </div>
