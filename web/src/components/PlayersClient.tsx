@@ -283,16 +283,16 @@ export function PlayersClient({
         onClear={clearShortlist}
       />
 
-      {/* Single-row editorial filter bar */}
+      {/* Editorial filter bar: category tabs on single line on desktop + controls below */}
       <div role="search">
         <form
           onSubmit={(e) => e.preventDefault()}
-          className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-3 xl:flex-row xl:items-end xl:justify-between xl:gap-5"
+          className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-3"
         >
           <div
             role="radiogroup"
             aria-label={t.players.filters.categoryLabel}
-            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm"
+            className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:flex-nowrap sm:gap-x-5"
           >
             {categoryOptions.map((opt) => {
               const active = category === opt.id;

@@ -248,4 +248,64 @@ describe("New portfolio features: Global Search, Scouting Shortlist, and Club Be
     expect(screen.getByText("Claudinho")).toBeInTheDocument();
     expect(screen.getAllByText(/Afif/).length).toBeGreaterThanOrEqual(1);
   });
+
+  it("shows welcome state on empty GlobalSearchModal and localized G/A abbreviations (FR: B/P, AR: أ/ص)", async () => {
+    const mockPayload: SearchIndexPayload = {
+      clubs: [],
+      players: [
+        {
+          id: "612126",
+          name: "Roger Guedes",
+          name_ar: "روجر غيديس",
+          photo_url: "/players/612126.png",
+          club_id: "al-rayyan",
+          club_name: { ar: "الريان", en: "Al-Rayyan", fr: "Al-Rayyan" },
+          category: "foreign",
+          position_group: "FWD",
+          goals: 7,
+          assists: 4,
+        },
+      ],
+      matches: [],
+    };
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => mockPayload,
+    } as Response);
+
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
+    const { unmount } = render(
+      <LanguageProvider>
+        <GlobalSearchModal />
+      </LanguageProvider>,
+    );
+
+    fireEvent.click(screen.getByTestId("global-search-trigger"));
+    expect(screen.getByTestId("global-search-welcome")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Aucun club, joueur ou match correspondant/i),
+    ).not.toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(screen.getByText("Roger Guedes")).toBeInTheDocument();
+    });
+    expect(screen.getByTestId("global-search-dialog")).toHaveTextContent("7B · 4P");
+
+    unmount();
+
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
+    render(
+      <LanguageProvider>
+        <GlobalSearchModal />
+      </LanguageProvider>,
+    );
+    fireEvent.click(screen.getByTestId("global-search-trigger"));
+    await waitFor(() => {
+      expect(screen.getByText("روجر غيديس")).toBeInTheDocument();
+    });
+    expect(screen.getByTestId("global-search-dialog")).toHaveTextContent("7أ · 4ص");
+
+    fetchSpy.mockRestore();
+  });
 });

@@ -335,4 +335,20 @@ describe("compare helpers", () => {
     expect(fallback.playerA?.player_id).toBe("a1");
     expect(fallback.playerB?.player_id).toBe("a2");
   });
+
+  it("derives roundsProcessed from played/completed rounds rather than total calendar rounds_processed", () => {
+    const withCompleted = buildCompareDataset(
+      { ...STANDINGS, rounds_processed: 20, rounds_completed: 12 },
+      CLUBS,
+      PLAYERS,
+    );
+    expect(withCompleted.roundsProcessed).toBe(12);
+
+    const withoutCompleted = buildCompareDataset(
+      { ...STANDINGS, rounds_processed: 20 },
+      CLUBS,
+      PLAYERS,
+    );
+    expect(withoutCompleted.roundsProcessed).toBe(2);
+  });
 });

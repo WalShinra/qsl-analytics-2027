@@ -228,10 +228,21 @@ export function buildCompareDataset(
       a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
   );
 
+  const maxClubPlayed = orderedStandings.reduce(
+    (max, row) => Math.max(max, row.played),
+    0,
+  );
+  const completedRounds =
+    standings.rounds_completed !== undefined
+      ? standings.rounds_completed
+      : orderedStandings.length > 0
+        ? maxClubPlayed
+        : standings.rounds_processed;
+
   return {
     season: standings.season,
     generatedAt: standings.generated_at,
-    roundsProcessed: standings.rounds_processed,
+    roundsProcessed: completedRounds,
     clubs: clubVMs,
     players: sortedPlayers,
   };

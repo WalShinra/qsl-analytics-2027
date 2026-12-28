@@ -88,15 +88,15 @@ function computePlotGeometry(
     ...projectPoint(p.x, p.y, xAxis, yAxis, rect),
   }));
 
-  const markerWidth = crestSize + (exportMode ? 18 : 10);
-  const markerHeight = crestSize + abbrSize + (exportMode ? 12 : 8);
+  const markerWidth = crestSize + (exportMode ? 22 : 16);
+  const markerHeight = crestSize + abbrSize + (exportMode ? 16 : 14);
 
   const markers = resolveCollisions(projected, {
     markerWidth,
     markerHeight,
     rect,
-    maxShift: markerHeight * 1.15,
-    iterations: 60,
+    maxShift: markerHeight * 1.4,
+    iterations: 80,
   });
 
   const meanPx = mean.x !== null ? projectX(mean.x, xAxis, rect) : null;
@@ -552,16 +552,16 @@ function MatrixPlotScene({
                 top: `${marker.renderY}px`,
                 transform: "translate(-50%, -50%)",
                 pointerEvents: "auto",
-                zIndex: isFocused ? 20 : 10,
+                zIndex: isFocused ? 30 : 10,
                 padding: "2px",
                 borderRadius: "2px",
                 backgroundColor: isFocused
-                  ? "rgba(255,255,255,0.92)"
+                  ? "rgba(255,255,255,0.96)"
                   : "rgba(255,255,255,0.72)",
                 outline: isFocused
-                  ? `1px solid ${STUDIO_COLORS.maroon}`
+                  ? `1.5px solid ${STUDIO_COLORS.maroon}`
                   : "1px solid transparent",
-                transition: "outline-color 120ms ease",
+                transition: "outline-color 120ms ease, background-color 120ms ease",
               }}
             >
               <ClubCrest

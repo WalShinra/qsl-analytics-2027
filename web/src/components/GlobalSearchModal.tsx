@@ -8,15 +8,20 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { getLocalizedText, getPlayerDisplayName } from "@/lib/format";
 import { normalizePlayerQuery } from "@/lib/players";
-import type { SearchIndexPayload } from "@/lib/types";
+import type { PlayerCategory, SearchIndexPayload } from "@/lib/types";
 
 interface FlatResult {
   key: string;
   group: "club" | "player" | "match";
   href: string;
   title: string;
+  rawName?: string;
+  nameAr?: string | null;
+  category?: PlayerCategory;
   subtitle: string;
   meta: string;
+  goals?: number;
+  assists?: number;
   clubId?: string;
   logoUrl?: string | null;
   photoUrl?: string | null;
@@ -31,6 +36,7 @@ export function GlobalSearchModal() {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [indexData, setIndexData] = useState<SearchIndexPayload | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const loadingRef = useRef(false);
 
@@ -39,6 +45,7 @@ export function GlobalSearchModal() {
       return;
     }
     loadingRef.current = true;
+    setIsLoading(true);
     fetch("/search-index.json")
       .then((res) => (res.ok ? (res.json() as Promise<SearchIndexPayload>) : null))
       .then((data) => {
@@ -49,6 +56,7 @@ export function GlobalSearchModal() {
       })
       .finally(() => {
         loadingRef.current = false;
+        setIsLoading(false);
       });
   }, [indexData]);
 
@@ -132,9 +140,14 @@ export function GlobalSearchModal() {
           group: "player",
           href: `/player/${p.id}/`,
           title: getPlayerDisplayName(p.name, p.name_ar, locale, t.common.na),
+          rawName: p.name,
+          nameAr: p.name_ar ?? null,
+          category: p.category,
           subtitle: `${clubLabel} · ${posLabel}`,
-          meta: `${p.goals}G · ${p.assists}A`,
-          photoUrl: p.photo_url,
+          meta: `${p.goals}${qs.goalsShort} · ${p.assists}${qs.assistsShort}`,
+          goals: p.goals,
+          assists: p.assists,
+          photoUrl: p.photo_url ?? null,
         });
       }
       if (playerItems.length >= (norm ? 7 : 5)) break;
@@ -172,7 +185,7 @@ export function GlobalSearchModal() {
     }
 
     return [...clubItems, ...playerItems, ...matchItems];
-  }, [indexData, query, locale, qs.ptsShort, t]);
+  }, [indexData, query, locale, qs.ptsShort, qs.goalsShort, qs.assistsShort, t]);
 
   const clampedActive =
     results.length === 0 ? 0 : Math.min(activeIndex, results.length - 1);
@@ -210,6 +223,8 @@ export function GlobalSearchModal() {
       <button
         type="button"
         onClick={openModal}
+        onMouseEnter={ensureIndexLoaded}
+        onFocus={ensureIndexLoaded}
         data-testid="global-search-trigger"
         aria-label={qs.button}
         className="inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--text-primary)]"
@@ -259,10 +274,22 @@ export function GlobalSearchModal() {
             </div>
 
             <div className="max-h-[62vh] overflow-y-auto divide-y divide-[var(--border-subtle)]">
-              {results.length === 0 ? (
-                <p className="px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
-                  {qs.noResults}
+              {query.trim().length === 0 ? (
+                <p
+                  data-testid="global-search-welcome"
+                  className="bg-[var(--bg-canvas)] px-3.5 py-2 text-xs text-[var(--text-secondary)]"
+                >
+                  {isLoading && results.length === 0
+                    ? qs.loading
+                    : qs.emptyPrompt}
                 </p>
+              ) : null}
+              {results.length === 0 ? (
+                query.trim().length > 0 && !isLoading ? (
+                  <p className="px-4 py-8 text-center text-xs text-[var(--text-secondary)]">
+                    {qs.noResults}
+                  </p>
+                ) : null
               ) : (
                 (["club", "player", "match"] as const).map((grp) => {
                   const items = results
@@ -315,8 +342,11 @@ export function GlobalSearchModal() {
                                     />
                                   ) : item.group === "player" ? (
                                     <PlayerAvatar
-                                      name={item.title}
+                                      name={item.rawName ?? item.title}
+                                      nameAr={item.nameAr}
                                       photoUrl={item.photoUrl}
+                                      locale={locale}
+                                      category={item.category}
                                       size={24}
                                       decorative
                                     />
@@ -330,8 +360,19 @@ export function GlobalSearchModal() {
                                     </p>
                                   </div>
                                 </div>
-                                <span className="shrink-0 font-mono text-[0.6875rem] font-semibold text-[var(--accent-maroon)]">
-                                  <BidiNum>{item.meta}</BidiNum>
+                                <span className="shrink-0 font-mono text-[0.6875rem] font-semibold text-[var(--accent-maroon)] tabular-nums">
+                                  {item.group === "player" &&
+                                  item.goals !== undefined &&
+                                  item.assists !== undefined ? (
+                                    <>
+                                      <BidiNum>{item.goals}</BidiNum>
+                                      {qs.goalsShort} ·{" "}
+                                      <BidiNum>{item.assists}</BidiNum>
+                                      {qs.assistsShort}
+                                    </>
+                                  ) : (
+                                    <BidiNum>{item.meta}</BidiNum>
+                                  )}
                                 </span>
                               </button>
                             </li>

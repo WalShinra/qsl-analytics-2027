@@ -151,14 +151,14 @@ export function PlayerAvatar({
           alt={decorative ? "" : displayLabel}
           aria-hidden={decorative || undefined}
           loading="eager"
-          decoding="async"
+          decoding="sync"
           draggable={false}
           width={size}
           height={size}
           onError={() => setFailedSrc(normalizedSrc)}
           style={{
-            width: "96%",
-            height: "96%",
+            width: "100%",
+            height: "100%",
             objectFit: "contain",
             objectPosition: "bottom center",
             display: "block",

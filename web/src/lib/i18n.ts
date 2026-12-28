@@ -29,8 +29,12 @@ export interface Dictionary {
       playersGroup: string;
       matchesGroup: string;
       noResults: string;
+      emptyPrompt: string;
+      loading: string;
       hint: string;
       ptsShort: string;
+      goalsShort: string;
+      assistsShort: string;
     };
   };
   footer: {
@@ -932,8 +936,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         playersGroup: "اللاعبون",
         matchesGroup: "المباريات",
         noResults: "لا توجد نتائج مطابقة.",
+        emptyPrompt: "اقتراحات سريعة أدناه، أو اكتب للبحث عن نادٍ أو لاعب أو جولة (مثل ج12).",
+        loading: "جارٍ تحميل فهرس البحث...",
         hint: "استخدم الأسهم للتنقل و Enter للفتح",
         ptsShort: "نقطة",
+        goalsShort: "أ",
+        assistsShort: "ص",
       },
     },
     footer: {
@@ -1847,8 +1855,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         playersGroup: "Players",
         matchesGroup: "Matches",
         noResults: "No matching clubs, players, or fixtures.",
+        emptyPrompt: "Quick suggestions below, or type to search clubs, players, or rounds (e.g. R12).",
+        loading: "Loading search index…",
         hint: "Use arrow keys to navigate and Enter to open",
         ptsShort: "pts",
+        goalsShort: "G",
+        assistsShort: "A",
       },
     },
     footer: {
@@ -2762,8 +2774,12 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         playersGroup: "Joueurs",
         matchesGroup: "Matchs",
         noResults: "Aucun club, joueur ou match correspondant.",
+        emptyPrompt: "Suggestions rapides ci-dessous, ou tapez un club, un joueur ou une journée (ex. J12).",
+        loading: "Chargement de l'index de recherche…",
         hint: "Flèches pour naviguer, Entrée pour ouvrir",
         ptsShort: "pts",
+        goalsShort: "B",
+        assistsShort: "P",
       },
     },
     footer: {
