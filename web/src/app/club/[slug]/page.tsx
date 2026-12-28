@@ -60,6 +60,7 @@ export default async function ClubPage({
         .map((p) => ({
           ...p,
           rating_history: undefined,
+          match_log: undefined,
           heatmap: undefined,
           percentiles: undefined,
           gk_percentiles: undefined,

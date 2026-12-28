@@ -2801,3 +2801,150 @@ class TestDeduplicationPressingForecastAndCalibration:
         assert sched_card.xg.available is False
         assert sched_card.pre_match_prediction is not None
         assert sched_card.pre_match_prediction.win_prob_away > sched_card.pre_match_prediction.win_prob_home
+
+    def test_club_best_xi_formations_partnerships_and_player_match_logs(self) -> None:
+        c1 = _club("al-sadd", "السد", "Al-Sadd", "Al-Sadd")
+        c2 = _club("al-rayyan", "الريان", "Al-Rayyan", "Al-Rayyan")
+        pos_groups: list[PositionGroup] = [
+            "GK",
+            "DEF",
+            "DEF",
+            "DEF",
+            "DEF",
+            "MID",
+            "MID",
+            "MID",
+            "FWD",
+            "FWD",
+            "FWD",
+        ]
+        sides = [50, 12, 36, 64, 88, 25, 50, 75, 18, 50, 82]
+        lines = [1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4]
+
+        def _make_xi(team_id: str, prefix: str) -> list[PlayerAppearance]:
+            out: list[PlayerAppearance] = []
+            for idx in range(11):
+                out.append(
+                    PlayerAppearance(
+                        player_id=f"{prefix}_{idx}",
+                        athlete_id=f"{prefix}_{idx}",
+                        name=f"{prefix.upper()} Player {idx}",
+                        team_id=team_id,
+                        category=PlayerCategory.LOCAL if idx < 6 else PlayerCategory.FOREIGN,
+                        position_group=pos_groups[idx],
+                        position_line=lines[idx],
+                        field_side=sides[idx],
+                        jersey_number=idx + 1,
+                        minutes_played=95,
+                        started=True,
+                        goals=2 if idx == 9 else 0,
+                        assists=2 if idx == 7 else 0,
+                        key_passes=4 if idx == 7 else 1,
+                        shots=5 if idx == 9 else 1,
+                        tackles=3 if idx in (1, 5) else 0,
+                        duels_won=5 if idx == 2 else 1,
+                        saves=4 if idx == 0 else None,
+                        goals_conceded=1 if idx == 0 else None,
+                        rating=8.4 if idx in (7, 9) else 7.1,
+                    )
+                )
+            return out
+
+        rounds = [
+            RoundFile(
+                round_number=1,
+                matches=[
+                    MatchInput(
+                        match_id="xi_r1",
+                        round_number=1,
+                        kickoff_utc=datetime(2026, 8, 10, 17, 0, tzinfo=timezone.utc),
+                        status=MatchStatus.FINISHED,
+                        home_team=c1,
+                        away_team=c2,
+                        home_goals=2,
+                        away_goals=0,
+                        xg_home=1.9,
+                        xg_away=0.9,
+                        formation_home="4-3-3",
+                        formation_away="4-4-2",
+                        goals=[
+                            GoalEvent(
+                                minute=24,
+                                team_id=c1.id,
+                                scorer_id="sad_9",
+                                scorer_name="SAD Player 9",
+                                assist_id="sad_7",
+                                assist_name="SAD Player 7",
+                            ),
+                            GoalEvent(
+                                minute=67,
+                                team_id=c1.id,
+                                scorer_id="sad_9",
+                                scorer_name="SAD Player 9",
+                                assist_id="sad_7",
+                                assist_name="SAD Player 7",
+                            ),
+                        ],
+                        players=[*_make_xi(c1.id, "sad"), *_make_xi(c2.id, "ray")],
+                    )
+                ],
+            ),
+            RoundFile(
+                round_number=2,
+                matches=[
+                    MatchInput(
+                        match_id="xi_r2",
+                        round_number=2,
+                        kickoff_utc=datetime(2026, 8, 17, 17, 0, tzinfo=timezone.utc),
+                        status=MatchStatus.FINISHED,
+                        home_team=c2,
+                        away_team=c1,
+                        home_goals=0,
+                        away_goals=1,
+                        xg_home=0.7,
+                        xg_away=2.1,
+                        formation_home="4-4-2",
+                        formation_away="4-3-3",
+                        goals=[
+                            GoalEvent(
+                                minute=51,
+                                team_id=c1.id,
+                                scorer_id="sad_9",
+                                scorer_name="SAD Player 9",
+                                assist_id="sad_7",
+                                assist_name="SAD Player 7",
+                            )
+                        ],
+                        players=[*_make_xi(c2.id, "ray"), *_make_xi(c1.id, "sad")],
+                    )
+                ],
+            ),
+        ]
+
+        clubs_out = build_clubs(rounds, generated_at=FIXED_TS)
+        players_out = build_players(rounds, generated_at=FIXED_TS)
+
+        sad_club = next(c for c in clubs_out.clubs if c.club_id == c1.id)
+        assert len(sad_club.formations_used) == 1
+        assert sad_club.formations_used[0].formation == "4-3-3"
+        assert sad_club.formations_used[0].matches == 2
+        assert sad_club.formations_used[0].points_per_match == 3.0
+
+        assert sad_club.best_xi is not None
+        assert sad_club.best_xi.formation == "4-3-3"
+        assert len(sad_club.best_xi.starters) == 11
+        assert sad_club.best_xi.starters[0].formation_line == 1
+        assert sad_club.best_xi.starters[0].position_group == "GK"
+
+        assert len(sad_club.goal_partnerships) == 1
+        assert sad_club.goal_partnerships[0].assister_id == "sad_7"
+        assert sad_club.goal_partnerships[0].scorer_id == "sad_9"
+        assert sad_club.goal_partnerships[0].goals == 3
+        assert clubs_out.top_partnerships[0].goals == 3
+
+        striker = next(p for p in players_out.players if p.player_id == "sad_9")
+        assert striker.tactical_role is not None
+        assert len(striker.match_log) == 2
+        assert [e.result for e in striker.match_log] == ["W", "W"]
+        assert striker.match_log[0].is_home is True
+        assert striker.match_log[1].is_home is False

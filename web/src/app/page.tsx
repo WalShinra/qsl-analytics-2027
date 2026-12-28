@@ -16,11 +16,20 @@ export default function HomePage() {
     })),
   };
 
+  const slimClubsData = {
+    ...clubsData,
+    clubs: clubsData.clubs.map((c) => ({
+      ...c,
+      best_xi: undefined,
+      goal_partnerships: undefined,
+    })),
+  };
+
   return (
     <DashboardClient
       standingsData={standingsData}
       matchesData={slimMatchesData}
-      clubsData={clubsData}
+      clubsData={slimClubsData}
     />
   );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
+import { ClubTacticalBlueprintSection } from "@/components/ClubTacticalBlueprintSection";
 import { ClubXgTrendChart } from "@/components/ClubXgTrendChart";
 import { DeltaBadge } from "@/components/DeltaBadge";
 import { GoalIntervalsChart } from "@/components/GoalIntervalsChart";
@@ -855,6 +856,13 @@ export function ClubProfileClient({
           )}
         </section>
       </div>
+
+      {/* Season Most-Used Starting XI Blueprint & Goal Creation Combinations */}
+      <ClubTacticalBlueprintSection
+        bestXi={club.best_xi ?? null}
+        formationsUsed={club.formations_used ?? []}
+        goalPartnerships={club.goal_partnerships ?? []}
+      />
 
       {/* Club Squad Top 10 by Rating */}
       {(() => {

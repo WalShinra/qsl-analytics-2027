@@ -553,6 +553,48 @@ class LeagueYouthSummary(BaseModel):
     u23_goal_involvements: int = 0
 
 
+class ClubFormationUsage(BaseModel):
+    formation: str
+    matches: int = Field(ge=1)
+    share_pct: float = Field(ge=0.0, le=100.0)
+    points_per_match: Optional[float] = None
+
+
+class ClubBestXIPlayer(BaseModel):
+    player_id: str
+    name: str
+    name_ar: Optional[str] = None
+    photo_url: Optional[str] = None
+    category: PlayerCategory
+    position_group: Optional[PositionGroup] = None
+    jersey_number: Optional[int] = None
+    formation_line: int = Field(ge=1, le=6)
+    field_side: float = Field(ge=0.0, le=100.0)
+    starts: int = Field(ge=1)
+    minutes_played: int = Field(ge=1)
+    goals: int = 0
+    assists: int = 0
+    avg_rating: Optional[float] = None
+
+
+class ClubBestXI(BaseModel):
+    formation: Optional[str] = None
+    formation_matches: int = 0
+    matches_with_starters: int = 0
+    starters: list[ClubBestXIPlayer] = Field(default_factory=list)
+
+
+class GoalPartnership(BaseModel):
+    club_id: str
+    assister_id: str
+    assister_name: str
+    assister_name_ar: Optional[str] = None
+    scorer_id: str
+    scorer_name: str
+    scorer_name_ar: Optional[str] = None
+    goals: int = Field(ge=1)
+
+
 class ClubProfile(BaseModel):
     club_id: str
     name: LocalizedText
@@ -577,6 +619,9 @@ class ClubProfile(BaseModel):
     home_away_split: ClubHomeAwaySplit = Field(default_factory=ClubHomeAwaySplit)
     tactical_summary: ClubTacticalSummary = Field(default_factory=ClubTacticalSummary)
     youth_development: Optional[ClubYouthDevelopment] = None
+    formations_used: list[ClubFormationUsage] = Field(default_factory=list)
+    best_xi: Optional[ClubBestXI] = None
+    goal_partnerships: list[GoalPartnership] = Field(default_factory=list)
 
 
 class ClubsOutput(BaseModel):
@@ -588,6 +633,7 @@ class ClubsOutput(BaseModel):
     xg_source: Optional[AggregateXgSource] = None
     league_averages: Optional[LeagueTacticalAverages] = None
     youth_summary: Optional[LeagueYouthSummary] = None
+    top_partnerships: list[GoalPartnership] = Field(default_factory=list)
     clubs: list[ClubProfile] = Field(default_factory=list)
 
 
@@ -779,6 +825,44 @@ class SimilarPlayerMatch(BaseModel):
     level_similarity_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
 
 
+PlayerTacticalRole = Literal[
+    "clinical_finisher",
+    "creative_forward",
+    "pressing_forward",
+    "all_round_forward",
+    "chance_creator",
+    "ball_winner",
+    "goal_threat_mid",
+    "two_way_midfielder",
+    "attacking_fullback",
+    "stopper_duelist",
+    "ball_playing_defender",
+    "shot_stopper_gk",
+    "sweeper_keeper",
+    "command_goalkeeper",
+]
+
+
+class PlayerMatchLogEntry(BaseModel):
+    round_number: int = Field(ge=1)
+    match_id: str
+    kickoff_utc: datetime
+    opponent_id: str
+    opponent_short_name: Optional[LocalizedText] = None
+    is_home: bool
+    team_goals: Optional[int] = None
+    opponent_goals: Optional[int] = None
+    result: Optional[Literal["W", "D", "L"]] = None
+    started: bool
+    minutes_played: int = Field(ge=1, le=130)
+    goals: int = 0
+    assists: int = 0
+    key_passes: Optional[int] = None
+    shots: Optional[int] = None
+    tackles: Optional[int] = None
+    rating: Optional[float] = Field(default=None, ge=0.0, le=10.0)
+
+
 class PlayerRatingHistoryPoint(BaseModel):
     round_number: int = Field(ge=1)
     match_id: str
@@ -861,6 +945,8 @@ class PlayerSeasonStats(BaseModel):
     save_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     clean_sheet_pct: Optional[float] = Field(default=None, ge=0.0, le=100.0)
     rating_history: list[PlayerRatingHistoryPoint] = Field(default_factory=list)
+    match_log: list[PlayerMatchLogEntry] = Field(default_factory=list)
+    tactical_role: Optional[PlayerTacticalRole] = None
     heatmap: Optional[PlayerHeatmap] = None
     percentiles: Optional[PlayerPercentiles] = None
     gk_percentiles: Optional[GkPercentiles] = None

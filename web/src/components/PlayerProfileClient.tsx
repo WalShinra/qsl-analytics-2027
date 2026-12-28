@@ -27,6 +27,7 @@ import {
   selectSimilarPlayers,
   type SimilarTab,
 } from "@/lib/player-profile";
+import { useScoutingShortlist } from "@/lib/shortlist";
 import type { ClubRef, PlayerCategory, PlayerStat, PositionGroup } from "@/lib/types";
 
 export interface SimilarPlayerLookupEntry {
@@ -81,6 +82,7 @@ export function PlayerProfileClient({
 }) {
   const { locale, t } = useLanguage();
   const [similarTab, setSimilarTab] = useState<SimilarTab>("all");
+  const { isShortlisted, toggleShortlist } = useScoutingShortlist();
 
   const {
     isExporting,
@@ -332,21 +334,51 @@ export function PlayerProfileClient({
                     </span>
                   </>
                 ) : null}
+                {player.tactical_role &&
+                player.tactical_role in t.player.roles ? (
+                  <>
+                    <span aria-hidden="true" className="text-[var(--border-strong)]">
+                      ·
+                    </span>
+                    <span
+                      data-testid="player-tactical-role-badge"
+                      className="inline-flex items-center rounded-[2px] border border-[var(--accent-sand)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--text-primary)]"
+                    >
+                      {t.player.roles[player.tactical_role]}
+                    </span>
+                  </>
+                ) : null}
               </div>
             </div>
           </div>
 
           <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
-            <button
-              type="button"
-              disabled={isExporting}
-              onClick={handleExport}
-              className="min-h-9 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {isExporting
-                ? t.player.cardExport.exporting
-                : t.player.cardExport.button}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={isShortlisted(player.player_id)}
+                onClick={() => toggleShortlist(player.player_id)}
+                className={`min-h-9 rounded-[2px] border px-3 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  isShortlisted(player.player_id)
+                    ? "border-[var(--accent-maroon)] bg-[var(--accent-maroon)] text-white"
+                    : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
+                }`}
+              >
+                {isShortlisted(player.player_id)
+                  ? t.player.shortlistSaved
+                  : t.player.shortlistAdd}
+              </button>
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={handleExport}
+                className="min-h-9 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isExporting
+                  ? t.player.cardExport.exporting
+                  : t.player.cardExport.button}
+              </button>
+            </div>
             <div role="status" aria-live="polite" className="sr-only-live">
               {exportStatus}
             </div>
@@ -757,6 +789,177 @@ export function PlayerProfileClient({
           </div>
         </section>
       </div>
+
+      {/* Season Match-by-Match Scouting Log */}
+      {player.match_log && player.match_log.length > 0 ? (
+        <section
+          aria-labelledby="player-match-log-heading"
+          data-testid="player-match-log-section"
+          className="space-y-3 border-t border-[var(--border-subtle)] pt-8"
+        >
+          <div>
+            <h2
+              id="player-match-log-heading"
+              className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+            >
+              {t.player.matchLog.heading}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              {t.player.matchLog.subheading}
+            </p>
+          </div>
+
+          <div className="overflow-x-auto border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <table className="w-full border-collapse text-xs sm:text-[0.8125rem]">
+              <thead>
+                <tr className="border-b border-[var(--text-primary)] bg-[var(--bg-canvas)] text-[0.6875rem] font-semibold tracking-wide text-[var(--text-secondary)] uppercase">
+                  <th scope="col" className="px-3 py-2.5 text-start">
+                    {t.player.matchLog.colRound}
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-start">
+                    {t.player.matchLog.colOpponent}
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-center">
+                    {t.player.matchLog.colScore}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-center">
+                    {t.player.matchLog.colRole}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.player.matchLog.colMinutes}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.player.matchLog.colGoals}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.player.matchLog.colAssists}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.player.matchLog.colKeyPasses}
+                  </th>
+                  <th scope="col" className="px-2.5 py-2.5 text-end">
+                    {t.player.matchLog.colShots}
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-end">
+                    {t.player.matchLog.colRating}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {player.match_log.map((entry) => {
+                  const oppRef = clubLookup[entry.opponent_id];
+                  const oppLabel = oppRef
+                    ? getLocalizedText(oppRef.name, locale)
+                    : entry.opponent_short_name
+                      ? getLocalizedText(entry.opponent_short_name, locale)
+                      : entry.opponent_id;
+                  const venuePrefix = entry.is_home
+                    ? t.dashboard.forecast.homeBadge
+                    : t.dashboard.forecast.awayBadge;
+                  const resColor =
+                    entry.result === "W"
+                      ? "text-[var(--data-positive)]"
+                      : entry.result === "L"
+                        ? "text-[var(--data-negative)]"
+                        : "text-[var(--text-primary)]";
+                  return (
+                    <tr key={`${entry.match_id}-${entry.round_number}`}>
+                      <td className="px-3 py-2.5 text-start whitespace-nowrap">
+                        <Link
+                          href={`/match/${entry.match_id}/`}
+                          className="font-mono font-semibold text-[var(--accent-maroon)] underline-offset-4 hover:underline"
+                        >
+                          {`${t.player.ratingTrend.roundPrefix}${entry.round_number}`}
+                        </Link>
+                      </td>
+                      <td className="px-3 py-2.5 text-start whitespace-nowrap">
+                        <Link
+                          href={`/club/${entry.opponent_id}/`}
+                          className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)] hover:text-[#8A1538] hover:underline"
+                        >
+                          <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1 py-px font-mono text-[0.625rem] text-[var(--text-secondary)]">
+                            {venuePrefix}
+                          </span>
+                          <span>{oppLabel}</span>
+                        </Link>
+                      </td>
+                      <td className="px-3 py-2.5 text-center whitespace-nowrap">
+                        {entry.team_goals !== null &&
+                        entry.team_goals !== undefined &&
+                        entry.opponent_goals !== null &&
+                        entry.opponent_goals !== undefined ? (
+                          <Link
+                            href={`/match/${entry.match_id}/`}
+                            className={`font-mono font-bold hover:underline ${resColor}`}
+                          >
+                            <BidiNum>
+                              {`${entry.team_goals}–${entry.opponent_goals}`}
+                            </BidiNum>
+                          </Link>
+                        ) : (
+                          <span className="text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2.5 py-2.5 text-center whitespace-nowrap text-[var(--text-secondary)]">
+                        {entry.started
+                          ? t.player.matchLog.starterTag
+                          : t.player.matchLog.subTag}
+                      </td>
+                      <td className="px-2.5 py-2.5 text-end">
+                        <BidiNum>{`${entry.minutes_played}'`}</BidiNum>
+                      </td>
+                      <td className="px-2.5 py-2.5 text-end font-semibold text-[var(--text-primary)]">
+                        <BidiNum>{entry.goals}</BidiNum>
+                      </td>
+                      <td className="px-2.5 py-2.5 text-end font-semibold text-[var(--text-primary)]">
+                        <BidiNum>{entry.assists}</BidiNum>
+                      </td>
+                      <td className="px-2.5 py-2.5 text-end">
+                        {entry.key_passes !== null &&
+                        entry.key_passes !== undefined ? (
+                          <BidiNum>{entry.key_passes}</BidiNum>
+                        ) : (
+                          <span className="text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-2.5 py-2.5 text-end">
+                        {entry.shots !== null && entry.shots !== undefined ? (
+                          <BidiNum>{entry.shots}</BidiNum>
+                        ) : (
+                          <span className="text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2.5 text-end">
+                        {entry.rating !== null && entry.rating !== undefined ? (
+                          <BidiNum
+                            className={
+                              entry.rating >= 7.5
+                                ? "font-bold text-[var(--accent-maroon)]"
+                                : "font-semibold text-[var(--text-primary)]"
+                            }
+                          >
+                            {formatDecimal(entry.rating, 2)}
+                          </BidiNum>
+                        ) : (
+                          <span className="text-[var(--text-secondary)]">
+                            {t.common.na}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
 
       {/* Off-screen 1080x1350 Scouting Card PNG export canvas */}
       <div

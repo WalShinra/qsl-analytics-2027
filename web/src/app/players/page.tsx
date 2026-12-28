@@ -18,10 +18,11 @@ export default function PlayersPage() {
     name: c.name,
   }));
 
-  // Strip heavy profile-only fields (heatmap, rating_history, similarity arrays, radars) -> ~75% smaller HTML hydration
+  // Strip heavy profile-only fields (heatmap, rating_history, match_log, similarity arrays, radars) -> ~75% smaller HTML hydration
   const slimPlayers = playersData.players.map((p) => ({
     ...p,
     rating_history: undefined,
+    match_log: undefined,
     heatmap: undefined,
     percentiles: undefined,
     gk_percentiles: undefined,

@@ -74,7 +74,12 @@ def build_all(
     timestamp = generated_at if generated_at is not None else datetime.now(timezone.utc)
 
     standings = build_standings(rounds, generated_at=timestamp)
-    clubs = build_clubs(rounds, standings=standings, generated_at=timestamp)
+    clubs = build_clubs(
+        rounds,
+        standings=standings,
+        generated_at=timestamp,
+        players_photo_dir=players_photo_dir,
+    )
     matches = build_matches(rounds, generated_at=timestamp)
     players = build_players(
         rounds,

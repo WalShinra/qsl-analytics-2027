@@ -1,8 +1,8 @@
-# QSL Tactical & Scouting Hub (2026–2027)
+# QSL Tactical & Scouting Hub (2026-2027)
 
 **Live Platform:** [https://qsl-analytics-2027.pages.dev/](https://qsl-analytics-2027.pages.dev/) · **Author:** Walid Benzineb ([benzinebwal@gmail.com](mailto:benzinebwal@gmail.com))
 
-Zero-cost (€0/month), 100% static tactical analytics, youth-pathway observatory, and player scouting platform for the **Qatar Stars League (Doha Bank Stars League), Season 2026–2027**. Engineered for technical directors, sports scientists, scouts, and sports media in Doha with native **Arabic (`RTL`)**, **English (`LTR`)**, and **French (`LTR`)** support.
+Static tactical analysis and scouting platform for the **Qatar Stars League (Doha Bank Stars League), Season 2026-2027**. Runs at €0/month on Cloudflare Pages with native **Arabic (`RTL`)**, **English (`LTR`)**, and **French (`LTR`)** interfaces.
 
 ---
 
@@ -10,123 +10,115 @@ Zero-cost (€0/month), 100% static tactical analytics, youth-pathway observator
 
 ```mermaid
 flowchart LR
-    API["Automated Collectors<br/>(365Scores EN+AR + Sofascore Fallback)"]
-    Raw["data/raw/round_*.json<br/>(Pydantic v2 Validated Matchweeks)"]
-    Overrides["data/reference/qfa_overrides.json<br/>(Verified QFA Registration Overrides)"]
+    API["Collectors<br/>(365Scores EN+AR + Sofascore Fallback)"]
+    Raw["data/raw/round_*.json<br/>(Pydantic v2 Matchweeks)"]
+    Overrides["data/reference/qfa_overrides.json<br/>(QFA Registration Overrides)"]
     ETL["Python Analytics Engine<br/>(pipeline/analytics.py · build_analytics.py)"]
     JSON["web/public/data/<br/>standings · clubs · matches · players.json"]
-    Web["Next.js 16 Static Export<br/>(App Router · output: 'export' → web/out/)"]
-    CDN["Cloudflare Pages<br/>(Global Edge Hosting · €0/mo)"]
+    Web["Next.js 16 Static Export<br/>(output: 'export' -> web/out/)"]
+    CDN["Cloudflare Pages<br/>(€0/mo Edge Hosting)"]
 
     API -->|"pipeline/sync_season.py"| Raw
     Overrides --> API
     Raw -->|"git push / workflow_dispatch"| ETL
     ETL --> JSON
-    JSON -->|"Auto-commit triggers deploy"| Web
+    JSON -->|"Auto-commit"| Web
     Web --> CDN
 ```
 
-- **Zero runtime backend or database**: all statistical models, Monte Carlo season simulations, Brier calibration audits, percentiles, and similarity matrices are precomputed in Python and shipped as validated static JSON artifacts (`standings.json`, `clubs.json`, `matches.json`, `players.json`), with slimmed React Server Component payloads, dynamic per-entity OpenGraph/SEO metadata, and static `/sitemap.xml` + `/robots.txt`.
-- **Dual-provider automated ingestion** ([`pipeline/sync_season.py`](pipeline/sync_season.py), [`pipeline/ingestion/qsl_collector.py`](pipeline/ingestion/qsl_collector.py)): synchronizes both finished matchweeks and upcoming scheduled rounds (`--include-upcoming`, rounds 1–20 / 120 fixtures) from 365Scores (including canonical `athleteId` deduplication across split member IDs, Arabic squad metadata via `langId=27`, opposition-half passes, final-third recoveries, substitution timing, verified birth years, nationalities, formations, match ratings, and goalkeeper shot-stopping metrics) with Sofascore fallback and automatic preservation of existing provider xG (`preserve_existing_xg`).
-- **Semantic CI/CD** ([`.github/workflows/update-qsl.yml`](.github/workflows/update-qsl.yml)): runs `pytest`, rebuilds all four JSON outputs, verifies semantic diffs while ignoring top-level `generated_at` timestamps, validates the Next.js static export (`npm run lint`, `npm test`, `npm run build`), and commits updated analytics automatically.
+- **No backend or database**: Python precomputes standings, Monte Carlo simulations, Brier calibration, club Best XIs, goal partnerships, percentiles, and similarity scores into four static JSON files (`standings.json`, `clubs.json`, `matches.json`, `players.json`). Pages ship with trimmed RSC payloads, instant bilingual `Ctrl+K` / `⌘K` search (`/search-index.json`), per-entity OpenGraph metadata, `/sitemap.xml`, and `/robots.txt`.
+- **Dual-source ingestion** ([`pipeline/sync_season.py`](pipeline/sync_season.py), [`pipeline/ingestion/qsl_collector.py`](pipeline/ingestion/qsl_collector.py)): syncs finished rounds and upcoming scheduled fixtures (`--include-upcoming`, rounds 1 to 20, 120 matches) from 365Scores with Sofascore fallback. Merges split player IDs via `athleteId`, pulls Arabic squad names (`langId=27`), opposition-half passes, final-third recoveries, substitution minutes, birth years, formations, and goalkeeper stats.
+- **GitHub Actions workflow** ([`.github/workflows/update-qsl.yml`](.github/workflows/update-qsl.yml)): runs `pytest`, rebuilds JSON outputs, checks semantic diffs while ignoring `generated_at`, runs `npm run lint`, `npm test`, and `npm run build`, and commits data updates.
 
 ---
 
-## Key Analytical & Product Capabilities
+## Main Features
 
-### 1. Actual vs. Expected Standings, 3-Mode Tactical Matrix & Monte Carlo Season Forecast (`/`)
-- **Expected Points (`xPTS`) & Efficiency Table**: compares actual league rank against `xRank`, exact independent-Poisson `xPTS`, `Pts − xPTS`, finishing delta (`G − xG`), and defensive over/under-performance (`GA − xGA`).
-- **3-Mode 2D League Tactical Matrix**: interactive quadrant scatter plot with collision-resolved club crests and PNG export (`1200×900`):
-  - *Efficiency Mode*: `xG created / match` vs. `xGA conceded / match` (inverted vertical axis).
-  - *Playing Style Mode*: `Possession %` vs. `Final-third passes / match`.
-  - *Pressing & Territory Mode*: `Field Tilt %` (share of opposition-half passes) vs. `PPDA pressing index` (inverted vertical axis so aggressive high-press blocks sit higher).
-- **10,000-Run Monte Carlo End-of-Season Forecast & Fixture Difficulty (`FDR`)**: deterministic (`seed=20262027`) simulation across all remaining scheduled QSL fixtures using Empirical-Bayes shrunk `sqxG` attack/defense strength ratios and home advantage—reporting `Projected Points` (`Mean` + `P10–P90` interval), `Title %`, `Top 3 %`, `Bottom 2 %`, and a 5-match **Fixture Difficulty Rating (`1`–`5`)** with clickable upcoming fixture pills.
-- **U23 Youth & Domestic Minutes Observatory**: tracks playing time, weighted squad age, active U23 player counts, local Qatari U23 minutes share (`born ≥ 2003`), and U23 goal involvements across all 12 QSL clubs.
+### 1. Standings, Tactical Matrix & Season Forecast (`/`)
+- **Expected Points (`xPTS`) Table**: compares league rank against `xRank`, independent-Poisson `xPTS`, `Pts - xPTS`, finishing delta (`G - xG`), and defensive delta (`GA - xGA`).
+- **3-Mode Tactical Matrix**: 2D scatter plot with collision-free club crests and `1200x900` PNG export:
+  - *Efficiency*: `xG created / match` vs `xGA conceded / match` (inverted Y axis).
+  - *Playing Style*: `Possession %` vs `Final-third passes / match`.
+  - *Pressing & Territory*: `Field Tilt %` (opposition-half pass share) vs `PPDA pressing index` (inverted Y axis).
+- **Monte Carlo Season Forecast & FDR**: runs 10,000 fixed-seed simulations (`seed=20262027`) across remaining fixtures using Empirical-Bayes shrunk `sqxG` team strengths and home advantage. Outputs mean projected points, `P10-P90` range, `Title %`, `Top 3 %`, `Bottom 2 %`, and a 5-match Fixture Difficulty Rating (`1` to `5`) with links to upcoming match previews.
+- **U23 & Local Minutes Observatory**: tracks total minutes, weighted squad age, U23 player counts (`born >= 2003`), local Qatari U23 minutes share, and U23 goal involvements per club.
 
-### 2. Club Tactical Dossiers & A4 Print Briefs (`/clubs/`, `/club/[slug]/`)
-- **Round-by-Round `xG` vs. `xGA` Trend, Pressing Profile & Home/Away Splits**: interactive matchweek trajectory, venue-split records (`Pts/m`, `GF–GA`, `xG`, `xGA`, `Clean Sheets`), plus `Field Tilt %`, `PPDA pressing index`, `High Turnovers / match`, `Long-ball share %`, `Avg. 1st substitution minute`, and discipline (`Yellow/Red cards`).
-- **15-Minute Goal Spell Vulnerability**: six-band timing breakdown (`0-15`, `16-30`, `31-45+`, `46-60`, `61-75`, `76-90+`) including stoppage-time half attribution.
-- **QFA 2026–2027 5+2 Quota & U23 Tracker**: separates Foreign professionals, U21 Talented prospects, and Local Qatari players by minutes share, goal involvements, peak starters, and weighted squad age.
-- **Game-State & Bench Impact**: points per match after scoring first vs. conceding first, plus substitute goal contributions per appearance.
-- **One-Click A4 Tactical Brief (`@media print`)**: print-optimized A4 pre-match opposition dossier directly from any club profile.
+### 2. Club Dossiers, Season Best XI & A4 Print Briefs (`/clubs/`, `/club/[slug]/`)
+- **Season Best XI Pitch & Formations**: plots the club's most-used starting eleven on an SVG pitch ordered by starts and minutes within its primary tactical formation (for example `4-2-3-1`), alongside formation usage shares and points per match.
+- **Assist-to-Scorer Goal Combinations**: lists verified pass-to-goal partnerships recorded across completed league games.
+- **Matchweek Trends & Pressing Stats**: shows round-by-round `xG` vs `xGA`, home/away splits, `Field Tilt %`, `PPDA`, `High Turnovers / match`, `Long-ball share %`, `Avg. 1st substitution minute`, and cards.
+- **15-Minute Goal Timing**: breaks goals scored and conceded into six intervals (`0-15`, `16-30`, `31-45+`, `46-60`, `61-75`, `76-90+`).
+- **QFA 5+2 Quota Breakdown**: separates Foreign, U21 Talented, and Local Qatari players by minutes share, goal involvements, and peak starters.
+- **Game State, Bench Impact & A4 Print**: tracks points won after scoring or conceding first, substitute contributions, and one-click `@media print` A4 opposition briefs.
 
-### 3. Trilingual Scouting Hub, Tactical Heatmaps & Pizza Charts (`/players/`, `/player/[id]/`)
-- **Canonical `athleteId` Deduplication & Verified Portraits (`277` physical players / `278` static routes)**: merges split upstream member records within the same club while preserving `alias_ids` static aliases (zero broken bookmarks) and locally cached club-kit portraits (`web/public/players/<player_id>.png`) with typographic monogram fallback.
-- **Multi-Criteria Scouting Radar & CSV Export (`/players/`)**: filter QSL players by QFA category (`Local QAT`, `U21`, `Foreign`), position group (`ALL`, `FWD`, `MID`, `DEF`, `GK`), age band (`All`, `U23 ≤ 23`, `U21 ≤ 21`), club, minimum minutes (`0` to `540`), and bilingual search, with full **shareable URL query synchronization** (`?cat=&pos=&age=&club=&min=&sort=&view=&q=`) and one-click **UTF-8 BOM CSV export** for Excel/Arabic scouting workflows.
-- **15-Zone Tactical Occupancy & Activity Heatmap**: interactive `3 × 5` horizontal pitch density map combining real starting lineup coordinates (`fieldLine`, `fieldSide`) and squad tactical roles with per-zone match action volumes (touches, passes into final third, key passes, dribbles, defensive duels, clearances, saves, and box shots), accompanied by lateral corridor balance and longitudinal third splits.
-- **Positional Percentile Pizza Charts (`0–99`)**:
-  - *Outfield (`FWD`, `MID`, `DEF`, ≥ 180 min)*: `Goals/90`, `Shots/90`, `Key passes/90`, `Assists/90`, `Avg rating`, `Duels won/90`, `Tackles/90`.
-  - *Goalkeepers (`GK`, ≥ 180 min)*: `Saves/90`, `Save %`, `Conceded/90` (inverted percentile), `Clean sheets %`, `Avg rating`, `Pass accuracy %`, `Passes/90`.
-- **Two-Dimensional Replacement Engine**: pairs **Style Similarity (`0–100%` cosine on shared non-null z-score vectors across 10 per-90 metrics)** with **Output Level Proximity (`0–100%` RMS z-distance)**, featuring a dedicated **"Local QAT & U21 Prospects"** replacement tab to help clubs solve QFA quota constraints.
-- **1080×1350 Scouting Card PNG Export**: one-click client-side export in Arabic, English, or French.
+### 3. Scouting Hub, Heatmaps & Percentile Radars (`/players/`, `/player/[id]/`)
+- **Player Deduplication & Official Portraits**: merges duplicate provider records per club into `277` physical players while keeping `278` static routes via `alias_ids`. Uses local club-kit portraits (`web/public/players/<player_id>.png`) with monogram fallback.
+- **Filterable Radar, Shortlist & CSV Export (`/players/`)**: filters by QFA category (`Local QAT`, `U21`, `Foreign`), position (`ALL`, `FWD`, `MID`, `DEF`, `GK`), age (`All`, `U23`, `U21`), club, minimum minutes, and Arabic/Latin search. Includes a persistent recruitment shortlist (`localStorage` + `?shortlist=...` share link) with live QFA quota counts, 1-click top-2 duel comparison, and UTF-8 BOM CSV export.
+- **Tactical Profile Badge & Match-by-Match Log (`/player/[id]/`)**: assigns a percentile-based role tag (`>= 180 min`) and lists every appearance round by round with opponent, result, role (`XI` or `Sub`), minutes, attacking actions, and match rating.
+- **15-Zone Tactical Heatmap**: maps player occupancy and match actions across a `3 x 5` pitch grid using starting coordinates, tactical roles, and recorded touches, passes, defensive actions, saves, and shots.
+- **Positional Percentile Radars (`0-99`, `>= 180 min`)**: 7-axis charts for outfield cohorts (`FWD`, `MID`, `DEF`) and goalkeepers (`GK`).
+- **Replacement Finder & PNG Card**: pairs style similarity (cosine on 10 per-90 z-scores) with output level proximity, including a **Local QAT & U21** filter tab and `1080x1350` PNG card export.
 
-### 4. Match Analysis, Pre-Match Previews, 11v11 Tactical Pitch & Pro Comparator (`/matches/`, `/match/[id]/`, `/compare/`)
-- **Pre-Match Poisson `1/N/2` & Projected `xG` Previews (Rounds 13–20)**: scheduled QSL fixtures surface precomputed win/draw/loss probabilities and projected `xG` while keeping actual post-match `xg.available = false` (`N/A`) until played.
-- **11v11 SVG Tactical Pitch**: renders starting formations, player coordinates, match ratings, best-rated player highlight, QFA category markers, and localized Arabic/Latin short names.
-- **Broadcast & Social PNG Studio**: exports **Social (`1080×1350`)**, **Broadcast TV (`1920×1080`)**, **Starting Lineup (`1080×1350`)**, **Club Comparison (`1080×1350` / `1920×1080`)**, and **Head-to-Head Player Duel (`1080×1350`)** graphics directly in the browser.
-- **Pro Club & Player Head-to-Head Comparator (`/compare/`)**: URL-synced (`?mode=players&pa=...&pb=...` or `?a=...&b=...`) duel engine featuring an **overlaid 7-axis positional percentile radar** (`#8A1538` vs. `#B8935A`), **side-by-side 15-zone tactical heatmaps**, automatic **Goalkeeper-vs-Goalkeeper** metric tables, and one-click PNG export.
+### 4. Match Previews, 11v11 Pitch & Comparator (`/matches/`, `/match/[id]/`, `/compare/`)
+- **Pre-Match `1/N/2` Previews (Rounds 13-20)**: upcoming matches display Poisson win/draw/loss probabilities and projected `xG`, while keeping post-match stats as `N/A` until kickoff.
+- **11v11 Tactical Pitch & PNG Studio**: renders formations, player positions, ratings, and QFA badges, with browser PNG export in Social (`1080x1350`), Broadcast (`1920x1080`), and Lineup (`1080x1350`) formats.
+- **Club & Player Comparator (`/compare/`)**: supports club duels and player duels (`?mode=players&pa=...&pb=...`) with overlaid 7-axis percentile radars, side-by-side 15-zone heatmaps, automatic GK-vs-GK metrics, and `1080x1350` duel PNG export.
 
 ---
 
-## Data Integrity, Shot-Quality `sqxG` & Empirical Brier Calibration (`/methodology/`)
+## Data Integrity, `sqxG` & Brier Calibration (`/methodology/`)
 
-1. **Strict Non-Fabrication**: missing observations never default to `0.0`—they remain `null` in JSON and render as `N/A` (`غير متاح` in Arabic), with strict Pydantic v2 validation (`extra="forbid"`) rejecting malformed scores, possession sums, or shot counts.
-2. **Transparent `xG` Resolution (`provider` vs. `model`)**:
-   - Whenever upstream provider `xg_home` / `xg_away` is present in `data/raw/`, it is used directly (`xg_source: "provider"`) and protected against accidental overwrite on re-syncs.
-   - Because public feeds omit official shot-coordinate xG for the 2026–2027 QSL season, finished matches with shot-zone counts use a documented **Calibrated Shot-Quality proxy (`sqxG`, `xg_source: "model"`)** surfaced transparently in the UI and `/methodology/`:
-     - Penalty goal: `0.76` · Non-penalty big chance: `0.36` · Other shot inside box: `0.09` · Shot outside box: `0.03`.
-3. **Empirical Season Calibration & Brier Skill Score**: `/methodology/` audits all finished QSL matches against actual outcomes—reporting total goals vs. cumulative `sqxG` (`256` goals vs. `261.9` `sqxG`, `1.023` ratio), multiclass 1X2 **Brier Score (`0.5531`)**, **Brier Skill Score (`+16.5%` vs. base-rate climatology)**, multiclass Log-Loss (`0.9297`), and a 3-tier probability reliability table (`<30%`, `30–55%`, `>55%`).
-
----
-
-## Design System — "Al Adaam & Paper"
-
-- **Editorial Light Mode Only**: warm paper canvas (`#FAF8F5`), pure white data surfaces (`#FFFFFF`), fine `1px` hairlines (`#E6E0D8`), Qatar Al Adaam maroon (`#8A1538`), and matte sand gold (`#B8935A`).
-- **Typography (`next/font/google`)**:
-  - Editorial headings (`EN`/`FR`): `Newsreader`
-  - UI & body (`EN`/`FR`): `Plus Jakarta Sans`
-  - Arabic (`dir="rtl"`): `IBM Plex Sans Arabic` across headings, UI, and controls
-  - Numerals, scores, deltas: `JetBrains Mono` with `tabular-nums` and `<BidiNum>` LTR isolation (`unicode-bidi: isolate`)
+1. **No invented stats**: missing values stay `null` in JSON and display `N/A` (`غير متاح` in Arabic). Pydantic v2 schemas reject invalid scores, possession totals, or shot counts.
+2. **Transparent `xG` handling**:
+   - Upstream `xg_home` / `xg_away` values take priority (`xg_source: "provider"`) and are preserved across re-syncs.
+   - Public feeds omit shot-level xG for QSL 2026-2027, so finished matches with shot-zone counts use a calibrated shot-quality proxy (`sqxG`, `xg_source: "model"`): penalty goal `0.76`, non-penalty big chance `0.36`, other box shot `0.09`, outside-box shot `0.03`.
+3. **Season Brier Validation**: `/methodology/` checks predicted probabilities and `sqxG` totals against all 72 completed matches (`256` actual goals vs `261.9` `sqxG`, `0.5531` multiclass Brier Score, `+16.5%` Brier Skill Score over base rates, and a 3-bin calibration table).
 
 ---
 
-## Repository Structure
+## Design System ("Al Adaam & Paper")
+
+- **Light Mode Palette**: paper background `#FAF8F5`, white tables/panels `#FFFFFF`, `1px` borders `#E6E0D8`, Qatar maroon `#8A1538`, and matte sand gold `#B8935A`.
+- **Typography (`next/font/google`)**: `Newsreader` for EN/FR headings, `Plus Jakarta Sans` for EN/FR UI, `IBM Plex Sans Arabic` for Arabic (`dir="rtl"`), and `JetBrains Mono` (`tabular-nums`) with `<BidiNum>` isolation for numbers.
+
+---
+
+## Repository Layout
 
 | Path | Purpose |
 | --- | --- |
-| `data/raw/` | Validated matchweek JSON files (`round_01.json` … `round_20.json`: 72 finished + 48 scheduled fixtures). |
-| `data/reference/qfa_overrides.json` | Optional QFA registration category overrides (`local`, `talented`, `foreign`). |
-| `pipeline/schemas.py` | Strict Pydantic v2 input and output contracts. |
-| `pipeline/analytics.py` | Pure analytical engine (Poisson `xPTS`, `sqxG`, pressing/Field Tilt, Monte Carlo forecast & FDR, Brier validation, QFA 5+2, U23 observatory, GK & outfield percentiles, z-score similarity). |
-| `pipeline/build_analytics.py` | CLI builder emitting `web/public/data/{standings,clubs,matches,players}.json`. |
-| `pipeline/sync_season.py` | End-to-end CLI synchronizer (`--all`, `--latest`, `--round N`, `--include-upcoming`, `--force`, `--source`). |
-| `pipeline/fetch_logos.py` | Idempotent downloader for canonical local club crests (`web/public/logos/*.png`). |
-| `pipeline/fetch_player_photos.py` | Club-scoped downloader for verified official player portraits (`web/public/players/*.png`). |
-| `pipeline/ingestion/` | Provider-agnostic `LeagueDataSource`, canonical 12-club & stadium registry, 365Scores & Sofascore adapters. |
-| `tests/` | Python unit & offline-mocked ingestion test suite (`112` tests). |
-| `web/` | Next.js 16 (`output: 'export'`), React 19, Tailwind CSS v4, TypeScript, SEO/sitemap routes, and Vitest test suite (`87` tests). |
-| `.github/workflows/update-qsl.yml` | Automated validation, analytics build, static export check, and JSON auto-commit workflow. |
+| `data/raw/` | Validated matchweek files (`round_01.json` to `round_20.json`: 72 finished + 48 scheduled). |
+| `data/reference/qfa_overrides.json` | Optional QFA category overrides (`local`, `talented`, `foreign`). |
+| `pipeline/schemas.py` | Pydantic v2 input and output contracts. |
+| `pipeline/analytics.py` | Core analytics engine (`xPTS`, `sqxG`, pressing, Monte Carlo & FDR, Brier validation, QFA 5+2, U23, percentiles, similarity). |
+| `pipeline/build_analytics.py` | CLI builder writing `web/public/data/{standings,clubs,matches,players}.json`. |
+| `pipeline/sync_season.py` | CLI sync tool (`--all`, `--latest`, `--round N`, `--include-upcoming`, `--force`, `--source`). |
+| `pipeline/fetch_logos.py` | Downloads club crests into `web/public/logos/*.png`. |
+| `pipeline/fetch_player_photos.py` | Downloads club-matched player portraits into `web/public/players/*.png`. |
+| `pipeline/ingestion/` | Provider interface, 12-club & stadium registry, 365Scores & Sofascore collectors. |
+| `tests/` | Python unit and offline ingestion tests (`113` tests). |
+| `web/` | Next.js 16 static app, `Ctrl+K` search index, SEO/sitemap routes, and Vitest suite (`91` tests). |
+| `.github/workflows/update-qsl.yml` | CI test, build, and JSON auto-commit workflow. |
 
 ---
 
-## Local Development & Verification
+## Local Setup & Commands
 
-### 1. Python Pipeline & Sync
+### 1. Python Pipeline
 
 ```bash
 pip install -r requirements.txt
 
-# Run the Python test suite
 pytest
 
-# Synchronize latest finished QSL rounds (+ upcoming calendar) and rebuild static JSON
+# Sync finished rounds + upcoming fixtures and rebuild JSON
 python pipeline/sync_season.py --latest --include-upcoming
 
-# Download canonical club logos & verified player portraits (idempotent)
+# Refresh club crests and player portraits
 python pipeline/fetch_logos.py
 python pipeline/fetch_player_photos.py
 
-# Rebuild web/public/data/*.json purely from local data/raw/*.json
+# Rebuild web/public/data/*.json from local raw files
 python pipeline/build_analytics.py
 ```
 
@@ -135,25 +127,24 @@ python pipeline/build_analytics.py
 ```bash
 cd web
 npm ci
-npm run dev       # Local dev server (http://localhost:3000)
-npm run lint      # ESLint verification
-npm test          # Vitest unit, copy-style & component suite
+npm run dev       # http://localhost:3000
+npm run lint      # ESLint
+npm test          # Vitest
 npm run build     # Static export to web/out/
 ```
 
-### 3. Cloudflare Pages Deployment
+### 3. Cloudflare Pages
 
-- **Production URL**: `https://qsl-analytics-2027.pages.dev/`
-- **Framework preset**: Next.js (Static HTML Export)
+- **URL**: `https://qsl-analytics-2027.pages.dev/`
 - **Root directory**: `web`
 - **Build command**: `npm ci && npm run build`
-- **Build output directory**: `out`
-- **Environment variable**: `NODE_VERSION=22`
+- **Output directory**: `out`
+- **Environment**: `NODE_VERSION=22`
 
 ---
 
-## Author & Contact
+## Contact
 
-- **Walid Benzineb** — Football Data & Tactical Systems Engineering
+- **Walid Benzineb** · Football Data & Tactical Systems Engineering
 - **Email**: [benzinebwal@gmail.com](mailto:benzinebwal@gmail.com)
-- **Live Hub**: [https://qsl-analytics-2027.pages.dev/](https://qsl-analytics-2027.pages.dev/)
+- **Live Site**: [https://qsl-analytics-2027.pages.dev/](https://qsl-analytics-2027.pages.dev/)

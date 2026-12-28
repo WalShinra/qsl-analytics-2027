@@ -53,6 +53,10 @@ export const DEFAULT_PLAYERS_QUERY: PlayersQuery = {
   search: "",
 };
 
+export function normalizePlayerQuery(value: string): string {
+  return normalizeSearch(value);
+}
+
 function normalizeSearch(value: string): string {
   return value
     .normalize("NFD")

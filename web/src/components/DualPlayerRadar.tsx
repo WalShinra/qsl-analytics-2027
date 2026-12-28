@@ -12,11 +12,11 @@ import {
 } from "@/lib/player-profile";
 import type { Locale, PlayerStat } from "@/lib/types";
 
-const VW = 520;
-const VH = 430;
-const CX = 260;
-const CY = 215;
-const OUTER_R = 132;
+const VW = 560;
+const VH = 440;
+const CX = 280;
+const CY = 218;
+const OUTER_R = 124;
 const INNER_R = 14;
 const RINGS = [25, 50, 75, 99] as const;
 
@@ -123,10 +123,12 @@ export function DualPlayerRadarSvg({
     <svg
       role="img"
       aria-label={ariaLabel}
+      direction="ltr"
       viewBox={`0 0 ${VW} ${VH}`}
       width={width}
       height={height}
       style={{
+        direction: "ltr",
         display: "block",
         width: width ? `${width}px` : "100%",
         height: height ? `${height}px` : "auto",
@@ -251,11 +253,11 @@ export function DualPlayerRadarSvg({
               textAnchor={anchor}
               dominantBaseline="middle"
               fill="#181414"
-              direction={isArabic ? "rtl" : "ltr"}
               style={{
                 fontFamily: labelFont,
                 fontSize: "11.5px",
                 fontWeight: 600,
+                unicodeBidi: "plaintext",
               }}
             >
               {axisText}

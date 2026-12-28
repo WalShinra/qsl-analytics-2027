@@ -49,12 +49,16 @@ export function PlayersTable({
   sort,
   onSortChange,
   onReset,
+  shortlistSet,
+  onToggleShortlist,
 }: {
   players: PlayerStat[];
   view?: PlayersTableView;
   sort: SortKey;
   onSortChange: (next: SortKey) => void;
   onReset: () => void;
+  shortlistSet?: ReadonlySet<string>;
+  onToggleShortlist?: (playerId: string) => void;
 }) {
   const { locale, t } = useLanguage();
 
@@ -168,6 +172,11 @@ export function PlayersTable({
                 )}
               </>
             )}
+            {onToggleShortlist ? (
+              <th scope="col" className="w-10 px-2 py-2.5 text-center">
+                <span className="sr-only">{t.players.shortlist.addButton}</span>
+              </th>
+            ) : null}
           </tr>
         </thead>
         <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -386,6 +395,34 @@ export function PlayersTable({
                   </td>
                 </>
               )}
+              {onToggleShortlist ? (
+                <td className="px-2 py-2.5 text-center">
+                  <button
+                    type="button"
+                    aria-pressed={shortlistSet?.has(player.player_id) ?? false}
+                    aria-label={`${
+                      shortlistSet?.has(player.player_id)
+                        ? t.players.shortlist.savedButton
+                        : t.players.shortlist.addButton
+                    }: ${getPlayerDisplayName(
+                      player.name,
+                      player.name_ar,
+                      locale,
+                      t.common.na,
+                    )}`}
+                    onClick={() => onToggleShortlist(player.player_id)}
+                    className={`min-h-7 rounded-[2px] border px-2 py-0.5 text-[0.6875rem] font-semibold whitespace-nowrap transition-colors ${
+                      shortlistSet?.has(player.player_id)
+                        ? "border-[var(--accent-maroon)] bg-[var(--accent-maroon)] text-white"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
+                    }`}
+                  >
+                    {shortlistSet?.has(player.player_id)
+                      ? t.players.shortlist.savedButton
+                      : t.players.shortlist.addButton}
+                  </button>
+                </td>
+              ) : null}
             </tr>
           ))}
         </tbody>

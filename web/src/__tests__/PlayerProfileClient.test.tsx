@@ -7,6 +7,7 @@ import {
   LOCALE_STORAGE_KEY,
 } from "@/components/LanguageProvider";
 import { PlayerProfileClient } from "@/components/PlayerProfileClient";
+import { resetShortlistStoreForTests } from "@/lib/shortlist";
 import type { ClubRef, PlayerStat } from "@/lib/types";
 
 vi.mock("html-to-image", () => ({
@@ -84,6 +85,7 @@ const PLAYER: PlayerStat = {
 describe("PlayerProfileClient", () => {
   beforeEach(() => {
     window.localStorage.clear();
+    resetShortlistStoreForTests();
     vi.mocked(toPng).mockClear();
   });
 
@@ -292,5 +294,62 @@ describe("PlayerProfileClient", () => {
     expect(screen.getByText("71.8%")).toBeInTheDocument();
     expect(screen.getByText("61.0%")).toBeInTheDocument();
     expect(screen.getByText("58.0%")).toBeInTheDocument();
+  });
+
+  it("renders tactical role badge, toggles recruitment shortlist state, and displays match-by-match scouting log", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "en");
+    const enriched: PlayerStat = {
+      ...PLAYER,
+      tactical_role: "creative_forward",
+      match_log: [
+        {
+          round_number: 1,
+          match_id: "qsl-2026-27-r01-al-sadd-al-duhail",
+          kickoff_utc: "2026-08-10T17:00:00Z",
+          opponent_id: "al-duhail",
+          opponent_short_name: DUHAIL.short_name,
+          is_home: true,
+          team_goals: 3,
+          opponent_goals: 1,
+          result: "W",
+          started: true,
+          minutes_played: 90,
+          goals: 2,
+          assists: 1,
+          key_passes: 5,
+          shots: 4,
+          tackles: 0,
+          rating: 9.4,
+        },
+      ],
+    };
+
+    render(
+      <LanguageProvider>
+        <PlayerProfileClient
+          player={enriched}
+          club={SADD}
+          cohortSize={79}
+          clubLookup={{ "al-duhail": DUHAIL, "al-sadd": SADD }}
+          similarLookup={{}}
+        />
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByTestId("player-tactical-role-badge")).toHaveTextContent(
+      "Chance-creating forward",
+    );
+    expect(screen.getByTestId("player-match-log-section")).toBeInTheDocument();
+    expect(screen.getByText("3–1")).toBeInTheDocument();
+    expect(screen.getByText("9.40")).toBeInTheDocument();
+
+    const shortlistBtn = screen.getByRole("button", {
+      name: "+ Add to shortlist",
+    });
+    expect(shortlistBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(shortlistBtn);
+    expect(
+      screen.getByRole("button", { name: "Saved in shortlist" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });

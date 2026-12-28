@@ -21,6 +21,17 @@ export interface Dictionary {
     closeMenu: string;
     languageLabel: string;
     selectClub: string;
+    quickSearch: {
+      button: string;
+      placeholder: string;
+      close: string;
+      clubsGroup: string;
+      playersGroup: string;
+      matchesGroup: string;
+      noResults: string;
+      hint: string;
+      ptsShort: string;
+    };
   };
   footer: {
     line: string;
@@ -354,6 +365,24 @@ export interface Dictionary {
     forecastTitleLabel: string;
     forecastTop3Label: string;
     forecastProjPtsLabel: string;
+    bestXi: {
+      heading: string;
+      subheading: string;
+      formationsHeading: string;
+      matchesSuffix: string;
+      ppmSuffix: string;
+      startsSuffix: string;
+      pitchAria: string;
+      empty: string;
+    };
+    partnerships: {
+      heading: string;
+      subheading: string;
+      colAssister: string;
+      colScorer: string;
+      colGoals: string;
+      empty: string;
+    };
     squad: {
       heading: string;
       subheading: string;
@@ -548,6 +577,20 @@ export interface Dictionary {
     remainingLabel: string;
     empty: string;
     resetFilters: string;
+    shortlist: {
+      addButton: string;
+      savedButton: string;
+      panelHeading: string;
+      countSuffix: string;
+      quotaSummaryLabel: string;
+      avgAgeLabel: string;
+      compareTwoCta: string;
+      copyLinkCta: string;
+      linkCopied: string;
+      exportCsvCta: string;
+      clearCta: string;
+      removeAria: string;
+    };
   };
   compare: {
     eyebrow: string;
@@ -820,6 +863,42 @@ export interface Dictionary {
       giPer90: string;
       keyPassesPer90: string;
     };
+    shortlistAdd: string;
+    shortlistSaved: string;
+    tacticalRoleLabel: string;
+    roles: {
+      clinical_finisher: string;
+      creative_forward: string;
+      pressing_forward: string;
+      all_round_forward: string;
+      chance_creator: string;
+      ball_winner: string;
+      goal_threat_mid: string;
+      two_way_midfielder: string;
+      attacking_fullback: string;
+      stopper_duelist: string;
+      ball_playing_defender: string;
+      shot_stopper_gk: string;
+      sweeper_keeper: string;
+      command_goalkeeper: string;
+    };
+    matchLog: {
+      heading: string;
+      subheading: string;
+      colRound: string;
+      colOpponent: string;
+      colScore: string;
+      colRole: string;
+      colMinutes: string;
+      colGoals: string;
+      colAssists: string;
+      colKeyPasses: string;
+      colShots: string;
+      colRating: string;
+      starterTag: string;
+      subTag: string;
+      empty: string;
+    };
   };
 }
 
@@ -845,6 +924,17 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       closeMenu: "إغلاق القائمة",
       languageLabel: "اختيار اللغة",
       selectClub: "اختر نادياً",
+      quickSearch: {
+        button: "بحث",
+        placeholder: "ابحث عن نادٍ أو لاعب أو جولة (بالعربية أو الإنجليزية)...",
+        close: "إغلاق",
+        clubsGroup: "الأندية",
+        playersGroup: "اللاعبون",
+        matchesGroup: "المباريات",
+        noResults: "لا توجد نتائج مطابقة.",
+        hint: "استخدم الأسهم للتنقل و Enter للفتح",
+        ptsShort: "نقطة",
+      },
     },
     footer: {
       line: "تحليلات دوري نجوم قطر · موسم 2026-2027",
@@ -1179,6 +1269,24 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       forecastTitleLabel: "احتمال اللقب",
       forecastTop3Label: "احتمال المراكز الثلاثة",
       forecastProjPtsLabel: "النقاط المتوقعة ختاماً",
+      bestXi: {
+        heading: "التشكيلة الأساسية الأكثر استخداماً والرسوم التكتيكية",
+        subheading: "الأحد عشر لاعباً الأكثر مشاركة كأساسيين وفق الرسم التكتيكي الرئيسي للنادي.",
+        formationsHeading: "الرسوم التكتيكية المعتمدة",
+        matchesSuffix: "مباريات",
+        ppmSuffix: "نقطة/م",
+        startsSuffix: "أساسي",
+        pitchAria: "مخطط التشكيلة الأساسية الأكثر مشاركة للنادي",
+        empty: "لا تتوفر بيانات كافية لبناء التشكيلة الأساسية.",
+      },
+      partnerships: {
+        heading: "أبرز الثنائيات التهديفية (صناعة إلى تسجيل)",
+        subheading: "تمريرات حاسمة موثقة تحولت إلى أهداف خلال الموسم.",
+        colAssister: "الممرر الحاسم",
+        colScorer: "المسجل",
+        colGoals: "الأهداف المشتركة",
+        empty: "لم تُسجل ثنائيات تهديفية موثقة بعد.",
+      },
       squad: {
         heading: "التشكيلة",
         subheading: "أعلى 10 تقييمات في النادي مع 180 دقيقة لعب على الأقل.",
@@ -1373,6 +1481,20 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       remainingLabel: "متبقي",
       empty: "لا توجد نتائج مطابقة.",
       resetFilters: "إعادة الضبط",
+      shortlist: {
+        addButton: "+ متابعة",
+        savedButton: "في القائمة",
+        panelHeading: "قائمة المتابعة والانتدابات",
+        countSuffix: "لاعبين",
+        quotaSummaryLabel: "توازن الحصص",
+        avgAgeLabel: "متوسط العمر",
+        compareTwoCta: "مقارنة أول لاعبين",
+        copyLinkCta: "نسخ رابط القائمة",
+        linkCopied: "تم نسخ الرابط",
+        exportCsvCta: "تصدير القائمة CSV",
+        clearCta: "مسح القائمة",
+        removeAria: "إزالة من القائمة",
+      },
     },
     compare: {
       eyebrow: "ما قبل المباراة",
@@ -1657,6 +1779,42 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         giPer90: "أ+ص / 90",
         keyPassesPer90: "تمريرات مفتاحية / 90",
       },
+      shortlistAdd: "+ إضافة لقائمة المتابعة",
+      shortlistSaved: "محفوظ في قائمة المتابعة",
+      tacticalRoleLabel: "الملف التكتيكي",
+      roles: {
+        clinical_finisher: "هدّاف حاسم في المنطقة",
+        creative_forward: "مهاجم صانع للفرص",
+        pressing_forward: "مهاجم ضغط واسترجاع",
+        all_round_forward: "مهاجم متكامل",
+        chance_creator: "صانع ألعاب متقدم",
+        ball_winner: "ارتكاز افتكاك وثنائيات",
+        goal_threat_mid: "وسط هجومي هدّاف",
+        two_way_midfielder: "لاعب وسط مزدوج الأدوار",
+        attacking_fullback: "مدافع مساند للهجوم",
+        stopper_duelist: "قلب دفاع قوي الثنائيات",
+        ball_playing_defender: "مدافع بناء وتدرج",
+        shot_stopper_gk: "حارس تصديات عالية",
+        sweeper_keeper: "حارس بناء وتوزيع",
+        command_goalkeeper: "حارس متوازن",
+      },
+      matchLog: {
+        heading: "سجل المشاركات مباراة بمباراة",
+        subheading: "تفاصيل الدقائق والأهداف والتمريرات المفتاحية والتقييم في كل جولة.",
+        colRound: "الجولة",
+        colOpponent: "المنافس",
+        colScore: "النتيجة",
+        colRole: "الدور",
+        colMinutes: "دقائق",
+        colGoals: "أهداف",
+        colAssists: "صناعة",
+        colKeyPasses: "تمريرات م.",
+        colShots: "تسديدات",
+        colRating: "التقييم",
+        starterTag: "أساسي",
+        subTag: "بديل",
+        empty: "لا يوجد سجل مباريات متاح لهذا اللاعب.",
+      },
     },
   },
 
@@ -1681,6 +1839,17 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       closeMenu: "Close menu",
       languageLabel: "Select language",
       selectClub: "Select a club",
+      quickSearch: {
+        button: "Search",
+        placeholder: "Search clubs, players, or rounds (Arabic or English)...",
+        close: "Close",
+        clubsGroup: "Clubs",
+        playersGroup: "Players",
+        matchesGroup: "Matches",
+        noResults: "No matching clubs, players, or fixtures.",
+        hint: "Use arrow keys to navigate and Enter to open",
+        ptsShort: "pts",
+      },
     },
     footer: {
       line: "QSL Analytics · 2026-2027 Season · Doha Bank Stars League",
@@ -2015,6 +2184,24 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       forecastTitleLabel: "Title probability",
       forecastTop3Label: "Top 3 probability",
       forecastProjPtsLabel: "Projected final points",
+      bestXi: {
+        heading: "Most-used starting XI and tactical systems",
+        subheading: "Season primary eleven ordered by starts and minutes within the club's main formation.",
+        formationsHeading: "Formations deployed",
+        matchesSuffix: "matches",
+        ppmSuffix: "pts/m",
+        startsSuffix: "starts",
+        pitchAria: "Club season most-used starting eleven pitch diagram",
+        empty: "Insufficient lineup data to construct a season starting XI.",
+      },
+      partnerships: {
+        heading: "Goal creation combinations (assist to scorer)",
+        subheading: "Verified assist-to-goal partnerships recorded across completed league matches.",
+        colAssister: "Assister",
+        colScorer: "Scorer",
+        colGoals: "Joint goals",
+        empty: "No assisted goal combinations recorded yet.",
+      },
       squad: {
         heading: "Squad",
         subheading: "Top 10 club ratings with at least 180 minutes played.",
@@ -2209,6 +2396,20 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       remainingLabel: "left",
       empty: "No players match these filters.",
       resetFilters: "Reset",
+      shortlist: {
+        addButton: "+ Shortlist",
+        savedButton: "Shortlisted",
+        panelHeading: "Recruitment shortlist",
+        countSuffix: "targets",
+        quotaSummaryLabel: "QFA mix",
+        avgAgeLabel: "Mean age",
+        compareTwoCta: "Compare first 2",
+        copyLinkCta: "Copy share link",
+        linkCopied: "Link copied",
+        exportCsvCta: "Export shortlist CSV",
+        clearCta: "Clear",
+        removeAria: "Remove from shortlist",
+      },
     },
     compare: {
       eyebrow: "Pre-match",
@@ -2493,6 +2694,42 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         giPer90: "G+A / 90",
         keyPassesPer90: "Key passes / 90",
       },
+      shortlistAdd: "+ Add to shortlist",
+      shortlistSaved: "Saved in shortlist",
+      tacticalRoleLabel: "Tactical profile",
+      roles: {
+        clinical_finisher: "Box finisher",
+        creative_forward: "Chance-creating forward",
+        pressing_forward: "Pressing forward",
+        all_round_forward: "Complete forward",
+        chance_creator: "Advanced playmaker",
+        ball_winner: "Ball-winning midfielder",
+        goal_threat_mid: "Goal-scoring midfielder",
+        two_way_midfielder: "Box-to-box midfielder",
+        attacking_fullback: "Attacking defender",
+        stopper_duelist: "Duel-winning defender",
+        ball_playing_defender: "Ball-playing defender",
+        shot_stopper_gk: "Shot-stopping keeper",
+        sweeper_keeper: "Distributor keeper",
+        command_goalkeeper: "Balanced goalkeeper",
+      },
+      matchLog: {
+        heading: "Match-by-match scouting log",
+        subheading: "Round-by-round appearances, minutes, attacking actions, and match ratings.",
+        colRound: "Rnd",
+        colOpponent: "Opponent",
+        colScore: "Result",
+        colRole: "Role",
+        colMinutes: "Min",
+        colGoals: "G",
+        colAssists: "A",
+        colKeyPasses: "KP",
+        colShots: "Sh",
+        colRating: "Rating",
+        starterTag: "XI",
+        subTag: "Sub",
+        empty: "No match appearances available for this player.",
+      },
     },
   },
 
@@ -2517,6 +2754,17 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       closeMenu: "Fermer le menu",
       languageLabel: "Choisir la langue",
       selectClub: "Choisir un club",
+      quickSearch: {
+        button: "Recherche",
+        placeholder: "Rechercher un club, un joueur ou une journée (arabe ou latin)...",
+        close: "Fermer",
+        clubsGroup: "Clubs",
+        playersGroup: "Joueurs",
+        matchesGroup: "Matchs",
+        noResults: "Aucun club, joueur ou match correspondant.",
+        hint: "Flèches pour naviguer, Entrée pour ouvrir",
+        ptsShort: "pts",
+      },
     },
     footer: {
       line: "QSL Analytics · Saison 2026-2027 · Doha Bank Stars League",
@@ -2851,6 +3099,24 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       forecastTitleLabel: "Probabilité titre",
       forecastTop3Label: "Probabilité Top 3",
       forecastProjPtsLabel: "Points finaux projetés",
+      bestXi: {
+        heading: "Onze type de la saison et systèmes tactiques",
+        subheading: "Les onze titulaires les plus utilisés selon le schéma principal du club.",
+        formationsHeading: "Schémas utilisés",
+        matchesSuffix: "matchs",
+        ppmSuffix: "pts/m",
+        startsSuffix: "titul.",
+        pitchAria: "Schéma du onze type de la saison du club",
+        empty: "Données de composition insuffisantes pour établir le onze type.",
+      },
+      partnerships: {
+        heading: "Connexions décisives (passeur vers buteur)",
+        subheading: "Duos passe décisive vers but enregistrés sur les matchs joués.",
+        colAssister: "Passeur",
+        colScorer: "Buteur",
+        colGoals: "Buts communs",
+        empty: "Aucune connexion passeur-buteur enregistrée.",
+      },
       squad: {
         heading: "Effectif",
         subheading: "Les 10 meilleures notes du club avec au moins 180 minutes jouées.",
@@ -3045,6 +3311,20 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       remainingLabel: "reste",
       empty: "Aucun joueur ne correspond aux filtres.",
       resetFilters: "Réinitialiser",
+      shortlist: {
+        addButton: "+ Suivre",
+        savedButton: "Suivi",
+        panelHeading: "Shortlist recrutement",
+        countSuffix: "cibles",
+        quotaSummaryLabel: "Répartition QFA",
+        avgAgeLabel: "Âge moyen",
+        compareTwoCta: "Comparer les 2 premiers",
+        copyLinkCta: "Copier le lien",
+        linkCopied: "Lien copié",
+        exportCsvCta: "Exporter shortlist CSV",
+        clearCta: "Vider",
+        removeAria: "Retirer de la shortlist",
+      },
     },
     compare: {
       eyebrow: "Avant-match",
@@ -3328,6 +3608,42 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         assistsShort: "Passes D.",
         giPer90: "B+P / 90",
         keyPassesPer90: "Passes clés / 90",
+      },
+      shortlistAdd: "+ Ajouter à la shortlist",
+      shortlistSaved: "Dans la shortlist",
+      tacticalRoleLabel: "Profil tactique",
+      roles: {
+        clinical_finisher: "Finisseur de surface",
+        creative_forward: "Attaquant créateur",
+        pressing_forward: "Attaquant de pressing",
+        all_round_forward: "Attaquant complet",
+        chance_creator: "Meneur créateur",
+        ball_winner: "Milieu récupérateur",
+        goal_threat_mid: "Milieu projecteur",
+        two_way_midfielder: "Milieu relayeur",
+        attacking_fullback: "Défenseur offensif",
+        stopper_duelist: "Stoppeur de duels",
+        ball_playing_defender: "Défenseur relanceur",
+        shot_stopper_gk: "Gardien sur sa ligne",
+        sweeper_keeper: "Gardien relanceur",
+        command_goalkeeper: "Gardien équilibré",
+      },
+      matchLog: {
+        heading: "Journal de scouting match par match",
+        subheading: "Temps de jeu, actions offensives et notes détaillées à chaque journée.",
+        colRound: "J",
+        colOpponent: "Adversaire",
+        colScore: "Score",
+        colRole: "Statut",
+        colMinutes: "Min",
+        colGoals: "B",
+        colAssists: "P",
+        colKeyPasses: "PC",
+        colShots: "Tirs",
+        colRating: "Note",
+        starterTag: "Titul.",
+        subTag: "Remp.",
+        empty: "Aucune feuille de match disponible pour ce joueur.",
       },
     },
   },

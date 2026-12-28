@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BidiNum } from "@/components/BidiNum";
+import { GlobalSearchModal } from "@/components/GlobalSearchModal";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { Locale, LocalizedText } from "@/lib/types";
 
@@ -99,13 +100,15 @@ export function SiteHeader({
           </span>
         </Link>
 
-        {/* Plain text language selector: AR · EN · FR */}
-        <div
-          role="group"
-          aria-label={t.nav.languageLabel}
-          dir="ltr"
-          className="order-2 inline-flex shrink-0 items-center gap-1.5 text-xs [unicode-bidi:isolate] md:order-3"
-        >
+        {/* Quick search trigger + Plain text language selector: AR · EN · FR */}
+        <div className="order-2 flex shrink-0 items-center gap-2.5 md:order-3">
+          <GlobalSearchModal />
+          <div
+            role="group"
+            aria-label={t.nav.languageLabel}
+            dir="ltr"
+            className="inline-flex shrink-0 items-center gap-1.5 text-xs [unicode-bidi:isolate]"
+          >
           {LOCALE_OPTIONS.map((opt, idx) => {
             const selected = locale === opt.code;
             return (
@@ -135,6 +138,7 @@ export function SiteHeader({
               </React.Fragment>
             );
           })}
+          </div>
         </div>
 
         {/* Strictly 5 single-line links */}

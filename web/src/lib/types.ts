@@ -242,6 +242,42 @@ export interface SimilarPlayerMatch {
   level_similarity_pct?: number | null;
 }
 
+export type PlayerTacticalRole =
+  | "clinical_finisher"
+  | "creative_forward"
+  | "pressing_forward"
+  | "all_round_forward"
+  | "chance_creator"
+  | "ball_winner"
+  | "goal_threat_mid"
+  | "two_way_midfielder"
+  | "attacking_fullback"
+  | "stopper_duelist"
+  | "ball_playing_defender"
+  | "shot_stopper_gk"
+  | "sweeper_keeper"
+  | "command_goalkeeper";
+
+export interface PlayerMatchLogEntry {
+  round_number: number;
+  match_id: string;
+  kickoff_utc: string;
+  opponent_id: string;
+  opponent_short_name?: LocalizedText | null;
+  is_home: boolean;
+  team_goals?: number | null;
+  opponent_goals?: number | null;
+  result?: "W" | "D" | "L" | null;
+  started: boolean;
+  minutes_played: number;
+  goals: number;
+  assists: number;
+  key_passes?: number | null;
+  shots?: number | null;
+  tackles?: number | null;
+  rating?: number | null;
+}
+
 export interface PlayerRatingPoint {
   round_number: number;
   match_id: string;
@@ -324,6 +360,8 @@ export interface PlayerStat {
   save_pct?: number | null;
   clean_sheet_pct?: number | null;
   rating_history?: PlayerRatingPoint[];
+  match_log?: PlayerMatchLogEntry[];
+  tactical_role?: PlayerTacticalRole | null;
   heatmap?: PlayerHeatmapData | null;
   percentiles?: PlayerPercentiles | null;
   gk_percentiles?: GkPercentiles | null;
@@ -430,6 +468,48 @@ export interface LeagueYouthSummary {
   u23_goal_involvements: number;
 }
 
+export interface ClubFormationUsage {
+  formation: string;
+  matches: number;
+  share_pct: number;
+  points_per_match?: number | null;
+}
+
+export interface ClubBestXIPlayer {
+  player_id: string;
+  name: string;
+  name_ar?: string | null;
+  photo_url?: string | null;
+  category: PlayerCategory;
+  position_group?: PositionGroup | null;
+  jersey_number?: number | null;
+  formation_line: number;
+  field_side: number;
+  starts: number;
+  minutes_played: number;
+  goals: number;
+  assists: number;
+  avg_rating?: number | null;
+}
+
+export interface ClubBestXI {
+  formation?: string | null;
+  formation_matches: number;
+  matches_with_starters: number;
+  starters: ClubBestXIPlayer[];
+}
+
+export interface GoalPartnership {
+  club_id: string;
+  assister_id: string;
+  assister_name: string;
+  assister_name_ar?: string | null;
+  scorer_id: string;
+  scorer_name: string;
+  scorer_name_ar?: string | null;
+  goals: number;
+}
+
 export interface ClubProfile {
   club_id: string;
   name: LocalizedText;
@@ -454,6 +534,9 @@ export interface ClubProfile {
   home_away_split?: ClubHomeAwaySplit | null;
   tactical_summary?: ClubTacticalSummary | null;
   youth_development?: ClubYouthDevelopment | null;
+  formations_used?: ClubFormationUsage[];
+  best_xi?: ClubBestXI | null;
+  goal_partnerships?: GoalPartnership[];
 }
 
 export interface ClubsOutput {
@@ -465,7 +548,46 @@ export interface ClubsOutput {
   xg_source?: AggregateXgSource | null;
   league_averages?: LeagueTacticalAverages | null;
   youth_summary?: LeagueYouthSummary | null;
+  top_partnerships?: GoalPartnership[];
   clubs: ClubProfile[];
+}
+
+export interface SearchIndexClubItem {
+  id: string;
+  name: LocalizedText;
+  short_name?: LocalizedText | null;
+  logo_url?: string | null;
+  rank: number;
+  points: number;
+}
+
+export interface SearchIndexPlayerItem {
+  id: string;
+  name: string;
+  name_ar?: string | null;
+  photo_url?: string | null;
+  club_id: string;
+  club_name: LocalizedText;
+  category: PlayerCategory;
+  position_group?: PositionGroup | null;
+  goals: number;
+  assists: number;
+}
+
+export interface SearchIndexMatchItem {
+  id: string;
+  round: number;
+  status: MatchStatus;
+  home_name: LocalizedText;
+  away_name: LocalizedText;
+  score_home?: number | null;
+  score_away?: number | null;
+}
+
+export interface SearchIndexPayload {
+  clubs: SearchIndexClubItem[];
+  players: SearchIndexPlayerItem[];
+  matches: SearchIndexMatchItem[];
 }
 
 export interface MatchScore {

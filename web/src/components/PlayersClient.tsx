@@ -4,8 +4,10 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { BidiNum } from "@/components/BidiNum";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PlayersTable } from "@/components/PlayersTable";
+import { ScoutingShortlistPanel } from "@/components/ScoutingShortlistPanel";
 import { SuperSubsAside } from "@/components/SuperSubsAside";
 import { getLocalizedText } from "@/lib/format";
+import { useScoutingShortlist } from "@/lib/shortlist";
 import {
   ADVANCED_SORT_KEYS,
   buildPlayersCsv,
@@ -123,6 +125,21 @@ export function PlayersClient({
   );
   const [visibleLimit, setVisibleLimit] = useState<number>(INITIAL_VISIBLE);
   const isFirstRenderRef = useRef(true);
+  const {
+    shortlistIds,
+    toggleShortlist,
+    removeFromShortlist,
+    clearShortlist,
+  } = useScoutingShortlist();
+
+  const shortlistSet = useMemo(() => new Set(shortlistIds), [shortlistIds]);
+  const shortlistedPlayers = useMemo(() => {
+    if (shortlistIds.length === 0) return [];
+    const byId = new Map(players.map((p) => [p.player_id, p]));
+    return shortlistIds
+      .map((id) => byId.get(id))
+      .filter((p): p is PlayerStat => Boolean(p));
+  }, [players, shortlistIds]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -259,6 +276,12 @@ export function PlayersClient({
           {t.players.subtitle}
         </p>
       </header>
+
+      <ScoutingShortlistPanel
+        shortlistedPlayers={shortlistedPlayers}
+        onRemove={removeFromShortlist}
+        onClear={clearShortlist}
+      />
 
       {/* Single-row editorial filter bar */}
       <div role="search">
@@ -515,6 +538,8 @@ export function PlayersClient({
             sort={sort}
             onSortChange={handleSortChange}
             onReset={resetFilters}
+            shortlistSet={shortlistSet}
+            onToggleShortlist={toggleShortlist}
           />
 
           {remaining > 0 ? (
