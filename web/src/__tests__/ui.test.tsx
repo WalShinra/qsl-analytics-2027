@@ -1937,13 +1937,13 @@ describe("Audit fixes verification", () => {
     // Switch to Players comparison mode
     fireEvent.click(screen.getByRole("tab", { name: "Joueurs" }));
     expect(screen.getByText("Comparaison statistique des joueurs")).toBeInTheDocument();
-    expect(screen.getByText("Buts hors pen. / 90")).toBeInTheDocument();
-    expect(screen.getByText("Conversion tirs %")).toBeInTheDocument();
-    expect(screen.getByText("Dribbles réussis / 90")).toBeInTheDocument();
-    expect(screen.getByText("Interceptions / 90")).toBeInTheDocument();
-    expect(screen.getByText("Précision passes %")).toBeInTheDocument();
-    expect(screen.getByText("25.0%")).toBeInTheDocument();
-    expect(screen.getByText("89.2%")).toBeInTheDocument();
+    expect(screen.getAllByText("Buts hors pen. / 90").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Conversion tirs %").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Dribbles réussis / 90").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Interceptions / 90").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Précision passes %").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("25.0%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("89.2%").length).toBeGreaterThanOrEqual(1);
     expect(container.textContent).not.toMatch(/NaN|undefined/);
   });
 

@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { PlayersTable } from "@/components/PlayersTable";
 import { ScoutingShortlistPanel } from "@/components/ScoutingShortlistPanel";
 import { SuperSubsAside } from "@/components/SuperSubsAside";
+import { TeamOfSeasonSection } from "@/components/TeamOfSeasonSection";
 import { getLocalizedText } from "@/lib/format";
 import { useScoutingShortlist } from "@/lib/shortlist";
 import {
@@ -21,11 +22,13 @@ import {
   type PositionFilter,
   type SortKey,
 } from "@/lib/players";
-import type { LocalizedText, PlayerStat } from "@/lib/types";
+import type { ClubRef, LocalizedText, PlayerStat } from "@/lib/types";
 
 export interface PlayerClubOption {
   club_id: string;
   name: LocalizedText;
+  short_name?: LocalizedText | null;
+  logo_url?: string | null;
 }
 
 const INITIAL_VISIBLE = 50;
@@ -105,11 +108,23 @@ function parseUrlFilters(clubs: readonly PlayerClubOption[]) {
 export function PlayersClient({
   players,
   clubs,
+  roundsCompleted,
 }: {
   players: PlayerStat[];
   clubs: PlayerClubOption[];
+  roundsCompleted?: number | null;
 }) {
   const { locale, t } = useLanguage();
+  const clubRefs = useMemo<ClubRef[]>(
+    () =>
+      clubs.map((c) => ({
+        id: c.club_id,
+        name: c.name,
+        short_name: c.short_name ?? null,
+        logo_url: c.logo_url ?? `/logos/${c.club_id}.png`,
+      })),
+    [clubs],
+  );
   const [initialUrl] = useState(() => parseUrlFilters(clubs));
   const [category, setCategory] = useState<CategoryFilter>(initialUrl.category);
   const [position, setPosition] = useState<PositionFilter>(initialUrl.position);
@@ -563,6 +578,12 @@ export function PlayersClient({
           <SuperSubsAside players={superSubs} />
         </aside>
       </div>
+
+      <TeamOfSeasonSection
+        players={players}
+        clubs={clubRefs}
+        roundsCompleted={roundsCompleted}
+      />
     </div>
   );
 }

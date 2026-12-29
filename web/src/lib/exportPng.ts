@@ -10,12 +10,21 @@ export const EXPORT_PRESETS = {
 } as const;
 
 export type ExportPresetId = keyof typeof EXPORT_PRESETS;
+export type ExportBackgroundMode = "paper" | "transparent";
+export type ExportKind =
+  | "match"
+  | "compare"
+  | "matrix"
+  | "player"
+  | "youth"
+  | "toty";
 
 export interface ExportPngOptions {
   preset: ExportPresetId;
   filename: string;
   locale: Locale;
   backgroundColor?: string;
+  backgroundMode?: ExportBackgroundMode;
   pixelRatio?: number;
 }
 
@@ -37,16 +46,18 @@ export interface StudioFontFamilies {
 const fontEmbedCache = new Map<Locale, string>();
 
 export function buildExportFilename(params: {
-  kind: "match" | "compare" | "matrix" | "player";
+  kind: ExportKind;
   slug: string;
   preset: ExportPresetId;
   locale: Locale;
+  backgroundMode?: ExportBackgroundMode;
 }): string {
   const safeSlug = params.slug
     .toLowerCase()
     .replace(/[^a-z0-9-_]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return `qsl-${params.kind}-${safeSlug || "unavailable"}-${params.preset}-${params.locale}.png`;
+  const bgSuffix = params.backgroundMode === "transparent" ? "-tv" : "";
+  return `qsl-${params.kind}-${safeSlug || "unavailable"}-${params.preset}${bgSuffix}-${params.locale}.png`;
 }
 
 function getCssFontFamily(varName: string, fallback: string): string {
@@ -237,10 +248,16 @@ export async function exportNodeToPng(
     preset,
     filename,
     locale,
-    backgroundColor = "#FAF8F5",
+    backgroundColor,
+    backgroundMode = "paper",
     pixelRatio = 1,
   } = options;
   const { width, height } = EXPORT_PRESETS[preset];
+  const isTransparent =
+    backgroundMode === "transparent" || backgroundColor === "transparent";
+  const resolvedBg = isTransparent
+    ? undefined
+    : backgroundColor ?? "#FAF8F5";
 
   await ensureFontsReady(locale);
   await waitForImages(node);
@@ -255,7 +272,7 @@ export async function exportNodeToPng(
     canvasHeight: height,
     pixelRatio,
     cacheBust: true,
-    backgroundColor,
+    ...(resolvedBg !== undefined ? { backgroundColor: resolvedBg } : {}),
     ...(fontEmbedCSS ? { fontEmbedCSS } : {}),
     style: {
       transform: "scale(1)",

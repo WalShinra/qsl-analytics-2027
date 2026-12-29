@@ -4,6 +4,7 @@ import type {
   ClubsOutput,
   GoalIntervalBucket,
   IntervalLabel,
+  Locale,
   LocalizedText,
   MatchResultCode,
   PlayerStat,
@@ -32,6 +33,20 @@ export interface CompareClubTacticalVM {
   cleanSheets: number | null;
   bigChancesPerMatch: number | null;
   passesFinalThirdPerMatch: number | null;
+  fieldTiltPct: number | null;
+  ppdaProxy: number | null;
+}
+
+export interface CompareClubForecastVM {
+  projected_points_mean: number;
+  title_prob_pct: number;
+  fdr_next_5: number | null;
+}
+
+export interface CompareClubYouthVM {
+  u23MinutesSharePct: number | null;
+  u23LocalMinutesSharePct: number | null;
+  avgSquadAge: number | null;
 }
 
 export interface CompareClubHomeAwayVM {
@@ -61,6 +76,8 @@ export interface CompareClubVM {
   gameState: CompareGameStateVM | null;
   tactical: CompareClubTacticalVM;
   homeAway: CompareClubHomeAwayVM | null;
+  forecast: CompareClubForecastVM | null;
+  youth: CompareClubYouthVM | null;
   topPlayers: PlayerStat[];
 }
 
@@ -126,6 +143,9 @@ export function buildCompareDataset(
   players: PlayersOutput,
 ): CompareDataset {
   const clubById = new Map(clubs.clubs.map((c) => [c.club_id, c]));
+  const forecastById = new Map(
+    (standings.forecast?.clubs ?? []).map((f) => [f.club_id, f]),
+  );
   const playersByClub = new Map<string, PlayerStat[]>();
 
   for (const player of players.players) {
@@ -143,11 +163,13 @@ export function buildCompareDataset(
 
   const clubVMs: CompareClubVM[] = orderedStandings.map((row) => {
     const profile = clubById.get(row.club_id);
+    const fc = forecastById.get(row.club_id);
     const clubPlayers = playersByClub.get(row.club_id) ?? [];
     const gs = profile?.game_state;
     const quota = profile?.qfa_quota;
     const split = profile?.home_away_split ?? null;
     const tac = profile?.tactical_summary ?? null;
+    const yd = profile?.youth_development ?? null;
     const cleanSheets =
       tac?.clean_sheets ??
       (split ? split.home.clean_sheets + split.away.clean_sheets : null);
@@ -157,6 +179,9 @@ export function buildCompareDataset(
       tac?.passes_final_third_per_match ??
       profile?.passes_final_third_per_match ??
       null;
+    const fieldTiltPct =
+      tac?.field_tilt_pct ?? profile?.field_tilt_pct ?? null;
+    const ppdaProxy = tac?.ppda_proxy ?? profile?.ppda_proxy ?? null;
 
     return {
       club_id: row.club_id,
@@ -207,6 +232,8 @@ export function buildCompareDataset(
         cleanSheets,
         bigChancesPerMatch,
         passesFinalThirdPerMatch,
+        fieldTiltPct,
+        ppdaProxy,
       },
       homeAway: split
         ? {
@@ -214,6 +241,20 @@ export function buildCompareDataset(
             awayPpg: split.away.ppg,
             homePlayed: split.home.played,
             awayPlayed: split.away.played,
+          }
+        : null,
+      forecast: fc
+        ? {
+            projected_points_mean: fc.projected_points_mean,
+            title_prob_pct: fc.title_prob_pct,
+            fdr_next_5: fc.fdr_next_5 ?? null,
+          }
+        : null,
+      youth: yd
+        ? {
+            u23MinutesSharePct: yd.u23_minutes_share_pct ?? null,
+            u23LocalMinutesSharePct: yd.u23_local_minutes_share_pct ?? null,
+            avgSquadAge: yd.avg_squad_age ?? null,
           }
         : null,
       topPlayers: selectTopDecisivePlayers(clubPlayers, 2),
@@ -333,4 +374,22 @@ export function getBenchRatio(bench: ClubBenchImpact | null): number | null {
     return null;
   }
   return safeRatio(bench.bench_goal_involvements, bench.bench_appearances);
+}
+
+/**
+ * Formats 15-minute goal spell headers using real localized club abbreviations
+ * instead of generic "A" and "B" placeholders.
+ */
+export function formatIntervalPanelTitle(
+  scoringAbbr: string,
+  concedingAbbr: string,
+  locale: Locale,
+): string {
+  if (locale === "ar") {
+    return `${scoringAbbr} يسجل / ${concedingAbbr} يستقبل`;
+  }
+  if (locale === "fr") {
+    return `${scoringAbbr} marque / ${concedingAbbr} encaisse`;
+  }
+  return `${scoringAbbr} scores / ${concedingAbbr} concedes`;
 }

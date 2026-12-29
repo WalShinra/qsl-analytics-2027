@@ -4,6 +4,8 @@ import { useCallback, useRef, useState } from "react";
 import {
   buildExportFilename,
   exportNodeToPng,
+  type ExportBackgroundMode,
+  type ExportKind,
   type ExportPngResult,
   type ExportPresetId,
 } from "@/lib/exportPng";
@@ -16,17 +18,21 @@ export function useExportPng({
   exportingMessage,
   successMessage,
   errorMessage,
-  backgroundColor = "#FAF8F5",
+  backgroundColor,
+  backgroundMode = "paper",
   initialPreset = "social",
+  pixelRatio = 2,
 }: {
-  kind: "match" | "compare" | "matrix" | "player";
+  kind: ExportKind;
   slug: string;
   locale: Locale;
   exportingMessage: string;
   successMessage: string;
   errorMessage: string;
   backgroundColor?: string;
+  backgroundMode?: ExportBackgroundMode;
   initialPreset?: ExportPresetId;
+  pixelRatio?: number;
 }) {
   const [preset, setPresetState] = useState<ExportPresetId>(initialPreset);
   const [isExporting, setIsExporting] = useState(false);
@@ -54,7 +60,13 @@ export function useExportPng({
     setExportError(null);
     setExportStatus(exportingMessage);
 
-    const filename = buildExportFilename({ kind, slug, preset, locale });
+    const filename = buildExportFilename({
+      kind,
+      slug,
+      preset,
+      locale,
+      backgroundMode,
+    });
 
     try {
       const result = await exportNodeToPng(canvasRef.current, {
@@ -62,6 +74,8 @@ export function useExportPng({
         filename,
         locale,
         backgroundColor,
+        backgroundMode,
+        pixelRatio,
       });
       setExportedResult(result);
       setExportStatus(`${successMessage} (${result.width}×${result.height})`);
@@ -73,11 +87,13 @@ export function useExportPng({
     }
   }, [
     backgroundColor,
+    backgroundMode,
     errorMessage,
     exportingMessage,
     isExporting,
     kind,
     locale,
+    pixelRatio,
     preset,
     slug,
     successMessage,

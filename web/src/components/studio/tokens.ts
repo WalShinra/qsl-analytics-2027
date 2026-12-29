@@ -1,4 +1,9 @@
-export { EXPORT_PRESETS, type ExportPresetId } from "@/lib/exportPng";
+export {
+  EXPORT_PRESETS,
+  type ExportBackgroundMode,
+  type ExportKind,
+  type ExportPresetId,
+} from "@/lib/exportPng";
 
 export const STUDIO_COLORS = {
   paper: "#FAF8F5",
@@ -21,3 +26,35 @@ export const STUDIO_FONTS = {
   serif: "var(--font-newsreader), Georgia, 'Times New Roman', serif",
   mono: "var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace",
 } as const;
+
+export interface StudioSurfaceTheme {
+  isTransparent: boolean;
+  rootBg: string;
+  panelBg: string;
+  subtlePanelBg: string;
+  panelBorder: string;
+  rootBorder: string;
+}
+
+export function getStudioSurfaceTheme(
+  backgroundMode: "paper" | "transparent" = "paper",
+): StudioSurfaceTheme {
+  if (backgroundMode === "transparent") {
+    return {
+      isTransparent: true,
+      rootBg: "transparent",
+      panelBg: "rgba(255, 255, 255, 0.94)",
+      subtlePanelBg: "rgba(250, 248, 245, 0.92)",
+      panelBorder: `1.5px solid ${STUDIO_COLORS.maroon}`,
+      rootBorder: `2px solid ${STUDIO_COLORS.maroon}`,
+    };
+  }
+  return {
+    isTransparent: false,
+    rootBg: STUDIO_COLORS.paper,
+    panelBg: STUDIO_COLORS.surface,
+    subtlePanelBg: STUDIO_COLORS.paper,
+    panelBorder: `1px solid ${STUDIO_COLORS.border}`,
+    rootBorder: "none",
+  };
+}

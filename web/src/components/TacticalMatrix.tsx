@@ -170,18 +170,20 @@ function MatrixPlotScene({
     ],
   );
 
-  const xLabel =
+  const rawXLabel =
     mode === "efficiency"
       ? m.xEfficiency
       : mode === "style"
         ? m.xStyle
         : m.xPressing;
-  const yLabel =
+  const rawYLabel =
     mode === "efficiency"
       ? m.yEfficiency
       : mode === "style"
         ? m.yStyle
         : m.yPressing;
+  const xLabel = exportMode ? rawXLabel.replace(/\bxG\b/gi, "sqxG") : rawXLabel;
+  const yLabel = exportMode ? rawYLabel.replace(/\bxG\b/gi, "sqxG") : rawYLabel;
   const quads =
     mode === "efficiency"
       ? m.efficiencyQuadrants
@@ -1125,7 +1127,6 @@ export function TacticalMatrix({
 
           <CanvasFooter
             text={t.footer.line}
-            endText={m.leagueAverage}
             fontSize={16}
             paddingTop={12}
           />

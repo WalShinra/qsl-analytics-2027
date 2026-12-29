@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
@@ -12,6 +12,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerLink } from "@/components/PlayerLink";
 import { ComparePlayersCanvas } from "@/components/studio/ComparePlayersCanvas";
+import { ExportPreviewModal } from "@/components/studio/ExportPreviewModal";
 import { useExportPng } from "@/components/studio/useExportPng";
 import { getClubAbbr } from "@/lib/club-branding";
 import {
@@ -138,6 +139,7 @@ function CompactComparisonHeatmap({
         <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full">
           <rect x={0} y={0} width={W} height={H} fill="#FAF8F5" />
           <rect x={px} y={py} width={pw} height={ph} fill="#FFFFFF" />
+          {/* Layer 1: Zone fills */}
           {zones.map((pct, idx) => {
             const r = Math.floor(idx / 5);
             const c = idx % 5;
@@ -148,9 +150,8 @@ function CompactComparisonHeatmap({
               pct < 1.5
                 ? 0
                 : Number((0.08 + 0.7 * Math.pow(ratio, 0.85)).toFixed(3));
-            const highOp = op >= 0.48 && accentColor === "#8A1538";
             return (
-              <g key={`cmp-hm-${idx}`}>
+              <g key={`cmp-hm-fill-${idx}`}>
                 {op > 0 ? (
                   <rect
                     x={zx + 0.5}
@@ -172,26 +173,10 @@ function CompactComparisonHeatmap({
                     strokeWidth={1.5}
                   />
                 ) : null}
-                {pct >= 3.0 ? (
-                  <text
-                    x={zx + cw / 2}
-                    y={zy + ch / 2 + 1}
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                    fill={highOp ? "#FFFFFF" : "#181414"}
-                    style={{
-                      fontFamily:
-                        "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
-                      fontSize: "10.5px",
-                      fontWeight: idx === pIdx ? 700 : 600,
-                    }}
-                  >
-                    {`${pct.toFixed(0)}%`}
-                  </text>
-                ) : null}
               </g>
             );
           })}
+          {/* Layer 2: Pitch lines */}
           <g fill="none" stroke="#C9C0B5" strokeWidth={1.1}>
             <rect x={px} y={py} width={pw} height={ph} />
             <line x1={px + pw / 2} y1={py} x2={px + pw / 2} y2={py + ph} />
@@ -204,6 +189,49 @@ function CompactComparisonHeatmap({
               height={ph * 0.58}
             />
           </g>
+          {/* Layer 3: Zone percentage pills strictly above pitch lines */}
+          <g>
+            {zones.map((pct, idx) => {
+              if (pct < 3.0) return null;
+              const r = Math.floor(idx / 5);
+              const c = idx % 5;
+              const cx = px + c * cw + cw / 2;
+              const cy = py + r * ch + ch / 2;
+              const ratio = pct / maxZ;
+              const op = Number((0.08 + 0.7 * Math.pow(ratio, 0.85)).toFixed(3));
+              const highOp = op >= 0.48 && accentColor === "#8A1538";
+              const label = `${pct.toFixed(0)}%`;
+              const pillW = label.length >= 3 ? 32 : 26;
+              return (
+                <g key={`cmp-hm-lbl-${idx}`}>
+                  <rect
+                    x={cx - pillW / 2}
+                    y={cy - 8.5}
+                    width={pillW}
+                    height={17}
+                    rx={2}
+                    fill={highOp ? "#8A1538" : "#FFFFFF"}
+                    fillOpacity={0.92}
+                  />
+                  <text
+                    x={cx}
+                    y={cy + 0.5}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={highOp ? "#FFFFFF" : "#181414"}
+                    style={{
+                      fontFamily:
+                        "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
+                      fontSize: "10.5px",
+                      fontWeight: idx === pIdx ? 700 : 600,
+                    }}
+                  >
+                    {label}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
         </svg>
       </div>
     </div>
@@ -215,6 +243,7 @@ export function ComparePlayersView({
   playerA,
   playerB,
   clubMap,
+  roundsProcessed,
   onSelectA,
   onSelectB,
 }: {
@@ -222,10 +251,12 @@ export function ComparePlayersView({
   playerA: PlayerStat | null;
   playerB: PlayerStat | null;
   clubMap: Map<string, ClubRef>;
+  roundsProcessed?: number | null;
   onSelectA: (id: string) => void;
   onSelectB: (id: string) => void;
 }) {
   const { locale, t } = useLanguage();
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
 
   const duelSlug =
     playerA && playerB
@@ -603,7 +634,14 @@ export function ComparePlayersView({
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+        <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => setPreviewModalOpen(true)}
+            className="min-h-9 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
+          >
+            {t.studio.modal.openPreviewButton}
+          </button>
           <button
             type="button"
             disabled={isExporting}
@@ -949,8 +987,34 @@ export function ComparePlayersView({
           clubA={clubA}
           clubB={clubB}
           locale={locale}
+          allPlayers={players}
+          roundsProcessed={roundsProcessed}
         />
       </div>
+
+      <ExportPreviewModal
+        open={previewModalOpen}
+        onClose={() => setPreviewModalOpen(false)}
+        title={`${t.studio.modal.title} · ${displayNameA} ${t.common.vs} ${displayNameB}`}
+        kind="player"
+        slug={duelSlug}
+        availablePresets={["player"]}
+        initialPreset="player"
+        previewAlt={`${displayNameA} ${t.common.vs} ${displayNameB}`}
+        renderCanvas={({ ref, locale: exportLang, backgroundMode }) => (
+          <ComparePlayersCanvas
+            ref={ref}
+            playerA={playerA}
+            playerB={playerB}
+            clubA={clubA}
+            clubB={clubB}
+            locale={exportLang}
+            allPlayers={players}
+            roundsProcessed={roundsProcessed}
+            backgroundMode={backgroundMode}
+          />
+        )}
+      />
     </div>
   );
 }

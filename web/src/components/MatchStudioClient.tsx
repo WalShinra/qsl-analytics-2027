@@ -8,6 +8,7 @@ import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MatchLineups } from "@/components/MatchLineups";
 import { MatchStudioCanvas } from "@/components/MatchStudioCanvas";
+import { ExportPreviewModal } from "@/components/studio/ExportPreviewModal";
 import { ExportStage } from "@/components/studio/ExportStage";
 import { ExportToolbar } from "@/components/studio/ExportToolbar";
 import { LineupCanvas } from "@/components/studio/LineupCanvas";
@@ -40,6 +41,7 @@ export function MatchStudioClient({
   const { locale, t } = useLanguage();
   const router = useRouter();
   const [viewMode, setViewMode] = useState<"read" | "export">("read");
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
 
   const {
     preset,
@@ -201,38 +203,47 @@ export function MatchStudioClient({
           ) : null}
         </div>
 
-        {/* Mode switch: Web reading view (default) vs PNG Export Studio */}
+        {/* Mode switch: Web reading view (default) vs PNG Export Studio + Live Modal */}
         {match ? (
-          <div
-            role="tablist"
-            aria-label={t.matchStudio.formatLabel}
-            className="flex shrink-0 items-center gap-2 self-start md:self-end"
-          >
+          <div className="flex flex-wrap shrink-0 items-center gap-2 self-start md:self-end">
+            <div
+              role="tablist"
+              aria-label={t.matchStudio.formatLabel}
+              className="flex shrink-0 items-center gap-2"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === "read"}
+                onClick={() => setViewMode("read")}
+                className={`min-h-9 rounded-[2px] border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  viewMode === "read"
+                    ? "border-[var(--text-primary)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+                    : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {t.matchStudio.viewRead}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === "export"}
+                onClick={() => setViewMode("export")}
+                className={`min-h-9 rounded-[2px] border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  viewMode === "export"
+                    ? "border-[var(--accent-maroon)] bg-[var(--accent-maroon)] text-white"
+                    : "border-[var(--accent-maroon)] bg-[var(--bg-surface)] text-[var(--accent-maroon)] hover:bg-[var(--accent-maroon)] hover:text-white"
+                }`}
+              >
+                {t.matchStudio.viewExport}
+              </button>
+            </div>
             <button
               type="button"
-              role="tab"
-              aria-selected={viewMode === "read"}
-              onClick={() => setViewMode("read")}
-              className={`min-h-9 rounded-[2px] border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
-                viewMode === "read"
-                  ? "border-[var(--text-primary)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] bg-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-              }`}
+              onClick={() => setPreviewModalOpen(true)}
+              className="min-h-9 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-semibold whitespace-nowrap text-[var(--text-primary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
             >
-              {t.matchStudio.viewRead}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "export"}
-              onClick={() => setViewMode("export")}
-              className={`min-h-9 rounded-[2px] border px-3.5 text-xs font-semibold whitespace-nowrap transition-colors ${
-                viewMode === "export"
-                  ? "border-[var(--accent-maroon)] bg-[var(--accent-maroon)] text-white"
-                  : "border-[var(--accent-maroon)] bg-[var(--bg-surface)] text-[var(--accent-maroon)] hover:bg-[var(--accent-maroon)] hover:text-white"
-              }`}
-            >
-              {t.matchStudio.viewExport}
+              {t.studio.modal.openPreviewButton}
             </button>
           </div>
         ) : null}
@@ -401,6 +412,37 @@ export function MatchStudioClient({
           </ExportStage>
         </section>
       )}
+
+      {match ? (
+        <ExportPreviewModal
+          open={previewModalOpen}
+          onClose={() => setPreviewModalOpen(false)}
+          title={`${t.studio.modal.title} · ${titleText}`}
+          kind="match"
+          slug={match.match_id}
+          availablePresets={["social", "broadcast", "lineup"]}
+          initialPreset={preset}
+          previewAlt={titleText}
+          renderCanvas={({ ref, locale: exportLang, preset: exportPreset, backgroundMode }) =>
+            exportPreset === "lineup" ? (
+              <LineupCanvas
+                ref={ref}
+                match={match}
+                locale={exportLang}
+                backgroundMode={backgroundMode}
+              />
+            ) : (
+              <MatchStudioCanvas
+                ref={ref}
+                match={match}
+                format={exportPreset}
+                locale={exportLang}
+                backgroundMode={backgroundMode}
+              />
+            )
+          }
+        />
+      ) : null}
     </div>
   );
 }

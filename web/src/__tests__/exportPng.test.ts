@@ -194,4 +194,40 @@ describe("exportPng", () => {
     expect(res.width).toBe(1080);
     expect(res.height).toBe(1350);
   });
+
+  it("supports transparent TV overlay mode (-tv suffix, omitted backgroundColor, pixelRatio 2) and youth/toty kinds", async () => {
+    expect(
+      buildExportFilename({
+        kind: "youth",
+        slug: "qsl-2026-27-u23-observatory",
+        preset: "social",
+        locale: "ar",
+        backgroundMode: "transparent",
+      }),
+    ).toBe("qsl-youth-qsl-2026-27-u23-observatory-social-tv-ar.png");
+
+    expect(
+      buildExportFilename({
+        kind: "toty",
+        slug: "qsl-2026-27-best-xi",
+        preset: "broadcast",
+        locale: "en",
+        backgroundMode: "paper",
+      }),
+    ).toBe("qsl-toty-qsl-2026-27-best-xi-broadcast-en.png");
+
+    const node = document.createElement("div");
+    await exportNodeToPng(node, {
+      preset: "broadcast",
+      filename: "qsl-match-test-broadcast-fr-tv.png",
+      locale: "fr",
+      pixelRatio: 2,
+      backgroundMode: "transparent",
+    });
+
+    const lastCallOptions = vi.mocked(htmlToImage.toPng).mock.calls.at(-1)?.[1];
+    expect(lastCallOptions).toBeDefined();
+    expect(lastCallOptions?.pixelRatio).toBe(2);
+    expect(lastCallOptions?.backgroundColor).toBeUndefined();
+  });
 });

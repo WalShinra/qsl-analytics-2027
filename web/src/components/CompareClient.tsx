@@ -8,6 +8,7 @@ import { CompareCanvas } from "@/components/CompareCanvas";
 import { ComparePlayersView } from "@/components/ComparePlayersView";
 import { CompareSummaryTable } from "@/components/CompareSummaryTable";
 import { useLanguage } from "@/components/LanguageProvider";
+import { ExportPreviewModal } from "@/components/studio/ExportPreviewModal";
 import { ExportStage } from "@/components/studio/ExportStage";
 import { ExportToolbar } from "@/components/studio/ExportToolbar";
 import { useExportPng } from "@/components/studio/useExportPng";
@@ -39,6 +40,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
   const [mode, setMode] = useState<CompareMode>(
     modeParam === "players" ? "players" : "clubs",
   );
+  const [previewModalOpen, setPreviewModalOpen] = useState(false);
 
   const [selectedIds, setSelectedIds] = useState<{
     a: string | null;
@@ -339,6 +341,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
           playerA={playerA}
           playerB={playerB}
           clubMap={clubRefMap}
+          roundsProcessed={dataset.roundsProcessed}
           onSelectA={handleSelectPlayerA}
           onSelectB={handleSelectPlayerB}
         />
@@ -438,18 +441,29 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
             </p>
           ) : null}
 
-          {/* Discreet 1-line Export Toolbar */}
-          <ExportToolbar
-            preset={preset}
-            onPresetChange={setPreset}
-            onExport={handleExport}
-            isExporting={isExporting}
-            formatGroupLabel={t.matchStudio.formatLabel}
-            socialLabel={t.matchStudio.formatSocial}
-            broadcastLabel={t.matchStudio.formatBroadcast}
-            exportLabel={t.compare.exportPng}
-            exportingLabel={t.compare.exporting}
-          />
+          {/* Discreet 1-line Export Toolbar + Studio Modal Trigger */}
+          <div className="space-y-2">
+            <ExportToolbar
+              preset={preset}
+              onPresetChange={setPreset}
+              onExport={handleExport}
+              isExporting={isExporting}
+              formatGroupLabel={t.matchStudio.formatLabel}
+              socialLabel={t.matchStudio.formatSocial}
+              broadcastLabel={t.matchStudio.formatBroadcast}
+              exportLabel={t.compare.exportPng}
+              exportingLabel={t.compare.exporting}
+            />
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setPreviewModalOpen(true)}
+                className="min-h-8 rounded-[2px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-maroon)] hover:text-[var(--accent-maroon)]"
+              >
+                {t.studio.modal.openPreviewButton}
+              </button>
+            </div>
+          </div>
 
           {/* Responsive Preview Stage */}
           <ExportStage
@@ -473,6 +487,33 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
 
           {/* Accessible Mirrored Summary Table */}
           <CompareSummaryTable clubA={clubA} clubB={clubB} />
+
+          <ExportPreviewModal
+            open={previewModalOpen}
+            onClose={() => setPreviewModalOpen(false)}
+            title={`${t.studio.modal.title} · ${nameA} ${t.common.vs} ${nameB}`}
+            kind="compare"
+            slug={exportSlug}
+            availablePresets={["social", "broadcast"]}
+            initialPreset={preset}
+            previewAlt={`${nameA} ${t.common.vs} ${nameB}`}
+            renderCanvas={({
+              ref,
+              locale: exportLang,
+              preset: exportPreset,
+              backgroundMode,
+            }) => (
+              <CompareCanvas
+                ref={ref}
+                clubA={clubA}
+                clubB={clubB}
+                roundsProcessed={dataset.roundsProcessed}
+                preset={exportPreset}
+                locale={exportLang}
+                backgroundMode={backgroundMode}
+              />
+            )}
+          />
         </>
       )}
     </div>

@@ -5,15 +5,23 @@ import { ClubCrest } from "@/components/ClubCrest";
 import { PizzaChartSvg } from "@/components/PizzaChart";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import {
+  AutoInsightBanner,
   CanvasFooter,
   CanvasHeader,
   IsoNum,
 } from "@/components/studio/primitives";
 import {
   EXPORT_PRESETS,
+  getStudioSurfaceTheme,
   STUDIO_COLORS,
   STUDIO_FONTS,
+  type ExportBackgroundMode,
 } from "@/components/studio/tokens";
+import {
+  formatSeasonRoundFooter,
+  generatePlayerCardInsight,
+  getAdaptiveFontSize,
+} from "@/lib/auto-insight";
 import {
   formatDecimal,
   formatPercent,
@@ -33,6 +41,7 @@ import type {
   ClubRef,
   Locale,
   PlayerCategory,
+  PlayerRatingPoint,
   PlayerStat,
   PositionGroup,
 } from "@/lib/types";
@@ -50,6 +59,7 @@ export interface PlayerCardCanvasProps {
   locale: Locale;
   cohortSize: number;
   similarLookup: Record<string, PlayerCardSimilarLookupEntry>;
+  backgroundMode?: ExportBackgroundMode;
 }
 
 function categoryBadgeStyle(category: PlayerCategory): React.CSSProperties {
@@ -74,11 +84,200 @@ function categoryBadgeStyle(category: PlayerCategory): React.CSSProperties {
   };
 }
 
+function MiniRatingSparkline({
+  history,
+  avgRating,
+  locale,
+  roundPrefix,
+  naLabel,
+  panelBg,
+  panelBorder,
+}: {
+  history?: readonly PlayerRatingPoint[];
+  avgRating: number | null | undefined;
+  locale: Locale;
+  roundPrefix: string;
+  naLabel: string;
+  panelBg: string;
+  panelBorder: string;
+}) {
+  const sorted = (history ?? [])
+    .filter((p) => typeof p.rating === "number" && Number.isFinite(p.rating))
+    .sort((a, b) => a.round_number - b.round_number);
+
+  if (sorted.length === 0) {
+    return (
+      <div
+        style={{
+          height: "110px",
+          border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
+          borderRadius: "2px",
+          backgroundColor: panelBg,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "14px",
+          color: STUDIO_COLORS.muted,
+        }}
+      >
+        {naLabel}
+      </div>
+    );
+  }
+
+  const W = 450;
+  const H = 122;
+  const padL = 32;
+  const padR = 36;
+  const padT = 16;
+  const padB = 24;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const vals = sorted.map((p) => p.rating as number);
+  if (typeof avgRating === "number" && Number.isFinite(avgRating)) {
+    vals.push(avgRating);
+  }
+  const minVal = Math.max(4.5, Math.floor((Math.min(...vals) - 0.5) * 2) / 2);
+  const maxVal = Math.min(10, Math.ceil((Math.max(...vals) + 0.4) * 2) / 2);
+  const span = Math.max(1.5, maxVal - minVal);
+  const toY = (v: number) => padT + plotH - ((v - minVal) / span) * plotH;
+
+  const points = sorted.map((p, idx) => ({
+    round: p.round_number,
+    rating: p.rating as number,
+    x:
+      sorted.length === 1
+        ? padL + plotW / 2
+        : padL + (idx / (sorted.length - 1)) * plotW,
+    y: toY(p.rating as number),
+  }));
+
+  const pathD = points
+    .map((pt, i) => `${i === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+    .join(" ");
+  const avgY =
+    typeof avgRating === "number" && Number.isFinite(avgRating)
+      ? toY(avgRating)
+      : null;
+
+  return (
+    <div
+      dir="ltr"
+      style={{
+        border: panelBorder,
+        borderRadius: "2px",
+        backgroundColor: panelBg,
+        padding: "4px 6px",
+      }}
+    >
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        style={{ display: "block", width: "100%", height: "auto" }}
+      >
+        {/* Y gridlines */}
+        {[minVal, (minVal + maxVal) / 2, maxVal].map((tick, i) => {
+          const y = toY(tick);
+          return (
+            <g key={`tk-${i}`}>
+              <line
+                x1={padL}
+                y1={y}
+                x2={padL + plotW}
+                y2={y}
+                stroke={STUDIO_COLORS.border}
+                strokeWidth={0.8}
+              />
+              <text
+                x={padL - 5}
+                y={y}
+                textAnchor="end"
+                dominantBaseline="middle"
+                fill={STUDIO_COLORS.muted}
+                style={{ fontFamily: STUDIO_FONTS.mono, fontSize: "9.5px" }}
+              >
+                {tick.toFixed(1)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Average dashed line */}
+        {avgY !== null && typeof avgRating === "number" ? (
+          <g>
+            <line
+              x1={padL}
+              y1={avgY}
+              x2={padL + plotW}
+              y2={avgY}
+              stroke={STUDIO_COLORS.sand}
+              strokeWidth={1.4}
+              strokeDasharray="4 3"
+            />
+            <text
+              x={padL + plotW + 5}
+              y={avgY}
+              textAnchor="start"
+              dominantBaseline="middle"
+              fill={STUDIO_COLORS.sand}
+              style={{
+                fontFamily: STUDIO_FONTS.mono,
+                fontSize: "9.5px",
+                fontWeight: 700,
+              }}
+            >
+              {avgRating.toFixed(2)}
+            </text>
+          </g>
+        ) : null}
+
+        {/* Polyline */}
+        <path
+          d={pathD}
+          fill="none"
+          stroke={STUDIO_COLORS.maroon}
+          strokeWidth={2.2}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+
+        {/* Points + X round ticks */}
+        {points.map((pt) => (
+          <g key={`pt-${pt.round}`}>
+            <circle
+              cx={pt.x}
+              cy={pt.y}
+              r={3.5}
+              fill={STUDIO_COLORS.maroon}
+              stroke="#FFFFFF"
+              strokeWidth={1.4}
+            />
+            <text
+              x={pt.x}
+              y={padT + plotH + 14}
+              textAnchor="middle"
+              fill={STUDIO_COLORS.muted}
+              style={{
+                fontFamily:
+                  locale === "ar" ? STUDIO_FONTS.arabic : STUDIO_FONTS.mono,
+                fontSize: "9px",
+                fontWeight: 600,
+              }}
+            >
+              {`${roundPrefix}${pt.round}`}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export const PlayerCardCanvas = forwardRef<
   HTMLDivElement,
   PlayerCardCanvasProps
 >(function PlayerCardCanvas(
-  { player, club, locale, cohortSize, similarLookup },
+  { player, club, locale, cohortSize, similarLookup, backgroundMode = "paper" },
   ref,
 ) {
   const dims = EXPORT_PRESETS.player;
@@ -86,16 +285,24 @@ export const PlayerCardCanvas = forwardRef<
   const isArabic = locale === "ar";
   const t = DICTIONARIES[locale];
   const ce = t.player.cardExport;
+  const theme = getStudioSurfaceTheme(backgroundMode);
   const bodyFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.latin;
   const displayFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.serif;
   const na = t.common.na;
 
+  const displayName = getPlayerDisplayName(
+    player.name,
+    player.name_ar,
+    locale,
+    na,
+  );
+  const clubName = getLocalizedText(club.name, locale);
   const posGroup = resolvePositionGroup(player.position_group);
   const scoutingState = getScoutingState(player);
   const gkRadarReady = hasGkRadar(player);
   const showRadar = scoutingState === "ready" || gkRadarReady;
   const slices = gkRadarReady ? buildGkPizzaSlices(player) : buildPizzaSlices(player);
-  const topSimilar = (player.similar_all ?? []).slice(0, 3);
+  const topSimilar = (player.similar_all ?? []).slice(0, 2);
   const positionPluralLabel = posGroup ? t.player.positionPlural[posGroup] : "";
   const pizzaHeading = gkRadarReady
     ? t.player.gkPizza.heading
@@ -103,7 +310,15 @@ export const PlayerCardCanvas = forwardRef<
       ? `${t.player.pizza.headingPrefix} ${positionPluralLabel}`
       : t.player.pizza.headingPrefix;
 
-  const keyStats: Array<{ label: string; value: string; accent?: boolean }> =
+  const autoInsight = generatePlayerCardInsight(player, clubName, locale);
+  const maxRound = (player.rating_history ?? []).reduce(
+    (max, pt) => Math.max(max, pt.round_number),
+    0,
+  );
+  const footerLeft = formatSeasonRoundFooter(locale, maxRound > 0 ? maxRound : null);
+
+  // 5 advanced stats block (for outfield: NPG/90, Shot conversion %, Dribbles/90, Interceptions/90, Pass accuracy %)
+  const advancedFiveStats: Array<{ label: string; value: string; accent?: boolean }> =
     posGroup === "GK" && (player.saves != null || gkRadarReady)
       ? [
           {
@@ -134,13 +349,6 @@ export const PlayerCardCanvas = forwardRef<
                 : na,
           },
           {
-            label: t.player.gkPizza.axes.passes_completed_per_90,
-            value:
-              player.passes_completed_per_90 != null
-                ? formatDecimal(player.passes_completed_per_90, 2)
-                : na,
-          },
-          {
             label: t.player.detailedStats.passAccuracyPct,
             value:
               player.avg_pass_accuracy != null
@@ -150,24 +358,12 @@ export const PlayerCardCanvas = forwardRef<
         ]
       : [
           {
-            label: ce.goalsShort,
-            value: String(player.goals),
-          },
-          {
-            label: ce.assistsShort,
-            value: String(player.assists),
-          },
-          {
-            label: ce.giPer90,
-            value: formatDecimal(player.gi_per_90, 2),
-            accent: true,
-          },
-          {
             label: t.player.detailedStats.npgPer90,
             value:
               player.npg_per_90 !== null && player.npg_per_90 !== undefined
                 ? formatDecimal(player.npg_per_90, 2)
                 : na,
+            accent: true,
           },
           {
             label: t.player.detailedStats.shotConversionPct,
@@ -175,14 +371,6 @@ export const PlayerCardCanvas = forwardRef<
               player.shot_conversion_pct !== null &&
               player.shot_conversion_pct !== undefined
                 ? formatPercent(player.shot_conversion_pct, 1)
-                : na,
-          },
-          {
-            label: ce.keyPassesPer90,
-            value:
-              player.key_passes_per_90 !== null &&
-              player.key_passes_per_90 !== undefined
-                ? formatDecimal(player.key_passes_per_90, 2)
                 : na,
           },
           {
@@ -211,6 +399,29 @@ export const PlayerCardCanvas = forwardRef<
           },
         ];
 
+  const headlineStats: Array<{ label: string; value: string; accent?: boolean }> =
+    posGroup === "GK"
+      ? [
+          {
+            label: t.player.gkPizza.axes.passes_completed_per_90,
+            value:
+              player.passes_completed_per_90 != null
+                ? formatDecimal(player.passes_completed_per_90, 2)
+                : na,
+          },
+          { label: t.player.startsLabel, value: String(player.starts) },
+          { label: t.player.minutesLabel, value: String(player.minutes_played) },
+        ]
+      : [
+          { label: ce.goalsShort, value: String(player.goals) },
+          { label: ce.assistsShort, value: String(player.assists) },
+          {
+            label: ce.giPer90,
+            value: formatDecimal(player.gi_per_90, 2),
+            accent: true,
+          },
+        ];
+
   return (
     <div
       ref={ref}
@@ -224,28 +435,41 @@ export const PlayerCardCanvas = forwardRef<
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "40px 56px",
-        gap: "22px",
+        padding: "30px 48px",
+        gap: "14px",
         fontFamily: bodyFont,
-        backgroundColor: STUDIO_COLORS.paper,
+        backgroundColor: theme.rootBg,
         color: STUDIO_COLORS.ink,
         boxSizing: "border-box",
         borderTop: `6px solid ${STUDIO_COLORS.maroon}`,
+        borderLeft: theme.isTransparent ? theme.rootBorder : undefined,
+        borderRight: theme.isTransparent ? theme.rootBorder : undefined,
+        borderBottom: theme.isTransparent ? theme.rootBorder : undefined,
         letterSpacing: isArabic ? "0px" : undefined,
         lineHeight: isArabic ? 1.35 : 1.25,
       }}
     >
-      <CanvasHeader
-        eyebrow={ce.eyebrow}
-        endLabel={
-          <IsoNum style={{ color: STUDIO_COLORS.muted }}>
-            {t.brand.seasonBadge}
-          </IsoNum>
-        }
-        isArabic={isArabic}
-        fontSize={18}
-        paddingBottom={12}
-      />
+      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <CanvasHeader
+          eyebrow={ce.eyebrow}
+          endLabel={
+            <IsoNum style={{ color: STUDIO_COLORS.muted }}>
+              {t.brand.seasonBadge}
+            </IsoNum>
+          }
+          isArabic={isArabic}
+          fontSize={17}
+          paddingBottom={8}
+          transparent={theme.isTransparent}
+        />
+        <AutoInsightBanner
+          text={autoInsight}
+          isArabic={isArabic}
+          fontSize={17}
+          compact
+          transparent={theme.isTransparent}
+        />
+      </div>
 
       {/* Player Identity Masthead */}
       <div
@@ -253,16 +477,21 @@ export const PlayerCardCanvas = forwardRef<
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "24px",
-          paddingBottom: "20px",
-          borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+          gap: "20px",
+          padding: theme.isTransparent ? "14px 16px" : "0 0 14px 0",
+          borderRadius: theme.isTransparent ? "2px" : undefined,
+          backgroundColor: theme.isTransparent ? theme.panelBg : "transparent",
+          border: theme.isTransparent ? theme.panelBorder : "none",
+          borderBottom: theme.isTransparent
+            ? theme.panelBorder
+            : `1px solid ${STUDIO_COLORS.border}`,
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "20px",
+            gap: "18px",
             minWidth: 0,
           }}
         >
@@ -271,31 +500,29 @@ export const PlayerCardCanvas = forwardRef<
             nameAr={player.name_ar}
             photoUrl={player.photo_url}
             locale={locale}
-            size={88}
+            size={82}
             category={player.category}
           />
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "8px",
+              gap: "6px",
               minWidth: 0,
             }}
           >
             <div
               style={{
                 fontFamily: displayFont,
-                fontSize: "46px",
+                fontSize: `${getAdaptiveFontSize(displayName, 42, 26, 16)}px`,
                 fontWeight: isArabic ? 700 : 600,
                 letterSpacing: isArabic ? "0px" : "-0.02em",
                 lineHeight: 1.08,
                 color: STUDIO_COLORS.ink,
                 whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
               }}
             >
-              <bdi>{getPlayerDisplayName(player.name, player.name_ar, locale, na)}</bdi>
+              <bdi>{displayName}</bdi>
             </div>
 
             <div
@@ -303,8 +530,8 @@ export const PlayerCardCanvas = forwardRef<
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
-                gap: "12px",
-                fontSize: "20px",
+                gap: "10px",
+                fontSize: "18px",
                 color: STUDIO_COLORS.muted,
                 fontWeight: 600,
               }}
@@ -313,24 +540,24 @@ export const PlayerCardCanvas = forwardRef<
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: "8px",
+                  gap: "7px",
                   color: STUDIO_COLORS.ink,
                 }}
               >
                 <ClubCrest
                   club={club}
                   locale={locale}
-                  size={28}
+                  size={24}
                   framed={false}
                   decorative
                 />
-                <span>{getLocalizedText(club.name, locale)}</span>
+                <span>{clubName}</span>
               </span>
               <span style={{ color: STUDIO_COLORS.borderStrong }}>·</span>
               <span
                 style={{
                   fontFamily: isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.mono,
-                  fontSize: "17px",
+                  fontSize: "16px",
                   fontWeight: 700,
                   color: STUDIO_COLORS.ink,
                 }}
@@ -339,9 +566,9 @@ export const PlayerCardCanvas = forwardRef<
               </span>
               <span
                 style={{
-                  padding: "3px 10px",
+                  padding: "2px 9px",
                   borderRadius: "2px",
-                  fontSize: "15px",
+                  fontSize: "14px",
                   fontWeight: 700,
                   ...categoryBadgeStyle(player.category),
                 }}
@@ -351,7 +578,7 @@ export const PlayerCardCanvas = forwardRef<
               {player.age !== null && player.age !== undefined ? (
                 <>
                   <span style={{ color: STUDIO_COLORS.borderStrong }}>·</span>
-                  <span style={{ fontSize: "17px", color: STUDIO_COLORS.muted }}>
+                  <span style={{ fontSize: "16px", color: STUDIO_COLORS.muted }}>
                     <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
                       {player.age}
                     </IsoNum>{" "}
@@ -369,15 +596,15 @@ export const PlayerCardCanvas = forwardRef<
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-end",
-            gap: "6px",
+            gap: "4px",
             flexShrink: 0,
-            paddingInlineStart: "24px",
+            paddingInlineStart: "20px",
             borderInlineStart: `2px solid ${STUDIO_COLORS.maroon}`,
           }}
         >
           <span
             style={{
-              fontSize: "14px",
+              fontSize: "13px",
               fontWeight: 600,
               color: STUDIO_COLORS.muted,
               textTransform: isArabic ? "none" : "uppercase",
@@ -388,7 +615,7 @@ export const PlayerCardCanvas = forwardRef<
           </span>
           <IsoNum
             style={{
-              fontSize: "48px",
+              fontSize: "44px",
               fontWeight: 700,
               color: STUDIO_COLORS.maroon,
               lineHeight: 1,
@@ -398,7 +625,7 @@ export const PlayerCardCanvas = forwardRef<
               ? formatDecimal(player.avg_rating, 2)
               : na}
           </IsoNum>
-          <span style={{ fontSize: "16px", color: STUDIO_COLORS.muted }}>
+          <span style={{ fontSize: "15px", color: STUDIO_COLORS.muted }}>
             <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
               {player.minutes_played}
             </IsoNum>{" "}
@@ -411,39 +638,39 @@ export const PlayerCardCanvas = forwardRef<
         </div>
       </div>
 
-      {/* Main Middle Grid: Pizza Chart (left) | Key Stats Ledger (right) */}
+      {/* Main Middle Grid: 7-Axis Radar (Outfield or GK) | 5 Advanced Stats + Rating Sparkline */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1.22fr 0.78fr",
+          gridTemplateColumns: "1.16fr 0.84fr",
           gap: "0px",
           flex: 1,
           minHeight: 0,
         }}
       >
-        {/* Pizza Chart / Percentile Visual */}
+        {/* Left: Pizza Chart / Goalkeeper 7-Axis Radar */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            paddingInlineEnd: "28px",
+            paddingInlineEnd: "24px",
             borderInlineEnd: `1px solid ${STUDIO_COLORS.border}`,
             minWidth: 0,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
             <div
               style={{
                 fontFamily: displayFont,
-                fontSize: "24px",
+                fontSize: "21px",
                 fontWeight: 600,
                 color: STUDIO_COLORS.ink,
               }}
             >
               {pizzaHeading}
             </div>
-            <div style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
+            <div style={{ fontSize: "13.5px", color: STUDIO_COLORS.muted }}>
               {showRadar
                 ? t.player.pizza.subheading.replace("{count}", String(cohortSize))
                 : scoutingState === "gk"
@@ -459,16 +686,16 @@ export const PlayerCardCanvas = forwardRef<
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              marginTop: "8px",
+              marginTop: "6px",
             }}
           >
             {showRadar ? (
               <div
                 style={{
-                  width: "548px",
-                  border: `1px solid ${STUDIO_COLORS.border}`,
+                  width: "524px",
+                  border: theme.panelBorder,
                   borderRadius: "2px",
-                  backgroundColor: STUDIO_COLORS.paper,
+                  backgroundColor: theme.isTransparent ? theme.panelBg : STUDIO_COLORS.paper,
                   padding: "6px",
                 }}
               >
@@ -477,8 +704,8 @@ export const PlayerCardCanvas = forwardRef<
                   locale={locale}
                   ariaLabel={pizzaHeading}
                   exportMode
-                  width={534}
-                  height={455}
+                  width={510}
+                  height={438}
                 />
               </div>
             ) : (
@@ -487,10 +714,10 @@ export const PlayerCardCanvas = forwardRef<
                   width: "100%",
                   border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
                   borderRadius: "2px",
-                  backgroundColor: STUDIO_COLORS.surface,
-                  padding: "48px 28px",
+                  backgroundColor: theme.panelBg,
+                  padding: "44px 24px",
                   textAlign: "center",
-                  fontSize: "20px",
+                  fontSize: "18px",
                   color: STUDIO_COLORS.muted,
                 }}
               >
@@ -502,89 +729,155 @@ export const PlayerCardCanvas = forwardRef<
           </div>
         </div>
 
-        {/* Key Stats Column */}
+        {/* Right: Headline 3-stat strip + 5 Advanced Stats + Rating Regularity Curve */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            paddingInlineStart: "28px",
+            justifyContent: "space-between",
+            gap: "12px",
+            paddingInlineStart: "24px",
             minWidth: 0,
           }}
         >
+          {/* Compact 3-column Season Output Strip */}
           <div
             style={{
-              fontFamily: displayFont,
-              fontSize: "24px",
-              fontWeight: 600,
-              color: STUDIO_COLORS.ink,
-              marginBottom: "14px",
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              border: theme.panelBorder,
+              borderRadius: "2px",
+              backgroundColor: theme.panelBg,
             }}
           >
-            {ce.keyStatsHeading}
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              borderTop: `1.5px solid ${STUDIO_COLORS.ink}`,
-              borderBottom: `1px solid ${STUDIO_COLORS.border}`,
-              backgroundColor: STUDIO_COLORS.surface,
-            }}
-          >
-            {keyStats.map((stat, idx) => (
+            {headlineStats.map((item, idx) => (
               <div
-                key={stat.label}
+                key={item.label}
                 style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  justifyContent: "space-between",
-                  gap: "12px",
-                  padding: "13px 16px",
-                  borderTop:
+                  padding: "10px 8px",
+                  textAlign: "center",
+                  borderInlineStart:
                     idx === 0 ? "none" : `1px solid ${STUDIO_COLORS.border}`,
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "16px",
-                    fontWeight: 500,
-                    color: STUDIO_COLORS.muted,
-                  }}
-                >
-                  {stat.label}
-                </span>
+                <div style={{ fontSize: "12px", color: STUDIO_COLORS.muted, fontWeight: 600 }}>
+                  {item.label}
+                </div>
                 <IsoNum
                   style={{
-                    fontSize: "20px",
+                    fontSize: "24px",
                     fontWeight: 700,
-                    color: stat.accent
-                      ? STUDIO_COLORS.maroon
-                      : STUDIO_COLORS.ink,
+                    color: item.accent ? STUDIO_COLORS.maroon : STUDIO_COLORS.ink,
+                    marginTop: "2px",
                   }}
                 >
-                  {stat.value}
+                  {item.value}
                 </IsoNum>
               </div>
             ))}
           </div>
+
+          {/* 5 Advanced Stats Ledger */}
+          <div>
+            <div
+              style={{
+                fontFamily: displayFont,
+                fontSize: "19px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.ink,
+                marginBottom: "8px",
+              }}
+            >
+              {t.player.detailedStats.heading}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                borderTop: `1.5px solid ${STUDIO_COLORS.ink}`,
+                borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+                borderLeft: theme.isTransparent ? theme.panelBorder : undefined,
+                borderRight: theme.isTransparent ? theme.panelBorder : undefined,
+                backgroundColor: theme.panelBg,
+              }}
+            >
+              {advancedFiveStats.map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    justifyContent: "space-between",
+                    gap: "10px",
+                    padding: "10px 14px",
+                    borderTop:
+                      idx === 0 ? "none" : `1px solid ${STUDIO_COLORS.border}`,
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "14.5px",
+                      fontWeight: 500,
+                      color: STUDIO_COLORS.muted,
+                    }}
+                  >
+                    {stat.label}
+                  </span>
+                  <IsoNum
+                    style={{
+                      fontSize: "18px",
+                      fontWeight: 700,
+                      color: stat.accent
+                        ? STUDIO_COLORS.maroon
+                        : STUDIO_COLORS.ink,
+                    }}
+                  >
+                    {stat.value}
+                  </IsoNum>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Mini Rating Regularity Sparkline (J1-J12) */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <div
+              style={{
+                fontFamily: displayFont,
+                fontSize: "17px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.ink,
+              }}
+            >
+              {t.player.ratingTrend.heading}
+            </div>
+            <MiniRatingSparkline
+              history={player.rating_history}
+              avgRating={player.avg_rating}
+              locale={locale}
+              roundPrefix={t.player.ratingTrend.roundPrefix}
+              naLabel={na}
+              panelBg={theme.panelBg}
+              panelBorder={theme.panelBorder}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Bottom Section: Top 3 Similar Profiles */}
+      {/* Bottom Section: Top 2 Closest Profiles (Style % + Level %) */}
       <div
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "12px",
-          paddingTop: "16px",
+          gap: "10px",
+          paddingTop: "12px",
           borderTop: `1px solid ${STUDIO_COLORS.border}`,
         }}
       >
         <div
           style={{
             fontFamily: displayFont,
-            fontSize: "22px",
+            fontSize: "20px",
             fontWeight: 600,
             color: STUDIO_COLORS.ink,
           }}
@@ -595,12 +888,12 @@ export const PlayerCardCanvas = forwardRef<
         {topSimilar.length === 0 ? (
           <div
             style={{
-              padding: "18px",
+              padding: "16px",
               border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
               borderRadius: "2px",
-              backgroundColor: STUDIO_COLORS.surface,
+              backgroundColor: theme.panelBg,
               textAlign: "center",
-              fontSize: "16px",
+              fontSize: "15px",
               color: STUDIO_COLORS.muted,
             }}
           >
@@ -610,8 +903,8 @@ export const PlayerCardCanvas = forwardRef<
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "14px",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: "16px",
             }}
           >
             {topSimilar.map((sim, idx) => {
@@ -630,11 +923,11 @@ export const PlayerCardCanvas = forwardRef<
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    gap: "10px",
-                    padding: "14px 16px",
+                    gap: "8px",
+                    padding: "12px 16px",
                     borderRadius: "2px",
-                    border: `1px solid ${STUDIO_COLORS.border}`,
-                    backgroundColor: STUDIO_COLORS.surface,
+                    border: theme.panelBorder,
+                    backgroundColor: theme.panelBg,
                     minWidth: 0,
                   }}
                 >
@@ -643,90 +936,108 @@ export const PlayerCardCanvas = forwardRef<
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
-                      gap: "8px",
-                    }}
-                  >
-                    <IsoNum
-                      style={{
-                        fontSize: "15px",
-                        fontWeight: 700,
-                        color: STUDIO_COLORS.muted,
-                      }}
-                    >
-                      {`#${idx + 1}`}
-                    </IsoNum>
-                    <IsoNum
-                      style={{
-                        fontSize: "20px",
-                        fontWeight: 700,
-                        color: STUDIO_COLORS.maroon,
-                      }}
-                    >
-                      {formatPercent(sim.similarity_pct, 1)}
-                    </IsoNum>
-                  </div>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
                       gap: "10px",
-                      minWidth: 0,
                     }}
                   >
-                    <PlayerAvatar
-                      name={sim.name}
-                      nameAr={sim.name_ar}
-                      photoUrl={sim.photo_url ?? entry?.photo_url ?? null}
-                      locale={locale}
-                      size={38}
-                      category={sim.category}
-                      decorative
-                    />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        minWidth: 0,
+                      }}
+                    >
+                      <IsoNum
+                        style={{
+                          fontSize: "14px",
+                          fontWeight: 700,
+                          color: STUDIO_COLORS.muted,
+                        }}
+                      >
+                        {`#${idx + 1}`}
+                      </IsoNum>
+                      <PlayerAvatar
+                        name={sim.name}
+                        nameAr={sim.name_ar}
+                        photoUrl={sim.photo_url ?? entry?.photo_url ?? null}
+                        locale={locale}
+                        size={40}
+                        category={sim.category}
+                        decorative
+                      />
+                      <div style={{ minWidth: 0 }}>
+                        <div
+                          style={{
+                            fontSize: "17px",
+                            fontWeight: 700,
+                            color: STUDIO_COLORS.ink,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          <bdi>
+                            {getPlayerDisplayName(sim.name, sim.name_ar, locale, na)}
+                          </bdi>
+                        </div>
+                        <div
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            fontSize: "13px",
+                            color: STUDIO_COLORS.muted,
+                          }}
+                        >
+                          <ClubCrest
+                            club={simClub}
+                            locale={locale}
+                            size={16}
+                            framed={false}
+                            decorative
+                          />
+                          <span>
+                            {getLocalizedText(simClub.name, locale)} ·{" "}
+                            {t.player.categories[sim.category]}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
                     <div
                       style={{
                         display: "flex",
                         flexDirection: "column",
+                        alignItems: "flex-end",
                         gap: "2px",
-                        minWidth: 0,
+                        flexShrink: 0,
                       }}
                     >
-                      <div
-                        style={{
-                          fontSize: "17px",
-                          fontWeight: 700,
-                          color: STUDIO_COLORS.ink,
-                          whiteSpace: "nowrap",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                        }}
-                      >
-                        <bdi>{getPlayerDisplayName(sim.name, sim.name_ar, locale, na)}</bdi>
-                      </div>
-                      <div
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "5px",
-                          fontSize: "13px",
-                          color: STUDIO_COLORS.muted,
-                          whiteSpace: "nowrap",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                        }}
-                      >
-                        <ClubCrest
-                          club={simClub}
-                          locale={locale}
-                          size={16}
-                          framed={false}
-                          decorative
-                        />
-                        <span>
-                          {getLocalizedText(simClub.name, locale)} ·{" "}
-                          {t.player.categories[sim.category]}
-                        </span>
-                      </div>
+                      <span style={{ fontSize: "12px", color: STUDIO_COLORS.muted }}>
+                        {t.studio.compare.styleMatch}{" "}
+                        <IsoNum
+                          style={{
+                            fontSize: "18px",
+                            fontWeight: 700,
+                            color: STUDIO_COLORS.maroon,
+                          }}
+                        >
+                          {formatPercent(sim.similarity_pct, 1)}
+                        </IsoNum>
+                      </span>
+                      <span style={{ fontSize: "12px", color: STUDIO_COLORS.muted }}>
+                        {t.studio.compare.levelMatch}{" "}
+                        <IsoNum
+                          style={{
+                            fontSize: "15px",
+                            fontWeight: 700,
+                            color: STUDIO_COLORS.ink,
+                          }}
+                        >
+                          {sim.level_similarity_pct !== null &&
+                          sim.level_similarity_pct !== undefined
+                            ? formatPercent(sim.level_similarity_pct, 1)
+                            : na}
+                        </IsoNum>
+                      </span>
                     </div>
                   </div>
 
@@ -753,7 +1064,12 @@ export const PlayerCardCanvas = forwardRef<
         )}
       </div>
 
-      <CanvasFooter text={t.footer.line} fontSize={15} paddingTop={10} />
+      <CanvasFooter
+        text={footerLeft}
+        fontSize={14}
+        paddingTop={8}
+        transparent={theme.isTransparent}
+      />
     </div>
   );
 });

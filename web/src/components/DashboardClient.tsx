@@ -1078,6 +1078,7 @@ export function DashboardClient({
           <YouthObservatorySection
             clubs={clubsData.clubs}
             summary={clubsData.youth_summary ?? null}
+            roundsCompleted={displayedCompletedRounds}
           />
         ) : null}
 

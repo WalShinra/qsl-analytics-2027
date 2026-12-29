@@ -160,7 +160,7 @@ export function PlayerHeatmap({
               fill="#FFFFFF"
             />
 
-            {/* 15 Tactical Zones (3 rows x 5 cols) */}
+            {/* Layer 1: 15 Tactical Zone density fills & primary highlight */}
             {zones.map((pct, idx) => {
               const r = Math.floor(idx / 5);
               const c = idx % 5;
@@ -173,7 +173,6 @@ export function PlayerHeatmap({
                 pct < 1.5
                   ? 0
                   : Number((0.07 + 0.71 * Math.pow(ratio, 0.85)).toFixed(3));
-              const highDensity = fillOpacity >= 0.46;
 
               return (
                 <g
@@ -216,30 +215,11 @@ export function PlayerHeatmap({
                       strokeWidth={isPrimary ? 2 : 1.5}
                     />
                   ) : null}
-
-                  {/* Tabular percentage label inside active zones */}
-                  {pct >= 2.0 ? (
-                    <text
-                      x={zx + cellW / 2}
-                      y={zy + cellH / 2 + 1}
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      fill={highDensity ? "#FFFFFF" : "#181414"}
-                      style={{
-                        fontFamily:
-                          "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
-                        fontSize: isPrimary ? "13.5px" : "11.5px",
-                        fontWeight: isPrimary ? 700 : 600,
-                      }}
-                    >
-                      {`${pct.toFixed(1)}%`}
-                    </text>
-                  ) : null}
                 </g>
               );
             })}
 
-            {/* Subtle 15-zone tactical grid hairlines */}
+            {/* Layer 2: Subtle 15-zone tactical grid hairlines & official pitch markings (below text) */}
             {[1, 2, 3, 4].map((c) => (
               <line
                 key={`grid-v-${c}`}
@@ -250,6 +230,7 @@ export function PlayerHeatmap({
                 stroke="#E6E0D8"
                 strokeWidth={1}
                 strokeDasharray="3 3"
+                pointerEvents="none"
               />
             ))}
             {[1, 2].map((r) => (
@@ -262,10 +243,10 @@ export function PlayerHeatmap({
                 stroke="#E6E0D8"
                 strokeWidth={1}
                 strokeDasharray="3 3"
+                pointerEvents="none"
               />
             ))}
 
-            {/* Official Pitch Markings (drawn crisp above zone fills) */}
             <g
               fill="none"
               stroke="#C9C0B5"
@@ -317,6 +298,53 @@ export function PlayerHeatmap({
                 width={PITCH_W * 0.055}
                 height={PITCH_H * 0.28}
               />
+            </g>
+
+            {/* Layer 3: Tabular percentage labels with subtle pills strictly ABOVE pitch lines */}
+            <g pointerEvents="none">
+              {zones.map((pct, idx) => {
+                if (pct < 2.0) return null;
+                const r = Math.floor(idx / 5);
+                const c = idx % 5;
+                const cx = PITCH_X + c * cellW + cellW / 2;
+                const cy = PITCH_Y + r * cellH + cellH / 2;
+                const ratio = maxZone > 0 ? pct / maxZone : 0;
+                const isPrimary = idx === primaryIdx;
+                const fillOpacity = Number(
+                  (0.07 + 0.71 * Math.pow(ratio, 0.85)).toFixed(3),
+                );
+                const highDensity = fillOpacity >= 0.46;
+                const label = `${pct.toFixed(1)}%`;
+                const pillW = isPrimary ? 48 : 42;
+                return (
+                  <g key={`zone-lbl-${r}-${c}`}>
+                    <rect
+                      x={cx - pillW / 2}
+                      y={cy - 10}
+                      width={pillW}
+                      height={20}
+                      rx={2}
+                      fill={highDensity ? "#8A1538" : "#FFFFFF"}
+                      fillOpacity={0.92}
+                    />
+                    <text
+                      x={cx}
+                      y={cy + 0.5}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fill={highDensity ? "#FFFFFF" : "#181414"}
+                      style={{
+                        fontFamily:
+                          "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
+                        fontSize: isPrimary ? "13px" : "11.5px",
+                        fontWeight: isPrimary ? 700 : 600,
+                      }}
+                    >
+                      {label}
+                    </text>
+                  </g>
+                );
+              })}
             </g>
 
             {/* Average tactical center-of-gravity node */}

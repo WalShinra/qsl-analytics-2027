@@ -10,9 +10,15 @@ import {
 } from "@/components/studio/primitives";
 import {
   EXPORT_PRESETS,
+  getStudioSurfaceTheme,
   STUDIO_COLORS,
   STUDIO_FONTS,
+  type ExportBackgroundMode,
 } from "@/components/studio/tokens";
+import {
+  formatSeasonRoundFooter,
+  getAdaptiveFontSize,
+} from "@/lib/auto-insight";
 import { getDirection, getLocalizedText } from "@/lib/format";
 import { DICTIONARIES } from "@/lib/i18n";
 import type { Locale, MatchCard } from "@/lib/types";
@@ -20,15 +26,17 @@ import type { Locale, MatchCard } from "@/lib/types";
 export interface LineupCanvasProps {
   match: MatchCard | null;
   locale: Locale;
+  backgroundMode?: ExportBackgroundMode;
 }
 
 export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
-  function LineupCanvas({ match, locale }, ref) {
+  function LineupCanvas({ match, locale, backgroundMode = "paper" }, ref) {
     const dims = EXPORT_PRESETS.lineup;
     const dir = getDirection(locale);
     const isArabic = locale === "ar";
     const t = DICTIONARIES[locale];
     const c = t.matchStudio.card;
+    const theme = getStudioSurfaceTheme(backgroundMode);
     const bodyFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.latin;
     const displayFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.serif;
 
@@ -43,10 +51,13 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
       padding: "36px 56px",
       gap: "14px",
       fontFamily: bodyFont,
-      backgroundColor: STUDIO_COLORS.paper,
+      backgroundColor: theme.rootBg,
       color: STUDIO_COLORS.ink,
       boxSizing: "border-box",
       borderTop: `6px solid ${STUDIO_COLORS.maroon}`,
+      borderLeft: theme.isTransparent ? theme.rootBorder : undefined,
+      borderRight: theme.isTransparent ? theme.rootBorder : undefined,
+      borderBottom: theme.isTransparent ? theme.rootBorder : undefined,
       letterSpacing: isArabic ? "0px" : undefined,
       lineHeight: isArabic ? 1.35 : 1.25,
     };
@@ -60,6 +71,7 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
             isArabic={isArabic}
             fontSize={19}
             paddingBottom={10}
+            transparent={theme.isTransparent}
           />
           <div
             style={{
@@ -69,8 +81,8 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
               alignItems: "center",
               justifyContent: "center",
               gap: "14px",
-              border: `1px solid ${STUDIO_COLORS.border}`,
-              backgroundColor: STUDIO_COLORS.surface,
+              border: theme.panelBorder,
+              backgroundColor: theme.panelBg,
               borderRadius: "2px",
             }}
           >
@@ -95,7 +107,12 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
               {t.matchStudio.lineups.unavailable}
             </span>
           </div>
-          <CanvasFooter text={c.rawDataFooter} fontSize={15} paddingTop={10} />
+          <CanvasFooter
+            text={formatSeasonRoundFooter(locale)}
+            fontSize={15}
+            paddingTop={10}
+            transparent={theme.isTransparent}
+          />
         </div>
       );
     }
@@ -127,17 +144,20 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
           isArabic={isArabic}
           fontSize={19}
           paddingBottom={10}
+          transparent={theme.isTransparent}
         />
 
         {/* Compact Scoreboard Header */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr auto 1fr",
+            gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
             alignItems: "center",
             gap: "18px",
-            padding: "10px 0",
-            borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+            padding: "10px 14px",
+            borderRadius: "2px",
+            backgroundColor: theme.panelBg,
+            border: theme.panelBorder,
           }}
         >
           <div
@@ -152,17 +172,15 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
             <ClubCrest
               club={match.home_team}
               locale={locale}
-              size={48}
+              size={52}
               fallbackSide="home"
             />
             <span
               style={{
                 fontFamily: displayFont,
-                fontSize: "26px",
+                fontSize: `${getAdaptiveFontSize(homeName, 26, 17, 11)}px`,
                 fontWeight: isArabic ? 700 : 600,
                 color: STUDIO_COLORS.ink,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
               }}
             >
@@ -179,6 +197,7 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
               borderRadius: "2px",
               border: `1px solid ${STUDIO_COLORS.border}`,
               backgroundColor: STUDIO_COLORS.surface,
+              flexShrink: 0,
             }}
           >
             <IsoNum
@@ -224,11 +243,9 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
             <span
               style={{
                 fontFamily: displayFont,
-                fontSize: "26px",
+                fontSize: `${getAdaptiveFontSize(awayName, 26, 17, 11)}px`,
                 fontWeight: isArabic ? 700 : 600,
                 color: STUDIO_COLORS.ink,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
               }}
             >
@@ -237,7 +254,7 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
             <ClubCrest
               club={match.away_team}
               locale={locale}
-              size={48}
+              size={52}
               fallbackSide="away"
             />
           </div>
@@ -254,7 +271,16 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
             minHeight: 0,
           }}
         >
-          <div style={{ width: "600px", maxWidth: "100%" }}>
+          <div
+            style={{
+              width: "600px",
+              maxWidth: "100%",
+              padding: theme.isTransparent ? "6px" : "0",
+              borderRadius: theme.isTransparent ? "2px" : undefined,
+              backgroundColor: theme.isTransparent ? theme.panelBg : "transparent",
+              border: theme.isTransparent ? theme.panelBorder : "none",
+            }}
+          >
             <TacticalPitch
               homeTeam={match.home_team}
               awayTeam={match.away_team}
@@ -267,7 +293,12 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
           </div>
         </div>
 
-        <CanvasFooter text={c.rawDataFooter} fontSize={15} paddingTop={10} />
+        <CanvasFooter
+          text={formatSeasonRoundFooter(locale, match.round_number)}
+          fontSize={15}
+          paddingTop={10}
+          transparent={theme.isTransparent}
+        />
       </div>
     );
   },

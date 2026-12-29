@@ -134,8 +134,14 @@ export function MirrorBar({
             fontSize: `${lblFontSize}px`,
             fontWeight: 600,
             color: STUDIO_COLORS.muted,
-            letterSpacing: isArabic ? "0px" : "0.06em",
-            textTransform: isArabic ? "none" : "uppercase",
+            letterSpacing:
+              isArabic || (typeof label === "string" && /sqxG|xPTS|PPDA/i.test(label))
+                ? "0px"
+                : "0.06em",
+            textTransform:
+              isArabic || (typeof label === "string" && /sqxG|xPTS|PPDA/i.test(label))
+                ? "none"
+                : "uppercase",
             textAlign: "center",
             whiteSpace: "nowrap",
           }}
@@ -324,18 +330,61 @@ export function FormPips({
   );
 }
 
+export function AutoInsightBanner({
+  text,
+  isArabic,
+  fontSize = 18,
+  compact = false,
+  transparent = false,
+}: {
+  text: string;
+  isArabic: boolean;
+  fontSize?: number;
+  compact?: boolean;
+  transparent?: boolean;
+}) {
+  if (!text) return null;
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        padding: compact ? "8px 14px" : "10px 16px",
+        borderRadius: "2px",
+        backgroundColor: transparent
+          ? "rgba(255, 255, 255, 0.94)"
+          : STUDIO_COLORS.surface,
+        border: transparent
+          ? `1.5px solid ${STUDIO_COLORS.maroon}`
+          : `1px solid ${STUDIO_COLORS.border}`,
+        borderInlineStart: `4px solid ${STUDIO_COLORS.maroon}`,
+        fontFamily: isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.serif,
+        fontSize: `${fontSize}px`,
+        fontWeight: isArabic ? 600 : 500,
+        color: STUDIO_COLORS.ink,
+        lineHeight: isArabic ? 1.45 : 1.3,
+        letterSpacing: isArabic ? "0px" : "-0.01em",
+      }}
+    >
+      <span style={{ minWidth: 0 }}>{text}</span>
+    </div>
+  );
+}
+
 export function CanvasHeader({
   eyebrow,
   endLabel,
   isArabic,
   fontSize = 20,
   paddingBottom = 14,
+  transparent = false,
 }: {
   eyebrow: React.ReactNode;
   endLabel?: React.ReactNode;
   isArabic: boolean;
   fontSize?: number;
   paddingBottom?: number;
+  transparent?: boolean;
 }) {
   return (
     <div
@@ -344,8 +393,14 @@ export function CanvasHeader({
         alignItems: "center",
         justifyContent: "space-between",
         gap: "16px",
-        paddingBottom: `${paddingBottom}px`,
-        borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+        paddingBottom: transparent ? "10px" : `${paddingBottom}px`,
+        padding: transparent ? "10px 16px" : `0 0 ${paddingBottom}px 0`,
+        borderRadius: transparent ? "2px" : undefined,
+        backgroundColor: transparent ? "rgba(255, 255, 255, 0.94)" : "transparent",
+        border: transparent ? `1.5px solid ${STUDIO_COLORS.maroon}` : "none",
+        borderBottom: transparent
+          ? `1.5px solid ${STUDIO_COLORS.maroon}`
+          : `1px solid ${STUDIO_COLORS.border}`,
       }}
     >
       <span
@@ -379,15 +434,18 @@ export function CanvasHeader({
 
 export function CanvasFooter({
   text,
-  endText,
-  fontSize = 16,
-  paddingTop = 14,
+  endText = "qsl-analytics-2027.pages.dev",
+  fontSize = 15,
+  paddingTop = 12,
+  transparent = false,
 }: {
   text: React.ReactNode;
   endText?: React.ReactNode;
   fontSize?: number;
   paddingTop?: number;
+  transparent?: boolean;
 }) {
+  const isDomainEnd = endText === "qsl-analytics-2027.pages.dev";
   return (
     <div
       style={{
@@ -395,15 +453,38 @@ export function CanvasFooter({
         alignItems: "center",
         justifyContent: "space-between",
         gap: "16px",
-        paddingTop: `${paddingTop}px`,
-        borderTop: `1px solid ${STUDIO_COLORS.border}`,
+        padding: transparent ? "9px 16px" : `${paddingTop}px 0 0 0`,
+        borderRadius: transparent ? "2px" : undefined,
+        backgroundColor: transparent ? "rgba(255, 255, 255, 0.94)" : "transparent",
+        border: transparent ? `1.5px solid ${STUDIO_COLORS.maroon}` : "none",
+        borderTop: transparent
+          ? `1.5px solid ${STUDIO_COLORS.maroon}`
+          : `1px solid ${STUDIO_COLORS.border}`,
         fontSize: `${fontSize}px`,
         color: STUDIO_COLORS.muted,
-        fontWeight: 500,
+        fontWeight: 600,
       }}
     >
-      <span>{text}</span>
-      {endText ? <span>{endText}</span> : null}
+      <span style={{ whiteSpace: "nowrap" }}>{text}</span>
+      {endText ? (
+        isDomainEnd ? (
+          <span
+            dir="ltr"
+            style={{
+              unicodeBidi: "isolate",
+              fontFamily: STUDIO_FONTS.mono,
+              fontWeight: 700,
+              color: STUDIO_COLORS.maroon,
+              fontSize: `${Math.max(13, fontSize - 1)}px`,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {endText}
+          </span>
+        ) : (
+          <span style={{ whiteSpace: "nowrap" }}>{endText}</span>
+        )
+      ) : null}
     </div>
   );
 }

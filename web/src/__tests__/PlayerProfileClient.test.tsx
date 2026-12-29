@@ -136,6 +136,8 @@ describe("PlayerProfileClient", () => {
     expect(screen.getByText("91.3%")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Exporter Carte Joueur PNG" }));
+    expect(screen.getByTestId("export-preview-modal")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Télécharger PNG HD" }));
     await waitFor(() => {
       expect(toPng).toHaveBeenCalledTimes(1);
     });
@@ -144,6 +146,7 @@ describe("PlayerProfileClient", () => {
       height: 1350,
       canvasWidth: 1080,
       canvasHeight: 1350,
+      pixelRatio: 2,
     });
     expect(screen.getByTestId("export-verification-banner")).toBeInTheDocument();
   });

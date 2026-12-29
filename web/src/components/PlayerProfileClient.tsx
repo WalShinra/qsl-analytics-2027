@@ -10,8 +10,8 @@ import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { PlayerHeatmap } from "@/components/PlayerHeatmap";
 import { PlayerLink } from "@/components/PlayerLink";
 import { PlayerRatingTrendChart } from "@/components/PlayerRatingTrendChart";
+import { ExportPreviewModal } from "@/components/studio/ExportPreviewModal";
 import { PlayerCardCanvas } from "@/components/studio/PlayerCardCanvas";
-import { useExportPng } from "@/components/studio/useExportPng";
 import {
   formatDecimal,
   formatPercent,
@@ -82,24 +82,8 @@ export function PlayerProfileClient({
 }) {
   const { locale, t } = useLanguage();
   const [similarTab, setSimilarTab] = useState<SimilarTab>("all");
+  const [exportModalOpen, setExportModalOpen] = useState(false);
   const { isShortlisted, toggleShortlist } = useScoutingShortlist();
-
-  const {
-    isExporting,
-    exportStatus,
-    exportError,
-    exportedResult,
-    canvasRef,
-    handleExport,
-  } = useExportPng({
-    kind: "player",
-    slug: player ? `${player.player_id}-${player.name}` : "unavailable",
-    locale,
-    initialPreset: "player",
-    exportingMessage: t.player.cardExport.exporting,
-    successMessage: t.player.cardExport.success,
-    errorMessage: t.player.cardExport.error,
-  });
 
   if (!player || !club) {
     return (
@@ -370,59 +354,14 @@ export function PlayerProfileClient({
               </button>
               <button
                 type="button"
-                disabled={isExporting}
-                onClick={handleExport}
-                className="min-h-9 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                onClick={() => setExportModalOpen(true)}
+                className="min-h-9 rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white"
               >
-                {isExporting
-                  ? t.player.cardExport.exporting
-                  : t.player.cardExport.button}
+                {t.player.cardExport.button}
               </button>
             </div>
-            <div role="status" aria-live="polite" className="sr-only-live">
-              {exportStatus}
-            </div>
-            {exportError ? (
-              <p className="text-xs font-medium text-[var(--data-negative)]">
-                {exportError}
-              </p>
-            ) : null}
           </div>
         </div>
-
-        {exportedResult ? (
-          <div
-            data-testid="export-verification-banner"
-            className="flex flex-col gap-3 rounded-[2px] border border-[var(--border-subtle)] border-s-[3px] border-s-[var(--data-positive)] bg-[var(--bg-surface)] p-3 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="min-w-0 text-xs">
-              <p className="font-semibold text-[var(--data-positive)]">
-                {t.player.cardExport.previewTitle}
-              </p>
-              <p className="mt-0.5 text-[var(--text-secondary)]">
-                <BidiNum className="font-semibold text-[var(--text-primary)]">
-                  {`${exportedResult.filename} · ${exportedResult.width}×${exportedResult.height}`}
-                </BidiNum>
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                data-testid="exported-png-preview"
-                src={exportedResult.dataUrl}
-                alt={`${player.name} (${exportedResult.width}×${exportedResult.height})`}
-                className="h-16 w-auto rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] object-contain"
-              />
-              <a
-                href={exportedResult.dataUrl}
-                download={exportedResult.filename}
-                className="inline-flex min-h-8 shrink-0 items-center rounded-[2px] border border-[var(--accent-maroon)] px-3 py-1 text-xs font-semibold text-[var(--accent-maroon)] hover:bg-[var(--accent-maroon)] hover:text-white"
-              >
-                {t.player.cardExport.downloadAgain}
-              </a>
-            </div>
-          </div>
-        ) : null}
 
         {/* Horizontal 4-item ledger (no KPI cards) */}
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--border-subtle)] pt-4 sm:grid-cols-4">
@@ -961,26 +900,27 @@ export function PlayerProfileClient({
         </section>
       ) : null}
 
-      {/* Off-screen 1080x1350 Scouting Card PNG export canvas */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "fixed",
-          left: "-99999px",
-          top: 0,
-          pointerEvents: "none",
-          zIndex: -1,
-        }}
-      >
-        <PlayerCardCanvas
-          ref={canvasRef}
-          player={player}
-          club={club}
-          locale={locale}
-          cohortSize={cohortSize}
-          similarLookup={similarLookup}
-        />
-      </div>
+      <ExportPreviewModal
+        open={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+        title={`${t.studio.modal.title} · ${displayPlayerName}`}
+        kind="player"
+        slug={`${player.player_id}-${player.name}`}
+        availablePresets={["player"]}
+        initialPreset="player"
+        previewAlt={displayPlayerName}
+        renderCanvas={({ ref, locale: exportLang, backgroundMode }) => (
+          <PlayerCardCanvas
+            ref={ref}
+            player={player}
+            club={club}
+            locale={exportLang}
+            cohortSize={cohortSize}
+            similarLookup={similarLookup}
+            backgroundMode={backgroundMode}
+          />
+        )}
+      />
     </div>
   );
 }

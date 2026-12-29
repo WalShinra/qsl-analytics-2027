@@ -3,6 +3,7 @@
 import React, { forwardRef } from "react";
 import { ClubCrest } from "@/components/ClubCrest";
 import {
+  AutoInsightBanner,
   CanvasFooter,
   CanvasHeader,
   IsoNum,
@@ -10,10 +11,17 @@ import {
 } from "@/components/studio/primitives";
 import {
   EXPORT_PRESETS,
+  getStudioSurfaceTheme,
   STUDIO_COLORS,
   STUDIO_FONTS,
+  type ExportBackgroundMode,
   type ExportPresetId,
 } from "@/components/studio/tokens";
+import {
+  formatSeasonRoundFooter,
+  generateMatchInsight,
+  getAdaptiveFontSize,
+} from "@/lib/auto-insight";
 import {
   formatDateTime,
   formatDecimal,
@@ -28,6 +36,7 @@ import type {
   EnrichedGoalEvent,
   Locale,
   MatchCard,
+  MatchLineupPlayer,
   MatchTeamQuotaSummary,
 } from "@/lib/types";
 
@@ -38,6 +47,7 @@ export interface MatchStudioCanvasProps {
   match: MatchCard | null;
   format: ExportPresetId;
   locale: Locale;
+  backgroundMode?: ExportBackgroundMode;
 }
 
 function getGoalPositionPct(goal: EnrichedGoalEvent): number {
@@ -52,7 +62,7 @@ function SectionLabel({
   children,
   isArabic,
   endContent,
-  fontSize = 18,
+  fontSize = 17,
 }: {
   children: React.ReactNode;
   isArabic: boolean;
@@ -84,18 +94,465 @@ function SectionLabel({
   );
 }
 
+interface MatchMvpInfo {
+  player: MatchLineupPlayer;
+  club: ClubRef;
+  isHome: boolean;
+}
+
+function resolveMatchMvp(match: MatchCard): MatchMvpInfo | null {
+  if (!match.lineups?.available) return null;
+  const candidates: MatchMvpInfo[] = [];
+  for (const p of match.lineups.home?.starters ?? []) {
+    if (typeof p.rating === "number" && Number.isFinite(p.rating)) {
+      candidates.push({ player: p, club: match.home_team, isHome: true });
+    }
+  }
+  for (const p of match.lineups.away?.starters ?? []) {
+    if (typeof p.rating === "number" && Number.isFinite(p.rating)) {
+      candidates.push({ player: p, club: match.away_team, isHome: false });
+    }
+  }
+  if (candidates.length === 0) return null;
+  const bestIds = new Set(match.lineups.best_rating_player_ids ?? []);
+  candidates.sort(
+    (a, b) =>
+      (b.player.rating ?? -1) - (a.player.rating ?? -1) ||
+      Number(bestIds.has(b.player.player_id)) -
+        Number(bestIds.has(a.player.player_id)) ||
+      b.player.goals + b.player.assists - (a.player.goals + a.player.assists) ||
+      b.player.minutes_played - a.player.minutes_played,
+  );
+  return candidates[0] ?? null;
+}
+
+function parseFormationCounts(formation: string | null | undefined): number[] {
+  if (!formation) return [];
+  const nums = formation
+    .split(/[^0-9]+/)
+    .map((p) => Number.parseInt(p, 10))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  if (nums.length === 0) return [];
+  const sum = nums.reduce((a, b) => a + b, 0);
+  return sum === 10 ? [1, ...nums] : nums;
+}
+
+function computeMiniDots(
+  starters: readonly MatchLineupPlayer[] | undefined,
+  formation: string | null | undefined,
+  side: "home" | "away",
+  pw: number,
+  ph: number,
+  px: number,
+  py: number,
+): Array<{ x: number; y: number }> {
+  const dots: Array<{ x: number; y: number }> = [];
+  const halfW = pw / 2;
+
+  // Prefer real position_line / field_side coordinates when present
+  if (
+    starters &&
+    starters.length >= 7 &&
+    starters.every((p) => typeof p.position_line === "number")
+  ) {
+    const lines = [
+      ...new Set(starters.map((p) => p.position_line as number)),
+    ].sort((a, b) => a - b);
+    const k = Math.max(lines.length, 2);
+    const byLine = new Map<number, MatchLineupPlayer[]>();
+    for (const p of starters) {
+      const l = p.position_line as number;
+      const arr = byLine.get(l) ?? [];
+      arr.push(p);
+      byLine.set(l, arr);
+    }
+    for (const l of lines) {
+      const row = byLine.get(l) ?? [];
+      const li = lines.indexOf(l);
+      const depthFrac = 0.1 + (li / (k - 1)) * 0.78;
+      row.forEach((p, idx) => {
+        const yFrac =
+          typeof p.field_side === "number" && Number.isFinite(p.field_side)
+            ? 0.12 + (Math.max(0, Math.min(100, p.field_side)) / 100) * 0.76
+            : row.length === 1
+              ? 0.5
+              : 0.16 + (idx / (row.length - 1)) * 0.68;
+        const x =
+          side === "home"
+            ? px + depthFrac * halfW
+            : px + pw - depthFrac * halfW;
+        const y = side === "home" ? py + yFrac * ph : py + (1 - yFrac) * ph;
+        dots.push({ x, y });
+      });
+    }
+    return dots;
+  }
+
+  // Fallback to parsed formation rows (e.g. 4-2-3-1)
+  const counts = parseFormationCounts(formation);
+  if (counts.length === 0) return [];
+  const k = Math.max(counts.length, 2);
+  counts.forEach((count, li) => {
+    const depthFrac = 0.1 + (li / (k - 1)) * 0.78;
+    for (let i = 0; i < count; i += 1) {
+      const yFrac =
+        count === 1 ? 0.5 : 0.16 + (i / (count - 1)) * 0.68;
+      const x =
+        side === "home"
+          ? px + depthFrac * halfW
+          : px + pw - depthFrac * halfW;
+      const y = py + yFrac * ph;
+      dots.push({ x, y });
+    }
+  });
+  return dots;
+}
+
+function MiniFormationsAndMvpBlock({
+  match,
+  locale,
+  isArabic,
+  compact = false,
+  panelBg,
+  panelBorder,
+}: {
+  match: MatchCard;
+  locale: Locale;
+  isArabic: boolean;
+  compact?: boolean;
+  panelBg: string;
+  panelBorder: string;
+}) {
+  const t = DICTIONARIES[locale];
+  const na = t.common.na;
+  const homeForm = match.lineups?.home?.formation ?? match.formation_home ?? null;
+  const awayForm = match.lineups?.away?.formation ?? match.formation_away ?? null;
+  const mvp = resolveMatchMvp(match);
+
+  const W = 440;
+  const H = compact ? 156 : 196;
+  const px = 12;
+  const py = 12;
+  const pw = W - 24;
+  const ph = H - 24;
+
+  const homeDots = computeMiniDots(
+    match.lineups?.home?.starters,
+    homeForm,
+    "home",
+    pw,
+    ph,
+    px,
+    py,
+  );
+  const awayDots = computeMiniDots(
+    match.lineups?.away?.starters,
+    awayForm,
+    "away",
+    pw,
+    ph,
+    px,
+    py,
+  );
+  const hasFormations = homeDots.length > 0 || awayDots.length > 0;
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: compact ? "1.35fr 0.95fr" : "1.45fr 1fr",
+        gap: compact ? "14px" : "20px",
+        alignItems: "stretch",
+      }}
+    >
+      {/* Mini head-to-head tactical formation SVG */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: compact ? "6px" : "8px",
+          padding: compact ? "10px 12px" : "12px 16px",
+          borderRadius: "2px",
+          border: panelBorder,
+          backgroundColor: panelBg,
+          minWidth: 0,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "8px",
+          }}
+        >
+          <span
+            style={{
+              fontSize: compact ? "13px" : "15px",
+              fontWeight: 700,
+              color: STUDIO_COLORS.ink,
+              textTransform: isArabic ? "none" : "uppercase",
+              letterSpacing: isArabic ? "0px" : "0.05em",
+            }}
+          >
+            {t.studio.match.formationsTitle}
+          </span>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              fontSize: compact ? "14px" : "16px",
+              fontWeight: 700,
+            }}
+          >
+            <IsoNum style={{ color: STUDIO_COLORS.maroon }}>
+              {homeForm ?? na}
+            </IsoNum>
+            <span style={{ color: STUDIO_COLORS.muted, fontSize: "12px" }}>
+              {t.common.vs}
+            </span>
+            <IsoNum style={{ color: STUDIO_COLORS.sand }}>
+              {awayForm ?? na}
+            </IsoNum>
+          </div>
+        </div>
+
+        <div dir="ltr" style={{ width: "100%", flex: 1, display: "flex", alignItems: "center" }}>
+          {hasFormations ? (
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              style={{ display: "block", width: "100%", height: "auto" }}
+            >
+              <rect x={0} y={0} width={W} height={H} fill="#FAF8F5" rx={2} />
+              <rect
+                x={px}
+                y={py}
+                width={pw}
+                height={ph}
+                fill="#FFFFFF"
+                stroke="#D2C9BE"
+                strokeWidth={1.2}
+              />
+              {/* Pitch markings below player dots */}
+              <g fill="none" stroke="#E6E0D8" strokeWidth={1.1}>
+                <line x1={px + pw / 2} y1={py} x2={px + pw / 2} y2={py + ph} />
+                <circle cx={px + pw / 2} cy={py + ph / 2} r={compact ? 22 : 28} />
+                <rect
+                  x={px}
+                  y={py + ph * 0.22}
+                  width={pw * 0.15}
+                  height={ph * 0.56}
+                />
+                <rect
+                  x={px + pw * 0.85}
+                  y={py + ph * 0.22}
+                  width={pw * 0.15}
+                  height={ph * 0.56}
+                />
+              </g>
+              {/* Home players (#8A1538) */}
+              {homeDots.map((d, idx) => (
+                <circle
+                  key={`hd-${idx}`}
+                  cx={d.x}
+                  cy={d.y}
+                  r={compact ? 6.5 : 7.5}
+                  fill={STUDIO_COLORS.maroon}
+                  stroke="#FFFFFF"
+                  strokeWidth={1.6}
+                />
+              ))}
+              {/* Away players (#B8935A) */}
+              {awayDots.map((d, idx) => (
+                <circle
+                  key={`ad-${idx}`}
+                  cx={d.x}
+                  cy={d.y}
+                  r={compact ? 6.5 : 7.5}
+                  fill={STUDIO_COLORS.sand}
+                  stroke="#FFFFFF"
+                  strokeWidth={1.6}
+                />
+              ))}
+            </svg>
+          ) : (
+            <div
+              style={{
+                width: "100%",
+                padding: compact ? "22px 10px" : "34px 12px",
+                border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
+                borderRadius: "2px",
+                textAlign: "center",
+                fontSize: "14px",
+                color: STUDIO_COLORS.muted,
+              }}
+            >
+              {t.matchStudio.lineups.unavailable}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Match MVP Box */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          gap: "8px",
+          padding: compact ? "12px 14px" : "16px 18px",
+          borderRadius: "2px",
+          border: panelBorder,
+          borderInlineStart: `4px solid ${STUDIO_COLORS.maroon}`,
+          backgroundColor: panelBg,
+          minWidth: 0,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "8px",
+          }}
+        >
+          <span
+            style={{
+              fontSize: compact ? "13px" : "15px",
+              fontWeight: 700,
+              color: STUDIO_COLORS.maroon,
+              textTransform: isArabic ? "none" : "uppercase",
+              letterSpacing: isArabic ? "0px" : "0.05em",
+            }}
+          >
+            {t.studio.match.mvpLabel}
+          </span>
+          {mvp ? (
+            <ClubCrest
+              club={mvp.club}
+              locale={locale}
+              size={compact ? 24 : 30}
+              framed={false}
+              decorative
+            />
+          ) : null}
+        </div>
+
+        {mvp ? (
+          <>
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  fontFamily: isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.serif,
+                  fontSize: `${getAdaptiveFontSize(
+                    getPlayerDisplayName(mvp.player.name, mvp.player.name_ar, locale, na),
+                    compact ? 24 : 30,
+                    compact ? 17 : 21,
+                    14,
+                  )}px`,
+                  fontWeight: 700,
+                  color: STUDIO_COLORS.ink,
+                  lineHeight: 1.15,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                <bdi>
+                  {getPlayerDisplayName(
+                    mvp.player.name,
+                    mvp.player.name_ar,
+                    locale,
+                    na,
+                  )}
+                </bdi>
+              </div>
+              <div
+                style={{
+                  marginTop: "4px",
+                  fontSize: compact ? "13px" : "15px",
+                  fontWeight: 600,
+                  color: STUDIO_COLORS.muted,
+                }}
+              >
+                {getLocalizedText(mvp.club.name, locale)}
+                {mvp.player.goals > 0 || mvp.player.assists > 0 ? (
+                  <>
+                    {" · "}
+                    <IsoNum style={{ color: STUDIO_COLORS.ink, fontWeight: 700 }}>
+                      {`${mvp.player.goals}${t.compare.rows.goalsShort} ${mvp.player.assists}${t.compare.rows.assistsShort}`}
+                    </IsoNum>
+                  </>
+                ) : null}
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                justifyContent: "space-between",
+                paddingTop: "8px",
+                borderTop: `1px solid ${STUDIO_COLORS.border}`,
+              }}
+            >
+              <span
+                style={{
+                  fontSize: compact ? "13px" : "14px",
+                  color: STUDIO_COLORS.muted,
+                  fontWeight: 600,
+                }}
+              >
+                {t.player.ratingLabel}
+              </span>
+              <IsoNum
+                style={{
+                  fontSize: compact ? "32px" : "40px",
+                  fontWeight: 700,
+                  color: STUDIO_COLORS.maroon,
+                  lineHeight: 1,
+                }}
+              >
+                {mvp.player.rating !== null ? formatDecimal(mvp.player.rating, 1) : na}
+              </IsoNum>
+            </div>
+          </>
+        ) : (
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "22px",
+              fontWeight: 700,
+              color: STUDIO_COLORS.muted,
+              fontFamily: STUDIO_FONTS.mono,
+            }}
+          >
+            {na}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function GoalTimelineBlock({
   match,
   locale,
   isArabic,
   maxPerSide = 3,
   compact = false,
+  panelBg,
+  panelBorder,
 }: {
   match: MatchCard;
   locale: Locale;
   isArabic: boolean;
   maxPerSide?: number;
   compact?: boolean;
+  panelBg: string;
+  panelBorder: string;
 }) {
   const c = DICTIONARIES[locale].matchStudio.card;
   const homeGoals = match.goals.filter((g) => g.team_id === match.home_team.id);
@@ -119,11 +576,11 @@ function GoalTimelineBlock({
         alignItems: "center",
         justifyContent: alignEnd ? "flex-end" : "flex-start",
         gap: "8px",
-        padding: compact ? "6px 10px" : "7px 12px",
+        padding: compact ? "5px 10px" : "7px 12px",
         borderRadius: "2px",
-        backgroundColor: STUDIO_COLORS.surface,
-        border: `1px solid ${STUDIO_COLORS.border}`,
-        fontSize: compact ? "16px" : "17px",
+        backgroundColor: panelBg,
+        border: panelBorder,
+        fontSize: compact ? "15px" : "17px",
       }}
     >
       <span
@@ -138,7 +595,7 @@ function GoalTimelineBlock({
         style={{
           fontWeight: 700,
           color: STUDIO_COLORS.maroon,
-          fontSize: compact ? "16px" : "17px",
+          fontSize: compact ? "15px" : "17px",
           flexShrink: 0,
         }}
       >
@@ -194,17 +651,17 @@ function GoalTimelineBlock({
   );
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: compact ? "8px" : "10px" }}>
       <SectionLabel
         isArabic={isArabic}
-        fontSize={compact ? 17 : 18}
+        fontSize={compact ? 16 : 17}
         endContent={
           <span
             dir="ltr"
             style={{
               display: "inline-flex",
               gap: "10px",
-              fontSize: "14px",
+              fontSize: "13px",
               color: STUDIO_COLORS.muted,
               fontWeight: 600,
               unicodeBidi: "isolate",
@@ -226,10 +683,10 @@ function GoalTimelineBlock({
         dir="ltr"
         style={{
           position: "relative",
-          height: "36px",
+          height: compact ? "30px" : "34px",
           borderRadius: "2px",
-          backgroundColor: STUDIO_COLORS.surface,
-          border: `1px solid ${STUDIO_COLORS.border}`,
+          backgroundColor: panelBg,
+          border: panelBorder,
           display: "flex",
           alignItems: "center",
         }}
@@ -247,8 +704,8 @@ function GoalTimelineBlock({
           style={{
             position: "absolute",
             left: "50%",
-            top: "6px",
-            bottom: "6px",
+            top: "5px",
+            bottom: "5px",
             width: "2px",
             backgroundColor: STUDIO_COLORS.sand,
           }}
@@ -263,10 +720,10 @@ function GoalTimelineBlock({
               style={{
                 position: "absolute",
                 left: `calc(20px + (100% - 40px) * ${pct / 100})`,
-                top: isHome ? "5px" : "19px",
-                width: "12px",
-                height: "12px",
-                marginLeft: "-6px",
+                top: isHome ? "4px" : compact ? "14px" : "17px",
+                width: "11px",
+                height: "11px",
+                marginLeft: "-5.5px",
                 backgroundColor: color,
                 border: `2px solid ${STUDIO_COLORS.surface}`,
               }}
@@ -278,12 +735,12 @@ function GoalTimelineBlock({
       {match.goals.length === 0 ? (
         <div
           style={{
-            padding: "14px",
+            padding: "12px",
             borderRadius: "2px",
             border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
-            backgroundColor: STUDIO_COLORS.paper,
+            backgroundColor: panelBg,
             textAlign: "center",
-            fontSize: "17px",
+            fontSize: "15px",
             color: STUDIO_COLORS.muted,
             fontWeight: 500,
           }}
@@ -302,7 +759,7 @@ function GoalTimelineBlock({
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "6px",
+              gap: "5px",
               minWidth: 0,
             }}
           >
@@ -312,7 +769,7 @@ function GoalTimelineBlock({
             {hiddenHome > 0 ? (
               <div
                 style={{
-                  fontSize: "14px",
+                  fontSize: "13px",
                   color: STUDIO_COLORS.muted,
                   fontWeight: 600,
                   padding: "0 4px",
@@ -326,7 +783,7 @@ function GoalTimelineBlock({
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "6px",
+              gap: "5px",
               minWidth: 0,
             }}
           >
@@ -336,7 +793,7 @@ function GoalTimelineBlock({
             {hiddenAway > 0 ? (
               <div
                 style={{
-                  fontSize: "14px",
+                  fontSize: "13px",
                   color: STUDIO_COLORS.muted,
                   fontWeight: 600,
                   padding: "0 4px",
@@ -358,24 +815,29 @@ function ProbabilitiesBlock({
   locale,
   isArabic,
   compact = false,
+  panelBg,
+  panelBorder,
 }: {
   match: MatchCard;
   locale: Locale;
   isArabic: boolean;
   compact?: boolean;
+  panelBg: string;
+  panelBorder: string;
 }) {
-  const c = DICTIONARIES[locale].matchStudio.card;
+  const t = DICTIONARIES[locale];
+  const c = t.matchStudio.card;
   const outcome = match.expected_outcome;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
       <SectionLabel
         isArabic={isArabic}
-        fontSize={compact ? 17 : 18}
+        fontSize={compact ? 15 : 17}
         endContent={
           <span
             style={{
-              fontSize: "14px",
+              fontSize: "13px",
               color: STUDIO_COLORS.muted,
               fontWeight: 500,
             }}
@@ -392,19 +854,18 @@ function ProbabilitiesBlock({
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "10px",
-            padding: compact ? "12px 16px" : "14px 18px",
+            gap: "9px",
+            padding: compact ? "10px 14px" : "12px 16px",
             borderRadius: "2px",
-            border: `1px solid ${STUDIO_COLORS.border}`,
-            backgroundColor: STUDIO_COLORS.surface,
+            border: panelBorder,
+            backgroundColor: panelBg,
           }}
         >
-          {/* Stacked 1X2 bar */}
           <div
             style={{
               display: "flex",
               width: "100%",
-              height: "10px",
+              height: "9px",
               gap: "2px",
               backgroundColor: STUDIO_COLORS.border,
             }}
@@ -436,36 +897,34 @@ function ProbabilitiesBlock({
             style={{
               display: "grid",
               gridTemplateColumns: "1fr 1fr 1fr",
-              gap: "12px",
+              gap: "10px",
               alignItems: "baseline",
             }}
           >
             <div style={{ textAlign: "start" }}>
-              <div style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
+              <div style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
                 {c.winProb} ({c.homeTag})
               </div>
               <div
                 style={{
                   display: "flex",
                   alignItems: "baseline",
-                  gap: "10px",
+                  gap: "8px",
                   marginTop: "2px",
                 }}
               >
                 <IsoNum
                   style={{
-                    fontSize: compact ? "22px" : "24px",
+                    fontSize: compact ? "20px" : "23px",
                     fontWeight: 700,
                     color: STUDIO_COLORS.maroon,
                   }}
                 >
                   {formatPercent(outcome.win_prob_home * 100, 1)}
                 </IsoNum>
-                <span style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
+                <span style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
                   {c.xpts}{" "}
-                  <IsoNum
-                    style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}
-                  >
+                  <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
                     {formatDecimal(outcome.xpts_home, 2)}
                   </IsoNum>
                 </span>
@@ -473,12 +932,12 @@ function ProbabilitiesBlock({
             </div>
 
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
+              <div style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
                 {c.drawProb}
               </div>
               <IsoNum
                 style={{
-                  fontSize: compact ? "22px" : "24px",
+                  fontSize: compact ? "20px" : "23px",
                   fontWeight: 700,
                   color: STUDIO_COLORS.ink,
                   marginTop: "2px",
@@ -489,7 +948,7 @@ function ProbabilitiesBlock({
             </div>
 
             <div style={{ textAlign: "end" }}>
-              <div style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
+              <div style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
                 {c.winProb} ({c.awayTag})
               </div>
               <div
@@ -497,21 +956,19 @@ function ProbabilitiesBlock({
                   display: "flex",
                   alignItems: "baseline",
                   justifyContent: "flex-end",
-                  gap: "10px",
+                  gap: "8px",
                   marginTop: "2px",
                 }}
               >
-                <span style={{ fontSize: "14px", color: STUDIO_COLORS.muted }}>
+                <span style={{ fontSize: "13px", color: STUDIO_COLORS.muted }}>
                   {c.xpts}{" "}
-                  <IsoNum
-                    style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}
-                  >
+                  <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
                     {formatDecimal(outcome.xpts_away, 2)}
                   </IsoNum>
                 </span>
                 <IsoNum
                   style={{
-                    fontSize: compact ? "22px" : "24px",
+                    fontSize: compact ? "20px" : "23px",
                     fontWeight: 700,
                     color: STUDIO_COLORS.ink,
                   }}
@@ -525,17 +982,17 @@ function ProbabilitiesBlock({
       ) : (
         <div
           style={{
-            padding: "16px 18px",
+            padding: "14px 16px",
             borderRadius: "2px",
             border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
-            backgroundColor: STUDIO_COLORS.paper,
+            backgroundColor: panelBg,
             textAlign: "center",
-            fontSize: "16px",
+            fontSize: "15px",
             color: STUDIO_COLORS.muted,
             fontWeight: 500,
           }}
         >
-          {c.probabilitiesUnavailable}
+          {t.studio.match.sqxgUnavailable}
         </div>
       )}
     </div>
@@ -565,9 +1022,9 @@ function QuotaTeamRow({
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "145px 1fr 220px",
+        gridTemplateColumns: "150px 1fr 210px",
         alignItems: "center",
-        gap: "14px",
+        gap: "12px",
       }}
     >
       <span
@@ -575,7 +1032,7 @@ function QuotaTeamRow({
           display: "inline-flex",
           alignItems: "center",
           gap: "8px",
-          fontSize: "16px",
+          fontSize: "15px",
           fontWeight: 700,
           color: STUDIO_COLORS.ink,
           minWidth: 0,
@@ -588,15 +1045,7 @@ function QuotaTeamRow({
           framed={false}
           decorative
         />
-        <span
-          style={{
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-          }}
-        >
-          {teamLabel}
-        </span>
+        <span style={{ whiteSpace: "nowrap" }}>{teamLabel}</span>
       </span>
 
       <div
@@ -642,8 +1091,8 @@ function QuotaTeamRow({
           display: "flex",
           alignItems: "center",
           justifyContent: "flex-end",
-          gap: "8px",
-          fontSize: "15px",
+          gap: "7px",
+          fontSize: "14px",
           color: STUDIO_COLORS.muted,
           whiteSpace: "nowrap",
         }}
@@ -669,11 +1118,15 @@ function QuotaBand({
   locale,
   isArabic,
   compact = false,
+  panelBg,
+  panelBorder,
 }: {
   match: MatchCard;
   locale: Locale;
   isArabic: boolean;
   compact?: boolean;
+  panelBg: string;
+  panelBorder: string;
 }) {
   const c = DICTIONARIES[locale].matchStudio.card;
   const q = match.qfa_quota_match;
@@ -687,17 +1140,17 @@ function QuotaBand({
   );
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
       <SectionLabel
         isArabic={isArabic}
-        fontSize={compact ? 16 : 17}
+        fontSize={compact ? 15 : 16}
         endContent={
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
-              fontSize: "13px",
+              gap: "10px",
+              fontSize: "12px",
               color: STUDIO_COLORS.muted,
               fontWeight: 500,
               whiteSpace: "nowrap",
@@ -744,11 +1197,11 @@ function QuotaBand({
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "10px",
-            padding: compact ? "10px 14px" : "12px 16px",
+            gap: "8px",
+            padding: compact ? "9px 14px" : "11px 16px",
             borderRadius: "2px",
-            border: `1px solid ${STUDIO_COLORS.border}`,
-            backgroundColor: STUDIO_COLORS.surface,
+            border: panelBorder,
+            backgroundColor: panelBg,
           }}
         >
           <QuotaTeamRow
@@ -767,12 +1220,12 @@ function QuotaBand({
       ) : (
         <div
           style={{
-            padding: "12px 16px",
+            padding: "10px 14px",
             borderRadius: "2px",
             border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
-            backgroundColor: STUDIO_COLORS.paper,
+            backgroundColor: panelBg,
             textAlign: "center",
-            fontSize: "15px",
+            fontSize: "14px",
             color: STUDIO_COLORS.muted,
           }}
         >
@@ -786,12 +1239,16 @@ function QuotaBand({
 export const MatchStudioCanvas = forwardRef<
   HTMLDivElement,
   MatchStudioCanvasProps
->(function MatchStudioCanvas({ match, format, locale }, ref) {
+>(function MatchStudioCanvas(
+  { match, format, locale, backgroundMode = "paper" },
+  ref,
+) {
   const dims = EXPORT_PRESETS[format];
   const dir = getDirection(locale);
   const isArabic = locale === "ar";
   const t = DICTIONARIES[locale];
   const c = t.matchStudio.card;
+  const theme = getStudioSurfaceTheme(backgroundMode);
 
   const bodyFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.latin;
   const displayFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.serif;
@@ -805,10 +1262,13 @@ export const MatchStudioCanvas = forwardRef<
     flexDirection: "column",
     justifyContent: "space-between",
     fontFamily: bodyFont,
-    backgroundColor: STUDIO_COLORS.paper,
+    backgroundColor: theme.rootBg,
     color: STUDIO_COLORS.ink,
     boxSizing: "border-box",
     borderTop: `6px solid ${STUDIO_COLORS.maroon}`,
+    borderLeft: theme.isTransparent ? theme.rootBorder : undefined,
+    borderRight: theme.isTransparent ? theme.rootBorder : undefined,
+    borderBottom: theme.isTransparent ? theme.rootBorder : undefined,
     letterSpacing: isArabic ? "0px" : undefined,
     lineHeight: isArabic ? 1.4 : 1.3,
   };
@@ -821,7 +1281,7 @@ export const MatchStudioCanvas = forwardRef<
         lang={locale}
         style={{
           ...baseRootStyle,
-          padding: format === "social" ? "56px 60px" : "48px 64px",
+          padding: format === "social" ? "48px 56px" : "40px 60px",
         }}
       >
         <CanvasHeader
@@ -832,6 +1292,7 @@ export const MatchStudioCanvas = forwardRef<
             </IsoNum>
           }
           isArabic={isArabic}
+          transparent={theme.isTransparent}
         />
 
         <div
@@ -844,9 +1305,9 @@ export const MatchStudioCanvas = forwardRef<
             gap: "18px",
             padding: "56px",
             borderRadius: "4px",
-            border: `1px solid ${STUDIO_COLORS.border}`,
+            border: theme.panelBorder,
             borderTop: `4px solid ${STUDIO_COLORS.maroon}`,
-            backgroundColor: STUDIO_COLORS.surface,
+            backgroundColor: theme.panelBg,
           }}
         >
           <span
@@ -880,7 +1341,10 @@ export const MatchStudioCanvas = forwardRef<
           </div>
         </div>
 
-        <CanvasFooter text={c.rawDataFooter} />
+        <CanvasFooter
+          text={formatSeasonRoundFooter(locale)}
+          transparent={theme.isTransparent}
+        />
       </div>
     );
   }
@@ -898,11 +1362,19 @@ export const MatchStudioCanvas = forwardRef<
         ? t.common.postponed
         : t.common.scheduled;
 
+  const autoInsight = generateMatchInsight(match, locale);
+  const footerLeft = formatSeasonRoundFooter(locale, match.round_number);
+
   const roundEyebrow = (
     <>
-      {t.common.round} <IsoNum style={{ color: STUDIO_COLORS.maroon }}>{match.round_number}</IsoNum>
+      {t.common.round}{" "}
+      <IsoNum style={{ color: STUDIO_COLORS.maroon }}>
+        {match.round_number}
+      </IsoNum>
       {" · "}
-      <IsoNum style={{ color: STUDIO_COLORS.maroon }}>{t.brand.seasonBadge}</IsoNum>
+      <IsoNum style={{ color: STUDIO_COLORS.maroon }}>
+        {t.brand.seasonBadge}
+      </IsoNum>
     </>
   );
 
@@ -920,6 +1392,9 @@ export const MatchStudioCanvas = forwardRef<
   const insideBoxAway = match.stats?.shots_inside_box_away ?? null;
   const finalThirdHome = match.stats?.passes_final_third_home ?? null;
   const finalThirdAway = match.stats?.passes_final_third_away ?? null;
+  const fieldTiltHome = match.stats?.field_tilt_home_pct ?? null;
+  const fieldTiltAway = match.stats?.field_tilt_away_pct ?? null;
+  const hasFieldTilt = fieldTiltHome !== null && fieldTiltAway !== null;
 
   const scoreHomeStr =
     match.score.home !== null ? String(match.score.home) : naLabel;
@@ -927,9 +1402,19 @@ export const MatchStudioCanvas = forwardRef<
     match.score.away !== null ? String(match.score.away) : naLabel;
 
   const comparisonBars = (compact: boolean) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: compact ? "10px" : "12px" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: compact ? "7px" : "10px",
+        padding: theme.isTransparent ? (compact ? "10px 14px" : "14px 18px") : "0",
+        borderRadius: theme.isTransparent ? "2px" : undefined,
+        backgroundColor: theme.isTransparent ? theme.panelBg : "transparent",
+        border: theme.isTransparent ? theme.panelBorder : "none",
+      }}
+    >
       <MirrorBar
-        label={c.xg}
+        label={t.studio.match.sqxgLabel}
         valueA={xgHome}
         valueB={xgAway}
         displayA={xgHome !== null ? formatDecimal(xgHome, 2) : naLabel}
@@ -998,8 +1483,26 @@ export const MatchStudioCanvas = forwardRef<
         compact={compact}
         dense
       />
+      {hasFieldTilt ? (
+        <MirrorBar
+          label={t.studio.match.fieldTiltLabel}
+          valueA={fieldTiltHome}
+          valueB={fieldTiltAway}
+          displayA={formatPercent(fieldTiltHome, 1)}
+          displayB={formatPercent(fieldTiltAway, 1)}
+          isArabic={isArabic}
+          compact={compact}
+          dense
+        />
+      ) : null}
     </div>
   );
+
+  // Adaptive single-line club name sizing (zero line-wrap across borders, zero truncation)
+  const homeFontBroadcast = getAdaptiveFontSize(homeName, 38, 24, 10);
+  const awayFontBroadcast = getAdaptiveFontSize(awayName, 38, 24, 10);
+  const homeFontSocial = getAdaptiveFontSize(homeName, 31, 20, 10);
+  const awayFontSocial = getAdaptiveFontSize(awayName, 31, 20, 10);
 
   // ------------------------------------------------------------------
   // BROADCAST TV (1920x1080) : Asymmetric 7 / 5 Editorial Grid
@@ -1012,17 +1515,34 @@ export const MatchStudioCanvas = forwardRef<
         lang={locale}
         style={{
           ...baseRootStyle,
-          padding: "44px 64px",
-          gap: "24px",
+          padding: "34px 58px",
+          gap: "16px",
         }}
       >
-        <CanvasHeader
-          eyebrow={roundEyebrow}
-          endLabel={statusLabel}
-          isArabic={isArabic}
-          fontSize={22}
-          paddingBottom={16}
-        />
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <CanvasHeader
+            eyebrow={roundEyebrow}
+            endLabel={
+              <>
+                {stadiumName} ·{" "}
+                <IsoNum style={{ color: STUDIO_COLORS.muted }}>
+                  {formatDateTime(match.kickoff_utc, locale)}
+                </IsoNum>{" "}
+                · {statusLabel}
+              </>
+            }
+            isArabic={isArabic}
+            fontSize={20}
+            paddingBottom={10}
+            transparent={theme.isTransparent}
+          />
+          <AutoInsightBanner
+            text={autoInsight}
+            isArabic={isArabic}
+            fontSize={21}
+            transparent={theme.isTransparent}
+          />
+        </div>
 
         <div
           style={{
@@ -1033,44 +1553,29 @@ export const MatchStudioCanvas = forwardRef<
             minHeight: 0,
           }}
         >
-          {/* Left / Inline-Start Column (7): Meta, Score, Goal Timeline */}
+          {/* Start Column (7): Scoreboard, Mini Formations + MVP, Goal Timeline */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              paddingInlineEnd: "48px",
+              gap: "16px",
+              paddingInlineEnd: "42px",
               borderInlineEnd: `1px solid ${STUDIO_COLORS.border}`,
               minWidth: 0,
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                fontSize: "20px",
-                color: STUDIO_COLORS.muted,
-                fontWeight: 500,
-              }}
-            >
-              <span>{stadiumName}</span>
-              <span>·</span>
-              <IsoNum style={{ color: STUDIO_COLORS.muted }}>
-                {formatDateTime(match.kickoff_utc, locale)}
-              </IsoNum>
-            </div>
-
-            {/* Scoreboard */}
+            {/* Balanced Scoreboard Panel (single-line club names, no border crossing text) */}
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "1fr auto 1fr",
+                gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
                 alignItems: "center",
-                gap: "28px",
-                padding: "32px 0",
-                borderTop: `1px solid ${STUDIO_COLORS.border}`,
-                borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+                gap: "24px",
+                padding: "22px 24px",
+                borderRadius: "2px",
+                border: theme.panelBorder,
+                backgroundColor: theme.panelBg,
               }}
             >
               <div
@@ -1078,24 +1583,25 @@ export const MatchStudioCanvas = forwardRef<
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: "16px",
+                  gap: "12px",
                   minWidth: 0,
                 }}
               >
                 <ClubCrest
                   club={match.home_team}
                   locale={locale}
-                  size={84}
+                  size={92}
                   fallbackSide="home"
                 />
                 <div
                   style={{
                     fontFamily: displayFont,
-                    fontSize: "40px",
+                    fontSize: `${homeFontBroadcast}px`,
                     fontWeight: isArabic ? 700 : 600,
                     color: STUDIO_COLORS.ink,
                     textAlign: "center",
                     lineHeight: 1.15,
+                    whiteSpace: "nowrap",
                   }}
                 >
                   {homeName}
@@ -1106,12 +1612,18 @@ export const MatchStudioCanvas = forwardRef<
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: "18px",
+                  gap: "16px",
+                  flexShrink: 0,
                 }}
               >
                 <IsoNum
                   style={{
-                    fontSize: match.score.home !== null ? "152px" : isArabic ? "42px" : "72px",
+                    fontSize:
+                      match.score.home !== null
+                        ? "128px"
+                        : isArabic
+                          ? "38px"
+                          : "64px",
                     fontWeight: 700,
                     fontFamily:
                       match.score.home === null && isArabic
@@ -1125,7 +1637,7 @@ export const MatchStudioCanvas = forwardRef<
                 </IsoNum>
                 <IsoNum
                   style={{
-                    fontSize: "88px",
+                    fontSize: "74px",
                     fontWeight: 400,
                     color: STUDIO_COLORS.muted,
                     lineHeight: 1,
@@ -1135,7 +1647,12 @@ export const MatchStudioCanvas = forwardRef<
                 </IsoNum>
                 <IsoNum
                   style={{
-                    fontSize: match.score.away !== null ? "152px" : isArabic ? "42px" : "72px",
+                    fontSize:
+                      match.score.away !== null
+                        ? "128px"
+                        : isArabic
+                          ? "38px"
+                          : "64px",
                     fontWeight: 700,
                     fontFamily:
                       match.score.away === null && isArabic
@@ -1154,24 +1671,25 @@ export const MatchStudioCanvas = forwardRef<
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: "16px",
+                  gap: "12px",
                   minWidth: 0,
                 }}
               >
                 <ClubCrest
                   club={match.away_team}
                   locale={locale}
-                  size={84}
+                  size={92}
                   fallbackSide="away"
                 />
                 <div
                   style={{
                     fontFamily: displayFont,
-                    fontSize: "40px",
+                    fontSize: `${awayFontBroadcast}px`,
                     fontWeight: isArabic ? 700 : 600,
                     color: STUDIO_COLORS.ink,
                     textAlign: "center",
                     lineHeight: 1.15,
+                    whiteSpace: "nowrap",
                   }}
                 >
                   {awayName}
@@ -1179,21 +1697,33 @@ export const MatchStudioCanvas = forwardRef<
               </div>
             </div>
 
+            {/* Mini head-to-head tactical formations + Match MVP */}
+            <MiniFormationsAndMvpBlock
+              match={match}
+              locale={locale}
+              isArabic={isArabic}
+              panelBg={theme.panelBg}
+              panelBorder={theme.panelBorder}
+            />
+
             <GoalTimelineBlock
               match={match}
               locale={locale}
               isArabic={isArabic}
-              maxPerSide={4}
+              maxPerSide={3}
+              panelBg={theme.panelBg}
+              panelBorder={theme.panelBorder}
             />
           </div>
 
-          {/* Right / Inline-End Column (5): Bars, Poisson/xPTS, QFA 5+2 */}
+          {/* End Column (5): sqxG + Key Bars, Poisson/xPTS, QFA 5+2 */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              paddingInlineStart: "48px",
+              gap: "14px",
+              paddingInlineStart: "42px",
               minWidth: 0,
             }}
           >
@@ -1202,12 +1732,24 @@ export const MatchStudioCanvas = forwardRef<
               match={match}
               locale={locale}
               isArabic={isArabic}
+              panelBg={theme.panelBg}
+              panelBorder={theme.panelBorder}
             />
-            <QuotaBand match={match} locale={locale} isArabic={isArabic} />
+            <QuotaBand
+              match={match}
+              locale={locale}
+              isArabic={isArabic}
+              panelBg={theme.panelBg}
+              panelBorder={theme.panelBorder}
+            />
           </div>
         </div>
 
-        <CanvasFooter text={c.rawDataFooter} endText={c.eyebrow} fontSize={16} />
+        <CanvasFooter
+          text={footerLeft}
+          fontSize={16}
+          transparent={theme.isTransparent}
+        />
       </div>
     );
   }
@@ -1222,46 +1764,43 @@ export const MatchStudioCanvas = forwardRef<
       lang={locale}
       style={{
         ...baseRootStyle,
-        padding: "36px 56px",
-        gap: "12px",
+        padding: "28px 46px",
+        gap: "11px",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
         <CanvasHeader
           eyebrow={roundEyebrow}
-          endLabel={statusLabel}
+          endLabel={
+            <>
+              {stadiumName} · {statusLabel}
+            </>
+          }
           isArabic={isArabic}
-          fontSize={19}
-          paddingBottom={10}
+          fontSize={18}
+          paddingBottom={8}
+          transparent={theme.isTransparent}
         />
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            fontSize: "17px",
-            color: STUDIO_COLORS.muted,
-            fontWeight: 500,
-          }}
-        >
-          <span>{stadiumName}</span>
-          <IsoNum style={{ color: STUDIO_COLORS.muted }}>
-            {formatDateTime(match.kickoff_utc, locale)}
-          </IsoNum>
-        </div>
+        <AutoInsightBanner
+          text={autoInsight}
+          isArabic={isArabic}
+          fontSize={17}
+          compact
+          transparent={theme.isTransparent}
+        />
       </div>
 
-      {/* Scoreboard */}
+      {/* Balanced Scoreboard Panel */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr auto 1fr",
+          gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
           alignItems: "center",
-          gap: "18px",
-          padding: "14px 0",
-          borderTop: `1px solid ${STUDIO_COLORS.border}`,
-          borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+          gap: "16px",
+          padding: "14px 18px",
+          borderRadius: "2px",
+          border: theme.panelBorder,
+          backgroundColor: theme.panelBg,
         }}
       >
         <div
@@ -1276,17 +1815,18 @@ export const MatchStudioCanvas = forwardRef<
           <ClubCrest
             club={match.home_team}
             locale={locale}
-            size={60}
+            size={70}
             fallbackSide="home"
           />
           <div
             style={{
               fontFamily: displayFont,
-              fontSize: "32px",
+              fontSize: `${homeFontSocial}px`,
               fontWeight: isArabic ? 700 : 600,
               color: STUDIO_COLORS.ink,
               textAlign: "center",
               lineHeight: 1.15,
+              whiteSpace: "nowrap",
             }}
           >
             {homeName}
@@ -1297,12 +1837,18 @@ export const MatchStudioCanvas = forwardRef<
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "12px",
+            gap: "10px",
+            flexShrink: 0,
           }}
         >
           <IsoNum
             style={{
-              fontSize: match.score.home !== null ? "108px" : isArabic ? "36px" : "58px",
+              fontSize:
+                match.score.home !== null
+                  ? "96px"
+                  : isArabic
+                    ? "34px"
+                    : "52px",
               fontWeight: 700,
               fontFamily:
                 match.score.home === null && isArabic
@@ -1316,7 +1862,7 @@ export const MatchStudioCanvas = forwardRef<
           </IsoNum>
           <IsoNum
             style={{
-              fontSize: "64px",
+              fontSize: "54px",
               fontWeight: 400,
               color: STUDIO_COLORS.muted,
               lineHeight: 1,
@@ -1326,7 +1872,12 @@ export const MatchStudioCanvas = forwardRef<
           </IsoNum>
           <IsoNum
             style={{
-              fontSize: match.score.away !== null ? "108px" : isArabic ? "36px" : "58px",
+              fontSize:
+                match.score.away !== null
+                  ? "96px"
+                  : isArabic
+                    ? "34px"
+                    : "52px",
               fontWeight: 700,
               fontFamily:
                 match.score.away === null && isArabic
@@ -1352,17 +1903,18 @@ export const MatchStudioCanvas = forwardRef<
           <ClubCrest
             club={match.away_team}
             locale={locale}
-            size={60}
+            size={70}
             fallbackSide="away"
           />
           <div
             style={{
               fontFamily: displayFont,
-              fontSize: "32px",
+              fontSize: `${awayFontSocial}px`,
               fontWeight: isArabic ? 700 : 600,
               color: STUDIO_COLORS.ink,
               textAlign: "center",
               lineHeight: 1.15,
+              whiteSpace: "nowrap",
             }}
           >
             {awayName}
@@ -1370,7 +1922,17 @@ export const MatchStudioCanvas = forwardRef<
         </div>
       </div>
 
-      {/* 7 Mirror Comparison Bars */}
+      {/* Mini Formations + MVP row */}
+      <MiniFormationsAndMvpBlock
+        match={match}
+        locale={locale}
+        isArabic={isArabic}
+        compact
+        panelBg={theme.panelBg}
+        panelBorder={theme.panelBorder}
+      />
+
+      {/* Comparison Bars (sqxG + match metrics + Field Tilt) */}
       {comparisonBars(true)}
 
       {/* Goal Timeline */}
@@ -1378,8 +1940,10 @@ export const MatchStudioCanvas = forwardRef<
         match={match}
         locale={locale}
         isArabic={isArabic}
-        maxPerSide={3}
+        maxPerSide={2}
         compact
+        panelBg={theme.panelBg}
+        panelBorder={theme.panelBorder}
       />
 
       {/* Poisson Probabilities / xPTS */}
@@ -1388,12 +1952,26 @@ export const MatchStudioCanvas = forwardRef<
         locale={locale}
         isArabic={isArabic}
         compact
+        panelBg={theme.panelBg}
+        panelBorder={theme.panelBorder}
       />
 
       {/* QFA 5+2 Match Quota Band */}
-      <QuotaBand match={match} locale={locale} isArabic={isArabic} compact />
+      <QuotaBand
+        match={match}
+        locale={locale}
+        isArabic={isArabic}
+        compact
+        panelBg={theme.panelBg}
+        panelBorder={theme.panelBorder}
+      />
 
-      <CanvasFooter text={c.rawDataFooter} fontSize={16} paddingTop={12} />
+      <CanvasFooter
+        text={footerLeft}
+        fontSize={15}
+        paddingTop={8}
+        transparent={theme.isTransparent}
+      />
     </div>
   );
 });

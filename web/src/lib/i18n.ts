@@ -904,6 +904,64 @@ export interface Dictionary {
       empty: string;
     };
   };
+  studio: {
+    modal: {
+      title: string;
+      openPreviewButton: string;
+      closeLabel: string;
+      langLabel: string;
+      formatLabel: string;
+      bgLabel: string;
+      bgPaper: string;
+      bgTransparent: string;
+      downloadHd: string;
+      downloading: string;
+      exportReady: string;
+      exportError: string;
+      downloadAgain: string;
+      transparentHint: string;
+    };
+    match: {
+      sqxgLabel: string;
+      fieldTiltLabel: string;
+      mvpLabel: string;
+      formationsTitle: string;
+      sqxgUnavailable: string;
+    };
+    compare: {
+      forecastHeading: string;
+      projectedPts: string;
+      titleProb: string;
+      fdrNext5: string;
+      pressingTerritory: string;
+      fieldTilt: string;
+      ppda: string;
+      youthU23Heading: string;
+      u23MinutesPct: string;
+      u23LocalMinutesPct: string;
+      similarityHeading: string;
+      styleMatch: string;
+      levelMatch: string;
+    };
+    youthExport: {
+      button: string;
+      eyebrow: string;
+      title: string;
+    };
+    teamOfSeason: {
+      eyebrow: string;
+      heading: string;
+      subheading: string;
+      exportButton: string;
+      cardEyebrow: string;
+      cardTitle: string;
+      formationLabel: string;
+      avgRatingLabel: string;
+      localQatLabel: string;
+      qualifiedNote: string;
+      empty: string;
+    };
+  };
 }
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -1822,6 +1880,64 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         starterTag: "أساسي",
         subTag: "بديل",
         empty: "لا يوجد سجل مباريات متاح لهذا اللاعب.",
+      },
+    },
+    studio: {
+      modal: {
+        title: "استوديو تصدير PNG",
+        openPreviewButton: "معاينة وتصدير PNG",
+        closeLabel: "إغلاق",
+        langLabel: "لغة التصدير",
+        formatLabel: "التنسيق",
+        bgLabel: "الخلفية",
+        bgPaper: "خلفية ورقية",
+        bgTransparent: "تراكب تلفزيوني (شفاف)",
+        downloadHd: "تحميل PNG عالي الدقة",
+        downloading: "جارٍ التصدير...",
+        exportReady: "الصورة جاهزة",
+        exportError: "تعذّر التصدير. حاول مجدداً.",
+        downloadAgain: "تنزيل مجدداً",
+        transparentHint: "خلفية شفافة مع لوحات مقروءة وجاهزة للبث التلفزيوني.",
+      },
+      match: {
+        sqxgLabel: "sqxG",
+        fieldTiltLabel: "الميل الميداني",
+        mvpLabel: "أفضل لاعب في المباراة",
+        formationsTitle: "الرسوم التكتيكية",
+        sqxgUnavailable: "بيانات sqxG غير متاحة لهذه المباراة",
+      },
+      compare: {
+        forecastHeading: "توقعات مونت كارلو",
+        projectedPts: "النقاط المتوقعة",
+        titleProb: "حظوظ اللقب",
+        fdrNext5: "صعوبة الجدول (FDR)",
+        pressingTerritory: "الضغط والسيطرة الميدانية",
+        fieldTilt: "الميل الميداني %",
+        ppda: "PPDA",
+        youthU23Heading: "مؤشرات تحت 23 سنة",
+        u23MinutesPct: "دقائق U23",
+        u23LocalMinutesPct: "محليون QAT U23",
+        similarityHeading: "التشابه الإحصائي للمركز",
+        styleMatch: "الأسلوب",
+        levelMatch: "المستوى",
+      },
+      youthExport: {
+        button: "تصدير PNG",
+        eyebrow: "مرصد الشباب تحت 23 والمحليين · 2026-2027",
+        title: "مرصد دقائق U23 واللاعبين المحليين QAT",
+      },
+      teamOfSeason: {
+        eyebrow: "التشكيلة المثالية",
+        heading: "التشكيلة المثالية لدوري نجوم قطر (XI الموسم)",
+        subheading: "أفضل 11 لاعباً (1 حارس، 4 دفاع، 3 وسط، 3 هجوم) حسب متوسط التقييم (180 دقيقة فأكثر).",
+        exportButton: "تصدير XI الموسم PNG",
+        cardEyebrow: "التشكيلة المثالية · دوري بنك الدوحة لنجوم قطر",
+        cardTitle: "تشكيلة الموسم QSL",
+        formationLabel: "التشكيلة",
+        avgRatingLabel: "متوسط التقييم",
+        localQatLabel: "محليون QAT",
+        qualifiedNote: "المؤهلون: 180 دقيقة فأكثر · الترتيب حسب متوسط التقييم",
+        empty: "لا توجد بيانات كافية لتشكيل أفضل 11 لاعباً.",
       },
     },
   },
@@ -2743,6 +2859,64 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         empty: "No match appearances available for this player.",
       },
     },
+    studio: {
+      modal: {
+        title: "PNG Export Studio",
+        openPreviewButton: "Preview & Export PNG",
+        closeLabel: "Close",
+        langLabel: "Export language",
+        formatLabel: "Format",
+        bgLabel: "Background",
+        bgPaper: "Paper Background",
+        bgTransparent: "TV Overlay (Transparent)",
+        downloadHd: "Download HD PNG",
+        downloading: "Exporting...",
+        exportReady: "Export ready",
+        exportError: "Export failed. Please try again.",
+        downloadAgain: "Download again",
+        transparentHint: "Transparent background with semi-opaque panels ready for broadcast feeds.",
+      },
+      match: {
+        sqxgLabel: "sqxG",
+        fieldTiltLabel: "Field Tilt",
+        mvpLabel: "Match MVP",
+        formationsTitle: "Tactical formations",
+        sqxgUnavailable: "sqxG unavailable for this match",
+      },
+      compare: {
+        forecastHeading: "Monte Carlo Forecast",
+        projectedPts: "Projected Pts",
+        titleProb: "Title Prob.",
+        fdrNext5: "Schedule (FDR)",
+        pressingTerritory: "Pressing & Territory",
+        fieldTilt: "Field Tilt %",
+        ppda: "PPDA",
+        youthU23Heading: "U23 Youth Indicators",
+        u23MinutesPct: "U23 min %",
+        u23LocalMinutesPct: "Local QAT U23 %",
+        similarityHeading: "Positional Similarity",
+        styleMatch: "Style",
+        levelMatch: "Level",
+      },
+      youthExport: {
+        button: "Export PNG",
+        eyebrow: "U23 & LOCAL QAT OBSERVATORY · 2026-2027",
+        title: "U23 & Qatari Local Minutes Observatory",
+      },
+      teamOfSeason: {
+        eyebrow: "Best XI",
+        heading: "QSL Team of the Season (Best XI)",
+        subheading: "Top 11 qualified players (1 GK, 4 DEF, 3 MID, 3 FWD, 180+ minutes) ranked by average rating.",
+        exportButton: "Export Best XI PNG",
+        cardEyebrow: "TEAM OF THE SEASON · DOHA BANK STARS LEAGUE",
+        cardTitle: "QSL Season Best XI",
+        formationLabel: "Formation",
+        avgRatingLabel: "XI Avg. Rating",
+        localQatLabel: "Local QAT",
+        qualifiedNote: "Qualified players: 180+ min · Ranked by average rating",
+        empty: "Not enough qualified players to build a full Best XI.",
+      },
+    },
   },
 
   fr: {
@@ -3660,6 +3834,64 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         starterTag: "Titul.",
         subTag: "Remp.",
         empty: "Aucune feuille de match disponible pour ce joueur.",
+      },
+    },
+    studio: {
+      modal: {
+        title: "Studio d'export PNG",
+        openPreviewButton: "Aperçu & Exporter PNG",
+        closeLabel: "Fermer",
+        langLabel: "Langue d'export",
+        formatLabel: "Format",
+        bgLabel: "Fond",
+        bgPaper: "Fond Papier",
+        bgTransparent: "Incrustation TV (Transparent)",
+        downloadHd: "Télécharger PNG HD",
+        downloading: "Export...",
+        exportReady: "Export prêt",
+        exportError: "Échec de l'export. Réessayez.",
+        downloadAgain: "Télécharger à nouveau",
+        transparentHint: "Fond transparent avec panneaux lisibles, prêt pour un flux vidéo TV.",
+      },
+      match: {
+        sqxgLabel: "sqxG",
+        fieldTiltLabel: "Field Tilt",
+        mvpLabel: "MVP du match",
+        formationsTitle: "Schémas tactiques",
+        sqxgUnavailable: "sqxG indisponible pour ce match",
+      },
+      compare: {
+        forecastHeading: "Projections Monte Carlo",
+        projectedPts: "Pts projetés",
+        titleProb: "Prob. Titre",
+        fdrNext5: "Calendrier (FDR)",
+        pressingTerritory: "Pressing & Territoire",
+        fieldTilt: "Field Tilt %",
+        ppda: "PPDA",
+        youthU23Heading: "Indicateurs Jeunes U23",
+        u23MinutesPct: "Min. U23 %",
+        u23LocalMinutesPct: "Locaux QAT U23 %",
+        similarityHeading: "Similarité statistique au poste",
+        styleMatch: "Style",
+        levelMatch: "Niveau",
+      },
+      youthExport: {
+        button: "Exporter PNG",
+        eyebrow: "OBSERVATOIRE U23 & LOCAUX · 2026-2027",
+        title: "Observatoire U23 & Locaux QAT",
+      },
+      teamOfSeason: {
+        eyebrow: "Équipe-type",
+        heading: "Équipe-type QSL (XI de la saison)",
+        subheading: "Meilleur onze qualifié (1 GK, 4 DEF, 3 MID, 3 FWD, 180 min minimum) classé par note moyenne.",
+        exportButton: "Exporter XI de la saison PNG",
+        cardEyebrow: "ÉQUIPE-TYPE DE LA SAISON · DOHA BANK STARS LEAGUE",
+        cardTitle: "XI de la saison QSL",
+        formationLabel: "Système",
+        avgRatingLabel: "Note moy. XI",
+        localQatLabel: "Locaux QAT",
+        qualifiedNote: "Joueurs qualifiés : 180 min minimum · Classés par note moyenne",
+        empty: "Données insuffisantes pour établir un XI complet.",
       },
     },
   },

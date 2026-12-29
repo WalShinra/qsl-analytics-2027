@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { BidiNum } from "@/components/BidiNum";
 import { ClubCrest } from "@/components/ClubCrest";
 import { useLanguage } from "@/components/LanguageProvider";
+import { ExportPreviewModal } from "@/components/studio/ExportPreviewModal";
+import { YouthObservatoryCanvas } from "@/components/studio/YouthObservatoryCanvas";
 import {
   formatDecimal,
   formatPercent,
@@ -15,11 +17,14 @@ import type { ClubProfile, LeagueYouthSummary } from "@/lib/types";
 export function YouthObservatorySection({
   clubs,
   summary,
+  roundsCompleted,
 }: {
   clubs: readonly ClubProfile[];
   summary: LeagueYouthSummary | null | undefined;
+  roundsCompleted?: number | null;
 }) {
   const { locale, t } = useLanguage();
+  const [exportOpen, setExportOpen] = useState(false);
   const y = t.dashboard.youthObservatory;
 
   const sortedClubs = useMemo(() => {
@@ -42,16 +47,26 @@ export function YouthObservatorySection({
       aria-labelledby="youth-observatory-heading"
       className="min-w-0 space-y-5 border-t border-[var(--border-subtle)] pt-8"
     >
-      <div className="space-y-1">
-        <h2
-          id="youth-observatory-heading"
-          className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1">
+          <h2
+            id="youth-observatory-heading"
+            className="font-editorial text-xl font-semibold text-[var(--text-primary)]"
+          >
+            {y.heading}
+          </h2>
+          <p className="max-w-[70ch] text-xs text-[var(--text-secondary)]">
+            {y.subheading}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setExportOpen(true)}
+          className="inline-flex min-h-9 shrink-0 items-center justify-center self-start rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold whitespace-nowrap text-[var(--accent-maroon)] transition-colors hover:bg-[var(--accent-maroon)] hover:text-white sm:self-end"
         >
-          {y.heading}
-        </h2>
-        <p className="max-w-[70ch] text-xs text-[var(--text-secondary)]">
-          {y.subheading}
-        </p>
+          {t.studio.youthExport.button}
+        </button>
       </div>
 
       {/* Horizontal 4-item editorial ledger (no KPI card boxes) */}
@@ -259,6 +274,28 @@ export function YouthObservatorySection({
           </tbody>
         </table>
       </div>
+
+      <ExportPreviewModal
+        open={exportOpen}
+        onClose={() => setExportOpen(false)}
+        title={`${t.studio.modal.title} · ${y.heading}`}
+        kind="youth"
+        slug="u23-locals-observatory-2026-27"
+        availablePresets={["social", "broadcast"]}
+        initialPreset="social"
+        previewAlt={y.heading}
+        renderCanvas={({ ref, locale: exportLang, preset, backgroundMode }) => (
+          <YouthObservatoryCanvas
+            ref={ref}
+            clubs={sortedClubs}
+            summary={summary}
+            locale={exportLang}
+            preset={preset}
+            roundsCompleted={roundsCompleted}
+            backgroundMode={backgroundMode}
+          />
+        )}
+      />
     </section>
   );
 }
