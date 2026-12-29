@@ -19,7 +19,11 @@ import {
   formatPercent,
   getLocalizedText,
 } from "@/lib/format";
-import type { LocalizedText, MatchCard } from "@/lib/types";
+import type {
+  LeagueTacticalAverages,
+  LocalizedText,
+  MatchCard,
+} from "@/lib/types";
 
 export interface MatchNavOption {
   match_id: string;
@@ -34,9 +38,11 @@ export interface MatchNavOption {
 export function MatchStudioClient({
   match,
   allMatches,
+  leagueAverages = null,
 }: {
   match: MatchCard | null;
   allMatches: MatchNavOption[];
+  leagueAverages?: LeagueTacticalAverages | null;
 }) {
   const { locale, t } = useLanguage();
   const router = useRouter();
@@ -407,6 +413,7 @@ export function MatchStudioClient({
                 match={match}
                 format={preset}
                 locale={locale}
+                leagueAverages={leagueAverages}
               />
             )}
           </ExportStage>
@@ -438,6 +445,7 @@ export function MatchStudioClient({
                 format={exportPreset}
                 locale={exportLang}
                 backgroundMode={backgroundMode}
+                leagueAverages={leagueAverages}
               />
             )
           }

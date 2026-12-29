@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MatchStudioClient } from "@/components/MatchStudioClient";
-import { loadMatches } from "@/lib/load-data";
+import { loadClubs, loadMatches } from "@/lib/load-data";
 
 export const dynamicParams = false;
 
@@ -43,6 +43,7 @@ export default async function MatchPage({
 }) {
   const { id } = await params;
   const matchesData = loadMatches();
+  const leagueAverages = loadClubs().league_averages ?? null;
 
   const match = matchesData.matches.find((m) => m.match_id === id) ?? null;
   const allMatches = matchesData.matches.map((m) => ({
@@ -58,5 +59,11 @@ export default async function MatchPage({
         : "N/A",
   }));
 
-  return <MatchStudioClient match={match} allMatches={allMatches} />;
+  return (
+    <MatchStudioClient
+      match={match}
+      allMatches={allMatches}
+      leagueAverages={leagueAverages}
+    />
+  );
 }

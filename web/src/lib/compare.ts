@@ -1,9 +1,11 @@
 import type {
   ClubBenchImpact,
+  ClubMatchTrendPoint,
   ClubRef,
   ClubsOutput,
   GoalIntervalBucket,
   IntervalLabel,
+  LeagueTacticalAverages,
   Locale,
   LocalizedText,
   MatchResultCode,
@@ -35,11 +37,13 @@ export interface CompareClubTacticalVM {
   passesFinalThirdPerMatch: number | null;
   fieldTiltPct: number | null;
   ppdaProxy: number | null;
+  xgForPerMatch?: number | null;
 }
 
 export interface CompareClubForecastVM {
   projected_points_mean: number;
   title_prob_pct: number;
+  top3_prob_pct?: number | null;
   fdr_next_5: number | null;
 }
 
@@ -78,6 +82,7 @@ export interface CompareClubVM {
   homeAway: CompareClubHomeAwayVM | null;
   forecast: CompareClubForecastVM | null;
   youth: CompareClubYouthVM | null;
+  matchTrend?: ClubMatchTrendPoint[];
   topPlayers: PlayerStat[];
 }
 
@@ -87,6 +92,7 @@ export interface CompareDataset {
   roundsProcessed: number;
   clubs: CompareClubVM[];
   players?: PlayerStat[];
+  leagueAverages?: LeagueTacticalAverages | null;
 }
 
 export function compareClubToRef(club: CompareClubVM): ClubRef {
@@ -182,6 +188,11 @@ export function buildCompareDataset(
     const fieldTiltPct =
       tac?.field_tilt_pct ?? profile?.field_tilt_pct ?? null;
     const ppdaProxy = tac?.ppda_proxy ?? profile?.ppda_proxy ?? null;
+    const xgForPerMatch =
+      profile?.xg_for_per_match ??
+      (row.xg_for !== null && row.xg_matches_played > 0
+        ? row.xg_for / row.xg_matches_played
+        : null);
 
     return {
       club_id: row.club_id,
@@ -234,6 +245,7 @@ export function buildCompareDataset(
         passesFinalThirdPerMatch,
         fieldTiltPct,
         ppdaProxy,
+        xgForPerMatch,
       },
       homeAway: split
         ? {
@@ -247,6 +259,7 @@ export function buildCompareDataset(
         ? {
             projected_points_mean: fc.projected_points_mean,
             title_prob_pct: fc.title_prob_pct,
+            top3_prob_pct: fc.top3_prob_pct ?? null,
             fdr_next_5: fc.fdr_next_5 ?? null,
           }
         : null,
@@ -257,6 +270,7 @@ export function buildCompareDataset(
             avgSquadAge: yd.avg_squad_age ?? null,
           }
         : null,
+      matchTrend: profile?.match_trend ?? [],
       topPlayers: selectTopDecisivePlayers(clubPlayers, 2),
     };
   });
@@ -286,6 +300,7 @@ export function buildCompareDataset(
     roundsProcessed: completedRounds,
     clubs: clubVMs,
     players: sortedPlayers,
+    leagueAverages: clubs.league_averages ?? null,
   };
 }
 

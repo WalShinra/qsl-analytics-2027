@@ -126,11 +126,11 @@ export const LineupCanvas = forwardRef<HTMLDivElement, LineupCanvasProps>(
     const roundEyebrow = (
       <>
         {t.common.round}{" "}
-        <IsoNum style={{ color: STUDIO_COLORS.maroon }}>
+        <IsoNum style={{ color: "#FFFFFF" }}>
           {match.round_number}
         </IsoNum>
         {" · "}
-        <IsoNum style={{ color: STUDIO_COLORS.maroon }}>
+        <IsoNum style={{ color: "#FFFFFF" }}>
           {t.brand.seasonBadge}
         </IsoNum>
       </>

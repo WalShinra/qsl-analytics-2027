@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { ClubCrest } from "@/components/ClubCrest";
 import { PizzaChartSvg } from "@/components/PizzaChart";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
+import { PlayerHeatmapPitchSvg } from "@/components/PlayerHeatmap";
 import {
   AutoInsightBanner,
   CanvasFooter,
@@ -285,6 +286,7 @@ export const PlayerCardCanvas = forwardRef<
   const isArabic = locale === "ar";
   const t = DICTIONARIES[locale];
   const ce = t.player.cardExport;
+  const hm = t.player.heatmap;
   const theme = getStudioSurfaceTheme(backgroundMode);
   const bodyFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.latin;
   const displayFont = isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.serif;
@@ -316,6 +318,19 @@ export const PlayerCardCanvas = forwardRef<
     0,
   );
   const footerLeft = formatSeasonRoundFooter(locale, maxRound > 0 ? maxRound : null);
+
+  const heatmap = player.heatmap ?? null;
+  const hasHeatmap =
+    Boolean(heatmap?.available) &&
+    Array.isArray(heatmap?.zones) &&
+    heatmap!.zones.length === 15;
+  const corridorNames = [
+    hm.corridorLeft,
+    hm.corridorCenter,
+    hm.corridorRight,
+  ] as const;
+  const primaryRow = heatmap?.primary_zone_row ?? 1;
+  const primaryCol = heatmap?.primary_zone_col ?? 2;
 
   // 5 advanced stats block (for outfield: NPG/90, Shot conversion %, Dribbles/90, Interceptions/90, Pass accuracy %)
   const advancedFiveStats: Array<{ label: string; value: string; accent?: boolean }> =
@@ -422,6 +437,21 @@ export const PlayerCardCanvas = forwardRef<
           },
         ];
 
+  const heroSecondaryLabel =
+    posGroup === "GK" ? t.player.gkPizza.axes.save_pct : t.compare.rows.giShort;
+  const heroSecondaryValue =
+    posGroup === "GK"
+      ? player.save_pct != null
+        ? formatPercent(player.save_pct, 1)
+        : na
+      : String(player.goal_involvements);
+  const heroSecondarySub =
+    posGroup === "GK"
+      ? player.clean_sheets != null
+        ? `${player.clean_sheets} CS`
+        : `${player.starts} XI`
+      : `${player.goals}${t.compare.rows.goalsShort} · ${player.assists}${t.compare.rows.assistsShort}`;
+
   return (
     <div
       ref={ref}
@@ -435,13 +465,13 @@ export const PlayerCardCanvas = forwardRef<
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "30px 48px",
-        gap: "14px",
+        padding: "26px 42px",
+        gap: "12px",
         fontFamily: bodyFont,
         backgroundColor: theme.rootBg,
         color: STUDIO_COLORS.ink,
         boxSizing: "border-box",
-        borderTop: `6px solid ${STUDIO_COLORS.maroon}`,
+        borderTop: `4px solid ${STUDIO_COLORS.maroon}`,
         borderLeft: theme.isTransparent ? theme.rootBorder : undefined,
         borderRight: theme.isTransparent ? theme.rootBorder : undefined,
         borderBottom: theme.isTransparent ? theme.rootBorder : undefined,
@@ -453,32 +483,32 @@ export const PlayerCardCanvas = forwardRef<
         <CanvasHeader
           eyebrow={ce.eyebrow}
           endLabel={
-            <IsoNum style={{ color: STUDIO_COLORS.muted }}>
+            <IsoNum style={{ color: "#FAF8F5" }}>
               {t.brand.seasonBadge}
             </IsoNum>
           }
           isArabic={isArabic}
-          fontSize={17}
+          fontSize={16.5}
           paddingBottom={8}
           transparent={theme.isTransparent}
         />
         <AutoInsightBanner
           text={autoInsight}
           isArabic={isArabic}
-          fontSize={17}
+          fontSize={16.5}
           compact
           transparent={theme.isTransparent}
         />
       </div>
 
-      {/* Player Identity Masthead */}
+      {/* Player Identity Masthead + 2 Hero KPIs (Avg Rating & G+A / Save %) */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "20px",
-          padding: theme.isTransparent ? "14px 16px" : "0 0 14px 0",
+          gap: "18px",
+          padding: theme.isTransparent ? "12px 16px" : "0 0 12px 0",
           borderRadius: theme.isTransparent ? "2px" : undefined,
           backgroundColor: theme.isTransparent ? theme.panelBg : "transparent",
           border: theme.isTransparent ? theme.panelBorder : "none",
@@ -491,7 +521,7 @@ export const PlayerCardCanvas = forwardRef<
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "18px",
+            gap: "16px",
             minWidth: 0,
           }}
         >
@@ -500,21 +530,21 @@ export const PlayerCardCanvas = forwardRef<
             nameAr={player.name_ar}
             photoUrl={player.photo_url}
             locale={locale}
-            size={82}
+            size={78}
             category={player.category}
           />
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "6px",
+              gap: "5px",
               minWidth: 0,
             }}
           >
             <div
               style={{
                 fontFamily: displayFont,
-                fontSize: `${getAdaptiveFontSize(displayName, 42, 26, 16)}px`,
+                fontSize: `${getAdaptiveFontSize(displayName, 38, 24, 15)}px`,
                 fontWeight: isArabic ? 700 : 600,
                 letterSpacing: isArabic ? "0px" : "-0.02em",
                 lineHeight: 1.08,
@@ -530,8 +560,8 @@ export const PlayerCardCanvas = forwardRef<
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
-                gap: "10px",
-                fontSize: "18px",
+                gap: "8px",
+                fontSize: "16.5px",
                 color: STUDIO_COLORS.muted,
                 fontWeight: 600,
               }}
@@ -540,14 +570,14 @@ export const PlayerCardCanvas = forwardRef<
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
-                  gap: "7px",
+                  gap: "6px",
                   color: STUDIO_COLORS.ink,
                 }}
               >
                 <ClubCrest
                   club={club}
                   locale={locale}
-                  size={24}
+                  size={22}
                   framed={false}
                   decorative
                 />
@@ -557,7 +587,7 @@ export const PlayerCardCanvas = forwardRef<
               <span
                 style={{
                   fontFamily: isArabic ? STUDIO_FONTS.arabic : STUDIO_FONTS.mono,
-                  fontSize: "16px",
+                  fontSize: "15px",
                   fontWeight: 700,
                   color: STUDIO_COLORS.ink,
                 }}
@@ -566,9 +596,9 @@ export const PlayerCardCanvas = forwardRef<
               </span>
               <span
                 style={{
-                  padding: "2px 9px",
+                  padding: "2px 8px",
                   borderRadius: "2px",
-                  fontSize: "14px",
+                  fontSize: "13px",
                   fontWeight: 700,
                   ...categoryBadgeStyle(player.category),
                 }}
@@ -578,7 +608,7 @@ export const PlayerCardCanvas = forwardRef<
               {player.age !== null && player.age !== undefined ? (
                 <>
                   <span style={{ color: STUDIO_COLORS.borderStrong }}>·</span>
-                  <span style={{ fontSize: "16px", color: STUDIO_COLORS.muted }}>
+                  <span style={{ fontSize: "15px", color: STUDIO_COLORS.muted }}>
                     <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
                       {player.age}
                     </IsoNum>{" "}
@@ -587,90 +617,144 @@ export const PlayerCardCanvas = forwardRef<
                 </>
               ) : null}
             </div>
+
+            <div style={{ fontSize: "13.5px", color: STUDIO_COLORS.muted }}>
+              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                {player.minutes_played}
+              </IsoNum>{" "}
+              {t.player.ratingTrend.minutesShort} ·{" "}
+              <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
+                {player.matches_played}
+              </IsoNum>{" "}
+              {t.player.matchesLabel}
+            </div>
           </div>
         </div>
 
-        {/* Rating + Minutes right ledger */}
+        {/* 2 Large Hero KPIs: Avg Rating + G+A (or GK Save %) */}
         <div
+          data-testid="player-hero-kpis"
           style={{
             display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-            gap: "4px",
+            alignItems: "stretch",
+            gap: "16px",
             flexShrink: 0,
-            paddingInlineStart: "20px",
+            paddingInlineStart: "18px",
             borderInlineStart: `2px solid ${STUDIO_COLORS.maroon}`,
           }}
         >
-          <span
+          <div
             style={{
-              fontSize: "13px",
-              fontWeight: 600,
-              color: STUDIO_COLORS.muted,
-              textTransform: isArabic ? "none" : "uppercase",
-              letterSpacing: isArabic ? "0px" : "0.06em",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              justifyContent: "center",
+              gap: "3px",
             }}
           >
-            {t.player.ratingLabel}
-          </span>
-          <IsoNum
+            <span
+              style={{
+                fontSize: "12px",
+                fontWeight: 700,
+                color: STUDIO_COLORS.muted,
+                textTransform: isArabic ? "none" : "uppercase",
+                letterSpacing: isArabic ? "0px" : "0.06em",
+              }}
+            >
+              {t.player.ratingLabel}
+            </span>
+            <IsoNum
+              style={{
+                fontSize: "48px",
+                fontWeight: 700,
+                color: STUDIO_COLORS.maroon,
+                lineHeight: 0.96,
+              }}
+            >
+              {player.avg_rating !== null && player.avg_rating !== undefined
+                ? formatDecimal(player.avg_rating, 2)
+                : na}
+            </IsoNum>
+          </div>
+
+          <div
             style={{
-              fontSize: "44px",
-              fontWeight: 700,
-              color: STUDIO_COLORS.maroon,
-              lineHeight: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              justifyContent: "center",
+              gap: "3px",
+              paddingInlineStart: "16px",
+              borderInlineStart: `1px solid ${STUDIO_COLORS.borderStrong}`,
             }}
           >
-            {player.avg_rating !== null && player.avg_rating !== undefined
-              ? formatDecimal(player.avg_rating, 2)
-              : na}
-          </IsoNum>
-          <span style={{ fontSize: "15px", color: STUDIO_COLORS.muted }}>
-            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
-              {player.minutes_played}
-            </IsoNum>{" "}
-            {t.player.ratingTrend.minutesShort} ·{" "}
-            <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.ink }}>
-              {player.matches_played}
-            </IsoNum>{" "}
-            {t.player.matchesLabel}
-          </span>
+            <span
+              style={{
+                fontSize: "12px",
+                fontWeight: 700,
+                color: STUDIO_COLORS.muted,
+                textTransform: isArabic ? "none" : "uppercase",
+                letterSpacing: isArabic ? "0px" : "0.06em",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {heroSecondaryLabel}
+            </span>
+            <IsoNum
+              style={{
+                fontSize: posGroup === "GK" ? "38px" : "48px",
+                fontWeight: 700,
+                color: STUDIO_COLORS.ink,
+                lineHeight: 0.96,
+              }}
+            >
+              {heroSecondaryValue}
+            </IsoNum>
+            <IsoNum
+              style={{
+                fontSize: "12.5px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.sand,
+              }}
+            >
+              {heroSecondarySub}
+            </IsoNum>
+          </div>
         </div>
       </div>
 
-      {/* Main Middle Grid: 7-Axis Radar (Outfield or GK) | 5 Advanced Stats + Rating Sparkline */}
+      {/* Row 1 (Visual Centerpiece): 7-Axis Radar (Left) | 15-Zone Tactical Activity Map (Right) */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1.16fr 0.84fr",
+          gridTemplateColumns: "1.06fr 0.94fr",
           gap: "0px",
-          flex: 1,
           minHeight: 0,
         }}
       >
-        {/* Left: Pizza Chart / Goalkeeper 7-Axis Radar */}
+        {/* Left: 7-Axis Pizza / GK Radar */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            paddingInlineEnd: "24px",
+            paddingInlineEnd: "18px",
             borderInlineEnd: `1px solid ${STUDIO_COLORS.border}`,
             minWidth: 0,
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
             <div
               style={{
                 fontFamily: displayFont,
-                fontSize: "21px",
+                fontSize: "19px",
                 fontWeight: 600,
                 color: STUDIO_COLORS.ink,
               }}
             >
               {pizzaHeading}
             </div>
-            <div style={{ fontSize: "13.5px", color: STUDIO_COLORS.muted }}>
+            <div style={{ fontSize: "12.5px", color: STUDIO_COLORS.muted }}>
               {showRadar
                 ? t.player.pizza.subheading.replace("{count}", String(cohortSize))
                 : scoutingState === "gk"
@@ -692,11 +776,13 @@ export const PlayerCardCanvas = forwardRef<
             {showRadar ? (
               <div
                 style={{
-                  width: "524px",
+                  width: "476px",
                   border: theme.panelBorder,
                   borderRadius: "2px",
-                  backgroundColor: theme.isTransparent ? theme.panelBg : STUDIO_COLORS.paper,
-                  padding: "6px",
+                  backgroundColor: theme.isTransparent
+                    ? theme.panelBg
+                    : STUDIO_COLORS.paper,
+                  padding: "4px",
                 }}
               >
                 <PizzaChartSvg
@@ -704,8 +790,8 @@ export const PlayerCardCanvas = forwardRef<
                   locale={locale}
                   ariaLabel={pizzaHeading}
                   exportMode
-                  width={510}
-                  height={438}
+                  width={466}
+                  height={390}
                 />
               </div>
             ) : (
@@ -715,9 +801,9 @@ export const PlayerCardCanvas = forwardRef<
                   border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
                   borderRadius: "2px",
                   backgroundColor: theme.panelBg,
-                  padding: "44px 24px",
+                  padding: "36px 20px",
                   textAlign: "center",
-                  fontSize: "18px",
+                  fontSize: "16px",
                   color: STUDIO_COLORS.muted,
                 }}
               >
@@ -729,18 +815,337 @@ export const PlayerCardCanvas = forwardRef<
           </div>
         </div>
 
-        {/* Right: Headline 3-stat strip + 5 Advanced Stats + Rating Regularity Curve */}
+        {/* Right: 15-Zone Tactical Activity Map (AR/EN/FR localized) */}
+        <div
+          data-testid="player-card-heatmap"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: "8px",
+            paddingInlineStart: "18px",
+            minWidth: 0,
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+            <div
+              style={{
+                fontFamily: displayFont,
+                fontSize: "19px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.ink,
+              }}
+            >
+              {hm.heading}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "8px",
+                fontSize: "12px",
+                color: STUDIO_COLORS.muted,
+              }}
+            >
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <span>{hm.attackDirection}</span>
+                <span
+                  dir="ltr"
+                  style={{ fontFamily: STUDIO_FONTS.mono, color: STUDIO_COLORS.maroon }}
+                >
+                  →
+                </span>
+              </span>
+              {hasHeatmap ? (
+                <span style={{ fontWeight: 700, color: STUDIO_COLORS.maroon }}>
+                  {corridorNames[primaryRow]} · {hm.cols[primaryCol]}
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          {hasHeatmap && heatmap ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+                flex: 1,
+                justifyContent: "center",
+              }}
+            >
+              <div
+                dir="ltr"
+                style={{
+                  border: theme.panelBorder,
+                  borderRadius: "2px",
+                  backgroundColor: theme.panelBg,
+                  padding: "6px",
+                }}
+              >
+                <PlayerHeatmapPitchSvg
+                  heatmap={heatmap}
+                  ariaLabel={hm.pitchAria}
+                  compact
+                />
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(5, 1fr)",
+                    marginTop: "5px",
+                    textAlign: "center",
+                    fontSize: "10.5px",
+                    fontWeight: 600,
+                    color: STUDIO_COLORS.muted,
+                  }}
+                >
+                  {hm.cols.map((colLabel, i) => (
+                    <span
+                      key={`card-hm-col-${i}`}
+                      dir={isArabic ? "rtl" : "ltr"}
+                      style={{
+                        color:
+                          i === primaryCol
+                            ? STUDIO_COLORS.maroon
+                            : STUDIO_COLORS.muted,
+                        fontWeight: i === primaryCol ? 700 : 600,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {colLabel}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Compact Corridor & Thirds Summary Strip */}
+              {heatmap.corridor_shares && heatmap.third_shares ? (
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: "10px",
+                    padding: "8px 10px",
+                    borderRadius: "2px",
+                    border: theme.panelBorder,
+                    backgroundColor: theme.panelBg,
+                    fontSize: "11.5px",
+                  }}
+                >
+                  <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+                    <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                      {hm.corridorsHeading}
+                    </span>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                        color: STUDIO_COLORS.ink,
+                      }}
+                    >
+                      <span>{hm.corridorLeft}</span>
+                      <IsoNum style={{ fontWeight: 700 }}>
+                        {formatPercent(heatmap.corridor_shares.left_pct, 0)}
+                      </IsoNum>
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                        color: STUDIO_COLORS.ink,
+                      }}
+                    >
+                      <span>{hm.corridorCenter}</span>
+                      <IsoNum style={{ fontWeight: 700 }}>
+                        {formatPercent(heatmap.corridor_shares.center_pct, 0)}
+                      </IsoNum>
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                        color: STUDIO_COLORS.ink,
+                      }}
+                    >
+                      <span>{hm.corridorRight}</span>
+                      <IsoNum style={{ fontWeight: 700 }}>
+                        {formatPercent(heatmap.corridor_shares.right_pct, 0)}
+                      </IsoNum>
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "3px",
+                      paddingInlineStart: "10px",
+                      borderInlineStart: `1px solid ${STUDIO_COLORS.border}`,
+                    }}
+                  >
+                    <span style={{ fontWeight: 700, color: STUDIO_COLORS.muted }}>
+                      {hm.thirdsHeading}
+                    </span>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                        color: STUDIO_COLORS.ink,
+                      }}
+                    >
+                      <span>{hm.thirdAttacking}</span>
+                      <IsoNum style={{ fontWeight: 700, color: STUDIO_COLORS.maroon }}>
+                        {formatPercent(heatmap.third_shares.attacking_pct, 0)}
+                      </IsoNum>
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                        color: STUDIO_COLORS.ink,
+                      }}
+                    >
+                      <span>{hm.thirdMiddle}</span>
+                      <IsoNum style={{ fontWeight: 700 }}>
+                        {formatPercent(heatmap.third_shares.middle_pct, 0)}
+                      </IsoNum>
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                        color: STUDIO_COLORS.ink,
+                      }}
+                    >
+                      <span>{hm.thirdDefensive}</span>
+                      <IsoNum style={{ fontWeight: 700 }}>
+                        {formatPercent(heatmap.third_shares.defensive_pct, 0)}
+                      </IsoNum>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <div
+              style={{
+                flex: 1,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                border: `1px dashed ${STUDIO_COLORS.borderStrong}`,
+                borderRadius: "2px",
+                backgroundColor: theme.panelBg,
+                padding: "24px 16px",
+                textAlign: "center",
+                fontSize: "14px",
+                color: STUDIO_COLORS.muted,
+              }}
+            >
+              {hm.empty}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Row 2: 5 Advanced Stats (Left) | Season Output Strip + Rating Regularity Curve (Right) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1.02fr 0.98fr",
+          gap: "0px",
+          paddingTop: "10px",
+          borderTop: `1px solid ${STUDIO_COLORS.border}`,
+        }}
+      >
+        {/* Left: 5 Advanced Stats Ledger */}
+        <div
+          style={{
+            paddingInlineEnd: "18px",
+            borderInlineEnd: `1px solid ${STUDIO_COLORS.border}`,
+            minWidth: 0,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: displayFont,
+              fontSize: "18px",
+              fontWeight: 600,
+              color: STUDIO_COLORS.ink,
+              marginBottom: "6px",
+            }}
+          >
+            {t.player.detailedStats.heading}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              borderTop: `1.5px solid ${STUDIO_COLORS.ink}`,
+              borderBottom: `1px solid ${STUDIO_COLORS.border}`,
+              borderLeft: theme.isTransparent ? theme.panelBorder : undefined,
+              borderRight: theme.isTransparent ? theme.panelBorder : undefined,
+              backgroundColor: theme.panelBg,
+            }}
+          >
+            {advancedFiveStats.map((stat, idx) => (
+              <div
+                key={stat.label}
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  justifyContent: "space-between",
+                  gap: "10px",
+                  padding: "7px 12px",
+                  borderTop:
+                    idx === 0 ? "none" : `1px solid ${STUDIO_COLORS.border}`,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: 500,
+                    color: STUDIO_COLORS.muted,
+                  }}
+                >
+                  {stat.label}
+                </span>
+                <IsoNum
+                  style={{
+                    fontSize: "17px",
+                    fontWeight: 700,
+                    color: stat.accent
+                      ? STUDIO_COLORS.maroon
+                      : STUDIO_COLORS.ink,
+                  }}
+                >
+                  {stat.value}
+                </IsoNum>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Season Output Strip + Mini Rating Sparkline */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            gap: "12px",
-            paddingInlineStart: "24px",
+            gap: "8px",
+            paddingInlineStart: "18px",
             minWidth: 0,
           }}
         >
-          {/* Compact 3-column Season Output Strip */}
           <div
             style={{
               display: "grid",
@@ -754,21 +1159,27 @@ export const PlayerCardCanvas = forwardRef<
               <div
                 key={item.label}
                 style={{
-                  padding: "10px 8px",
+                  padding: "7px 6px",
                   textAlign: "center",
                   borderInlineStart:
                     idx === 0 ? "none" : `1px solid ${STUDIO_COLORS.border}`,
                 }}
               >
-                <div style={{ fontSize: "12px", color: STUDIO_COLORS.muted, fontWeight: 600 }}>
+                <div
+                  style={{
+                    fontSize: "11.5px",
+                    color: STUDIO_COLORS.muted,
+                    fontWeight: 600,
+                  }}
+                >
                   {item.label}
                 </div>
                 <IsoNum
                   style={{
-                    fontSize: "24px",
+                    fontSize: "22px",
                     fontWeight: 700,
                     color: item.accent ? STUDIO_COLORS.maroon : STUDIO_COLORS.ink,
-                    marginTop: "2px",
+                    marginTop: "1px",
                   }}
                 >
                   {item.value}
@@ -777,74 +1188,11 @@ export const PlayerCardCanvas = forwardRef<
             ))}
           </div>
 
-          {/* 5 Advanced Stats Ledger */}
-          <div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
             <div
               style={{
                 fontFamily: displayFont,
-                fontSize: "19px",
-                fontWeight: 600,
-                color: STUDIO_COLORS.ink,
-                marginBottom: "8px",
-              }}
-            >
-              {t.player.detailedStats.heading}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                borderTop: `1.5px solid ${STUDIO_COLORS.ink}`,
-                borderBottom: `1px solid ${STUDIO_COLORS.border}`,
-                borderLeft: theme.isTransparent ? theme.panelBorder : undefined,
-                borderRight: theme.isTransparent ? theme.panelBorder : undefined,
-                backgroundColor: theme.panelBg,
-              }}
-            >
-              {advancedFiveStats.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  style={{
-                    display: "flex",
-                    alignItems: "baseline",
-                    justifyContent: "space-between",
-                    gap: "10px",
-                    padding: "10px 14px",
-                    borderTop:
-                      idx === 0 ? "none" : `1px solid ${STUDIO_COLORS.border}`,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "14.5px",
-                      fontWeight: 500,
-                      color: STUDIO_COLORS.muted,
-                    }}
-                  >
-                    {stat.label}
-                  </span>
-                  <IsoNum
-                    style={{
-                      fontSize: "18px",
-                      fontWeight: 700,
-                      color: stat.accent
-                        ? STUDIO_COLORS.maroon
-                        : STUDIO_COLORS.ink,
-                    }}
-                  >
-                    {stat.value}
-                  </IsoNum>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Mini Rating Regularity Sparkline (J1-J12) */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <div
-              style={{
-                fontFamily: displayFont,
-                fontSize: "17px",
+                fontSize: "16.5px",
                 fontWeight: 600,
                 color: STUDIO_COLORS.ink,
               }}
@@ -864,13 +1212,13 @@ export const PlayerCardCanvas = forwardRef<
         </div>
       </div>
 
-      {/* Bottom Section: Top 2 Closest Profiles (Style % + Level %) */}
+      {/* Bottom Section: Top 2 Similar Profiles (Style % + Level %) */}
       <div
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "10px",
-          paddingTop: "12px",
+          gap: "8px",
+          paddingTop: "10px",
           borderTop: `1px solid ${STUDIO_COLORS.border}`,
         }}
       >

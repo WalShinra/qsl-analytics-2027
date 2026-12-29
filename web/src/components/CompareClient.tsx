@@ -482,6 +482,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
               roundsProcessed={dataset.roundsProcessed}
               preset={preset}
               locale={locale}
+              leagueAverages={dataset.leagueAverages}
             />
           </ExportStage>
 
@@ -511,6 +512,7 @@ export function CompareClient({ dataset }: { dataset: CompareDataset }) {
                 preset={exportPreset}
                 locale={exportLang}
                 backgroundMode={backgroundMode}
+                leagueAverages={dataset.leagueAverages}
               />
             )}
           />

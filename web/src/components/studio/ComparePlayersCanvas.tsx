@@ -190,17 +190,20 @@ function MiniHeatmapPitch({
             const op = Number((0.08 + 0.7 * Math.pow(ratio, 0.85)).toFixed(3));
             const highDensity = op >= 0.5 && accentColor === STUDIO_COLORS.maroon;
             const label = `${pct.toFixed(0)}%`;
-            const pillW = label.length >= 3 ? 34 : 28;
+            const pillW = label.length >= 3 ? 38 : 32;
             return (
               <g key={`mini-lbl-${idx}`}>
                 <rect
                   x={cx - pillW / 2}
-                  y={cy - 9}
+                  y={cy - 10}
                   width={pillW}
-                  height={18}
+                  height={20}
                   rx={2}
                   fill={highDensity ? STUDIO_COLORS.maroon : "#FFFFFF"}
-                  fillOpacity={0.92}
+                  fillOpacity={0.98}
+                  stroke={highDensity ? "#FFFFFF" : "#5E5552"}
+                  strokeOpacity={highDensity ? 0.75 : 0.72}
+                  strokeWidth={1.1}
                 />
                 <text
                   x={cx}
@@ -210,7 +213,7 @@ function MiniHeatmapPitch({
                   fill={highDensity ? "#FFFFFF" : STUDIO_COLORS.ink}
                   style={{
                     fontFamily: STUDIO_FONTS.mono,
-                    fontSize: "11px",
+                    fontSize: "12px",
                     fontWeight: 700,
                   }}
                 >
@@ -427,7 +430,7 @@ export const ComparePlayersCanvas = forwardRef<
         <CanvasHeader
           eyebrow={t.compare.playerCardEyebrow}
           endLabel={
-            <IsoNum style={{ color: STUDIO_COLORS.muted }}>
+            <IsoNum style={{ color: "#FAF8F5" }}>
               {t.brand.seasonBadge}
             </IsoNum>
           }

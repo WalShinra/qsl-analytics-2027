@@ -43,6 +43,9 @@ export function MirrorBar({
   barHeight = 8,
   maxScale,
   labelWidth,
+  leagueAvg,
+  leagueAvgLabel,
+  leagueAvgDisplay,
 }: {
   label: React.ReactNode;
   valueA: number | null;
@@ -57,28 +60,46 @@ export function MirrorBar({
   barHeight?: number;
   maxScale?: number;
   labelWidth?: number;
+  leagueAvg?: number | null;
+  leagueAvgLabel?: string;
+  leagueAvgDisplay?: string;
 }) {
-  const effectiveBarHeight = dense ? Math.min(barHeight, 6) : barHeight;
+  const effectiveBarHeight = dense ? Math.min(barHeight, 7) : barHeight;
   const valFontSize = dense ? 20 : compact ? 24 : 30;
   const lblFontSize = dense ? 14 : compact ? 17 : 19;
   const subFontSize = dense ? 13 : compact ? 15 : 17;
   const innerGap = dense ? 4 : compact ? 6 : 8;
   const available = valueA !== null && valueB !== null;
+  const hasBenchmark =
+    available &&
+    typeof leagueAvg === "number" &&
+    Number.isFinite(leagueAvg) &&
+    leagueAvg > 0;
   const total = available ? valueA + valueB : 0;
+  const benchMax = hasBenchmark
+    ? Math.max(valueA, valueB, leagueAvg, 0.01) * 1.18
+    : 1;
   const pctA = available
-    ? maxScale && maxScale > 0
-      ? Math.min(100, (valueA / maxScale) * 100)
-      : total > 0
-        ? (valueA / total) * 100
-        : 50
+    ? hasBenchmark
+      ? Math.min(100, (valueA / benchMax) * 100)
+      : maxScale && maxScale > 0
+        ? Math.min(100, (valueA / maxScale) * 100)
+        : total > 0
+          ? (valueA / total) * 100
+          : 50
     : 50;
   const pctB = available
-    ? maxScale && maxScale > 0
-      ? Math.min(100, (valueB / maxScale) * 100)
-      : total > 0
-        ? 100 - pctA
-        : 50
+    ? hasBenchmark
+      ? Math.min(100, (valueB / benchMax) * 100)
+      : maxScale && maxScale > 0
+        ? Math.min(100, (valueB / maxScale) * 100)
+        : total > 0
+          ? 100 - pctA
+          : 50
     : 50;
+  const avgPct = hasBenchmark
+    ? Math.min(96, Math.max(6, (leagueAvg / benchMax) * 100))
+    : 0;
 
   return (
     <div
@@ -129,25 +150,52 @@ export function MirrorBar({
           ) : null}
         </div>
 
-        <span
+        <div
           style={{
-            fontSize: `${lblFontSize}px`,
-            fontWeight: 600,
-            color: STUDIO_COLORS.muted,
-            letterSpacing:
-              isArabic || (typeof label === "string" && /sqxG|xPTS|PPDA/i.test(label))
-                ? "0px"
-                : "0.06em",
-            textTransform:
-              isArabic || (typeof label === "string" && /sqxG|xPTS|PPDA/i.test(label))
-                ? "none"
-                : "uppercase",
-            textAlign: "center",
-            whiteSpace: "nowrap",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "1px",
           }}
         >
-          {label}
-        </span>
+          <span
+            style={{
+              fontSize: `${lblFontSize}px`,
+              fontWeight: 600,
+              color: STUDIO_COLORS.muted,
+              letterSpacing:
+                isArabic ||
+                (typeof label === "string" && /sqxG|xPTS|PPDA/i.test(label))
+                  ? "0px"
+                  : "0.06em",
+              textTransform:
+                isArabic ||
+                (typeof label === "string" && /sqxG|xPTS|PPDA/i.test(label))
+                  ? "none"
+                  : "uppercase",
+              textAlign: "center",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {label}
+          </span>
+          {hasBenchmark && leagueAvgLabel ? (
+            <span
+              style={{
+                fontSize: "10.5px",
+                fontWeight: 600,
+                color: STUDIO_COLORS.muted,
+                whiteSpace: "nowrap",
+                lineHeight: 1.1,
+              }}
+            >
+              {leagueAvgLabel}{" "}
+              <IsoNum style={{ color: STUDIO_COLORS.ink, fontWeight: 700 }}>
+                {leagueAvgDisplay ?? String(leagueAvg)}
+              </IsoNum>
+            </span>
+          ) : null}
+        </div>
 
         <div
           style={{
@@ -182,45 +230,120 @@ export function MirrorBar({
       </div>
 
       {available ? (
-        <div
-          style={{
-            display: "flex",
-            width: "100%",
-            height: `${effectiveBarHeight}px`,
-            backgroundColor: STUDIO_COLORS.border,
-            gap: "2px",
-          }}
-        >
+        hasBenchmark ? (
           <div
             style={{
-              width: `${Math.max(valueA > 0 ? 3 : 0, pctA)}%`,
-              height: "100%",
-              backgroundColor: STUDIO_COLORS.maroon,
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "6px",
+              width: "100%",
+              paddingTop: "2px",
+              paddingBottom: "2px",
             }}
-          />
+          >
+            {/* Start team bar (grows outward from center seam) with QSL average vertical tick */}
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                height: `${effectiveBarHeight}px`,
+                backgroundColor: STUDIO_COLORS.border,
+                display: "flex",
+                justifyContent: "flex-end",
+              }}
+            >
+              <div
+                style={{
+                  width: `${Math.max(valueA > 0 ? 4 : 0, pctA)}%`,
+                  height: "100%",
+                  backgroundColor: STUDIO_COLORS.maroon,
+                }}
+              />
+              <div
+                data-benchmark="qsl-avg"
+                style={{
+                  position: "absolute",
+                  top: "-3px",
+                  bottom: "-3px",
+                  [isArabic ? "left" : "right"]: `${avgPct}%`,
+                  width: "2px",
+                  backgroundColor: STUDIO_COLORS.ink,
+                }}
+              />
+            </div>
+
+            {/* End team bar (grows outward from center seam) with QSL average vertical tick */}
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                height: `${effectiveBarHeight}px`,
+                backgroundColor: STUDIO_COLORS.border,
+                display: "flex",
+                justifyContent: "flex-start",
+              }}
+            >
+              <div
+                style={{
+                  width: `${Math.max(valueB > 0 ? 4 : 0, pctB)}%`,
+                  height: "100%",
+                  backgroundColor: STUDIO_COLORS.sand,
+                }}
+              />
+              <div
+                data-benchmark="qsl-avg"
+                style={{
+                  position: "absolute",
+                  top: "-3px",
+                  bottom: "-3px",
+                  [isArabic ? "right" : "left"]: `${avgPct}%`,
+                  width: "2px",
+                  backgroundColor: STUDIO_COLORS.ink,
+                }}
+              />
+            </div>
+          </div>
+        ) : (
           <div
             style={{
-              flex: 1,
               display: "flex",
-              justifyContent: "flex-end",
-              height: "100%",
+              width: "100%",
+              height: `${effectiveBarHeight}px`,
+              backgroundColor: STUDIO_COLORS.border,
+              gap: "2px",
             }}
           >
             <div
               style={{
-                width: `${
-                  maxScale
-                    ? Math.max(valueB > 0 ? 3 : 0, pctB)
-                    : valueB > 0
-                      ? 100
-                      : 0
-                }%`,
+                width: `${Math.max(valueA > 0 ? 3 : 0, pctA)}%`,
                 height: "100%",
-                backgroundColor: STUDIO_COLORS.sand,
+                backgroundColor: STUDIO_COLORS.maroon,
               }}
             />
+            <div
+              style={{
+                flex: 1,
+                display: "flex",
+                justifyContent: "flex-end",
+                height: "100%",
+              }}
+            >
+              <div
+                style={{
+                  width: `${
+                    maxScale
+                      ? Math.max(valueB > 0 ? 3 : 0, pctB)
+                      : valueB > 0
+                        ? 100
+                        : 0
+                  }%`,
+                  height: "100%",
+                  backgroundColor: STUDIO_COLORS.sand,
+                }}
+              />
+            </div>
           </div>
-        </div>
+        )
       ) : (
         <div
           style={{
@@ -386,28 +509,32 @@ export function CanvasHeader({
   paddingBottom?: number;
   transparent?: boolean;
 }) {
+  const verticalPad = paddingBottom <= 9 ? 10 : 12;
   return (
     <div
+      data-testid="canvas-header-band"
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         gap: "16px",
-        paddingBottom: transparent ? "10px" : `${paddingBottom}px`,
-        padding: transparent ? "10px 16px" : `0 0 ${paddingBottom}px 0`,
-        borderRadius: transparent ? "2px" : undefined,
-        backgroundColor: transparent ? "rgba(255, 255, 255, 0.94)" : "transparent",
-        border: transparent ? `1.5px solid ${STUDIO_COLORS.maroon}` : "none",
-        borderBottom: transparent
-          ? `1.5px solid ${STUDIO_COLORS.maroon}`
-          : `1px solid ${STUDIO_COLORS.border}`,
+        padding: `${verticalPad}px 18px`,
+        borderRadius: "2px",
+        backgroundColor: transparent
+          ? "rgba(138, 21, 56, 0.94)"
+          : STUDIO_COLORS.maroon,
+        border: transparent
+          ? `1.5px solid ${STUDIO_COLORS.sand}`
+          : "none",
+        borderBottom: `3px solid ${STUDIO_COLORS.sand}`,
+        color: "#FFFFFF",
       }}
     >
       <span
         style={{
           fontSize: `${fontSize}px`,
           fontWeight: 700,
-          color: STUDIO_COLORS.maroon,
+          color: "#FFFFFF",
           letterSpacing: isArabic ? "0px" : "0.06em",
           textTransform: isArabic ? "none" : "uppercase",
         }}
@@ -417,9 +544,9 @@ export function CanvasHeader({
       {endLabel ? (
         <span
           style={{
-            fontSize: `${Math.max(15, fontSize - 2)}px`,
+            fontSize: `${Math.max(14, fontSize - 2)}px`,
             fontWeight: 600,
-            color: STUDIO_COLORS.muted,
+            color: "#FAF8F5",
             letterSpacing: isArabic ? "0px" : "0.04em",
             textTransform: isArabic ? "none" : "uppercase",
             whiteSpace: "nowrap",

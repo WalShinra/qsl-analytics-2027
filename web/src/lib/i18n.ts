@@ -925,17 +925,25 @@ export interface Dictionary {
       sqxgLabel: string;
       fieldTiltLabel: string;
       mvpLabel: string;
+      topPerformersTitle: string;
       formationsTitle: string;
       sqxgUnavailable: string;
+      qslAvgShort: string;
     };
     compare: {
       forecastHeading: string;
       projectedPts: string;
       titleProb: string;
+      top3Prob: string;
       fdrNext5: string;
       pressingTerritory: string;
       fieldTilt: string;
       ppda: string;
+      sqxgTrendTitle: string;
+      sqxgPerMatch: string;
+      passesFinalThirdShort: string;
+      benchmarkHeading: string;
+      qslAvgShort: string;
       youthU23Heading: string;
       u23MinutesPct: string;
       u23LocalMinutesPct: string;
@@ -1839,7 +1847,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         downloadAgain: "تنزيل مجدداً",
         eyebrow: "بطاقة كشاف · دوري بنك الدوحة 2026-2027",
         keyStatsHeading: "أرقام بارزة",
-        similarHeading: "أقرب 3 ملفات في الدوري",
+        similarHeading: "أقرب ملفين مشابهين",
         goalsShort: "الأهداف",
         assistsShort: "الصناعة",
         giPer90: "أ+ص / 90",
@@ -1903,17 +1911,25 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         sqxgLabel: "sqxG",
         fieldTiltLabel: "الميل الميداني",
         mvpLabel: "أفضل لاعب في المباراة",
+        topPerformersTitle: "أفضل 3 لاعبين في المباراة",
         formationsTitle: "الرسوم التكتيكية",
         sqxgUnavailable: "بيانات sqxG غير متاحة لهذه المباراة",
+        qslAvgShort: "متوسط الدوري",
       },
       compare: {
         forecastHeading: "توقعات مونت كارلو",
         projectedPts: "النقاط المتوقعة",
         titleProb: "حظوظ اللقب",
+        top3Prob: "حظوظ التوب 3",
         fdrNext5: "صعوبة الجدول (FDR)",
         pressingTerritory: "الضغط والسيطرة الميدانية",
         fieldTilt: "الميل الميداني %",
         ppda: "PPDA",
+        sqxgTrendTitle: "مسار sqxG عبر الجولات",
+        sqxgPerMatch: "sqxG / مباراة",
+        passesFinalThirdShort: "تمريرات الثلث الأخير",
+        benchmarkHeading: "مقارنة مع متوسط الدوري",
+        qslAvgShort: "متوسط الدوري",
         youthU23Heading: "مؤشرات تحت 23 سنة",
         u23MinutesPct: "دقائق U23",
         u23LocalMinutesPct: "محليون QAT U23",
@@ -2816,7 +2832,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         downloadAgain: "Download again",
         eyebrow: "SCOUTING CARD · DOHA BANK STARS LEAGUE · 2026-2027",
         keyStatsHeading: "Key numbers",
-        similarHeading: "Top 3 similar profiles",
+        similarHeading: "Top 2 similar profiles",
         goalsShort: "Goals",
         assistsShort: "Assists",
         giPer90: "G+A / 90",
@@ -2880,17 +2896,25 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         sqxgLabel: "sqxG",
         fieldTiltLabel: "Field Tilt",
         mvpLabel: "Match MVP",
+        topPerformersTitle: "Top 3 match players",
         formationsTitle: "Tactical formations",
         sqxgUnavailable: "sqxG unavailable for this match",
+        qslAvgShort: "QSL Avg",
       },
       compare: {
         forecastHeading: "Monte Carlo Forecast",
         projectedPts: "Projected Pts",
         titleProb: "Title Prob.",
+        top3Prob: "Top 3 Prob.",
         fdrNext5: "Schedule (FDR)",
         pressingTerritory: "Pressing & Territory",
         fieldTilt: "Field Tilt %",
         ppda: "PPDA",
+        sqxgTrendTitle: "sqxG Trend by Round",
+        sqxgPerMatch: "sqxG / match",
+        passesFinalThirdShort: "Final-third passes",
+        benchmarkHeading: "QSL Benchmarks",
+        qslAvgShort: "QSL Avg",
         youthU23Heading: "U23 Youth Indicators",
         u23MinutesPct: "U23 min %",
         u23LocalMinutesPct: "Local QAT U23 %",
@@ -3793,7 +3817,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         downloadAgain: "Télécharger à nouveau",
         eyebrow: "FICHE SCOUTING · DOHA BANK STARS LEAGUE · 2026-2027",
         keyStatsHeading: "Chiffres clés",
-        similarHeading: "Top 3 profils similaires",
+        similarHeading: "Top 2 profils similaires",
         goalsShort: "Buts",
         assistsShort: "Passes D.",
         giPer90: "B+P / 90",
@@ -3857,17 +3881,25 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         sqxgLabel: "sqxG",
         fieldTiltLabel: "Field Tilt",
         mvpLabel: "MVP du match",
+        topPerformersTitle: "Top 3 joueurs du match",
         formationsTitle: "Schémas tactiques",
         sqxgUnavailable: "sqxG indisponible pour ce match",
+        qslAvgShort: "Moy. QSL",
       },
       compare: {
         forecastHeading: "Projections Monte Carlo",
         projectedPts: "Pts projetés",
         titleProb: "Prob. Titre",
+        top3Prob: "Prob. Top 3",
         fdrNext5: "Calendrier (FDR)",
         pressingTerritory: "Pressing & Territoire",
         fieldTilt: "Field Tilt %",
         ppda: "PPDA",
+        sqxgTrendTitle: "Courbe sqxG par journée",
+        sqxgPerMatch: "sqxG / match",
+        passesFinalThirdShort: "Passes dernier tiers",
+        benchmarkHeading: "Repères Moy. QSL",
+        qslAvgShort: "Moy. QSL",
         youthU23Heading: "Indicateurs Jeunes U23",
         u23MinutesPct: "Min. U23 %",
         u23LocalMinutesPct: "Locaux QAT U23 %",

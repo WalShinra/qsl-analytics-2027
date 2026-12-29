@@ -144,6 +144,19 @@ const MATCH_FIXTURE: MatchCard = {
           assists: 1,
           minutes_played: 90,
         },
+        {
+          player_id: "510001",
+          name: "Julien De Sart",
+          name_ar: "جوليان دي سارت",
+          category: "foreign",
+          jersey_number: 8,
+          position_line: 2,
+          field_side: 40,
+          rating: 7.9,
+          goals: 0,
+          assists: 1,
+          minutes_played: 90,
+        },
       ],
     },
     away: {
@@ -165,6 +178,17 @@ const MATCH_FIXTURE: MatchCard = {
       ],
     },
   },
+};
+
+const LEAGUE_AVERAGES_FIXTURE = {
+  xg_for_per_match: 1.82,
+  xg_against_per_match: 1.82,
+  avg_possession: 50.0,
+  passes_final_third_per_match: 73.85,
+  big_chances_per_match: 2.71,
+  field_tilt_pct: 49.8,
+  ppda_proxy: 10.14,
+  high_turnovers_per_match: 2.81,
 };
 
 function makePlayer(overrides: Partial<PlayerStat>): PlayerStat {
@@ -260,7 +284,7 @@ describe("PNG Export Studio Refonte", () => {
     vi.mocked(toPng).mockClear();
   });
 
-  it("ExportPreviewModal switches export language (AR/EN/FR) independently of page locale and exports transparent TV overlay at pixelRatio >= 2", async () => {
+  it("ExportPreviewModal switches export language (AR/EN/FR) independently of page locale, renders Top 3 match players + QSL avg ticks, and exports transparent TV overlay at pixelRatio >= 2", async () => {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, "fr");
     render(
       <LanguageProvider>
@@ -280,6 +304,7 @@ describe("PNG Export Studio Refonte", () => {
               format={preset}
               locale={locale}
               backgroundMode={backgroundMode}
+              leagueAverages={LEAGUE_AVERAGES_FIXTURE}
             />
           )}
         />
@@ -287,19 +312,28 @@ describe("PNG Export Studio Refonte", () => {
     );
 
     const modal = screen.getByTestId("export-preview-modal");
-    // Initially matches French page locale
-    expect(within(modal).getByText("sqxG")).toBeInTheDocument();
+    // Initially matches French page locale with burgundy header band, Top 3 performers, and Moy. QSL ticks
+    expect(within(modal).getAllByText("sqxG").length).toBeGreaterThanOrEqual(1);
     expect(within(modal).getByText("qsl-analytics-2027.pages.dev")).toBeInTheDocument();
     expect(within(modal).getByText("4-2-3-1")).toBeInTheDocument();
     expect(within(modal).getByText("4-3-3")).toBeInTheDocument();
-    expect(within(modal).getByText("MVP du match")).toBeInTheDocument();
+    expect(within(modal).getByText("Top 3 joueurs du match")).toBeInTheDocument();
+    const top3Box = within(modal).getByTestId("match-top3-players");
+    expect(top3Box).toHaveTextContent("Roger Guedes");
+    expect(top3Box).toHaveTextContent("Julien De Sart");
+    expect(top3Box).toHaveTextContent("Edmilson Junior");
+    expect(modal.querySelectorAll('[data-benchmark="qsl-avg"]').length).toBeGreaterThanOrEqual(6);
+    expect(within(modal).getByTestId("canvas-header-band")).toHaveStyle({
+      backgroundColor: "#8A1538",
+    });
 
     // Switch export language to AR without changing document direction
     fireEvent.click(within(modal).getByRole("radio", { name: /العربية/ }));
     expect(document.documentElement.dir).toBe("ltr");
     expect(within(modal).getAllByText("الريان").length).toBeGreaterThanOrEqual(1);
     expect(within(modal).getAllByText("روجر غيديس").length).toBeGreaterThanOrEqual(1);
-    expect(within(modal).getByText("sqxG")).toBeInTheDocument();
+    expect(within(modal).getByText("أفضل 3 لاعبين في المباراة")).toBeInTheDocument();
+    expect(within(modal).getAllByText("sqxG").length).toBeGreaterThanOrEqual(1);
 
     // Switch format to Broadcast and background to Transparent TV Overlay
     fireEvent.click(within(modal).getByRole("radio", { name: /Diffusion TV/i }));
@@ -323,7 +357,7 @@ describe("PNG Export Studio Refonte", () => {
     );
   });
 
-  it("CompareCanvas uses real club abbreviations in 15-min spells and shows Monte Carlo, Field Tilt, PPDA, and U23 youth stats", () => {
+  it("CompareCanvas renders dual sqxG curves, Monte Carlo Title & Top 3 bars, Moy. QSL markers, real club abbreviations, and U23 youth stats", () => {
     const clubA: CompareClubVM = {
       club_id: "al-rayyan",
       name: RAYYAN.name,
@@ -354,11 +388,13 @@ describe("PNG Export Studio Refonte", () => {
         passesFinalThirdPerMatch: 72.1,
         fieldTiltPct: 51.0,
         ppdaProxy: 9.44,
+        xgForPerMatch: 2.1,
       },
       homeAway: null,
       forecast: {
         projected_points_mean: 42.4,
         title_prob_pct: 51.8,
+        top3_prob_pct: 99.3,
         fdr_next_5: 1.8,
       },
       youth: {
@@ -366,6 +402,10 @@ describe("PNG Export Studio Refonte", () => {
         u23LocalMinutesSharePct: 1.6,
         avgSquadAge: 27.7,
       },
+      matchTrend: [
+        { round_number: 1, match_id: "r1", opponent_id: "al-sadd", is_home: true, goals_for: 2, goals_against: 1, xg_for: 1.89, xg_against: 0.9, points: 3 },
+        { round_number: 2, match_id: "r2", opponent_id: "al-duhail", is_home: false, goals_for: 3, goals_against: 1, xg_for: 2.34, xg_against: 1.1, points: 3 },
+      ],
       topPlayers: [],
     };
     const clubB: CompareClubVM = {
@@ -380,10 +420,12 @@ describe("PNG Export Studio Refonte", () => {
         ...clubA.tactical,
         fieldTiltPct: 60.4,
         ppdaProxy: 8.12,
+        xgForPerMatch: 1.92,
       },
       forecast: {
         projected_points_mean: 39.2,
         title_prob_pct: 31.0,
+        top3_prob_pct: 94.6,
         fdr_next_5: 2.3,
       },
       youth: {
@@ -391,15 +433,20 @@ describe("PNG Export Studio Refonte", () => {
         u23LocalMinutesSharePct: 7.8,
         avgSquadAge: 26.2,
       },
+      matchTrend: [
+        { round_number: 1, match_id: "r1b", opponent_id: "al-sadd", is_home: true, goals_for: 1, goals_against: 0, xg_for: 1.45, xg_against: 0.7, points: 3 },
+        { round_number: 2, match_id: "r2b", opponent_id: "al-rayyan", is_home: false, goals_for: 1, goals_against: 3, xg_for: 1.62, xg_against: 2.3, points: 0 },
+      ],
     };
 
-    const { rerender } = render(
+    const { container, rerender } = render(
       <CompareCanvas
         clubA={clubA}
         clubB={clubB}
         roundsProcessed={12}
         preset="social"
         locale="fr"
+        leagueAverages={LEAGUE_AVERAGES_FIXTURE}
       />,
     );
 
@@ -407,12 +454,18 @@ describe("PNG Export Studio Refonte", () => {
     expect(screen.getByText("DUH marque / RAY encaisse")).toBeInTheDocument();
     expect(screen.queryByText("A marque / B encaisse")).not.toBeInTheDocument();
     expect(screen.getByText("42.4")).toBeInTheDocument();
-    expect(screen.getByText("51.8%")).toBeInTheDocument();
+    expect(screen.getAllByText("51.8%").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("99.3%")).toBeInTheDocument();
+    expect(screen.getByText("94.6%")).toBeInTheDocument();
     expect(screen.getByText("9.44")).toBeInTheDocument();
     expect(screen.getByText("11.1%")).toBeInTheDocument();
     expect(screen.getByText("1.6%")).toBeInTheDocument();
     expect(screen.getByText("19.4%")).toBeInTheDocument();
     expect(screen.getByText("7.8%")).toBeInTheDocument();
+    expect(screen.getByTestId("compare-sqxg-chart")).toBeInTheDocument();
+    expect(screen.getByTestId("compare-monte-carlo-bars")).toBeInTheDocument();
+    expect(screen.getByTestId("compare-benchmark-bars")).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-benchmark="qsl-avg"]').length).toBe(3);
     expect(screen.getByText("qsl-analytics-2027.pages.dev")).toBeInTheDocument();
 
     // Arabic RTL uses official Arabic abbreviations
@@ -423,10 +476,12 @@ describe("PNG Export Studio Refonte", () => {
         roundsProcessed={12}
         preset="broadcast"
         locale="ar"
+        leagueAverages={LEAGUE_AVERAGES_FIXTURE}
       />,
     );
     expect(screen.getByText("ريان يسجل / دحيل يستقبل")).toBeInTheDocument();
     expect(screen.getByText("دحيل يسجل / ريان يستقبل")).toBeInTheDocument();
+    expect(screen.getByTestId("compare-sqxg-chart")).toBeInTheDocument();
   });
 
   it("ComparePlayersCanvas renders SVG zone labels strictly after pitch lines and shows Age, Status, enriched stats, and Style/Level similarity", () => {
@@ -475,7 +530,7 @@ describe("PNG Export Studio Refonte", () => {
     expect(screen.getByText("qsl-analytics-2027.pages.dev")).toBeInTheDocument();
   });
 
-  it("PlayerCardCanvas displays 5 advanced stats, rating regularity sparkline, Top 2 Style/Level matches, and GK 7-axis radar", () => {
+  it("PlayerCardCanvas displays 2 Hero KPIs, 15-zone tactical heatmap beside 7-axis radar, Top 2 label across FR/EN/AR, and GK 7-axis radar", () => {
     const outfield = makePlayer({});
     const { rerender } = render(
       <PlayerCardCanvas
@@ -490,6 +545,11 @@ describe("PNG Export Studio Refonte", () => {
       />,
     );
 
+    expect(screen.getByTestId("player-hero-kpis")).toHaveTextContent("8.55");
+    expect(screen.getByTestId("player-hero-kpis")).toHaveTextContent("17");
+    expect(screen.getByTestId("player-card-heatmap")).toBeInTheDocument();
+    expect(screen.getByText("Top 2 profils similaires")).toBeInTheDocument();
+    expect(screen.queryByText("Top 3 profils similaires")).not.toBeInTheDocument();
     expect(screen.getByText("Buts hors pen. / 90")).toBeInTheDocument();
     expect(screen.getByText("Conversion tirs %")).toBeInTheDocument();
     expect(screen.getByText("94.2%")).toBeInTheDocument();
@@ -498,7 +558,19 @@ describe("PNG Export Studio Refonte", () => {
     expect(screen.getByText("74.1%")).toBeInTheDocument();
     expect(screen.getByText("qsl-analytics-2027.pages.dev")).toBeInTheDocument();
 
-    // Goalkeeper card automatically displays 7-axis GK radar
+    // English locale uses Top 2 similar profiles
+    rerender(
+      <PlayerCardCanvas
+        player={outfield}
+        club={RAYYAN}
+        locale="en"
+        cohortSize={79}
+        similarLookup={{}}
+      />,
+    );
+    expect(screen.getByText("Top 2 similar profiles")).toBeInTheDocument();
+
+    // Goalkeeper card automatically displays 7-axis GK radar and Arabic Top 2 label
     const gk = makePlayer({
       player_id: "gk1",
       name: "Meshaal Barsham",
@@ -530,6 +602,7 @@ describe("PNG Export Studio Refonte", () => {
       />,
     );
     expect(screen.getAllByText("مشعل برشم").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText("أقرب ملفين مشابهين")).toBeInTheDocument();
     expect(screen.getByText(/المستوى مقارنة مع حراس الدوري/)).toBeInTheDocument();
   });
 

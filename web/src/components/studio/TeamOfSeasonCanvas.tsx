@@ -281,7 +281,7 @@ export const TeamOfSeasonCanvas = forwardRef<
         <CanvasHeader
           eyebrow={ts.cardEyebrow}
           endLabel={
-            <IsoNum style={{ color: STUDIO_COLORS.muted }}>
+            <IsoNum style={{ color: "#FAF8F5" }}>
               {t.brand.seasonBadge}
             </IsoNum>
           }

@@ -325,7 +325,7 @@ export const YouthObservatoryCanvas = forwardRef<
         <CanvasHeader
           eyebrow={ye.eyebrow}
           endLabel={
-            <IsoNum style={{ color: STUDIO_COLORS.muted }}>
+            <IsoNum style={{ color: "#FAF8F5" }}>
               {t.brand.seasonBadge}
             </IsoNum>
           }
