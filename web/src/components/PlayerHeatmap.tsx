@@ -214,7 +214,8 @@ export function PlayerHeatmapPitchSvg({
       {/* Layer 3: High-contrast tabular percentage pills strictly ABOVE pitch lines */}
       <g data-layer="zone-labels" pointerEvents="none">
         {zones.map((pct, idx) => {
-          if (pct < 2.0) return null;
+          const rounded = Math.round(pct);
+          if (pct < 1.5 || rounded < 1) return null;
           const r = Math.floor(idx / 5);
           const c = idx % 5;
           const cx = PITCH_X + c * cellW + cellW / 2;
@@ -225,7 +226,7 @@ export function PlayerHeatmapPitchSvg({
             (0.1 + 0.68 * Math.pow(ratio, 0.85)).toFixed(3),
           );
           const highDensity = fillOpacity >= 0.44;
-          const label = compact ? `${pct.toFixed(0)}%` : `${pct.toFixed(1)}%`;
+          const label = compact ? `${rounded}%` : `${pct.toFixed(1)}%`;
           const pillW = compact
             ? isPrimary
               ? 46
@@ -388,9 +389,13 @@ export function PlayerHeatmap({
 
         {/* Direction header & inspected zone readout */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] text-[var(--text-secondary)]">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span>{hm.attackDirection}</span>
-            <span dir="ltr" aria-hidden="true" className="font-mono text-[var(--accent-maroon)]">
+          <span
+            dir="ltr"
+            style={{ direction: "ltr" }}
+            className="inline-flex items-center gap-1.5 font-medium"
+          >
+            <bdi>{hm.attackDirection}</bdi>
+            <span aria-hidden="true" className="font-mono font-bold text-[var(--accent-maroon)]">
               →
             </span>
           </span>
@@ -408,6 +413,7 @@ export function PlayerHeatmap({
         {/* Pitch frame (strictly LTR coordinate frame: left=own goal, right=opposition goal, top=left flank, bottom=right flank) */}
         <div
           dir="ltr"
+          style={{ direction: "ltr" }}
           className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 sm:p-3"
         >
           <PlayerHeatmapPitchSvg
@@ -418,19 +424,38 @@ export function PlayerHeatmap({
             interactive
           />
 
-          {/* Longitudinal column captions aligned left-to-right with the 5 pitch zones */}
-          <div className="mt-1.5 grid grid-cols-5 px-2 text-center text-[0.625rem] font-medium text-[var(--text-secondary)]">
+          {/* Visual LTR attack direction axis bar aligned strictly with the 5 pitch columns */}
+          <div
+            dir="ltr"
+            style={{ direction: "ltr" }}
+            aria-hidden="true"
+            className="mt-1.5 flex items-center gap-2 px-2 text-[0.625rem] font-semibold text-[var(--accent-maroon)]"
+          >
+            <span className="h-[1px] flex-1 bg-[var(--border-strong)]" />
+            <span className="inline-flex items-center gap-1 whitespace-nowrap text-[var(--text-secondary)]">
+              <bdi>{hm.attackDirection}</bdi>
+              <span className="font-mono font-bold text-[var(--accent-maroon)]">→</span>
+            </span>
+            <span className="h-[1px] flex-1 bg-[var(--accent-maroon)]" />
+          </div>
+
+          {/* Longitudinal column captions strictly LTR (left=defense -> right=attack) in AR, EN, and FR */}
+          <div
+            dir="ltr"
+            data-testid="player-heatmap-cols"
+            style={{ direction: "ltr" }}
+            className="mt-1 grid grid-cols-5 px-2 text-center text-[0.625rem] font-medium text-[var(--text-secondary)]"
+          >
             {hm.cols.map((colLabel, i) => (
               <span
                 key={`col-cap-${i}`}
-                dir={isArabic ? "rtl" : "ltr"}
                 className={
                   i === primaryCol
                     ? "truncate font-semibold text-[var(--accent-maroon)]"
                     : "truncate"
                 }
               >
-                {colLabel}
+                <bdi dir={isArabic ? "rtl" : "ltr"}>{colLabel}</bdi>
               </span>
             ))}
           </div>

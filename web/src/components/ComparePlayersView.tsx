@@ -192,26 +192,30 @@ function CompactComparisonHeatmap({
           {/* Layer 3: Zone percentage pills strictly above pitch lines */}
           <g>
             {zones.map((pct, idx) => {
-              if (pct < 3.0) return null;
+              const rounded = Math.round(pct);
+              if (pct < 1.5 || rounded < 1) return null;
               const r = Math.floor(idx / 5);
               const c = idx % 5;
               const cx = px + c * cw + cw / 2;
               const cy = py + r * ch + ch / 2;
               const ratio = pct / maxZ;
-              const op = Number((0.08 + 0.7 * Math.pow(ratio, 0.85)).toFixed(3));
-              const highOp = op >= 0.48 && accentColor === "#8A1538";
-              const label = `${pct.toFixed(0)}%`;
-              const pillW = label.length >= 3 ? 32 : 26;
+              const op = Number((0.1 + 0.68 * Math.pow(ratio, 0.85)).toFixed(3));
+              const highOp = op >= 0.46 && accentColor === "#8A1538";
+              const label = `${rounded}%`;
+              const pillW = label.length >= 3 ? 34 : 28;
               return (
                 <g key={`cmp-hm-lbl-${idx}`}>
                   <rect
                     x={cx - pillW / 2}
-                    y={cy - 8.5}
+                    y={cy - 9}
                     width={pillW}
-                    height={17}
+                    height={18}
                     rx={2}
                     fill={highOp ? "#8A1538" : "#FFFFFF"}
-                    fillOpacity={0.92}
+                    fillOpacity={0.98}
+                    stroke={highOp ? "#FFFFFF" : "#5E5552"}
+                    strokeOpacity={highOp ? 0.75 : 0.72}
+                    strokeWidth={1}
                   />
                   <text
                     x={cx}
@@ -222,8 +226,8 @@ function CompactComparisonHeatmap({
                     style={{
                       fontFamily:
                         "var(--font-jetbrains-mono), 'JetBrains Mono', monospace",
-                      fontSize: "10.5px",
-                      fontWeight: idx === pIdx ? 700 : 600,
+                      fontSize: "11px",
+                      fontWeight: 700,
                     }}
                   >
                     {label}

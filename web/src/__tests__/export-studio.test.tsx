@@ -8,6 +8,7 @@ import {
   LOCALE_STORAGE_KEY,
 } from "@/components/LanguageProvider";
 import { MatchStudioCanvas } from "@/components/MatchStudioCanvas";
+import { PlayerHeatmap } from "@/components/PlayerHeatmap";
 import { TeamOfSeasonSection } from "@/components/TeamOfSeasonSection";
 import { YouthObservatorySection } from "@/components/YouthObservatorySection";
 import { ComparePlayersCanvas } from "@/components/studio/ComparePlayersCanvas";
@@ -604,6 +605,78 @@ describe("PNG Export Studio Refonte", () => {
     expect(screen.getAllByText("مشعل برشم").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("أقرب ملفين مشابهين")).toBeInTheDocument();
     expect(screen.getByText(/المستوى مقارنة مع حراس الدوري/)).toBeInTheDocument();
+    const arCardCols = screen.getByTestId("player-card-heatmap-cols");
+    expect(arCardCols).toHaveAttribute("dir", "ltr");
+    expect(arCardCols).toHaveStyle({ direction: "ltr" });
+    expect(arCardCols.textContent).toContain("منطقة الجزاء");
+    expect(arCardCols.textContent).toContain("منطقة الخصم");
+  });
+
+  it("renders all colored 4% zones on Roberto Firmino in ComparePlayersCanvas PNG export", () => {
+    const firmino = makePlayer({
+      player_id: "120007",
+      name: "Roberto Firmino",
+      name_ar: "روبرتو فيرمينو",
+      heatmap: {
+        available: true,
+        source: "lineup_coords",
+        appearances_tracked: 11,
+        minutes_tracked: 898,
+        grid_rows: 3,
+        grid_cols: 5,
+        zones: [0.1, 0.2, 1.4, 3.5, 4.0, 0.9, 1.4, 13.9, 33.8, 31.7, 0.1, 0.2, 1.4, 3.5, 3.9],
+        primary_zone_row: 1,
+        primary_zone_col: 3,
+        avg_depth_pct: 73.2,
+        avg_width_pct: 50.0,
+        corridor_shares: { left_pct: 9.1, center_pct: 81.8, right_pct: 9.1 },
+        third_shares: { defensive_pct: 2.4, middle_pct: 30.8, attacking_pct: 66.8 },
+      },
+    });
+    const other = makePlayer({ player_id: "p2", name: "Akram Afif", name_ar: "أكرم عفيف" });
+
+    const { container } = render(
+      <ComparePlayersCanvas
+        playerA={firmino}
+        playerB={other}
+        clubA={RAYYAN}
+        clubB={DUHAIL}
+        locale="fr"
+        roundsProcessed={12}
+      />,
+    );
+
+    const firstHeatmapLabels = container.querySelectorAll('[data-layer="zone-labels"]')[0];
+    const texts = Array.from(firstHeatmapLabels.querySelectorAll("text")).map(
+      (node) => node.textContent,
+    );
+    // All 7 colored zones (>= 1.5%): four 4% zones (3.5, 4.0, 3.5, 3.9) plus 14%, 34%, 32%
+    expect(texts.filter((t) => t === "4%")).toHaveLength(4);
+    expect(texts).toContain("14%");
+    expect(texts).toContain("34%");
+    expect(texts).toContain("32%");
+  });
+
+  it("keeps PlayerHeatmap 5-column labels strictly dir=ltr in Arabic RTL mode", () => {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
+    const firmino = makePlayer({});
+    render(
+      <LanguageProvider>
+        <PlayerHeatmap heatmap={firmino.heatmap} />
+      </LanguageProvider>,
+    );
+
+    const cols = screen.getByTestId("player-heatmap-cols");
+    expect(cols).toHaveAttribute("dir", "ltr");
+    expect(cols).toHaveStyle({ direction: "ltr" });
+    const labels = Array.from(cols.querySelectorAll("bdi")).map((n) => n.textContent);
+    expect(labels).toEqual([
+      "منطقة الجزاء",
+      "بناء اللعب",
+      "وسط الملعب",
+      "الثلث الأخير",
+      "منطقة الخصم",
+    ]);
   });
 
   it("opens ExportPreviewModal on YouthObservatorySection and TeamOfSeasonSection", () => {

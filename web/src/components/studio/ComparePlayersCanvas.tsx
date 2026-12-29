@@ -181,15 +181,16 @@ function MiniHeatmapPitch({
         {/* Layer 3: Zone percentage pills rendered strictly ABOVE pitch lines */}
         <g data-layer="zone-labels">
           {zones.map((pct, idx) => {
-            if (pct < 4.0) return null;
+            const rounded = Math.round(pct);
+            if (pct < 1.5 || rounded < 1) return null;
             const r = Math.floor(idx / 5);
             const c = idx % 5;
             const cx = px + c * cw + cw / 2;
             const cy = py + r * ch + ch / 2;
             const ratio = pct / maxZ;
-            const op = Number((0.08 + 0.7 * Math.pow(ratio, 0.85)).toFixed(3));
-            const highDensity = op >= 0.5 && accentColor === STUDIO_COLORS.maroon;
-            const label = `${pct.toFixed(0)}%`;
+            const op = Number((0.1 + 0.68 * Math.pow(ratio, 0.85)).toFixed(3));
+            const highDensity = op >= 0.46 && accentColor === STUDIO_COLORS.maroon;
+            const label = `${rounded}%`;
             const pillW = label.length >= 3 ? 38 : 32;
             return (
               <g key={`mini-lbl-${idx}`}>

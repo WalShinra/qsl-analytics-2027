@@ -848,11 +848,18 @@ export const PlayerCardCanvas = forwardRef<
                 color: STUDIO_COLORS.muted,
               }}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                <span>{hm.attackDirection}</span>
+              <span
+                dir="ltr"
+                style={{
+                  direction: "ltr",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <bdi>{hm.attackDirection}</bdi>
                 <span
-                  dir="ltr"
-                  style={{ fontFamily: STUDIO_FONTS.mono, color: STUDIO_COLORS.maroon }}
+                  style={{ fontFamily: STUDIO_FONTS.mono, fontWeight: 700, color: STUDIO_COLORS.maroon }}
                 >
                   →
                 </span>
@@ -878,6 +885,7 @@ export const PlayerCardCanvas = forwardRef<
               <div
                 dir="ltr"
                 style={{
+                  direction: "ltr",
                   border: theme.panelBorder,
                   borderRadius: "2px",
                   backgroundColor: theme.panelBg,
@@ -890,10 +898,49 @@ export const PlayerCardCanvas = forwardRef<
                   compact
                 />
                 <div
+                  dir="ltr"
+                  aria-hidden="true"
                   style={{
+                    direction: "ltr",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    marginTop: "4px",
+                    padding: "0 4px",
+                    fontSize: "9.5px",
+                    fontWeight: 600,
+                    color: STUDIO_COLORS.muted,
+                  }}
+                >
+                  <span
+                    style={{
+                      height: "1px",
+                      flex: 1,
+                      backgroundColor: STUDIO_COLORS.borderStrong,
+                    }}
+                  />
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
+                    <bdi>{hm.attackDirection}</bdi>
+                    <span style={{ fontFamily: STUDIO_FONTS.mono, fontWeight: 700, color: STUDIO_COLORS.maroon }}>
+                      →
+                    </span>
+                  </span>
+                  <span
+                    style={{
+                      height: "1px",
+                      flex: 1,
+                      backgroundColor: STUDIO_COLORS.maroon,
+                    }}
+                  />
+                </div>
+                <div
+                  dir="ltr"
+                  data-testid="player-card-heatmap-cols"
+                  style={{
+                    direction: "ltr",
                     display: "grid",
                     gridTemplateColumns: "repeat(5, 1fr)",
-                    marginTop: "5px",
+                    marginTop: "3px",
                     textAlign: "center",
                     fontSize: "10.5px",
                     fontWeight: 600,
@@ -903,7 +950,6 @@ export const PlayerCardCanvas = forwardRef<
                   {hm.cols.map((colLabel, i) => (
                     <span
                       key={`card-hm-col-${i}`}
-                      dir={isArabic ? "rtl" : "ltr"}
                       style={{
                         color:
                           i === primaryCol
@@ -915,7 +961,7 @@ export const PlayerCardCanvas = forwardRef<
                         textOverflow: "ellipsis",
                       }}
                     >
-                      {colLabel}
+                      <bdi dir={isArabic ? "rtl" : "ltr"}>{colLabel}</bdi>
                     </span>
                   ))}
                 </div>
