@@ -40,8 +40,12 @@ from pipeline.schemas import (
 )
 from pipeline.sync_season import (
     _build_default_factories,
+    is_finished_match_complete,
+    load_existing_round,
     main as sync_main,
+    preserve_complete_finished_matches,
     preserve_existing_xg,
+    select_target_rounds,
     sync_with_source,
 )
 
@@ -1337,3 +1341,177 @@ class TestSyncAndSafeguards:
         assert len(notes) == 1
         assert merged[0].xg_home == m_with_xg.xg_home
         assert merged[0].xg_away == m_with_xg.xg_away
+
+    def test_fixtures_pagination_follows_next_page(self) -> None:
+        routes = _scores365_routes()
+        base = Scores365QSLCollector.BASE_URL
+        routes[f"{base}/games/fixtures/"] = {
+            "games": [
+                {
+                    "id": 4900001,
+                    "seasonNum": 55,
+                    "roundNum": 20,
+                    "statusGroup": 2,
+                    "statusText": "Scheduled",
+                    "startTime": "2027-03-06T15:30:00+00:00",
+                    "homeCompetitor": {"id": 57190, "name": "Lusail Sports Club"},
+                    "awayCompetitor": {"id": 7077, "name": "Al Rayyan"},
+                }
+            ],
+            "paging": {"nextPage": "/web/games/fixtures/?competitions=408&page=2"},
+        }
+        routes["https://webws.365scores.com/web/games/fixtures/?competitions=408&page=2"] = {
+            "games": [
+                {
+                    "id": 4900002,
+                    "seasonNum": 55,
+                    "roundNum": 21,
+                    "statusGroup": 2,
+                    "statusText": "Scheduled",
+                    "startTime": "2027-03-13T15:30:00+00:00",
+                    "homeCompetitor": {"id": 7077, "name": "Al Rayyan"},
+                    "awayCompetitor": {"id": 57190, "name": "Lusail Sports Club"},
+                }
+            ],
+            "paging": {},
+        }
+
+        http = FakeHttpClient(routes)
+        collector = Scores365QSLCollector(http_client=http, overrides={})
+        season = collector.discover_season("2026-2027")
+        assert 20 in season.available_rounds
+        assert 21 in season.available_rounds
+        res_r21 = collector.fetch_round(season, 21)
+        assert len(res_r21.matches) == 1
+        assert res_r21.matches[0].status == MatchStatus.SCHEDULED
+
+    def test_incomplete_finished_match_is_not_cached_and_gets_refetched(self, tmp_path: Path) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+
+        # Seed round_12.json with a finished match missing stats and lineups (just after full-time).
+        al_sadd = resolve_club("al-sadd")
+        al_duhail = resolve_club("al-duhail")
+        incomplete_match = MatchInput(
+            match_id="qsl-2026-27-r12-al-sadd-al-duhail",
+            round_number=12,
+            kickoff_utc=datetime(2026, 12, 5, 16, 30, tzinfo=timezone.utc),
+            status=MatchStatus.FINISHED,
+            home_team=al_sadd,
+            away_team=al_duhail,
+            home_goals=2,
+            away_goals=1,
+            players=[],
+        )
+        assert is_finished_match_complete(incomplete_match) is False
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        (raw_dir / "round_12.json").write_text(
+            RoundFile(round_number=12, matches=[incomplete_match]).model_dump_json(indent=2),
+            encoding="utf-8",
+        )
+
+        # Incremental sync without --force MUST re-fetch the incomplete finished match.
+        http = FakeHttpClient(_sofascore_routes(include_xg=True))
+        collector = SofascoreQSLCollector(http_client=http, overrides={})
+        rep = sync_with_source(collector, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+        assert rep.cached_matches == 0
+        assert rep.fetched_matches == 2
+        reloaded = RoundFile.model_validate_json((raw_dir / "round_12.json").read_text(encoding="utf-8"))
+        finished = next(m for m in reloaded.matches if m.status == MatchStatus.FINISHED)
+        assert is_finished_match_complete(finished) is True
+        assert len(finished.players) == 3
+
+    def test_refresh_recent_hours_refetches_recent_and_caches_older(self, tmp_path: Path) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+
+        http1 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c1 = SofascoreQSLCollector(http_client=http1, overrides={})
+        sync_with_source(c1, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+
+        # Kickoff in fixture is 2026-12-05T16:30:00Z.
+        # 12 hours later with refresh_recent_hours=48 -> NOT cached (re-fetched).
+        within_window = datetime(2026, 12, 6, 4, 30, tzinfo=timezone.utc)
+        _, cached_within = load_existing_round(raw_dir, 12, refresh_recent_hours=48.0, now=within_window)
+        assert cached_within == {}
+
+        http2 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c2 = SofascoreQSLCollector(http_client=http2, overrides={})
+        rep2 = sync_with_source(
+            c2,
+            raw_dir=raw_dir,
+            output_dir=out_dir,
+            round_number=12,
+            refresh_recent_hours=48.0,
+            now=within_window,
+        )
+        assert rep2.cached_matches == 0
+        assert any("/event/5001/" in u for u, _ in http2.calls)
+
+        # 72 hours later with refresh_recent_hours=48 -> cached (zero detail calls).
+        outside_window = datetime(2026, 12, 8, 16, 30, tzinfo=timezone.utc)
+        http3 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c3 = SofascoreQSLCollector(http_client=http3, overrides={})
+        rep3 = sync_with_source(
+            c3,
+            raw_dir=raw_dir,
+            output_dir=out_dir,
+            round_number=12,
+            refresh_recent_hours=48.0,
+            now=outside_window,
+        )
+        assert rep3.cached_matches == 1
+        assert not any("/event/5001/" in u for u, _ in http3.calls)
+
+    def test_preserve_complete_finished_match_on_transient_outage(self) -> None:
+        http = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c = SofascoreQSLCollector(http_client=http, overrides={})
+        season = c.discover_season("2026-2027")
+        complete = next(m for m in c.fetch_round(season, 12).matches if m.status == MatchStatus.FINISHED)
+        degraded = complete.model_copy(
+            update={
+                "players": [],
+                "shots_home": None,
+                "shots_away": None,
+                "possession_home": None,
+                "possession_away": None,
+            }
+        )
+
+        merged, notes = preserve_complete_finished_matches([degraded], {complete.match_id: complete})
+        assert len(notes) == 1
+        assert merged[0] == complete
+
+    def test_empty_round_response_does_not_overwrite_existing_file(self, tmp_path: Path) -> None:
+        raw_dir = tmp_path / "raw"
+        out_dir = tmp_path / "out"
+
+        http1 = FakeHttpClient(_sofascore_routes(include_xg=True))
+        c1 = SofascoreQSLCollector(http_client=http1, overrides={})
+        sync_with_source(c1, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+        before_text = (raw_dir / "round_12.json").read_text(encoding="utf-8")
+
+        empty_routes = _sofascore_routes(include_xg=True)
+        empty_routes[f"{SofascoreQSLCollector.BASE_URL}/unique-tournament/825/season/77001/events/round/12"] = {
+            "events": []
+        }
+        http2 = FakeHttpClient(empty_routes)
+        c2 = SofascoreQSLCollector(http_client=http2, overrides={})
+        rep = sync_with_source(c2, raw_dir=raw_dir, output_dir=out_dir, round_number=12, force=False)
+        assert any("provider returned 0 matches" in w for w in rep.warnings)
+        assert (raw_dir / "round_12.json").read_text(encoding="utf-8") == before_text
+
+    def test_select_target_rounds_latest_and_upcoming_modes(self) -> None:
+        season = SeasonContext(
+            tournament_id="408",
+            season_id="55",
+            season_label="2026-2027",
+            league_name="Qatar Stars League",
+            available_rounds=[11, 12, 13, 14, 15],
+            current_round=12,
+        )
+        assert select_target_rounds(season, latest=True, include_upcoming=False) == [12]
+        assert select_target_rounds(season, latest=True, include_upcoming=True) == [12, 13, 14, 15]
+        assert select_target_rounds(season, latest=False, include_upcoming=False) == [11, 12]
+        assert select_target_rounds(season, latest=False, include_upcoming=True) == [11, 12, 13, 14, 15]
+

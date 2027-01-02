@@ -18,17 +18,17 @@ flowchart LR
     Web["Next.js 16 Static Export<br/>(output: 'export' -> web/out/)"]
     CDN["Cloudflare Pages<br/>(€0/mo Edge Hosting)"]
 
-    API -->|"pipeline/sync_season.py"| Raw
+    API -->|"Cron / sync_season.py"| Raw
     Overrides --> API
-    Raw -->|"git push / workflow_dispatch"| ETL
+    Raw -->|"schedule / push / workflow_dispatch"| ETL
     ETL --> JSON
-    JSON -->|"Auto-commit"| Web
+    JSON -->|"Auto-commit -> Cloudflare Pages"| Web
     Web --> CDN
 ```
 
 - **No backend or database**: Python precomputes standings, Monte Carlo simulations, Brier calibration, club Best XIs, goal partnerships, percentiles, and similarity scores into four static JSON files (`standings.json`, `clubs.json`, `matches.json`, `players.json`). Pages ship with trimmed RSC payloads, instant bilingual `Ctrl+K` / `⌘K` search (`/search-index.json`), per-entity OpenGraph metadata, `/sitemap.xml`, and `/robots.txt`.
-- **Dual-source ingestion** ([`pipeline/sync_season.py`](pipeline/sync_season.py), [`pipeline/ingestion/qsl_collector.py`](pipeline/ingestion/qsl_collector.py)): syncs finished rounds and upcoming scheduled fixtures (`--include-upcoming`, rounds 1 to 20, 120 matches) from 365Scores with Sofascore fallback. Merges split player IDs via `athleteId`, pulls Arabic squad names (`langId=27`), opposition-half passes, final-third recoveries, substitution minutes, birth years, formations, and goalkeeper stats.
-- **GitHub Actions workflow** ([`.github/workflows/update-qsl.yml`](.github/workflows/update-qsl.yml)): runs `pytest`, rebuilds JSON outputs, checks semantic diffs while ignoring `generated_at`, runs `npm run lint`, `npm test`, and `npm run build`, and commits data updates.
+- **Dual-source ingestion** ([`pipeline/sync_season.py`](pipeline/sync_season.py), [`pipeline/ingestion/qsl_collector.py`](pipeline/ingestion/qsl_collector.py)): syncs finished rounds and upcoming scheduled fixtures (`--all --include-upcoming --refresh-recent-hours 48`) from 365Scores with Sofascore fallback. Merges split player IDs via `athleteId`, pulls Arabic squad names (`langId=27`), opposition-half passes, final-third recoveries, substitution minutes, birth years, formations, and goalkeeper stats. Guards against caching incomplete finished matches or overwriting complete matches/xG on transient API gaps.
+- **Automated GitHub Actions workflow** ([`.github/workflows/update-qsl.yml`](.github/workflows/update-qsl.yml)): runs automatically on a cron schedule (`22:30 UTC` daily + `08:00 UTC` Fri–Mon follow-up) as well as on manual `workflow_dispatch` or `data/raw/*.json` pushes. Syncs new matchdays and upcoming fixtures, downloads missing player portraits, rebuilds and validates all JSON outputs (ignoring `generated_at`-only diffs), runs `pytest`, `npm run lint`, `npm test`, and `npm run build`, and auto-commits changes to trigger Cloudflare Pages redeployment.
 
 ---
 
@@ -92,13 +92,13 @@ flowchart LR
 | `pipeline/schemas.py` | Pydantic v2 input and output contracts. |
 | `pipeline/analytics.py` | Core analytics engine (`xPTS`, `sqxG`, pressing, Monte Carlo & FDR, Brier validation, QFA 5+2, U23, percentiles, similarity). |
 | `pipeline/build_analytics.py` | CLI builder writing `web/public/data/{standings,clubs,matches,players}.json`. |
-| `pipeline/sync_season.py` | CLI sync tool (`--all`, `--latest`, `--round N`, `--include-upcoming`, `--force`, `--source`). |
+| `pipeline/sync_season.py` | CLI sync tool (`--all`, `--latest`, `--round N`, `--include-upcoming`, `--refresh-recent-hours`, `--force`, `--source`). |
 | `pipeline/fetch_logos.py` | Downloads club crests into `web/public/logos/*.png`. |
 | `pipeline/fetch_player_photos.py` | Downloads club-matched player portraits into `web/public/players/*.png`. |
 | `pipeline/ingestion/` | Provider interface, 12-club & stadium registry, 365Scores & Sofascore collectors. |
-| `tests/` | Python unit and offline ingestion tests (`113` tests). |
+| `tests/` | Python unit and offline ingestion tests (`119` tests). |
 | `web/` | Next.js 16 static app, `Ctrl+K` search index, SEO/sitemap routes, and Vitest suite (`91` tests). |
-| `.github/workflows/update-qsl.yml` | CI test, build, and JSON auto-commit workflow. |
+| `.github/workflows/update-qsl.yml` | Scheduled auto-sync (cron), portrait refresh, CI tests, static build, and auto-commit workflow. |
 
 ---
 
@@ -111,8 +111,8 @@ pip install -r requirements.txt
 
 pytest
 
-# Sync finished rounds + upcoming fixtures and rebuild JSON
-python pipeline/sync_season.py --latest --include-upcoming
+# Sync finished rounds + upcoming fixtures (with 48h recent-match refresh) and rebuild JSON
+python pipeline/sync_season.py --all --include-upcoming --refresh-recent-hours 48
 
 # Refresh club crests and player portraits
 python pipeline/fetch_logos.py

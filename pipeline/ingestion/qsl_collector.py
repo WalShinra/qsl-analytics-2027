@@ -1290,13 +1290,28 @@ class Scores365QSLCollector(LeagueDataSource):
             else:
                 url = f"https://webws.365scores.com{prev_path}"
 
-        # Also load upcoming fixtures for completeness.
+        # Also load upcoming fixtures for completeness (following nextPage pagination).
         try:
-            fx_payload = self.http.get_json(
-                f"{self.BASE_URL}/games/fixtures/",
-                params={"competitions": comp_id, "langId": 1, "timezoneName": "UTC"},
-            )
-            self._index_games(fx_payload.get("games") or [], season_num, seen_ids)
+            fx_url: str = f"{self.BASE_URL}/games/fixtures/"
+            fx_params: Optional[dict[str, Any]] = {
+                "competitions": comp_id,
+                "langId": 1,
+                "timezoneName": "UTC",
+            }
+            for _ in range(10):
+                fx_payload = self.http.get_json(fx_url, params=fx_params)
+                fx_games = fx_payload.get("games") or []
+                fx_added = self._index_games(fx_games, season_num, seen_ids)
+                if fx_added == 0 or not fx_games:
+                    break
+                next_path = (fx_payload.get("paging") or {}).get("nextPage")
+                if not next_path:
+                    break
+                if next_path.startswith("http"):
+                    fx_url = next_path
+                else:
+                    fx_url = f"https://webws.365scores.com{next_path}"
+                fx_params = None
         except IngestionError as exc:
             logger.warning("Could not fetch 365Scores upcoming fixtures: %s", exc)
 

@@ -1,10 +1,32 @@
 name: Update QSL Analytics Data
 
 on:
+  schedule:
+    # Daily at 22:30 UTC (01:30 Doha AST), ~2h after the latest QSL full-time
+    - cron: '30 22 * * *'
+    # Morning follow-up at 08:00 UTC (11:00 Doha AST) Fri-Mon for late provider stats/ratings
+    - cron: '0 8 * * 1,5,6,0'
   push:
     paths:
       - 'data/raw/*.json'
+      - 'data/reference/qfa_overrides.json'
   workflow_dispatch:
+    inputs:
+      sync_remote:
+        description: 'Fetch latest matchdays and upcoming fixtures from 365Scores/Sofascore'
+        required: false
+        type: boolean
+        default: true
+      force_sync:
+        description: 'Re-fetch already finished matches (--force; preserves non-null xG)'
+        required: false
+        type: boolean
+        default: false
+      sync_photos:
+        description: 'Download official portraits for newly debuted players'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -33,10 +55,27 @@ jobs:
       - name: Run Python test suite
         run: pytest
 
+      - name: Sync QSL matchdays and upcoming fixtures
+        id: sync-remote
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_remote == true)
+        shell: bash
+        run: |
+          ARGS=(--all --include-upcoming --refresh-recent-hours 48 --no-build)
+          if [ "${{ inputs.force_sync }}" = "true" ]; then
+            ARGS+=(--force)
+          fi
+          python pipeline/sync_season.py "${ARGS[@]}"
+
+      - name: Sync missing player portraits
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_remote == true && inputs.sync_photos == true)
+        shell: bash
+        run: |
+          python pipeline/fetch_player_photos.py || echo "::warning::Player portrait sync failed; continuing with existing portraits."
+
       - name: Build analytics JSON
         run: python pipeline/build_analytics.py
 
-      - name: Verify web/public/data and detect analytical changes
+      - name: Verify data outputs and detect real changes
         id: verify-data
         shell: bash
         run: |
@@ -51,8 +90,14 @@ jobs:
               ClubsOutput,
               MatchesOutput,
               PlayersOutput,
+              RoundFile,
               StandingsOutput,
           )
+
+          # Validate all raw round files on disk.
+          raw_dir = Path("data/raw")
+          for round_path in sorted(raw_dir.glob("round_*.json")):
+              RoundFile.model_validate_json(round_path.read_text(encoding="utf-8"))
 
           files = [
               ("standings.json", StandingsOutput),
@@ -61,7 +106,7 @@ jobs:
               ("players.json", PlayersOutput),
           ]
           data_dir = Path("web/public/data")
-          changed = False
+          data_changed = False
 
           def strip_generated_at(payload: dict) -> dict:
               return {k: v for k, v in payload.items() if k != "generated_at"}
@@ -85,7 +130,7 @@ jobs:
               )
               if head_proc.returncode != 0:
                   print(f"{rel_path}: not present in HEAD (marking changed)")
-                  changed = True
+                  data_changed = True
                   continue
 
               try:
@@ -93,30 +138,50 @@ jobs:
                   head_data = strip_generated_at(json.loads(head_proc.stdout))
               except Exception as exc:
                   print(f"{rel_path}: HEAD version invalid ({exc}); marking changed")
-                  changed = True
+                  data_changed = True
                   continue
 
               if current_data != head_data:
                   print(f"{rel_path}: analytical content changed")
-                  changed = True
+                  data_changed = True
               else:
                   print(f"{rel_path}: unchanged (ignoring generated_at)")
 
-          if not changed:
-              print("All generated files match HEAD semantically; restoring timestamps.")
+          if not data_changed:
+              print("All generated JSON files match HEAD semantically; restoring timestamps.")
               subprocess.run(
                   ["git", "checkout", "--", "web/public/data/"],
                   check=True,
               )
 
+          raw_or_photos_proc = subprocess.run(
+              ["git", "status", "--porcelain", "--", "data/raw/", "web/public/players/"],
+              capture_output=True,
+              text=True,
+              encoding="utf-8",
+              check=True,
+          )
+          raw_or_photos_changed = bool(raw_or_photos_proc.stdout.strip())
+          if raw_or_photos_changed:
+              print("Detected changes in data/raw/ or web/public/players/:")
+              print(raw_or_photos_proc.stdout.strip())
+
+          changed = data_changed or raw_or_photos_changed
+
           github_output = os.environ.get("GITHUB_OUTPUT")
           if github_output:
               with open(github_output, "a", encoding="utf-8") as fh:
                   fh.write(f"changed={'true' if changed else 'false'}\n")
-          print(f"verify-data changed={'true' if changed else 'false'}")
+                  fh.write(f"data_changed={'true' if data_changed else 'false'}\n")
+                  fh.write(f"raw_or_photos_changed={'true' if raw_or_photos_changed else 'false'}\n")
+          print(
+              f"verify-data changed={'true' if changed else 'false'} "
+              f"(data_changed={data_changed}, raw_or_photos_changed={raw_or_photos_changed})"
+          )
           EOF
 
       - name: Set up Node.js
+        if: steps.verify-data.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -124,6 +189,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       - name: Install, lint, test, and build frontend
+        if: steps.verify-data.outputs.changed == 'true' || github.event_name != 'schedule'
         working-directory: web
         run: |
           npm ci
@@ -132,19 +198,31 @@ jobs:
           npm run build
 
       - name: Verify static export output
+        if: steps.verify-data.outputs.changed == 'true' || github.event_name != 'schedule'
         run: test -f web/out/index.html
 
-      - name: Commit and push updated analytics JSON
+      - name: Commit and push updated QSL data
         if: steps.verify-data.outputs.changed == 'true' && github.ref_type == 'branch'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/public/data/standings.json web/public/data/clubs.json web/public/data/matches.json web/public/data/players.json
+          git add -- \
+            data/raw/ \
+            web/public/players/ \
+            web/public/data/standings.json \
+            web/public/data/clubs.json \
+            web/public/data/matches.json \
+            web/public/data/players.json
           if git diff --cached --quiet; then
-            echo "No staged changes in web/public/data/; skipping commit."
+            echo "No staged changes; skipping commit."
             exit 0
           fi
-          git commit -m "chore(data): update QSL analytics JSON"
+          if [ "${{ steps.sync-remote.outcome }}" = "success" ]; then
+            COMMIT_MSG="chore(data): auto-sync QSL matchday data"
+          else
+            COMMIT_MSG="chore(data): update QSL analytics JSON"
+          fi
+          git commit -m "${COMMIT_MSG}"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

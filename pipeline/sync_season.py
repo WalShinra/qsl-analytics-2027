@@ -17,6 +17,7 @@ import os
 import sys
 import tempfile
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Optional, Sequence
 
@@ -68,15 +69,91 @@ def _round_path(raw_dir: Path, round_number: int) -> Path:
     return raw_dir / f"round_{round_number:02d}.json"
 
 
-def load_existing_round(raw_dir: Path, round_number: int) -> tuple[dict[str, MatchInput], dict[str, MatchInput]]:
-    """Load an existing round file and split into all matches vs already-finished matches."""
+def is_finished_match_complete(match: MatchInput) -> bool:
+    """Return True when a finished match has lineups and core match stats populated.
+
+    Prevents unattended scheduled runs right after full-time from permanently caching
+    a match whose final score arrived before stats or lineups were published.
+    """
+    if match.status != MatchStatus.FINISHED:
+        return False
+    if match.home_goals is None or match.away_goals is None:
+        return False
+    if not match.players:
+        return False
+    return (
+        (match.shots_home is not None and match.shots_away is not None)
+        or (match.possession_home is not None and match.possession_away is not None)
+    )
+
+
+def load_existing_round(
+    raw_dir: Path,
+    round_number: int,
+    *,
+    refresh_recent_hours: float = 0.0,
+    now: Optional[datetime] = None,
+) -> tuple[dict[str, MatchInput], dict[str, MatchInput]]:
+    """Load an existing round file and split into all matches vs cache-ready finished matches.
+
+    A finished match is excluded from the cache (and therefore re-fetched) when:
+    - its lineups or core team stats are missing (late provider publication), or
+    - ``refresh_recent_hours > 0`` and ``kickoff_utc`` falls within the recent window.
+    """
     path = _round_path(raw_dir, round_number)
     if not path.exists():
         return {}, {}
     round_file = RoundFile.model_validate_json(path.read_text(encoding="utf-8"))
     by_id = {m.match_id: m for m in round_file.matches}
-    finished = {m.match_id: m for m in round_file.matches if m.status == MatchStatus.FINISHED}
+
+    cutoff: Optional[datetime] = None
+    if refresh_recent_hours > 0:
+        ref_now = now if now is not None else datetime.now(timezone.utc)
+        if ref_now.tzinfo is None:
+            ref_now = ref_now.replace(tzinfo=timezone.utc)
+        cutoff = ref_now - timedelta(hours=refresh_recent_hours)
+
+    finished: dict[str, MatchInput] = {}
+    for m in round_file.matches:
+        if not is_finished_match_complete(m):
+            continue
+        if cutoff is not None:
+            kickoff = (
+                m.kickoff_utc.replace(tzinfo=timezone.utc)
+                if m.kickoff_utc.tzinfo is None
+                else m.kickoff_utc.astimezone(timezone.utc)
+            )
+            if kickoff >= cutoff:
+                continue
+        finished[m.match_id] = m
     return by_id, finished
+
+
+def preserve_complete_finished_matches(
+    matches: list[MatchInput],
+    existing_by_id: dict[str, MatchInput],
+) -> tuple[list[MatchInput], list[str]]:
+    """Guard against downgrading a previously complete finished match on transient API gaps."""
+    updated: list[MatchInput] = []
+    notes: list[str] = []
+
+    for match in matches:
+        prev = existing_by_id.get(match.match_id)
+        if (
+            prev is not None
+            and match.status == MatchStatus.FINISHED
+            and is_finished_match_complete(prev)
+            and not is_finished_match_complete(match)
+        ):
+            updated.append(prev)
+            notes.append(
+                f"{match.match_id}: newly fetched payload missing stats/lineups; "
+                "keeping previously complete finished match."
+            )
+        else:
+            updated.append(match)
+
+    return updated, notes
 
 
 def preserve_existing_xg(
@@ -153,6 +230,9 @@ def select_target_rounds(
         return [round_number]
     if latest:
         if season.current_round is not None:
+            if include_upcoming:
+                upcoming = [r for r in season.available_rounds if r >= season.current_round]
+                return upcoming or [season.current_round]
             return [season.current_round]
         return [season.available_rounds[-1]] if season.available_rounds else []
     if not season.available_rounds:
@@ -174,6 +254,8 @@ def sync_with_source(
     latest: bool = False,
     include_upcoming: bool = False,
     force: bool = False,
+    refresh_recent_hours: float = 0.0,
+    now: Optional[datetime] = None,
     run_build: bool = True,
     season: Optional[SeasonContext] = None,
 ) -> SyncReport:
@@ -188,7 +270,12 @@ def sync_with_source(
 
     report = SyncReport(source_used=source.source_name)
     for rnd in target_rounds:
-        existing_by_id, existing_finished = load_existing_round(raw_dir, rnd)
+        existing_by_id, existing_finished = load_existing_round(
+            raw_dir,
+            rnd,
+            refresh_recent_hours=refresh_recent_hours,
+            now=now,
+        )
         result = source.fetch_round(
             resolved_season,
             rnd,
@@ -197,12 +284,25 @@ def sync_with_source(
         )
         report.warnings.extend(result.warnings)
 
-        merged_matches, preserved, xg_notes = preserve_existing_xg(
+        safe_matches, completeness_notes = preserve_complete_finished_matches(
             result.matches,
+            existing_by_id,
+        )
+        report.warnings.extend(completeness_notes)
+
+        merged_matches, preserved, xg_notes = preserve_existing_xg(
+            safe_matches,
             existing_by_id,
         )
         report.xg_preserved_count += preserved
         report.warnings.extend(xg_notes)
+
+        if existing_by_id and not merged_matches:
+            report.warnings.append(
+                f"Round {rnd}: provider returned 0 matches while local round_{rnd:02d}.json "
+                f"has {len(existing_by_id)} match(es); keeping existing file untouched."
+            )
+            continue
 
         merged_matches.sort(key=lambda m: (m.kickoff_utc, m.match_id))
 
@@ -360,6 +460,15 @@ def main(
         help="Also synchronize scheduled future rounds for pre-match previews and Monte Carlo forecasts.",
     )
     parser.add_argument(
+        "--refresh-recent-hours",
+        type=float,
+        default=0.0,
+        help=(
+            "Re-fetch finished matches whose kickoff is within the last N hours even without --force "
+            "(useful in scheduled CI runs to pick up late provider stats and ratings)."
+        ),
+    )
+    parser.add_argument(
         "--headed",
         action="store_true",
         help="Launch Chromium in visible (non-headless) mode if Playwright fallback is triggered.",
@@ -403,6 +512,7 @@ def main(
                     latest=args.latest,
                     include_upcoming=args.include_upcoming,
                     force=args.force,
+                    refresh_recent_hours=max(0.0, args.refresh_recent_hours),
                     run_build=not args.no_build,
                 )
             if fallback_warnings:
