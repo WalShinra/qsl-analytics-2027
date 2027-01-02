@@ -25,6 +25,7 @@ npm-debug.log*
 
 # Outils ou brouillons locaux (si tu en ajoutes plus tard)
 local_tools/
+docs/PLAN_*.md
 
 # OS / Éditeur
 .DS_Store
