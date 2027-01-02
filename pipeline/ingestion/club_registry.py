@@ -320,6 +320,181 @@ CANONICAL_CLUBS: dict[str, ClubEntry] = {
 }
 
 
+SECOND_DIVISION_CLUBS: dict[str, ClubEntry] = {
+    "al-khor": ClubEntry(
+        id="al-khor",
+        name_ar="الخور",
+        name_en="Al-Khor",
+        name_fr="Al-Khor",
+        short_ar="خور",
+        short_en="KHR",
+        short_fr="KHR",
+        primary_color="#0369A1",
+        secondary_color="#F8FAFC",
+        aliases=(
+            "Al Khor",
+            "Al-Khor",
+            "Al Khor SC",
+            "Al-Khor SC",
+            "Al Khor Sports Club",
+            "Khor",
+            "الخور",
+            "نادي الخور",
+        ),
+    ),
+    "al-markhiya": ClubEntry(
+        id="al-markhiya",
+        name_ar="المرخية",
+        name_en="Al-Markhiya",
+        name_fr="Al-Markhiya",
+        short_ar="مرخية",
+        short_en="MRK",
+        short_fr="MRK",
+        primary_color="#7F1D1D",
+        secondary_color="#F8FAFC",
+        aliases=(
+            "Al Markhiya",
+            "Al-Markhiya",
+            "Al Markhiya SC",
+            "Al-Markhiya SC",
+            "Markhiya",
+            "Markhiya SC",
+            "Al-Markhiya Sports Club",
+            "المرخية",
+            "نادي المرخية",
+        ),
+    ),
+    "muaither": ClubEntry(
+        id="muaither",
+        name_ar="معيذر",
+        name_en="Muaither",
+        name_fr="Muaither",
+        short_ar="معيذر",
+        short_en="MUA",
+        short_fr="MUA",
+        primary_color="#4F46E5",
+        secondary_color="#FFFFFF",
+        aliases=(
+            "Muaither",
+            "Muaither SC",
+            "Muaither Sports Club",
+            "Al Muaither",
+            "معيذر",
+            "نادي معيذر",
+        ),
+    ),
+    "al-kharaitiyat": ClubEntry(
+        id="al-kharaitiyat",
+        name_ar="الخريطيات",
+        name_en="Al-Kharaitiyat",
+        name_fr="Al-Kharaitiyat",
+        short_ar="خريطيات",
+        short_en="KHT",
+        short_fr="KHT",
+        primary_color="#1D4ED8",
+        secondary_color="#FFFFFF",
+        aliases=(
+            "Al Kharaitiyat",
+            "Al-Kharaitiyat",
+            "Al Kharaitiyat SC",
+            "Al-Kharaitiyat SC",
+            "Al Kharitiyat",
+            "Al-Kharitiyat",
+            "Al Kharitiyat SC",
+            "Al-Kharitiyath",
+            "Kharaitiyat",
+            "Kharitiyat",
+            "الخريطيات",
+            "نادي الخريطيات",
+        ),
+    ),
+    "mesaimeer": ClubEntry(
+        id="mesaimeer",
+        name_ar="مسيمير",
+        name_en="Mesaimeer",
+        name_fr="Mesaimeer",
+        short_ar="مسيمير",
+        short_en="MES",
+        short_fr="MES",
+        primary_color="#B45309",
+        secondary_color="#FFFFFF",
+        aliases=(
+            "Mesaimeer",
+            "Mesaimeer SC",
+            "Mesaimeer Sports Club",
+            "Al Mesaimeer",
+            "Al-Mesaimeer",
+            "مسيمير",
+            "نادي مسيمير",
+        ),
+    ),
+    "al-bidda": ClubEntry(
+        id="al-bidda",
+        name_ar="البدع",
+        name_en="Al-Bidda",
+        name_fr="Al-Bidda",
+        short_ar="البدع",
+        short_en="BID",
+        short_fr="BID",
+        primary_color="#334155",
+        secondary_color="#F8FAFC",
+        aliases=(
+            "Al Bidda",
+            "Al-Bidda",
+            "Al Bidda SC",
+            "Al-Bidda SC",
+            "Bidda",
+            "Bidda SC",
+            "البدع",
+            "نادي البدع",
+        ),
+    ),
+    "al-waab": ClubEntry(
+        id="al-waab",
+        name_ar="الوعب",
+        name_en="Al-Waab",
+        name_fr="Al-Waab",
+        short_ar="الوعب",
+        short_en="WAB",
+        short_fr="WAB",
+        primary_color="#0F766E",
+        secondary_color="#FFFFFF",
+        aliases=(
+            "Al Waab",
+            "Al-Waab",
+            "Al Waab SC",
+            "Al-Waab SC",
+            "Waab",
+            "الوعب",
+            "نادي الوعب",
+        ),
+    ),
+    "umm-salal": ClubEntry(
+        id="umm-salal",
+        name_ar="أم صلال",
+        name_en="Umm Salal",
+        name_fr="Umm Salal",
+        short_ar="صلال",
+        short_en="UMS",
+        short_fr="UMS",
+        primary_color="#EA580C",
+        secondary_color="#FFFFFF",
+        aliases=(
+            "Umm Salal",
+            "Umm-Salal",
+            "Umm Salal SC",
+            "Umm-Salal SC",
+            "Umm Salal Sports Club",
+            "أم صلال",
+            "ام صلال",
+            "نادي أم صلال",
+        ),
+    ),
+}
+
+ALL_CLUBS: dict[str, ClubEntry] = {**CANONICAL_CLUBS, **SECOND_DIVISION_CLUBS}
+
+
 def normalize_alias_key(text: str) -> str:
     """Normalize a club or stadium name for case/punctuation/diacritic-insensitive matching."""
     cleaned = _ARABIC_DIACRITICS_RE.sub("", text.strip())
@@ -333,7 +508,7 @@ def normalize_alias_key(text: str) -> str:
 
 def _build_alias_index() -> dict[str, str]:
     index: dict[str, str] = {}
-    for cid, entry in CANONICAL_CLUBS.items():
+    for cid, entry in ALL_CLUBS.items():
         candidates = (
             cid,
             entry.name_en,
@@ -389,7 +564,7 @@ def resolve_club(
     for key in (*keys_to_try, *stripped_variants):
         canonical_id = _ALIAS_INDEX.get(key)
         if canonical_id is not None:
-            return CANONICAL_CLUBS[canonical_id].to_club_ref(
+            return ALL_CLUBS[canonical_id].to_club_ref(
                 primary_color=primary_color if _is_hex_color(primary_color) else None,
                 secondary_color=secondary_color if _is_hex_color(secondary_color) else None,
                 logo_url=logo_url,
@@ -560,6 +735,9 @@ def make_match_id(
     home_id: str,
     away_id: str,
     season: str = "2026-2027",
+    *,
+    competition_id: str = "qsl",
+    stage_code: Optional[str] = None,
 ) -> str:
     """Build a deterministic, URL-safe, provider-agnostic match identifier."""
     parts = re.findall(r"\d{4}", season)
@@ -567,4 +745,10 @@ def make_match_id(
         season_tag = f"{parts[0]}-{parts[1][-2:]}"
     else:
         season_tag = re.sub(r"[^a-z0-9]+", "-", season.lower()).strip("-") or "season"
-    return f"qsl-{season_tag}-r{round_number:02d}-{home_id}-{away_id}"
+    comp_slug = re.sub(r"[^a-z0-9-]+", "-", (competition_id or "qsl").lower()).strip("-") or "qsl"
+    if comp_slug == "qsl" and not stage_code:
+        return f"qsl-{season_tag}-r{round_number:02d}-{home_id}-{away_id}"
+    if stage_code:
+        stage_slug = re.sub(r"[^a-z0-9]+", "-", stage_code.lower()).strip("-") or f"r{round_number:02d}"
+        return f"{comp_slug}-{season_tag}-{stage_slug}-{home_id}-{away_id}"
+    return f"{comp_slug}-{season_tag}-r{round_number:02d}-{home_id}-{away_id}"

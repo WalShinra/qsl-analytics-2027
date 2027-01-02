@@ -16,6 +16,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline.analytics import build_clubs, build_matches, build_players, build_standings  # noqa: E402
+from pipeline.cup_analytics import build_all_cups  # noqa: E402
 from pipeline.schemas import RoundFile  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -69,7 +70,7 @@ def build_all(
     generated_at: Optional[datetime] = None,
     players_photo_dir: Optional[Path] = DEFAULT_PLAYERS_PHOTO_DIR,
 ) -> dict[str, Path]:
-    """Run the full ETL pipeline and write standings.json, clubs.json, matches.json, and players.json."""
+    """Run the full ETL pipeline and write QSL JSONs plus isolated cup JSONs."""
     rounds = load_rounds(raw_dir)
     timestamp = generated_at if generated_at is not None else datetime.now(timezone.utc)
 
@@ -98,6 +99,14 @@ def build_all(
     _write_json(written["clubs"], clubs)
     _write_json(written["matches"], matches)
     _write_json(written["players"], players)
+
+    cup_written = build_all_cups(
+        raw_dir=raw_dir,
+        output_dir=output_dir,
+        generated_at=timestamp,
+        players_photo_dir=players_photo_dir,
+    )
+    written.update(cup_written)
     return written
 
 

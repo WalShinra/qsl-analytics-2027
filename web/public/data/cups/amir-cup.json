@@ -1,0 +1,1046 @@
+{
+  "competition_id": "amir-cup",
+  "name": {
+    "ar": "كأس الأمير",
+    "en": "Amir Cup",
+    "fr": "Coupe de l'Émir"
+  },
+  "short_name": {
+    "ar": "كأس الأمير",
+    "en": "Amir Cup",
+    "fr": "Coupe de l'Émir"
+  },
+  "format": "knockout",
+  "season": "2026-2027",
+  "generated_at": "2027-01-02T10:28:16.220764Z",
+  "status": "in_progress",
+  "matches_total": 4,
+  "matches_finished": 2,
+  "matches_scheduled": 2,
+  "matches_with_xg": 0,
+  "xg_source": null,
+  "clubs_count": 8,
+  "winner": null,
+  "runner_up": null,
+  "stages": [
+    {
+      "stage_code": "PRELIM",
+      "stage_name": {
+        "ar": "الدور التمهيدي",
+        "en": "Preliminary Round",
+        "fr": "Tour préliminaire"
+      },
+      "stage_order": 10,
+      "matches": [
+        {
+          "match_id": "amir-cup-2026-27-prelim-muaither-mesaimeer",
+          "competition_id": "amir-cup",
+          "competition_name": {
+            "ar": "كأس الأمير",
+            "en": "Amir Cup",
+            "fr": "Coupe de l'Émir"
+          },
+          "competition_format": "knockout",
+          "round_number": 1,
+          "stage_code": "PRELIM",
+          "stage_name": {
+            "ar": "الدور التمهيدي",
+            "en": "Preliminary Round",
+            "fr": "Tour préliminaire"
+          },
+          "group_name": null,
+          "kickoff_utc": "2027-01-01T13:15:00Z",
+          "status": "finished",
+          "stadium": {
+            "ar": "استاد الشمال",
+            "en": "Al-Shamal SC Stadium",
+            "fr": "Stade d'Al-Shamal"
+          },
+          "home_team": {
+            "id": "muaither",
+            "name": {
+              "ar": "معيذر",
+              "en": "Muaither",
+              "fr": "Muaither"
+            },
+            "short_name": {
+              "ar": "معيذر",
+              "en": "MUA",
+              "fr": "MUA"
+            },
+            "primary_color": "#7f97ab",
+            "secondary_color": "#FFFFFF",
+            "logo_url": "/logos/muaither.png"
+          },
+          "away_team": {
+            "id": "mesaimeer",
+            "name": {
+              "ar": "مسيمير",
+              "en": "Mesaimeer",
+              "fr": "Mesaimeer"
+            },
+            "short_name": {
+              "ar": "مسيمير",
+              "en": "MES",
+              "fr": "MES"
+            },
+            "primary_color": "#c7d0d8",
+            "secondary_color": "#FFFFFF",
+            "logo_url": "/logos/mesaimeer.png"
+          },
+          "score": {
+            "home": 1,
+            "away": 4,
+            "winner": "away",
+            "went_to_extra_time": false,
+            "penalties_home": null,
+            "penalties_away": null,
+            "qualified_team_id": "mesaimeer"
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": null,
+          "formation_away": null,
+          "stats": {
+            "shots_home": 3,
+            "shots_away": 3,
+            "shots_on_target_home": 2,
+            "shots_on_target_away": 3,
+            "possession_home": 59.0,
+            "possession_away": 41.0,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": 7,
+            "corners_away": 4,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": 1,
+            "yellow_cards_away": 0,
+            "red_cards_home": 1,
+            "red_cards_away": 0,
+            "first_sub_minute_home": null,
+            "first_sub_minute_away": null
+          },
+          "goals": [],
+          "qfa_quota_match": {
+            "available": false,
+            "home": null,
+            "away": null
+          },
+          "lineups": {
+            "available": false,
+            "home": null,
+            "away": null,
+            "best_rating_player_ids": []
+          }
+        },
+        {
+          "match_id": "amir-cup-2026-27-prelim-al-kharaitiyat-al-waab",
+          "competition_id": "amir-cup",
+          "competition_name": {
+            "ar": "كأس الأمير",
+            "en": "Amir Cup",
+            "fr": "Coupe de l'Émir"
+          },
+          "competition_format": "knockout",
+          "round_number": 1,
+          "stage_code": "PRELIM",
+          "stage_name": {
+            "ar": "الدور التمهيدي",
+            "en": "Preliminary Round",
+            "fr": "Tour préliminaire"
+          },
+          "group_name": null,
+          "kickoff_utc": "2027-01-01T16:00:00Z",
+          "status": "finished",
+          "stadium": {
+            "ar": "Stadium 974",
+            "en": "Stadium 974",
+            "fr": "Stadium 974"
+          },
+          "home_team": {
+            "id": "al-kharaitiyat",
+            "name": {
+              "ar": "الخريطيات",
+              "en": "Al-Kharaitiyat",
+              "fr": "Al-Kharaitiyat"
+            },
+            "short_name": {
+              "ar": "خريطيات",
+              "en": "KHT",
+              "fr": "KHT"
+            },
+            "primary_color": "#0000CC",
+            "secondary_color": "#FFFFFF",
+            "logo_url": "/logos/al-kharaitiyat.png"
+          },
+          "away_team": {
+            "id": "al-waab",
+            "name": {
+              "ar": "الوعب",
+              "en": "Al-Waab",
+              "fr": "Al-Waab"
+            },
+            "short_name": {
+              "ar": "الوعب",
+              "en": "WAB",
+              "fr": "WAB"
+            },
+            "primary_color": "#c7d0d8",
+            "secondary_color": "#FFFFFF",
+            "logo_url": "/logos/al-waab.png"
+          },
+          "score": {
+            "home": 2,
+            "away": 1,
+            "winner": "home",
+            "went_to_extra_time": false,
+            "penalties_home": null,
+            "penalties_away": null,
+            "qualified_team_id": "al-kharaitiyat"
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": null,
+          "formation_away": null,
+          "stats": {
+            "shots_home": 4,
+            "shots_away": 2,
+            "shots_on_target_home": 1,
+            "shots_on_target_away": 2,
+            "possession_home": 44.0,
+            "possession_away": 56.0,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": 1,
+            "corners_away": 3,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": 3,
+            "yellow_cards_away": 3,
+            "red_cards_home": 1,
+            "red_cards_away": 0,
+            "first_sub_minute_home": null,
+            "first_sub_minute_away": null
+          },
+          "goals": [],
+          "qfa_quota_match": {
+            "available": false,
+            "home": null,
+            "away": null
+          },
+          "lineups": {
+            "available": false,
+            "home": null,
+            "away": null,
+            "best_rating_player_ids": []
+          }
+        },
+        {
+          "match_id": "amir-cup-2026-27-prelim-lusail-al-bidda",
+          "competition_id": "amir-cup",
+          "competition_name": {
+            "ar": "كأس الأمير",
+            "en": "Amir Cup",
+            "fr": "Coupe de l'Émir"
+          },
+          "competition_format": "knockout",
+          "round_number": 1,
+          "stage_code": "PRELIM",
+          "stage_name": {
+            "ar": "الدور التمهيدي",
+            "en": "Preliminary Round",
+            "fr": "Tour préliminaire"
+          },
+          "group_name": null,
+          "kickoff_utc": "2027-01-02T13:15:00Z",
+          "status": "scheduled",
+          "stadium": null,
+          "home_team": {
+            "id": "lusail",
+            "name": {
+              "ar": "لوسيل",
+              "en": "Lusail SC",
+              "fr": "Lusail SC"
+            },
+            "short_name": {
+              "ar": "لوسيل",
+              "en": "LUS",
+              "fr": "LUS"
+            },
+            "primary_color": "#7f97ab",
+            "secondary_color": "#B8935A",
+            "logo_url": "/logos/lusail.png"
+          },
+          "away_team": {
+            "id": "al-bidda",
+            "name": {
+              "ar": "البدع",
+              "en": "Al-Bidda",
+              "fr": "Al-Bidda"
+            },
+            "short_name": {
+              "ar": "البدع",
+              "en": "BID",
+              "fr": "BID"
+            },
+            "primary_color": "#c7d0d8",
+            "secondary_color": "#F8FAFC",
+            "logo_url": "/logos/al-bidda.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "winner": null,
+            "went_to_extra_time": false,
+            "penalties_home": null,
+            "penalties_away": null,
+            "qualified_team_id": null
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": null,
+          "formation_away": null,
+          "stats": {
+            "shots_home": null,
+            "shots_away": null,
+            "shots_on_target_home": null,
+            "shots_on_target_away": null,
+            "possession_home": null,
+            "possession_away": null,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": null,
+            "corners_away": null,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": null,
+            "yellow_cards_away": null,
+            "red_cards_home": null,
+            "red_cards_away": null,
+            "first_sub_minute_home": null,
+            "first_sub_minute_away": null
+          },
+          "goals": [],
+          "qfa_quota_match": {
+            "available": false,
+            "home": null,
+            "away": null
+          },
+          "lineups": {
+            "available": false,
+            "home": null,
+            "away": null,
+            "best_rating_player_ids": []
+          }
+        },
+        {
+          "match_id": "amir-cup-2026-27-prelim-al-markhiya-al-khor",
+          "competition_id": "amir-cup",
+          "competition_name": {
+            "ar": "كأس الأمير",
+            "en": "Amir Cup",
+            "fr": "Coupe de l'Émir"
+          },
+          "competition_format": "knockout",
+          "round_number": 1,
+          "stage_code": "PRELIM",
+          "stage_name": {
+            "ar": "الدور التمهيدي",
+            "en": "Preliminary Round",
+            "fr": "Tour préliminaire"
+          },
+          "group_name": null,
+          "kickoff_utc": "2027-01-02T16:00:00Z",
+          "status": "scheduled",
+          "stadium": null,
+          "home_team": {
+            "id": "al-markhiya",
+            "name": {
+              "ar": "المرخية",
+              "en": "Al-Markhiya",
+              "fr": "Al-Markhiya"
+            },
+            "short_name": {
+              "ar": "مرخية",
+              "en": "MRK",
+              "fr": "MRK"
+            },
+            "primary_color": "#7f97ab",
+            "secondary_color": "#F8FAFC",
+            "logo_url": "/logos/al-markhiya.png"
+          },
+          "away_team": {
+            "id": "al-khor",
+            "name": {
+              "ar": "الخور",
+              "en": "Al-Khor",
+              "fr": "Al-Khor"
+            },
+            "short_name": {
+              "ar": "خور",
+              "en": "KHR",
+              "fr": "KHR"
+            },
+            "primary_color": "#FFFFFF",
+            "secondary_color": "#F8FAFC",
+            "logo_url": "/logos/al-khor.png"
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "winner": null,
+            "went_to_extra_time": false,
+            "penalties_home": null,
+            "penalties_away": null,
+            "qualified_team_id": null
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": null,
+          "formation_away": null,
+          "stats": {
+            "shots_home": null,
+            "shots_away": null,
+            "shots_on_target_home": null,
+            "shots_on_target_away": null,
+            "possession_home": null,
+            "possession_away": null,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": null,
+            "corners_away": null,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": null,
+            "yellow_cards_away": null,
+            "red_cards_home": null,
+            "red_cards_away": null,
+            "first_sub_minute_home": null,
+            "first_sub_minute_away": null
+          },
+          "goals": [],
+          "qfa_quota_match": {
+            "available": false,
+            "home": null,
+            "away": null
+          },
+          "lineups": {
+            "available": false,
+            "home": null,
+            "away": null,
+            "best_rating_player_ids": []
+          }
+        }
+      ]
+    }
+  ],
+  "groups": [],
+  "matches": [
+    {
+      "match_id": "amir-cup-2026-27-prelim-muaither-mesaimeer",
+      "competition_id": "amir-cup",
+      "competition_name": {
+        "ar": "كأس الأمير",
+        "en": "Amir Cup",
+        "fr": "Coupe de l'Émir"
+      },
+      "competition_format": "knockout",
+      "round_number": 1,
+      "stage_code": "PRELIM",
+      "stage_name": {
+        "ar": "الدور التمهيدي",
+        "en": "Preliminary Round",
+        "fr": "Tour préliminaire"
+      },
+      "group_name": null,
+      "kickoff_utc": "2027-01-01T13:15:00Z",
+      "status": "finished",
+      "stadium": {
+        "ar": "استاد الشمال",
+        "en": "Al-Shamal SC Stadium",
+        "fr": "Stade d'Al-Shamal"
+      },
+      "home_team": {
+        "id": "muaither",
+        "name": {
+          "ar": "معيذر",
+          "en": "Muaither",
+          "fr": "Muaither"
+        },
+        "short_name": {
+          "ar": "معيذر",
+          "en": "MUA",
+          "fr": "MUA"
+        },
+        "primary_color": "#7f97ab",
+        "secondary_color": "#FFFFFF",
+        "logo_url": "/logos/muaither.png"
+      },
+      "away_team": {
+        "id": "mesaimeer",
+        "name": {
+          "ar": "مسيمير",
+          "en": "Mesaimeer",
+          "fr": "Mesaimeer"
+        },
+        "short_name": {
+          "ar": "مسيمير",
+          "en": "MES",
+          "fr": "MES"
+        },
+        "primary_color": "#c7d0d8",
+        "secondary_color": "#FFFFFF",
+        "logo_url": "/logos/mesaimeer.png"
+      },
+      "score": {
+        "home": 1,
+        "away": 4,
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": "mesaimeer"
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": null,
+      "formation_away": null,
+      "stats": {
+        "shots_home": 3,
+        "shots_away": 3,
+        "shots_on_target_home": 2,
+        "shots_on_target_away": 3,
+        "possession_home": 59.0,
+        "possession_away": 41.0,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": 7,
+        "corners_away": 4,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": 1,
+        "yellow_cards_away": 0,
+        "red_cards_home": 1,
+        "red_cards_away": 0,
+        "first_sub_minute_home": null,
+        "first_sub_minute_away": null
+      },
+      "goals": [],
+      "qfa_quota_match": {
+        "available": false,
+        "home": null,
+        "away": null
+      },
+      "lineups": {
+        "available": false,
+        "home": null,
+        "away": null,
+        "best_rating_player_ids": []
+      }
+    },
+    {
+      "match_id": "amir-cup-2026-27-prelim-al-kharaitiyat-al-waab",
+      "competition_id": "amir-cup",
+      "competition_name": {
+        "ar": "كأس الأمير",
+        "en": "Amir Cup",
+        "fr": "Coupe de l'Émir"
+      },
+      "competition_format": "knockout",
+      "round_number": 1,
+      "stage_code": "PRELIM",
+      "stage_name": {
+        "ar": "الدور التمهيدي",
+        "en": "Preliminary Round",
+        "fr": "Tour préliminaire"
+      },
+      "group_name": null,
+      "kickoff_utc": "2027-01-01T16:00:00Z",
+      "status": "finished",
+      "stadium": {
+        "ar": "Stadium 974",
+        "en": "Stadium 974",
+        "fr": "Stadium 974"
+      },
+      "home_team": {
+        "id": "al-kharaitiyat",
+        "name": {
+          "ar": "الخريطيات",
+          "en": "Al-Kharaitiyat",
+          "fr": "Al-Kharaitiyat"
+        },
+        "short_name": {
+          "ar": "خريطيات",
+          "en": "KHT",
+          "fr": "KHT"
+        },
+        "primary_color": "#0000CC",
+        "secondary_color": "#FFFFFF",
+        "logo_url": "/logos/al-kharaitiyat.png"
+      },
+      "away_team": {
+        "id": "al-waab",
+        "name": {
+          "ar": "الوعب",
+          "en": "Al-Waab",
+          "fr": "Al-Waab"
+        },
+        "short_name": {
+          "ar": "الوعب",
+          "en": "WAB",
+          "fr": "WAB"
+        },
+        "primary_color": "#c7d0d8",
+        "secondary_color": "#FFFFFF",
+        "logo_url": "/logos/al-waab.png"
+      },
+      "score": {
+        "home": 2,
+        "away": 1,
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": "al-kharaitiyat"
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": null,
+      "formation_away": null,
+      "stats": {
+        "shots_home": 4,
+        "shots_away": 2,
+        "shots_on_target_home": 1,
+        "shots_on_target_away": 2,
+        "possession_home": 44.0,
+        "possession_away": 56.0,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": 1,
+        "corners_away": 3,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": 3,
+        "yellow_cards_away": 3,
+        "red_cards_home": 1,
+        "red_cards_away": 0,
+        "first_sub_minute_home": null,
+        "first_sub_minute_away": null
+      },
+      "goals": [],
+      "qfa_quota_match": {
+        "available": false,
+        "home": null,
+        "away": null
+      },
+      "lineups": {
+        "available": false,
+        "home": null,
+        "away": null,
+        "best_rating_player_ids": []
+      }
+    },
+    {
+      "match_id": "amir-cup-2026-27-prelim-lusail-al-bidda",
+      "competition_id": "amir-cup",
+      "competition_name": {
+        "ar": "كأس الأمير",
+        "en": "Amir Cup",
+        "fr": "Coupe de l'Émir"
+      },
+      "competition_format": "knockout",
+      "round_number": 1,
+      "stage_code": "PRELIM",
+      "stage_name": {
+        "ar": "الدور التمهيدي",
+        "en": "Preliminary Round",
+        "fr": "Tour préliminaire"
+      },
+      "group_name": null,
+      "kickoff_utc": "2027-01-02T13:15:00Z",
+      "status": "scheduled",
+      "stadium": null,
+      "home_team": {
+        "id": "lusail",
+        "name": {
+          "ar": "لوسيل",
+          "en": "Lusail SC",
+          "fr": "Lusail SC"
+        },
+        "short_name": {
+          "ar": "لوسيل",
+          "en": "LUS",
+          "fr": "LUS"
+        },
+        "primary_color": "#7f97ab",
+        "secondary_color": "#B8935A",
+        "logo_url": "/logos/lusail.png"
+      },
+      "away_team": {
+        "id": "al-bidda",
+        "name": {
+          "ar": "البدع",
+          "en": "Al-Bidda",
+          "fr": "Al-Bidda"
+        },
+        "short_name": {
+          "ar": "البدع",
+          "en": "BID",
+          "fr": "BID"
+        },
+        "primary_color": "#c7d0d8",
+        "secondary_color": "#F8FAFC",
+        "logo_url": "/logos/al-bidda.png"
+      },
+      "score": {
+        "home": null,
+        "away": null,
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": null,
+      "formation_away": null,
+      "stats": {
+        "shots_home": null,
+        "shots_away": null,
+        "shots_on_target_home": null,
+        "shots_on_target_away": null,
+        "possession_home": null,
+        "possession_away": null,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": null,
+        "corners_away": null,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": null,
+        "yellow_cards_away": null,
+        "red_cards_home": null,
+        "red_cards_away": null,
+        "first_sub_minute_home": null,
+        "first_sub_minute_away": null
+      },
+      "goals": [],
+      "qfa_quota_match": {
+        "available": false,
+        "home": null,
+        "away": null
+      },
+      "lineups": {
+        "available": false,
+        "home": null,
+        "away": null,
+        "best_rating_player_ids": []
+      }
+    },
+    {
+      "match_id": "amir-cup-2026-27-prelim-al-markhiya-al-khor",
+      "competition_id": "amir-cup",
+      "competition_name": {
+        "ar": "كأس الأمير",
+        "en": "Amir Cup",
+        "fr": "Coupe de l'Émir"
+      },
+      "competition_format": "knockout",
+      "round_number": 1,
+      "stage_code": "PRELIM",
+      "stage_name": {
+        "ar": "الدور التمهيدي",
+        "en": "Preliminary Round",
+        "fr": "Tour préliminaire"
+      },
+      "group_name": null,
+      "kickoff_utc": "2027-01-02T16:00:00Z",
+      "status": "scheduled",
+      "stadium": null,
+      "home_team": {
+        "id": "al-markhiya",
+        "name": {
+          "ar": "المرخية",
+          "en": "Al-Markhiya",
+          "fr": "Al-Markhiya"
+        },
+        "short_name": {
+          "ar": "مرخية",
+          "en": "MRK",
+          "fr": "MRK"
+        },
+        "primary_color": "#7f97ab",
+        "secondary_color": "#F8FAFC",
+        "logo_url": "/logos/al-markhiya.png"
+      },
+      "away_team": {
+        "id": "al-khor",
+        "name": {
+          "ar": "الخور",
+          "en": "Al-Khor",
+          "fr": "Al-Khor"
+        },
+        "short_name": {
+          "ar": "خور",
+          "en": "KHR",
+          "fr": "KHR"
+        },
+        "primary_color": "#FFFFFF",
+        "secondary_color": "#F8FAFC",
+        "logo_url": "/logos/al-khor.png"
+      },
+      "score": {
+        "home": null,
+        "away": null,
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": null,
+      "formation_away": null,
+      "stats": {
+        "shots_home": null,
+        "shots_away": null,
+        "shots_on_target_home": null,
+        "shots_on_target_away": null,
+        "possession_home": null,
+        "possession_away": null,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": null,
+        "corners_away": null,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": null,
+        "yellow_cards_away": null,
+        "red_cards_home": null,
+        "red_cards_away": null,
+        "first_sub_minute_home": null,
+        "first_sub_minute_away": null
+      },
+      "goals": [],
+      "qfa_quota_match": {
+        "available": false,
+        "home": null,
+        "away": null
+      },
+      "lineups": {
+        "available": false,
+        "home": null,
+        "away": null,
+        "best_rating_player_ids": []
+      }
+    }
+  ],
+  "leaderboards": {
+    "top_scorers": [],
+    "top_assisters": [],
+    "top_rated": []
+  }
+}

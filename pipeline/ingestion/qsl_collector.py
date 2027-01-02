@@ -26,8 +26,13 @@ from pipeline.ingestion.club_registry import (
     resolve_club,
     resolve_stadium,
 )
+from pipeline.ingestion.competition_registry import (
+    get_competition,
+    normalize_stage,
+)
 from pipeline.schemas import (
     GoalEvent,
+    LocalizedText,
     MatchInput,
     MatchStatus,
     PlayerAppearance,
@@ -589,8 +594,13 @@ def _sanitize_possession(
     return poss_home, poss_away
 
 
-def _season_matches_label(candidate: str, target_label: str) -> bool:
-    """Match season strings like '26/27', '2026/2027', or '2026-2027'."""
+def _season_matches_label(
+    candidate: str,
+    target_label: str,
+    *,
+    allow_single_year: bool = False,
+) -> bool:
+    """Match season strings like '26/27', '2026/2027', '2026-2027', or single-year cup editions."""
     target_years = re.findall(r"\d{4}", target_label)
     if len(target_years) >= 2:
         y1, y2 = target_years[0], target_years[1]
@@ -600,8 +610,109 @@ def _season_matches_label(candidate: str, target_label: str) -> bool:
             return True
         if len(nums) >= 2 and (nums[0][-2:], nums[1][-2:]) == short_pair:
             return True
+        if allow_single_year and len(nums) == 1:
+            return nums[0] in {y1, y2}
         return False
     return target_label.lower() in candidate.lower()
+
+
+def _select_season_entry(
+    seasons: list[dict[str, Any]],
+    season_label: str,
+    *,
+    allow_single_year: bool = False,
+    text_fn: Any = lambda s: str(s.get("name") or ""),
+) -> Optional[dict[str, Any]]:
+    """Select the best matching season dict, preferring exact two-year matches over single-year cup seasons."""
+    for s in seasons:
+        if _season_matches_label(text_fn(s), season_label, allow_single_year=False):
+            return s
+    if not allow_single_year:
+        return None
+    target_years = re.findall(r"\d{4}", season_label)
+    # Prefer the second year (e.g. 2027 for Amir Cup 2026-2027), then the first year (e.g. 2026 for Qatar Cup).
+    for preferred_year in reversed(target_years):
+        for s in seasons:
+            nums = re.findall(r"\d{4}", text_fn(s))
+            if len(nums) == 1 and nums[0] == preferred_year:
+                return s
+    return None
+
+
+def _extract_365_knockout_outcome(
+    game: dict[str, Any],
+    detail_game: dict[str, Any],
+    *,
+    competition_format: str,
+    group_name: Optional[str],
+    home_team_id: str,
+    away_team_id: str,
+    home_goals: Optional[int],
+    away_goals: Optional[int],
+) -> tuple[bool, Optional[int], Optional[int], Optional[str]]:
+    """Extract (went_to_extra_time, penalties_home, penalties_away, qualified_team_id) from 365Scores."""
+    stages = detail_game.get("stages") or game.get("stages") or []
+    status_text = (
+        f"{detail_game.get('statusText') or ''} {detail_game.get('shortStatusText') or ''} "
+        f"{game.get('statusText') or ''} {game.get('shortStatusText') or ''}"
+    ).lower()
+
+    went_to_extra_time = "extra" in status_text or "aet" in status_text
+    penalties_home: Optional[int] = None
+    penalties_away: Optional[int] = None
+
+    for st in stages:
+        if not isinstance(st, dict):
+            continue
+        st_id = _parse_int(st.get("id"))
+        st_name = str(st.get("name") or "").lower()
+        st_short = str(st.get("shortName") or "").lower()
+        if st_id == 10 or "extra" in st_name or "aet" in st_short:
+            went_to_extra_time = True
+        if st_id == 11 or "pen" in st_name or "pen" in st_short:
+            ph = _parse_nonneg_int(st.get("homeCompetitorScore"))
+            pa = _parse_nonneg_int(st.get("awayCompetitorScore"))
+            if ph is None:
+                ph = _parse_nonneg_int(st.get("homeCompetitorExtraScore"))
+            if pa is None:
+                pa = _parse_nonneg_int(st.get("awayCompetitorExtraScore"))
+            if ph is not None and pa is not None:
+                penalties_home = ph
+                penalties_away = pa
+
+    # Fallback: parse explicit shootout score from winDescription if stages omitted it.
+    if penalties_home is None and penalties_away is None:
+        win_desc = str(detail_game.get("winDescription") or game.get("winDescription") or "")
+        if "penalt" in win_desc.lower():
+            m = re.search(r"(\d+)\s*[-:]\s*(\d+)", win_desc)
+            if m:
+                penalties_home = int(m.group(1))
+                penalties_away = int(m.group(2))
+
+    qualified_team_id: Optional[str] = None
+    if competition_format != "league" and not group_name:
+        home_comp_det = detail_game.get("homeCompetitor") or {}
+        away_comp_det = detail_game.get("awayCompetitor") or {}
+        home_comp_top = game.get("homeCompetitor") or {}
+        away_comp_top = game.get("awayCompetitor") or {}
+        if bool(home_comp_det.get("isQualified")) or bool(home_comp_top.get("isQualified")):
+            qualified_team_id = home_team_id
+        elif bool(away_comp_det.get("isQualified")) or bool(away_comp_top.get("isQualified")):
+            qualified_team_id = away_team_id
+        elif (
+            penalties_home is not None
+            and penalties_away is not None
+            and penalties_home != penalties_away
+        ):
+            qualified_team_id = home_team_id if penalties_home > penalties_away else away_team_id
+        elif (
+            home_goals is not None
+            and away_goals is not None
+            and home_goals != away_goals
+        ):
+            qualified_team_id = home_team_id if home_goals > away_goals else away_team_id
+
+    return went_to_extra_time, penalties_home, penalties_away, qualified_team_id
 
 
 def _guard_goal_events(
@@ -631,7 +742,7 @@ def _guard_goal_events(
 
 
 class SofascoreQSLCollector(LeagueDataSource):
-    """Collects Doha Bank Stars League 2026-2027 data from Sofascore public JSON endpoints."""
+    """Collects QSL and QFA cup 2026-2027 data from Sofascore public JSON endpoints."""
 
     BASE_URL = "https://www.sofascore.com/api/v1"
     QSL_TOURNAMENT_ID = "825"
@@ -670,16 +781,29 @@ class SofascoreQSLCollector(LeagueDataSource):
         if self._owns_client and hasattr(self.http, "close"):
             self.http.close()
 
-    def discover_season(self, season_label: str = "2026-2027") -> SeasonContext:
-        tid = self.tournament_id
+    def discover_season(
+        self,
+        season_label: str = "2026-2027",
+        competition_id: str = "qsl",
+    ) -> SeasonContext:
+        comp_entry = get_competition(competition_id)
+        if competition_id == "qsl":
+            tid = self.tournament_id
+        else:
+            if not comp_entry.sofascore_tournament_id:
+                raise TournamentNotFoundError(
+                    f"No Sofascore tournament ID configured for competition '{competition_id}'."
+                )
+            tid = comp_entry.sofascore_tournament_id
+
         seasons_payload = self.http.get_json(f"{self.BASE_URL}/unique-tournament/{tid}/seasons")
         seasons = seasons_payload.get("seasons") or []
-        chosen_season: Optional[dict[str, Any]] = None
-        for s in seasons:
-            year_text = f"{s.get('year', '')} {s.get('name', '')}"
-            if _season_matches_label(year_text, season_label):
-                chosen_season = s
-                break
+        chosen_season = _select_season_entry(
+            seasons,
+            season_label,
+            allow_single_year=comp_entry.is_cup,
+            text_fn=lambda s: f"{s.get('year', '')} {s.get('name', '')}",
+        )
 
         if chosen_season is None:
             raise TournamentNotFoundError(
@@ -705,9 +829,11 @@ class SofascoreQSLCollector(LeagueDataSource):
             tournament_id=tid,
             season_id=sid,
             season_label=season_label,
-            league_name="Qatar Stars League",
+            league_name=comp_entry.name.en,
             available_rounds=available_rounds,
             current_round=current_round,
+            competition_id=comp_entry.id,
+            competition_format=comp_entry.format,
         )
 
     def fetch_round(
@@ -727,6 +853,7 @@ class SofascoreQSLCollector(LeagueDataSource):
         warnings: list[str] = []
         fetched = 0
         cached = 0
+        is_cup = season.competition_id != "qsl"
 
         for ev in events:
             home_raw = ev.get("homeTeam") or {}
@@ -741,7 +868,29 @@ class SofascoreQSLCollector(LeagueDataSource):
                 primary_color=(away_raw.get("teamColors") or {}).get("primary"),
                 secondary_color=(away_raw.get("teamColors") or {}).get("secondary"),
             )
-            match_id = make_match_id(round_number, home_team.id, away_team.id, season.season_label)
+
+            stage_code: Optional[str] = None
+            stage_name: Optional[LocalizedText] = None
+            group_name: Optional[str] = None
+            if is_cup:
+                round_info = ev.get("roundInfo") or {}
+                raw_stage = str(round_info.get("name") or round_info.get("cupRoundType") or "").strip()
+                raw_group = (ev.get("tournament") or {}).get("groupName")
+                group_name = str(raw_group).strip() if raw_group else None
+                stage_code, stage_name, _ = normalize_stage(
+                    raw_stage or None,
+                    round_number=round_number,
+                    group_name=group_name,
+                )
+
+            match_id = make_match_id(
+                round_number,
+                home_team.id,
+                away_team.id,
+                season.season_label,
+                competition_id=season.competition_id,
+                stage_code=stage_code,
+            )
 
             if not force and existing_finished and match_id in existing_finished:
                 matches.append(existing_finished[match_id])
@@ -774,7 +923,12 @@ class SofascoreQSLCollector(LeagueDataSource):
                 matches.append(
                     MatchInput(
                         match_id=match_id,
+                        competition_id=season.competition_id,
+                        competition_format=season.competition_format,
                         round_number=round_number,
+                        stage_code=stage_code,
+                        stage_name=stage_name,
+                        group_name=group_name,
                         kickoff_utc=kickoff_utc,
                         status=status,
                         stadium=resolve_stadium(venue_name),
@@ -786,16 +940,46 @@ class SofascoreQSLCollector(LeagueDataSource):
                 continue
 
             event_id = str(ev["id"])
-            home_goals = _parse_int((ev.get("homeScore") or {}).get("display"))
+            home_score_obj = ev.get("homeScore") or {}
+            away_score_obj = ev.get("awayScore") or {}
+            home_goals = _parse_int(home_score_obj.get("display"))
             if home_goals is None:
-                home_goals = _parse_int((ev.get("homeScore") or {}).get("current"))
-            away_goals = _parse_int((ev.get("awayScore") or {}).get("display"))
+                home_goals = _parse_int(home_score_obj.get("current"))
+            away_goals = _parse_int(away_score_obj.get("display"))
             if away_goals is None:
-                away_goals = _parse_int((ev.get("awayScore") or {}).get("current"))
+                away_goals = _parse_int(away_score_obj.get("current"))
 
             if home_goals is None or away_goals is None:
                 warnings.append(f"{match_id}: finished match missing final score; skipping.")
                 continue
+
+            went_to_extra_time = (
+                home_score_obj.get("extra1") is not None
+                or home_score_obj.get("extra2") is not None
+                or "extra" in status_desc
+                or "aet" in status_desc
+            )
+            penalties_home = _parse_nonneg_int(home_score_obj.get("penalties"))
+            penalties_away = _parse_nonneg_int(away_score_obj.get("penalties"))
+            if (penalties_home is None) != (penalties_away is None):
+                penalties_home = None
+                penalties_away = None
+
+            qualified_team_id: Optional[str] = None
+            if season.competition_format != "league" and not group_name:
+                winner_code = _parse_int(ev.get("winnerCode"))
+                if winner_code == 1:
+                    qualified_team_id = home_team.id
+                elif winner_code == 2:
+                    qualified_team_id = away_team.id
+                elif (
+                    penalties_home is not None
+                    and penalties_away is not None
+                    and penalties_home != penalties_away
+                ):
+                    qualified_team_id = home_team.id if penalties_home > penalties_away else away_team.id
+                elif home_goals != away_goals:
+                    qualified_team_id = home_team.id if home_goals > away_goals else away_team.id
 
             if not venue_name:
                 try:
@@ -832,6 +1016,7 @@ class SofascoreQSLCollector(LeagueDataSource):
                 home_goals,
                 away_goals,
                 warnings,
+                went_to_extra_time=went_to_extra_time,
             )
 
             # Lineups & QFA classification
@@ -846,7 +1031,12 @@ class SofascoreQSLCollector(LeagueDataSource):
             matches.append(
                 MatchInput(
                     match_id=match_id,
+                    competition_id=season.competition_id,
+                    competition_format=season.competition_format,
                     round_number=round_number,
+                    stage_code=stage_code,
+                    stage_name=stage_name,
+                    group_name=group_name,
                     kickoff_utc=kickoff_utc,
                     status=MatchStatus.FINISHED,
                     stadium=resolve_stadium(venue_name),
@@ -854,6 +1044,10 @@ class SofascoreQSLCollector(LeagueDataSource):
                     away_team=away_team,
                     home_goals=home_goals,
                     away_goals=away_goals,
+                    went_to_extra_time=went_to_extra_time,
+                    penalties_home=penalties_home,
+                    penalties_away=penalties_away,
+                    qualified_team_id=qualified_team_id,
                     xg_home=stats_map["xg_home"],
                     xg_away=stats_map["xg_away"],
                     shots_home=shots_h,
@@ -933,6 +1127,8 @@ class SofascoreQSLCollector(LeagueDataSource):
         home_goals: int,
         away_goals: int,
         warnings: list[str],
+        *,
+        went_to_extra_time: bool = False,
     ) -> list[GoalEvent]:
         try:
             payload = self.http.get_json(f"{self.BASE_URL}/event/{event_id}/incidents")
@@ -951,12 +1147,13 @@ class SofascoreQSLCollector(LeagueDataSource):
                 continue
 
             raw_time = _parse_int(inc.get("time"))
-            if raw_time is None or raw_time < 1:
+            if raw_time is None or raw_time < 1 or raw_time > 120:
                 continue
             raw_added = _parse_int(inc.get("addedTime"))
             extra_minute: Optional[int] = raw_added if (raw_added is not None and raw_added >= 1) else None
             minute = raw_time
-            if minute > 90 and extra_minute is None and minute <= 120:
+            is_et_goal = went_to_extra_time or period in {"extra1", "extra2", "extratime"}
+            if not is_et_goal and minute > 90 and extra_minute is None and minute <= 120:
                 extra_minute = min(minute - 90, 30)
                 minute = 90
             minute = min(max(minute, 1), 120)
@@ -964,7 +1161,9 @@ class SofascoreQSLCollector(LeagueDataSource):
                 extra_minute = min(max(extra_minute, 1), 30)
 
             half: Optional[int]
-            if minute <= 45:
+            if is_et_goal and minute > 90:
+                half = 3 if minute <= 105 else 4
+            elif minute <= 45:
                 half = 1
             else:
                 half = 2
@@ -1190,10 +1389,15 @@ class Scores365QSLCollector(LeagueDataSource):
         if self._owns_client and hasattr(self.http, "close"):
             self.http.close()
 
-    def discover_season(self, season_label: str = "2026-2027") -> SeasonContext:
+    def discover_season(
+        self,
+        season_label: str = "2026-2027",
+        competition_id: str = "qsl",
+    ) -> SeasonContext:
+        comp_entry = get_competition(competition_id)
         search_payload = self.http.get_json(
             f"{self.BASE_URL}/search/",
-            params={"query": "Stars League", "langId": 1, "sports": 1},
+            params={"query": comp_entry.scores365_query, "langId": 1, "sports": 1},
         )
         countries = {
             int(c["id"]): (str(c.get("code") or c.get("name") or "").strip().upper())
@@ -1209,12 +1413,24 @@ class Scores365QSLCollector(LeagueDataSource):
             cid_country = c.get("countryId")
             is_qatar = countries.get(int(cid_country)) in {"QA", "QAT", "QATAR"} if cid_country is not None else False
             name = str(c.get("name") or "").lower()
-            if is_qatar and "stars league" in name and "cup" not in name:
+            if not is_qatar:
+                continue
+            matches_kw = any(kw in name for kw in comp_entry.scores365_match_keywords)
+            excluded_kw = any(ex in name for ex in comp_entry.scores365_exclude_keywords)
+            if matches_kw and not excluded_kw:
+                comp = c
+                break
+            if _parse_int(c.get("id")) == comp_entry.scores365_id:
                 comp = c
                 break
 
+        if comp is None and comp_entry.scores365_id and competition_id != "qsl":
+            comp = {"id": comp_entry.scores365_id, "name": comp_entry.name.en}
+
         if comp is None:
-            raise TournamentNotFoundError("Could not auto-discover Doha Bank Stars League on 365Scores.")
+            raise TournamentNotFoundError(
+                f"Could not auto-discover {comp_entry.name.en} on 365Scores."
+            )
 
         comp_id = str(comp["id"])
         comp_payload = self.http.get_json(
@@ -1224,18 +1440,23 @@ class Scores365QSLCollector(LeagueDataSource):
         full_comp = (comp_payload.get("competitions") or [comp])[0]
         seasons = full_comp.get("seasons") or []
 
-        chosen_season: Optional[dict[str, Any]] = None
-        for s in seasons:
-            if _season_matches_label(str(s.get("name") or ""), season_label):
-                chosen_season = s
-                break
+        chosen_season = _select_season_entry(
+            seasons,
+            season_label,
+            allow_single_year=comp_entry.is_cup,
+            text_fn=lambda s: str(s.get("name") or ""),
+        )
         if chosen_season is None:
             raise TournamentNotFoundError(
                 f"Season '{season_label}' not found for 365Scores competition {comp_id}."
             )
 
         season_num = int(chosen_season["num"])
-        self._load_all_season_games(comp_id, season_num)
+        self._load_all_season_games(
+            comp_id,
+            season_num,
+            competition_format=comp_entry.format,
+        )
 
         available_rounds = sorted(self._games_by_round.keys())
         finished_rounds = [
@@ -1249,12 +1470,21 @@ class Scores365QSLCollector(LeagueDataSource):
             tournament_id=comp_id,
             season_id=str(season_num),
             season_label=season_label,
-            league_name="Qatar Stars League",
+            league_name=comp_entry.name.en,
             available_rounds=available_rounds,
             current_round=current_round,
+            competition_id=comp_entry.id,
+            competition_format=comp_entry.format,
         )
 
-    def _index_games(self, games: list[dict[str, Any]], season_num: int, seen_ids: set[int]) -> int:
+    def _index_games(
+        self,
+        games: list[dict[str, Any]],
+        season_num: int,
+        seen_ids: set[int],
+        *,
+        competition_format: str = "league",
+    ) -> int:
         added = 0
         for g in games:
             gid = g.get("id")
@@ -1264,13 +1494,22 @@ class Scores365QSLCollector(LeagueDataSource):
                 continue
             rnum = _parse_int(g.get("roundNum"))
             if rnum is None or rnum < 1:
-                continue
+                if competition_format == "league":
+                    continue
+                stg_num = _parse_int(g.get("stageNum"))
+                rnum = stg_num if (stg_num is not None and stg_num >= 1) else 1
             seen_ids.add(int(gid))
             self._games_by_round.setdefault(rnum, []).append(g)
             added += 1
         return added
 
-    def _load_all_season_games(self, comp_id: str, season_num: int) -> None:
+    def _load_all_season_games(
+        self,
+        comp_id: str,
+        season_num: int,
+        *,
+        competition_format: str = "league",
+    ) -> None:
         self._games_by_round.clear()
         seen_ids: set[int] = set()
 
@@ -1279,7 +1518,12 @@ class Scores365QSLCollector(LeagueDataSource):
         for _ in range(10):
             payload = self.http.get_json(url)
             games = payload.get("games") or []
-            added = self._index_games(games, season_num, seen_ids)
+            added = self._index_games(
+                games,
+                season_num,
+                seen_ids,
+                competition_format=competition_format,
+            )
             if added == 0 or not games:
                 break
             prev_path = (payload.get("paging") or {}).get("previousPage")
@@ -1301,7 +1545,12 @@ class Scores365QSLCollector(LeagueDataSource):
             for _ in range(10):
                 fx_payload = self.http.get_json(fx_url, params=fx_params)
                 fx_games = fx_payload.get("games") or []
-                fx_added = self._index_games(fx_games, season_num, seen_ids)
+                fx_added = self._index_games(
+                    fx_games,
+                    season_num,
+                    seen_ids,
+                    competition_format=competition_format,
+                )
                 if fx_added == 0 or not fx_games:
                     break
                 next_path = (fx_payload.get("paging") or {}).get("nextPage")
@@ -1421,13 +1670,18 @@ class Scores365QSLCollector(LeagueDataSource):
         force: bool = False,
     ) -> RoundSyncResult:
         if round_number not in self._games_by_round:
-            self._load_all_season_games(season.tournament_id, int(season.season_id))
+            self._load_all_season_games(
+                season.tournament_id,
+                int(season.season_id),
+                competition_format=season.competition_format,
+            )
 
         round_games = self._games_by_round.get(round_number) or []
         matches: list[MatchInput] = []
         warnings: list[str] = []
         fetched = 0
         cached = 0
+        is_cup = season.competition_id != "qsl"
 
         for g in round_games:
             home_comp = g.get("homeCompetitor") or {}
@@ -1440,7 +1694,32 @@ class Scores365QSLCollector(LeagueDataSource):
                 str(away_comp.get("name") or ""),
                 primary_color=away_comp.get("color"),
             )
-            match_id = make_match_id(round_number, home_team.id, away_team.id, season.season_label)
+
+            stage_code: Optional[str] = None
+            stage_name: Optional[LocalizedText] = None
+            group_name: Optional[str] = None
+            if is_cup:
+                raw_group = g.get("groupName")
+                group_name = str(raw_group).strip() if raw_group else None
+                raw_stage_name = str(g.get("stageName") or "").strip()
+                if not raw_stage_name:
+                    rn = str(g.get("roundName") or "").strip()
+                    if rn.lower() != "round":
+                        raw_stage_name = rn
+                stage_code, stage_name, _ = normalize_stage(
+                    raw_stage_name or None,
+                    round_number=round_number,
+                    group_name=group_name,
+                )
+
+            match_id = make_match_id(
+                round_number,
+                home_team.id,
+                away_team.id,
+                season.season_label,
+                competition_id=season.competition_id,
+                stage_code=stage_code,
+            )
 
             if not force and existing_finished and match_id in existing_finished:
                 matches.append(existing_finished[match_id])
@@ -1472,7 +1751,12 @@ class Scores365QSLCollector(LeagueDataSource):
                 matches.append(
                     MatchInput(
                         match_id=match_id,
+                        competition_id=season.competition_id,
+                        competition_format=season.competition_format,
                         round_number=round_number,
+                        stage_code=stage_code,
+                        stage_name=stage_name,
+                        group_name=group_name,
                         kickoff_utc=kickoff_utc,
                         status=status,
                         stadium=resolve_stadium(sched_venue),
@@ -1502,6 +1786,19 @@ class Scores365QSLCollector(LeagueDataSource):
             detail_game = detail_payload.get("game") or {}
             venue_en = (detail_game.get("venue") or {}).get("name")
             stadium = resolve_stadium(venue_en)
+
+            went_to_extra_time, penalties_home, penalties_away, qualified_team_id = (
+                _extract_365_knockout_outcome(
+                    g,
+                    detail_game,
+                    competition_format=season.competition_format,
+                    group_name=group_name,
+                    home_team_id=home_team.id,
+                    away_team_id=away_team.id,
+                    home_goals=home_goals,
+                    away_goals=away_goals,
+                )
+            )
 
             # Parse statistics
             stats_map = self._fetch_stats(game_id, home_comp_id, away_comp_id, match_id, warnings)
@@ -1537,6 +1834,7 @@ class Scores365QSLCollector(LeagueDataSource):
                 away_goals,
                 match_id,
                 warnings,
+                went_to_extra_time=went_to_extra_time,
             )
 
             # Parse earliest substitution minute per side (eventType.id == 1000)
@@ -1581,7 +1879,12 @@ class Scores365QSLCollector(LeagueDataSource):
             matches.append(
                 MatchInput(
                     match_id=match_id,
+                    competition_id=season.competition_id,
+                    competition_format=season.competition_format,
                     round_number=round_number,
+                    stage_code=stage_code,
+                    stage_name=stage_name,
+                    group_name=group_name,
                     kickoff_utc=kickoff_utc,
                     status=MatchStatus.FINISHED,
                     stadium=stadium,
@@ -1589,6 +1892,10 @@ class Scores365QSLCollector(LeagueDataSource):
                     away_team=away_team,
                     home_goals=home_goals,
                     away_goals=away_goals,
+                    went_to_extra_time=went_to_extra_time,
+                    penalties_home=penalties_home,
+                    penalties_away=penalties_away,
+                    qualified_team_id=qualified_team_id,
                     xg_home=stats_map["xg_home"],
                     xg_away=stats_map["xg_away"],
                     shots_home=shots_h,
@@ -1787,6 +2094,8 @@ class Scores365QSLCollector(LeagueDataSource):
         away_goals: int,
         match_id: str,
         warnings: list[str],
+        *,
+        went_to_extra_time: bool = False,
     ) -> list[GoalEvent]:
         goals: list[GoalEvent] = []
         for ev in events:
@@ -1795,27 +2104,30 @@ class Scores365QSLCollector(LeagueDataSource):
                 continue
             sub_type_id = _parse_int(ev_type.get("subTypeId"))
             sub_type_name = str(ev_type.get("subTypeName") or "").lower()
-            if "shootout" in sub_type_name:
+            stage_id = _parse_int(ev.get("stageId"))
+            if "shootout" in sub_type_name or stage_id == 11:
                 continue
 
             raw_time = _parse_int(ev.get("gameTime"))
-            if raw_time is None or raw_time < 1:
+            if raw_time is None or raw_time < 1 or raw_time > 120:
                 continue
             raw_added = _parse_int(ev.get("addedTime"))
             extra_minute: Optional[int] = raw_added if (raw_added is not None and raw_added >= 1) else None
             minute = raw_time
-            if minute > 90 and extra_minute is None and minute <= 120:
+            is_et_goal = went_to_extra_time or stage_id == 10
+            if not is_et_goal and minute > 90 and extra_minute is None and minute <= 120:
                 extra_minute = min(minute - 90, 30)
                 minute = 90
             minute = min(max(minute, 1), 120)
             if extra_minute is not None:
                 extra_minute = min(max(extra_minute, 1), 30)
 
-            stage_id = _parse_int(ev.get("stageId"))
             if stage_id == 7:
                 half: Optional[int] = 1
             elif stage_id == 9:
                 half = 2
+            elif is_et_goal and minute > 90:
+                half = 3 if minute <= 105 else 4
             else:
                 half = 1 if minute <= 45 else 2
 

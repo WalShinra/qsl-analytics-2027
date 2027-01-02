@@ -406,18 +406,19 @@ describe("Dashboard edge cases", () => {
     expect(screen.queryByText("Scheduled")).not.toBeInTheDocument();
   });
 
-  it("renders strictly 6 editorial nav links including Teams and AR · EN · FR switcher in header", () => {
+  it("renders strictly 7 editorial nav links including Teams, Cups, and AR · EN · FR switcher in header", () => {
     renderWithLang(<SiteHeader clubs={[]} />);
 
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const links = within(nav).getAllByRole("link");
-    expect(links).toHaveLength(6);
+    expect(links).toHaveLength(7);
     expect(links[0]).toHaveTextContent("Standings");
     expect(links[1]).toHaveTextContent("Teams");
     expect(links[2]).toHaveTextContent("Matches");
-    expect(links[3]).toHaveTextContent("Players");
-    expect(links[4]).toHaveTextContent("Compare");
-    expect(links[5]).toHaveTextContent("Methodology");
+    expect(links[3]).toHaveTextContent("Cups");
+    expect(links[4]).toHaveTextContent("Players");
+    expect(links[5]).toHaveTextContent("Compare");
+    expect(links[6]).toHaveTextContent("Methodology");
 
     const langGroup = screen.getByRole("group", { name: "Select language" });
     expect(within(langGroup).getByRole("button", { name: "العربية" })).toHaveTextContent("AR");
@@ -759,8 +760,8 @@ describe("MatchStudioClient", () => {
   });
 });
 
-describe("SiteHeader (6 single-line links) & Dashboard match links", () => {
-  it("renders strictly 6 navigation links with no menu burger button", () => {
+describe("SiteHeader (7 single-line links) & Dashboard match links", () => {
+  it("renders strictly 7 navigation links with no menu burger button", () => {
     renderWithLang(<SiteHeader clubs={[]} />);
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const links = within(nav).getAllByRole("link");
@@ -770,6 +771,7 @@ describe("SiteHeader (6 single-line links) & Dashboard match links", () => {
       "/",
       "/clubs",
       "/matches",
+      "/cups",
       "/players",
       "/compare",
       "/methodology",

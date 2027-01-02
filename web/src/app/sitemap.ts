@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
-import { loadClubs, loadMatches, loadPlayers } from "@/lib/load-data";
+import {
+  loadAllMatchesWithCups,
+  loadClubs,
+  loadCompetitions,
+  loadPlayers,
+} from "@/lib/load-data";
 
 export const dynamic = "force-static";
 
@@ -7,7 +12,8 @@ const BASE_URL = "https://qsl-analytics-2027.pages.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const clubs = loadClubs().clubs;
-  const matches = loadMatches().matches;
+  const matches = loadAllMatchesWithCups();
+  const competitions = loadCompetitions().competitions;
   const players = loadPlayers();
   const lastModified = players.generated_at
     ? new Date(players.generated_at)
@@ -17,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/clubs/",
     "/matches/",
+    "/cups/",
     "/players/",
     "/compare/",
     "/methodology/",
@@ -25,6 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : 0.85,
+  }));
+
+  const cupRoutes = competitions.map((c) => ({
+    url: `${BASE_URL}/cups/${c.id}/`,
+    lastModified,
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
   }));
 
   const clubRoutes = clubs.map((c) => ({
@@ -48,5 +62,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...clubRoutes, ...matchRoutes, ...playerRoutes];
+  return [
+    ...staticRoutes,
+    ...cupRoutes,
+    ...clubRoutes,
+    ...matchRoutes,
+    ...playerRoutes,
+  ];
 }

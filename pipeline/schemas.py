@@ -11,10 +11,11 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 MatchXgSource = Literal["provider", "model"]
 AggregateXgSource = Literal["provider", "model", "mixed"]
 PositionGroup = Literal["GK", "DEF", "MID", "FWD"]
+CompetitionFormat = Literal["league", "knockout", "group_and_knockout"]
 
 
 # ---------------------------------------------------------------------------
-# Input schemas (data/raw/round_*.json)
+# Input schemas (data/raw/round_*.json and data/raw/cups/<comp>/stage_*.json)
 # ---------------------------------------------------------------------------
 
 
@@ -42,7 +43,7 @@ class GoalEvent(BaseModel):
 
     minute: int = Field(ge=1, le=120)
     extra_minute: Optional[int] = Field(default=None, ge=1, le=30)
-    half: Optional[Literal[1, 2]] = None
+    half: Optional[Literal[1, 2, 3, 4]] = None
     team_id: str = Field(min_length=1)
     scorer_id: Optional[str] = None
     scorer_name: Optional[str] = None
@@ -109,7 +110,12 @@ class MatchInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     match_id: str = Field(min_length=1)
+    competition_id: str = "qsl"
+    competition_format: CompetitionFormat = "league"
     round_number: int = Field(ge=1)
+    stage_code: Optional[str] = None
+    stage_name: Optional[LocalizedText] = None
+    group_name: Optional[str] = None
     kickoff_utc: datetime
     status: MatchStatus = MatchStatus.FINISHED
     stadium: Optional[LocalizedText] = None
@@ -117,6 +123,10 @@ class MatchInput(BaseModel):
     away_team: ClubRef
     home_goals: Optional[int] = Field(default=None, ge=0)
     away_goals: Optional[int] = Field(default=None, ge=0)
+    went_to_extra_time: bool = False
+    penalties_home: Optional[int] = Field(default=None, ge=0)
+    penalties_away: Optional[int] = Field(default=None, ge=0)
+    qualified_team_id: Optional[str] = None
     xg_home: Optional[float] = Field(default=None, ge=0.0)
     xg_away: Optional[float] = Field(default=None, ge=0.0)
     shots_home: Optional[int] = Field(default=None, ge=0)
@@ -188,8 +198,22 @@ class MatchInput(BaseModel):
                     f"Match '{self.match_id}': non-finished match (status='{self.status.value}') "
                     "must not specify home_goals or away_goals."
                 )
+            if self.penalties_home is not None or self.penalties_away is not None:
+                raise ValueError(
+                    f"Match '{self.match_id}': non-finished match must not specify penalties."
+                )
+
+        if (self.penalties_home is None) != (self.penalties_away is None):
+            raise ValueError(
+                f"Match '{self.match_id}': penalties_home and penalties_away must both be set or both be None."
+            )
 
         valid_teams = {self.home_team.id, self.away_team.id}
+        if self.qualified_team_id is not None and self.qualified_team_id not in valid_teams:
+            raise ValueError(
+                f"Match '{self.match_id}': qualified_team_id '{self.qualified_team_id}' "
+                f"is not in {sorted(valid_teams)}."
+            )
 
         home_goal_events = 0
         away_goal_events = 0
@@ -262,6 +286,8 @@ class RoundFile(BaseModel):
 
     season: str = "2026-2027"
     league: str = "Qatar Stars League"
+    competition_id: str = "qsl"
+    competition_format: CompetitionFormat = "league"
     round_number: int = Field(ge=1)
     matches: list[MatchInput] = Field(default_factory=list)
 
@@ -641,6 +667,10 @@ class MatchScore(BaseModel):
     home: Optional[int] = None
     away: Optional[int] = None
     winner: Optional[Literal["home", "away", "draw"]] = None
+    went_to_extra_time: bool = False
+    penalties_home: Optional[int] = None
+    penalties_away: Optional[int] = None
+    qualified_team_id: Optional[str] = None
 
 
 class MatchXgStats(BaseModel):
@@ -666,7 +696,7 @@ class EnrichedGoalEvent(BaseModel):
     extra_minute: Optional[int] = None
     display_minute: str
     interval: Literal["0-15", "16-30", "31-45+", "46-60", "61-75", "76-90+"]
-    half: Optional[Literal[1, 2]] = None
+    half: Optional[Literal[1, 2, 3, 4]] = None
     team_id: str
     scorer_id: Optional[str] = None
     scorer_name: Optional[str] = None
@@ -766,7 +796,13 @@ class MatchPreMatchPrediction(BaseModel):
 
 class MatchCard(BaseModel):
     match_id: str
+    competition_id: str = "qsl"
+    competition_name: Optional[LocalizedText] = None
+    competition_format: CompetitionFormat = "league"
     round_number: int
+    stage_code: Optional[str] = None
+    stage_name: Optional[LocalizedText] = None
+    group_name: Optional[str] = None
     kickoff_utc: datetime
     status: MatchStatus
     stadium: Optional[LocalizedText] = None
@@ -961,3 +997,104 @@ class PlayersOutput(BaseModel):
     players_count: int
     similarity_metrics_count: int = Field(default=0, ge=0)
     players: list[PlayerSeasonStats] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Cup output schemas (web/public/data/competitions.json & cups/<id>.json)
+# ---------------------------------------------------------------------------
+
+CupStatus = Literal["upcoming", "in_progress", "completed"]
+
+
+class CompetitionIndexEntry(BaseModel):
+    id: str
+    name: LocalizedText
+    short_name: LocalizedText
+    format: CompetitionFormat
+    season: str = "2026-2027"
+    status: CupStatus = "upcoming"
+    matches_total: int = Field(default=0, ge=0)
+    matches_finished: int = Field(default=0, ge=0)
+    matches_scheduled: int = Field(default=0, ge=0)
+    clubs_count: int = Field(default=0, ge=0)
+    current_stage_code: Optional[str] = None
+    current_stage_name: Optional[LocalizedText] = None
+    next_kickoff_utc: Optional[datetime] = None
+    winner: Optional[ClubRef] = None
+    runner_up: Optional[ClubRef] = None
+    data_path: str
+
+
+class CompetitionsIndexOutput(BaseModel):
+    season: str = "2026-2027"
+    generated_at: datetime
+    competitions: list[CompetitionIndexEntry] = Field(default_factory=list)
+
+
+class CupStageBlock(BaseModel):
+    stage_code: str
+    stage_name: LocalizedText
+    stage_order: int
+    matches: list[MatchCard] = Field(default_factory=list)
+
+
+class CupGroupRow(BaseModel):
+    rank: int
+    club: ClubRef
+    played: int
+    won: int
+    drawn: int
+    lost: int
+    goals_for: int
+    goals_against: int
+    goal_difference: int
+    points: int
+
+
+class CupGroupTable(BaseModel):
+    group_name: str
+    rows: list[CupGroupRow] = Field(default_factory=list)
+
+
+class CupPlayerStatRow(BaseModel):
+    player_id: str
+    name: str
+    name_ar: Optional[str] = None
+    photo_url: Optional[str] = None
+    club_id: str
+    club_name: LocalizedText
+    club_short_name: Optional[LocalizedText] = None
+    matches_played: int = Field(default=0, ge=0)
+    minutes_played: int = Field(default=0, ge=0)
+    goals: int = Field(default=0, ge=0)
+    assists: int = Field(default=0, ge=0)
+    avg_rating: Optional[float] = None
+
+
+class CupLeaderboards(BaseModel):
+    top_scorers: list[CupPlayerStatRow] = Field(default_factory=list)
+    top_assisters: list[CupPlayerStatRow] = Field(default_factory=list)
+    top_rated: list[CupPlayerStatRow] = Field(default_factory=list)
+
+
+class CupOutput(BaseModel):
+    competition_id: str
+    name: LocalizedText
+    short_name: LocalizedText
+    format: CompetitionFormat
+    season: str = "2026-2027"
+    generated_at: datetime
+    status: CupStatus = "upcoming"
+    matches_total: int = Field(default=0, ge=0)
+    matches_finished: int = Field(default=0, ge=0)
+    matches_scheduled: int = Field(default=0, ge=0)
+    matches_with_xg: int = Field(default=0, ge=0)
+    xg_source: Optional[AggregateXgSource] = None
+    clubs_count: int = Field(default=0, ge=0)
+    winner: Optional[ClubRef] = None
+    runner_up: Optional[ClubRef] = None
+    stages: list[CupStageBlock] = Field(default_factory=list)
+    groups: list[CupGroupTable] = Field(default_factory=list)
+    matches: list[MatchCard] = Field(default_factory=list)
+    leaderboards: CupLeaderboards = Field(default_factory=CupLeaderboards)
+

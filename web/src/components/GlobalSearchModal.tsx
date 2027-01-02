@@ -12,7 +12,7 @@ import type { PlayerCategory, SearchIndexPayload } from "@/lib/types";
 
 interface FlatResult {
   key: string;
-  group: "club" | "player" | "match";
+  group: "club" | "cup" | "player" | "match";
   href: string;
   title: string;
   rawName?: string;
@@ -105,6 +105,24 @@ export function GlobalSearchModal() {
     const roundMatch = /^(?:r|j|ج)?\s*(\d{1,2})$/i.exec(query.trim());
     const targetRound = roundMatch ? Number.parseInt(roundMatch[1], 10) : null;
 
+    const cupItems: FlatResult[] = [];
+    for (const cup of indexData.cups ?? []) {
+      const hay = normalizePlayerQuery(
+        `${cup.name.en} ${cup.name.ar} ${cup.name.fr} ${cup.short_name.en} ${cup.short_name.ar} ${cup.id}`,
+      );
+      if (!norm || hay.includes(norm)) {
+        cupItems.push({
+          key: `cup-${cup.id}`,
+          group: "cup",
+          href: `/cups/${cup.id}/`,
+          title: getLocalizedText(cup.name, locale),
+          subtitle: t.cups.statusLabels[cup.status],
+          meta: `${cup.matches_finished}/${cup.matches_total}`,
+        });
+      }
+      if (cupItems.length >= 3) break;
+    }
+
     const clubItems: FlatResult[] = [];
     for (const c of indexData.clubs) {
       const hay = normalizePlayerQuery(
@@ -156,9 +174,10 @@ export function GlobalSearchModal() {
     const matchItems: FlatResult[] = [];
     if (norm) {
       for (const m of indexData.matches) {
-        const matchesRound = targetRound !== null && m.round === targetRound;
+        const isCup = Boolean(m.competition_id && m.competition_id !== "qsl");
+        const matchesRound = !isCup && targetRound !== null && m.round === targetRound;
         const hay = normalizePlayerQuery(
-          `r${m.round} j${m.round} ${m.home_name.en} ${m.home_name.ar} ${m.away_name.en} ${m.away_name.ar}`,
+          `r${m.round} j${m.round} ${m.home_name.en} ${m.home_name.ar} ${m.away_name.en} ${m.away_name.ar} ${m.competition_name?.en ?? ""} ${m.competition_name?.ar ?? ""} ${m.stage_name?.en ?? ""}`,
         );
         if (matchesRound || hay.includes(norm)) {
           const h = getLocalizedText(m.home_name, locale);
@@ -171,12 +190,15 @@ export function GlobalSearchModal() {
             m.score_away !== undefined
               ? `${m.score_home}–${m.score_away}`
               : t.common.scheduled;
+          const subtitle = isCup
+            ? `${m.competition_name ? getLocalizedText(m.competition_name, locale) : t.nav.cups}${m.stage_name ? ` · ${getLocalizedText(m.stage_name, locale)}` : ""}`
+            : `${t.common.round} ${m.round}`;
           matchItems.push({
             key: `match-${m.id}`,
             group: "match",
             href: `/match/${m.id}/`,
             title: `${h} ${t.common.vs} ${a}`,
-            subtitle: `${t.common.round} ${m.round}`,
+            subtitle,
             meta: scoreStr,
           });
         }
@@ -184,7 +206,7 @@ export function GlobalSearchModal() {
       }
     }
 
-    return [...clubItems, ...playerItems, ...matchItems];
+    return [...cupItems, ...clubItems, ...playerItems, ...matchItems];
   }, [indexData, query, locale, qs.ptsShort, qs.goalsShort, qs.assistsShort, t]);
 
   const clampedActive =
@@ -291,17 +313,19 @@ export function GlobalSearchModal() {
                   </p>
                 ) : null
               ) : (
-                (["club", "player", "match"] as const).map((grp) => {
+                (["cup", "club", "player", "match"] as const).map((grp) => {
                   const items = results
                     .map((item, idx) => ({ item, idx }))
                     .filter(({ item }) => item.group === grp);
                   if (items.length === 0) return null;
                   const heading =
-                    grp === "club"
-                      ? qs.clubsGroup
-                      : grp === "player"
-                        ? qs.playersGroup
-                        : qs.matchesGroup;
+                    grp === "cup"
+                      ? qs.cupsGroup
+                      : grp === "club"
+                        ? qs.clubsGroup
+                        : grp === "player"
+                          ? qs.playersGroup
+                          : qs.matchesGroup;
                   return (
                     <div key={grp} className="py-1.5">
                       <p className="px-3.5 py-1 text-[0.6875rem] font-semibold tracking-wide text-[var(--text-secondary)] uppercase">

@@ -64,6 +64,12 @@ export function SiteHeader({
         normalizedPath.startsWith("/match/"),
     },
     {
+      href: "/cups/",
+      label: t.nav.cups,
+      active:
+        normalizedPath === "/cups" || normalizedPath.startsWith("/cups/"),
+    },
+    {
       href: "/players/",
       label: t.nav.players,
       active:

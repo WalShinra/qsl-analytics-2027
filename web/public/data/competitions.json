@@ -1,0 +1,96 @@
+{
+  "season": "2026-2027",
+  "generated_at": "2027-01-02T10:28:16.220764Z",
+  "competitions": [
+    {
+      "id": "qatar-cup",
+      "name": {
+        "ar": "كأس قطر",
+        "en": "Qatar Cup",
+        "fr": "Coupe du Qatar"
+      },
+      "short_name": {
+        "ar": "كأس قطر",
+        "en": "Qatar Cup",
+        "fr": "Coupe du Qatar"
+      },
+      "format": "knockout",
+      "season": "2026-2027",
+      "status": "completed",
+      "matches_total": 3,
+      "matches_finished": 3,
+      "matches_scheduled": 0,
+      "clubs_count": 4,
+      "current_stage_code": "F",
+      "current_stage_name": {
+        "ar": "النهائي",
+        "en": "Final",
+        "fr": "Finale"
+      },
+      "next_kickoff_utc": null,
+      "winner": {
+        "id": "al-sadd",
+        "name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "primary_color": "#FFFFFF",
+        "secondary_color": "#18181B",
+        "logo_url": "/logos/al-sadd.png"
+      },
+      "runner_up": {
+        "id": "al-rayyan",
+        "name": {
+          "ar": "الريان",
+          "en": "Al-Rayyan",
+          "fr": "Al-Rayyan"
+        },
+        "short_name": {
+          "ar": "ريان",
+          "en": "RAY",
+          "fr": "RAY"
+        },
+        "primary_color": "#F40101",
+        "secondary_color": "#0A0A0A",
+        "logo_url": "/logos/al-rayyan.png"
+      },
+      "data_path": "/data/cups/qatar-cup.json"
+    },
+    {
+      "id": "amir-cup",
+      "name": {
+        "ar": "كأس الأمير",
+        "en": "Amir Cup",
+        "fr": "Coupe de l'Émir"
+      },
+      "short_name": {
+        "ar": "كأس الأمير",
+        "en": "Amir Cup",
+        "fr": "Coupe de l'Émir"
+      },
+      "format": "knockout",
+      "season": "2026-2027",
+      "status": "in_progress",
+      "matches_total": 4,
+      "matches_finished": 2,
+      "matches_scheduled": 2,
+      "clubs_count": 8,
+      "current_stage_code": "PRELIM",
+      "current_stage_name": {
+        "ar": "الدور التمهيدي",
+        "en": "Preliminary Round",
+        "fr": "Tour préliminaire"
+      },
+      "next_kickoff_utc": "2027-01-02T13:15:00Z",
+      "winner": null,
+      "runner_up": null,
+      "data_path": "/data/cups/amir-cup.json"
+    }
+  ]
+}

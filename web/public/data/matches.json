@@ -1,13 +1,19 @@
 {
   "season": "2026-2027",
   "league": "Qatar Stars League",
-  "generated_at": "2026-12-28T09:23:21.576396Z",
+  "generated_at": "2027-01-02T10:28:16.220764Z",
   "matches_count": 120,
   "xg_source": "model",
   "matches": [
     {
       "match_id": "qsl-2026-27-r01-al-wakrah-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 1,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-20T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -50,7 +56,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -497,7 +507,13 @@
     },
     {
       "match_id": "qsl-2026-27-r01-al-rayyan-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 1,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-20T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -540,7 +556,11 @@
       "score": {
         "home": 1,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -926,7 +946,13 @@
     },
     {
       "match_id": "qsl-2026-27-r01-al-gharafa-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 1,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-21T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -969,7 +995,11 @@
       "score": {
         "home": 2,
         "away": 1,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -1400,7 +1430,13 @@
     },
     {
       "match_id": "qsl-2026-27-r01-al-arabi-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 1,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-21T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -1443,7 +1479,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -1890,7 +1930,13 @@
     },
     {
       "match_id": "qsl-2026-27-r01-al-duhail-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 1,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-22T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -1933,7 +1979,11 @@
       "score": {
         "home": 2,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -2348,7 +2398,13 @@
     },
     {
       "match_id": "qsl-2026-27-r01-al-sadd-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 1,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-22T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -2391,7 +2447,11 @@
       "score": {
         "home": 3,
         "away": 1,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -2838,7 +2898,13 @@
     },
     {
       "match_id": "qsl-2026-27-r02-al-gharafa-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 2,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-27T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -2881,7 +2947,11 @@
       "score": {
         "home": 1,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -3328,7 +3398,13 @@
     },
     {
       "match_id": "qsl-2026-27-r02-al-wakrah-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 2,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-27T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -3371,7 +3447,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -3802,7 +3882,13 @@
     },
     {
       "match_id": "qsl-2026-27-r02-al-ahli-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 2,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-28T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -3845,7 +3931,11 @@
       "score": {
         "home": 3,
         "away": 3,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -4324,7 +4414,13 @@
     },
     {
       "match_id": "qsl-2026-27-r02-qatar-sc-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 2,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-28T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -4367,7 +4463,11 @@
       "score": {
         "home": 2,
         "away": 6,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -4878,7 +4978,13 @@
     },
     {
       "match_id": "qsl-2026-27-r02-al-duhail-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 2,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-29T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -4921,7 +5027,11 @@
       "score": {
         "home": 1,
         "away": 1,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -5336,7 +5446,13 @@
     },
     {
       "match_id": "qsl-2026-27-r02-al-shahaniya-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 2,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-08-29T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -5379,7 +5495,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -5842,7 +5962,13 @@
     },
     {
       "match_id": "qsl-2026-27-r03-al-ahli-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 3,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-03T14:00:00Z",
       "status": "finished",
       "stadium": {
@@ -5885,7 +6011,11 @@
       "score": {
         "home": 1,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -6284,7 +6414,13 @@
     },
     {
       "match_id": "qsl-2026-27-r03-al-sailiya-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 3,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-03T16:15:00Z",
       "status": "finished",
       "stadium": {
@@ -6327,7 +6463,11 @@
       "score": {
         "home": 0,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -6742,7 +6882,13 @@
     },
     {
       "match_id": "qsl-2026-27-r03-al-shamal-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 3,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-04T14:00:00Z",
       "status": "finished",
       "stadium": {
@@ -6785,7 +6931,11 @@
       "score": {
         "home": 4,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -7264,7 +7414,13 @@
     },
     {
       "match_id": "qsl-2026-27-r03-lusail-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 3,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-04T16:15:00Z",
       "status": "finished",
       "stadium": {
@@ -7307,7 +7463,11 @@
       "score": {
         "home": 4,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -7754,7 +7914,13 @@
     },
     {
       "match_id": "qsl-2026-27-r03-al-rayyan-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 3,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-05T14:00:00Z",
       "status": "finished",
       "stadium": {
@@ -7797,7 +7963,11 @@
       "score": {
         "home": 1,
         "away": 1,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -8212,7 +8382,13 @@
     },
     {
       "match_id": "qsl-2026-27-r03-al-sadd-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 3,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-05T16:15:00Z",
       "status": "finished",
       "stadium": {
@@ -8255,7 +8431,11 @@
       "score": {
         "home": 4,
         "away": 1,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -8718,7 +8898,13 @@
     },
     {
       "match_id": "qsl-2026-27-r04-al-shamal-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 4,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-10T14:00:00Z",
       "status": "finished",
       "stadium": {
@@ -8761,7 +8947,11 @@
       "score": {
         "home": 1,
         "away": 1,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -9176,7 +9366,13 @@
     },
     {
       "match_id": "qsl-2026-27-r04-al-sailiya-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 4,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-10T16:15:00Z",
       "status": "finished",
       "stadium": {
@@ -9219,7 +9415,11 @@
       "score": {
         "home": 3,
         "away": 6,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -9746,7 +9946,13 @@
     },
     {
       "match_id": "qsl-2026-27-r04-al-gharafa-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 4,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-11T14:00:00Z",
       "status": "finished",
       "stadium": {
@@ -9789,7 +9995,11 @@
       "score": {
         "home": 0,
         "away": 0,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -10171,7 +10381,13 @@
     },
     {
       "match_id": "qsl-2026-27-r04-al-rayyan-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 4,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-11T16:15:00Z",
       "status": "finished",
       "stadium": {
@@ -10214,7 +10430,11 @@
       "score": {
         "home": 3,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -10645,7 +10865,13 @@
     },
     {
       "match_id": "qsl-2026-27-r04-al-arabi-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 4,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-12T14:00:00Z",
       "status": "finished",
       "stadium": {
@@ -10688,7 +10914,11 @@
       "score": {
         "home": 0,
         "away": 0,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -11070,7 +11300,13 @@
     },
     {
       "match_id": "qsl-2026-27-r04-al-duhail-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 4,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-09-12T16:15:00Z",
       "status": "finished",
       "stadium": {
@@ -11113,7 +11349,11 @@
       "score": {
         "home": 1,
         "away": 1,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -11528,7 +11768,13 @@
     },
     {
       "match_id": "qsl-2026-27-r05-al-shamal-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 5,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-08T14:45:00Z",
       "status": "finished",
       "stadium": {
@@ -11571,7 +11817,11 @@
       "score": {
         "home": 0,
         "away": 4,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -12018,7 +12268,13 @@
     },
     {
       "match_id": "qsl-2026-27-r05-al-wakrah-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 5,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-08T17:00:00Z",
       "status": "finished",
       "stadium": {
@@ -12061,7 +12317,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -12524,7 +12784,13 @@
     },
     {
       "match_id": "qsl-2026-27-r05-qatar-sc-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 5,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-09T14:45:00Z",
       "status": "finished",
       "stadium": {
@@ -12567,7 +12833,11 @@
       "score": {
         "home": 0,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -12998,7 +13268,13 @@
     },
     {
       "match_id": "qsl-2026-27-r05-al-sadd-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 5,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-09T17:00:00Z",
       "status": "finished",
       "stadium": {
@@ -13041,7 +13317,11 @@
       "score": {
         "home": 2,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -13504,7 +13784,13 @@
     },
     {
       "match_id": "qsl-2026-27-r05-al-shahaniya-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 5,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-10T14:45:00Z",
       "status": "finished",
       "stadium": {
@@ -13547,7 +13833,11 @@
       "score": {
         "home": 1,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -13946,7 +14236,13 @@
     },
     {
       "match_id": "qsl-2026-27-r05-al-ahli-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 5,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-10T17:00:00Z",
       "status": "finished",
       "stadium": {
@@ -13989,7 +14285,11 @@
       "score": {
         "home": 5,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -14452,7 +14752,13 @@
     },
     {
       "match_id": "qsl-2026-27-r06-al-ahli-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 6,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-16T14:30:00Z",
       "status": "finished",
       "stadium": {
@@ -14495,7 +14801,11 @@
       "score": {
         "home": 0,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -14926,7 +15236,13 @@
     },
     {
       "match_id": "qsl-2026-27-r06-al-shahaniya-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 6,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-16T16:45:00Z",
       "status": "finished",
       "stadium": {
@@ -14969,7 +15285,11 @@
       "score": {
         "home": 0,
         "away": 6,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -15448,7 +15768,13 @@
     },
     {
       "match_id": "qsl-2026-27-r06-al-sailiya-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 6,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-17T14:30:00Z",
       "status": "finished",
       "stadium": {
@@ -15491,7 +15817,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -15938,7 +16268,13 @@
     },
     {
       "match_id": "qsl-2026-27-r06-lusail-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 6,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-17T16:45:00Z",
       "status": "finished",
       "stadium": {
@@ -15981,7 +16317,11 @@
       "score": {
         "home": 0,
         "away": 0,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -16363,7 +16703,13 @@
     },
     {
       "match_id": "qsl-2026-27-r06-al-sadd-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 6,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-18T14:30:00Z",
       "status": "finished",
       "stadium": {
@@ -16406,7 +16752,11 @@
       "score": {
         "home": 2,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -16869,7 +17219,13 @@
     },
     {
       "match_id": "qsl-2026-27-r06-al-gharafa-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 6,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-18T16:45:00Z",
       "status": "finished",
       "stadium": {
@@ -16912,7 +17268,11 @@
       "score": {
         "home": 0,
         "away": 0,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -17294,7 +17654,13 @@
     },
     {
       "match_id": "qsl-2026-27-r07-al-shahaniya-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 7,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-22T14:30:00Z",
       "status": "finished",
       "stadium": {
@@ -17337,7 +17703,11 @@
       "score": {
         "home": 0,
         "away": 4,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -17784,7 +18154,13 @@
     },
     {
       "match_id": "qsl-2026-27-r07-al-gharafa-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 7,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-22T16:45:00Z",
       "status": "finished",
       "stadium": {
@@ -17827,7 +18203,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -18274,7 +18654,13 @@
     },
     {
       "match_id": "qsl-2026-27-r07-al-shamal-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 7,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-23T14:30:00Z",
       "status": "finished",
       "stadium": {
@@ -18317,7 +18703,11 @@
       "score": {
         "home": 2,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -18780,7 +19170,13 @@
     },
     {
       "match_id": "qsl-2026-27-r07-al-sailiya-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 7,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-23T16:45:00Z",
       "status": "finished",
       "stadium": {
@@ -18823,7 +19219,11 @@
       "score": {
         "home": 1,
         "away": 6,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -19318,7 +19718,13 @@
     },
     {
       "match_id": "qsl-2026-27-r07-al-wakrah-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 7,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-24T14:30:00Z",
       "status": "finished",
       "stadium": {
@@ -19361,7 +19767,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -19824,7 +20234,13 @@
     },
     {
       "match_id": "qsl-2026-27-r07-al-duhail-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 7,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-24T16:45:00Z",
       "status": "finished",
       "stadium": {
@@ -19867,7 +20283,11 @@
       "score": {
         "home": 3,
         "away": 1,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -20314,7 +20734,13 @@
     },
     {
       "match_id": "qsl-2026-27-r08-al-shahaniya-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 8,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-30T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -20357,7 +20783,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -20788,7 +21218,13 @@
     },
     {
       "match_id": "qsl-2026-27-r08-al-gharafa-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 8,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-30T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -20831,7 +21267,11 @@
       "score": {
         "home": 2,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -21246,7 +21686,13 @@
     },
     {
       "match_id": "qsl-2026-27-r08-al-sadd-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 8,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-30T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -21289,7 +21735,11 @@
       "score": {
         "home": 4,
         "away": 1,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -21752,7 +22202,13 @@
     },
     {
       "match_id": "qsl-2026-27-r08-al-sailiya-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 8,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-31T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -21795,7 +22251,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -22226,7 +22686,13 @@
     },
     {
       "match_id": "qsl-2026-27-r08-al-arabi-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 8,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-31T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -22269,7 +22735,11 @@
       "score": {
         "home": 0,
         "away": 0,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -22651,7 +23121,13 @@
     },
     {
       "match_id": "qsl-2026-27-r08-al-duhail-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 8,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-10-31T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -22694,7 +23170,11 @@
       "score": {
         "home": 3,
         "away": 1,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -23141,7 +23621,13 @@
     },
     {
       "match_id": "qsl-2026-27-r09-al-arabi-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 9,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-06T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -23184,7 +23670,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -23631,7 +24121,13 @@
     },
     {
       "match_id": "qsl-2026-27-r09-al-wakrah-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 9,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-06T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -23674,7 +24170,11 @@
       "score": {
         "home": 0,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -24105,7 +24605,13 @@
     },
     {
       "match_id": "qsl-2026-27-r09-al-shamal-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 9,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-07T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -24148,7 +24654,11 @@
       "score": {
         "home": 5,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -24611,7 +25121,13 @@
     },
     {
       "match_id": "qsl-2026-27-r09-al-gharafa-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 9,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-07T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -24654,7 +25170,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -25085,7 +25605,13 @@
     },
     {
       "match_id": "qsl-2026-27-r09-lusail-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 9,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-08T14:15:00Z",
       "status": "finished",
       "stadium": {
@@ -25128,7 +25654,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -25591,7 +26121,13 @@
     },
     {
       "match_id": "qsl-2026-27-r09-al-sadd-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 9,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-08T16:30:00Z",
       "status": "finished",
       "stadium": {
@@ -25634,7 +26170,11 @@
       "score": {
         "home": 3,
         "away": 4,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -26130,7 +26670,13 @@
     },
     {
       "match_id": "qsl-2026-27-r10-al-ahli-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 10,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-19T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -26173,7 +26719,11 @@
       "score": {
         "home": 1,
         "away": 1,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -26588,7 +27138,13 @@
     },
     {
       "match_id": "qsl-2026-27-r10-al-duhail-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 10,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-20T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -26631,7 +27187,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -27062,7 +27622,13 @@
     },
     {
       "match_id": "qsl-2026-27-r10-al-sadd-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 10,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-20T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -27105,7 +27671,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -27568,7 +28138,13 @@
     },
     {
       "match_id": "qsl-2026-27-r10-al-gharafa-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 10,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-20T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -27611,7 +28187,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -28074,7 +28654,13 @@
     },
     {
       "match_id": "qsl-2026-27-r10-al-wakrah-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 10,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-21T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -28117,7 +28703,11 @@
       "score": {
         "home": 2,
         "away": 3,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -28580,7 +29170,13 @@
     },
     {
       "match_id": "qsl-2026-27-r10-al-shahaniya-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 10,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-21T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -28623,7 +29219,11 @@
       "score": {
         "home": 3,
         "away": 5,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -29134,7 +29734,13 @@
     },
     {
       "match_id": "qsl-2026-27-r11-al-sailiya-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 11,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-27T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -29177,7 +29783,11 @@
       "score": {
         "home": 0,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -29592,7 +30202,13 @@
     },
     {
       "match_id": "qsl-2026-27-r11-lusail-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 11,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-27T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -29635,7 +30251,11 @@
       "score": {
         "home": 2,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -30050,7 +30670,13 @@
     },
     {
       "match_id": "qsl-2026-27-r11-al-wakrah-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 11,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-28T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -30093,7 +30719,11 @@
       "score": {
         "home": 1,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -30492,7 +31122,13 @@
     },
     {
       "match_id": "qsl-2026-27-r11-al-ahli-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 11,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -30535,7 +31171,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -30966,7 +31606,13 @@
     },
     {
       "match_id": "qsl-2026-27-r11-al-shamal-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 11,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-29T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -31009,7 +31655,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -31456,7 +32106,13 @@
     },
     {
       "match_id": "qsl-2026-27-r11-qatar-sc-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 11,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-11-29T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -31499,7 +32155,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -31946,7 +32606,13 @@
     },
     {
       "match_id": "qsl-2026-27-r12-al-shamal-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 12,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-12-03T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -31989,7 +32655,11 @@
       "score": {
         "home": 1,
         "away": 0,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -32388,7 +33058,13 @@
     },
     {
       "match_id": "qsl-2026-27-r12-al-ahli-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 12,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-12-03T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -32431,7 +33107,11 @@
       "score": {
         "home": 2,
         "away": 2,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -32878,7 +33558,13 @@
     },
     {
       "match_id": "qsl-2026-27-r12-al-shahaniya-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 12,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-12-04T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -32921,7 +33607,11 @@
       "score": {
         "home": 3,
         "away": 2,
-        "winner": "home"
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -33384,7 +34074,13 @@
     },
     {
       "match_id": "qsl-2026-27-r12-al-sailiya-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 12,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-12-04T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -33427,7 +34123,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -33858,7 +34558,13 @@
     },
     {
       "match_id": "qsl-2026-27-r12-qatar-sc-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 12,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-12-05T13:00:00Z",
       "status": "finished",
       "stadium": {
@@ -33901,7 +34607,11 @@
       "score": {
         "home": 0,
         "away": 0,
-        "winner": "draw"
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -34283,7 +34993,13 @@
     },
     {
       "match_id": "qsl-2026-27-r12-lusail-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 12,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2026-12-05T15:30:00Z",
       "status": "finished",
       "stadium": {
@@ -34326,7 +35042,11 @@
       "score": {
         "home": 1,
         "away": 2,
-        "winner": "away"
+        "winner": "away",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": true,
@@ -34757,7 +35477,13 @@
     },
     {
       "match_id": "qsl-2026-27-r13-al-sailiya-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 13,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-07T14:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -34796,7 +35522,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -34868,7 +35598,13 @@
     },
     {
       "match_id": "qsl-2026-27-r13-lusail-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 13,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-07T16:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -34907,7 +35643,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -34979,7 +35719,13 @@
     },
     {
       "match_id": "qsl-2026-27-r13-al-shamal-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 13,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-08T14:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35018,7 +35764,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35090,7 +35840,13 @@
     },
     {
       "match_id": "qsl-2026-27-r13-al-arabi-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 13,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-08T16:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35129,7 +35885,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35201,7 +35961,13 @@
     },
     {
       "match_id": "qsl-2026-27-r13-al-sadd-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 13,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-09T14:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35240,7 +36006,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35312,7 +36082,13 @@
     },
     {
       "match_id": "qsl-2026-27-r13-al-rayyan-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 13,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-09T16:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35351,7 +36127,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35423,7 +36203,13 @@
     },
     {
       "match_id": "qsl-2026-27-r14-al-shahaniya-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 14,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-14T14:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35462,7 +36248,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35534,7 +36324,13 @@
     },
     {
       "match_id": "qsl-2026-27-r14-al-duhail-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 14,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-14T16:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35573,7 +36369,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35645,7 +36445,13 @@
     },
     {
       "match_id": "qsl-2026-27-r14-al-wakrah-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 14,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-15T14:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35684,7 +36490,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35756,7 +36566,13 @@
     },
     {
       "match_id": "qsl-2026-27-r14-al-gharafa-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 14,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-15T16:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35795,7 +36611,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35867,7 +36687,13 @@
     },
     {
       "match_id": "qsl-2026-27-r14-qatar-sc-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 14,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-16T14:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -35906,7 +36732,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -35978,7 +36808,13 @@
     },
     {
       "match_id": "qsl-2026-27-r14-al-arabi-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 14,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-16T16:30:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36017,7 +36853,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36089,7 +36929,13 @@
     },
     {
       "match_id": "qsl-2026-27-r15-al-wakrah-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 15,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-21T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36128,7 +36974,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36200,7 +37050,13 @@
     },
     {
       "match_id": "qsl-2026-27-r15-al-sadd-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 15,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-21T16:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36239,7 +37095,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36311,7 +37171,13 @@
     },
     {
       "match_id": "qsl-2026-27-r15-lusail-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 15,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-22T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36350,7 +37216,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36422,7 +37292,13 @@
     },
     {
       "match_id": "qsl-2026-27-r15-al-ahli-al-rayyan",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 15,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-22T16:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36461,7 +37337,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36533,7 +37413,13 @@
     },
     {
       "match_id": "qsl-2026-27-r15-al-shahaniya-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 15,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-23T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36572,7 +37458,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36644,7 +37534,13 @@
     },
     {
       "match_id": "qsl-2026-27-r15-qatar-sc-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 15,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-01-23T16:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36683,7 +37579,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36755,7 +37655,13 @@
     },
     {
       "match_id": "qsl-2026-27-r16-al-duhail-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 16,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-04T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36794,7 +37700,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36866,7 +37776,13 @@
     },
     {
       "match_id": "qsl-2026-27-r16-al-gharafa-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 16,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-04T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -36905,7 +37821,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -36977,7 +37897,13 @@
     },
     {
       "match_id": "qsl-2026-27-r16-al-arabi-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 16,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-04T16:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37016,7 +37942,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37088,7 +38018,13 @@
     },
     {
       "match_id": "qsl-2026-27-r16-al-rayyan-qatar-sc",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 16,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-05T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37127,7 +38063,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37199,7 +38139,13 @@
     },
     {
       "match_id": "qsl-2026-27-r16-lusail-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 16,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-06T14:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37238,7 +38184,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37310,7 +38260,13 @@
     },
     {
       "match_id": "qsl-2026-27-r16-al-sailiya-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 16,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-06T16:45:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37349,7 +38305,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37421,7 +38381,13 @@
     },
     {
       "match_id": "qsl-2026-27-r17-al-duhail-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 17,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-12T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37460,7 +38426,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37532,7 +38502,13 @@
     },
     {
       "match_id": "qsl-2026-27-r17-al-rayyan-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 17,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-12T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37571,7 +38547,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37643,7 +38623,13 @@
     },
     {
       "match_id": "qsl-2026-27-r17-al-shamal-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 17,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-12T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37682,7 +38668,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37754,7 +38744,13 @@
     },
     {
       "match_id": "qsl-2026-27-r17-al-arabi-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 17,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-13T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37793,7 +38789,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37865,7 +38865,13 @@
     },
     {
       "match_id": "qsl-2026-27-r17-al-wakrah-al-ahli",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 17,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-13T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -37904,7 +38910,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -37976,7 +38986,13 @@
     },
     {
       "match_id": "qsl-2026-27-r17-qatar-sc-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 17,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-13T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38015,7 +39031,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38087,7 +39107,13 @@
     },
     {
       "match_id": "qsl-2026-27-r18-al-arabi-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 18,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-19T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38126,7 +39152,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38198,7 +39228,13 @@
     },
     {
       "match_id": "qsl-2026-27-r18-al-sadd-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 18,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-19T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38237,7 +39273,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38309,7 +39349,13 @@
     },
     {
       "match_id": "qsl-2026-27-r18-al-ahli-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 18,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-20T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38348,7 +39394,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38420,7 +39470,13 @@
     },
     {
       "match_id": "qsl-2026-27-r18-al-rayyan-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 18,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-20T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38459,7 +39515,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38531,7 +39591,13 @@
     },
     {
       "match_id": "qsl-2026-27-r18-lusail-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 18,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-21T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38570,7 +39636,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38642,7 +39712,13 @@
     },
     {
       "match_id": "qsl-2026-27-r18-qatar-sc-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 18,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-21T18:15:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38681,7 +39757,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38753,7 +39833,13 @@
     },
     {
       "match_id": "qsl-2026-27-r19-al-shamal-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 19,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-25T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38792,7 +39878,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38864,7 +39954,13 @@
     },
     {
       "match_id": "qsl-2026-27-r19-qatar-sc-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 19,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-25T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -38903,7 +39999,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -38975,7 +40075,13 @@
     },
     {
       "match_id": "qsl-2026-27-r19-al-rayyan-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 19,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-26T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39014,7 +40120,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39086,7 +40196,13 @@
     },
     {
       "match_id": "qsl-2026-27-r19-al-wakrah-al-duhail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 19,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-26T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39125,7 +40241,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39197,7 +40317,13 @@
     },
     {
       "match_id": "qsl-2026-27-r19-al-ahli-al-shahaniya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 19,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-27T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39236,7 +40362,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39308,7 +40438,13 @@
     },
     {
       "match_id": "qsl-2026-27-r19-lusail-al-sailiya",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 19,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-02-27T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39347,7 +40483,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39419,7 +40559,13 @@
     },
     {
       "match_id": "qsl-2026-27-r20-al-ahli-al-arabi",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 20,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-03-05T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39458,7 +40604,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39530,7 +40680,13 @@
     },
     {
       "match_id": "qsl-2026-27-r20-al-duhail-al-gharafa",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 20,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-03-05T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39569,7 +40725,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39641,7 +40801,13 @@
     },
     {
       "match_id": "qsl-2026-27-r20-al-shahaniya-al-wakrah",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 20,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-03-05T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39680,7 +40846,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39752,7 +40922,13 @@
     },
     {
       "match_id": "qsl-2026-27-r20-al-rayyan-al-sadd",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 20,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-03-06T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39791,7 +40967,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39863,7 +41043,13 @@
     },
     {
       "match_id": "qsl-2026-27-r20-al-sailiya-al-shamal",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 20,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-03-06T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -39902,7 +41088,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,
@@ -39974,7 +41164,13 @@
     },
     {
       "match_id": "qsl-2026-27-r20-qatar-sc-lusail",
+      "competition_id": "qsl",
+      "competition_name": null,
+      "competition_format": "league",
       "round_number": 20,
+      "stage_code": null,
+      "stage_name": null,
+      "group_name": null,
       "kickoff_utc": "2027-03-06T17:00:00Z",
       "status": "scheduled",
       "stadium": null,
@@ -40013,7 +41209,11 @@
       "score": {
         "home": null,
         "away": null,
-        "winner": null
+        "winner": null,
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": null
       },
       "xg": {
         "available": false,

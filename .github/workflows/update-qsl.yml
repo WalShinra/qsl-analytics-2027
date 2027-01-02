@@ -9,11 +9,12 @@ on:
   push:
     paths:
       - 'data/raw/*.json'
+      - 'data/raw/cups/**/*.json'
       - 'data/reference/qfa_overrides.json'
   workflow_dispatch:
     inputs:
       sync_remote:
-        description: 'Fetch latest matchdays and upcoming fixtures from 365Scores/Sofascore'
+        description: 'Fetch latest matchdays and cup fixtures from 365Scores/Sofascore'
         required: false
         type: boolean
         default: true
@@ -55,21 +56,22 @@ jobs:
       - name: Run Python test suite
         run: pytest
 
-      - name: Sync QSL matchdays and upcoming fixtures
+      - name: Sync QSL and QFA cup fixtures
         id: sync-remote
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_remote == true)
         shell: bash
         run: |
-          ARGS=(--all --include-upcoming --refresh-recent-hours 48 --no-build)
+          ARGS=(--competition all --all --include-upcoming --refresh-recent-hours 48 --no-build)
           if [ "${{ inputs.force_sync }}" = "true" ]; then
             ARGS+=(--force)
           fi
           python pipeline/sync_season.py "${ARGS[@]}"
 
-      - name: Sync missing player portraits
+      - name: Sync missing club crests and player portraits
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_remote == true && inputs.sync_photos == true)
         shell: bash
         run: |
+          python pipeline/fetch_logos.py --include-cups || echo "::warning::Club logo sync failed; continuing with existing crests."
           python pipeline/fetch_player_photos.py || echo "::warning::Player portrait sync failed; continuing with existing portraits."
 
       - name: Build analytics JSON
@@ -88,24 +90,36 @@ jobs:
 
           from pipeline.schemas import (
               ClubsOutput,
+              CompetitionsIndexOutput,
+              CupOutput,
               MatchesOutput,
               PlayersOutput,
               RoundFile,
               StandingsOutput,
           )
 
-          # Validate all raw round files on disk.
+          # Validate all raw QSL round files and cup stage files on disk.
           raw_dir = Path("data/raw")
           for round_path in sorted(raw_dir.glob("round_*.json")):
               RoundFile.model_validate_json(round_path.read_text(encoding="utf-8"))
+          cups_raw_dir = raw_dir / "cups"
+          if cups_raw_dir.exists():
+              for stage_path in sorted(cups_raw_dir.glob("*/*.json")):
+                  RoundFile.model_validate_json(stage_path.read_text(encoding="utf-8"))
 
           files = [
               ("standings.json", StandingsOutput),
               ("clubs.json", ClubsOutput),
               ("matches.json", MatchesOutput),
               ("players.json", PlayersOutput),
+              ("competitions.json", CompetitionsIndexOutput),
           ]
           data_dir = Path("web/public/data")
+          cups_out_dir = data_dir / "cups"
+          if cups_out_dir.exists():
+              for cup_file in sorted(cups_out_dir.glob("*.json")):
+                  files.append((f"cups/{cup_file.name}", CupOutput))
+
           data_changed = False
 
           def strip_generated_at(payload: dict) -> dict:
@@ -154,17 +168,25 @@ jobs:
                   check=True,
               )
 
-          raw_or_photos_proc = subprocess.run(
-              ["git", "status", "--porcelain", "--", "data/raw/", "web/public/players/"],
+          raw_or_assets_proc = subprocess.run(
+              [
+                  "git",
+                  "status",
+                  "--porcelain",
+                  "--",
+                  "data/raw/",
+                  "web/public/logos/",
+                  "web/public/players/",
+              ],
               capture_output=True,
               text=True,
               encoding="utf-8",
               check=True,
           )
-          raw_or_photos_changed = bool(raw_or_photos_proc.stdout.strip())
+          raw_or_photos_changed = bool(raw_or_assets_proc.stdout.strip())
           if raw_or_photos_changed:
-              print("Detected changes in data/raw/ or web/public/players/:")
-              print(raw_or_photos_proc.stdout.strip())
+              print("Detected changes in data/raw/, web/public/logos/, or web/public/players/:")
+              print(raw_or_assets_proc.stdout.strip())
 
           changed = data_changed or raw_or_photos_changed
 
@@ -199,9 +221,9 @@ jobs:
 
       - name: Verify static export output
         if: steps.verify-data.outputs.changed == 'true' || github.event_name != 'schedule'
-        run: test -f web/out/index.html
+        run: test -f web/out/index.html && test -f web/out/cups/index.html
 
-      - name: Commit and push updated QSL data
+      - name: Commit and push updated QSL and cup data
         if: steps.verify-data.outputs.changed == 'true' && github.ref_type == 'branch'
         shell: bash
         run: |
@@ -209,19 +231,17 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- \
             data/raw/ \
+            web/public/logos/ \
             web/public/players/ \
-            web/public/data/standings.json \
-            web/public/data/clubs.json \
-            web/public/data/matches.json \
-            web/public/data/players.json
+            web/public/data/
           if git diff --cached --quiet; then
             echo "No staged changes; skipping commit."
             exit 0
           fi
           if [ "${{ steps.sync-remote.outcome }}" = "success" ]; then
-            COMMIT_MSG="chore(data): auto-sync QSL matchday data"
+            COMMIT_MSG="chore(data): auto-sync QSL and QFA cup match data"
           else
-            COMMIT_MSG="chore(data): update QSL analytics JSON"
+            COMMIT_MSG="chore(data): update QSL and QFA cup analytics JSON"
           fi
           git commit -m "${COMMIT_MSG}"
           git pull --rebase origin "${GITHUB_REF_NAME}"

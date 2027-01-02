@@ -11,6 +11,7 @@ export interface Dictionary {
     standings: string;
     teams: string;
     matches: string;
+    cups: string;
     players: string;
     compare: string;
     dashboard: string;
@@ -26,6 +27,7 @@ export interface Dictionary {
       placeholder: string;
       close: string;
       clubsGroup: string;
+      cupsGroup: string;
       playersGroup: string;
       matchesGroup: string;
       noResults: string;
@@ -970,6 +972,83 @@ export interface Dictionary {
       empty: string;
     };
   };
+  cups: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    isolationNote: string;
+    breadcrumbRoot: string;
+    openCup: string;
+    backToCups: string;
+    statusLabels: {
+      upcoming: string;
+      in_progress: string;
+      completed: string;
+    };
+    formatLabels: {
+      league: string;
+      knockout: string;
+      group_and_knockout: string;
+    };
+    meta: {
+      status: string;
+      matchesPlayed: string;
+      clubsParticipating: string;
+      currentStage: string;
+      nextKickoff: string;
+      winner: string;
+      runnerUp: string;
+      format: string;
+    };
+    bracket: {
+      heading: string;
+      subheading: string;
+      empty: string;
+      qualifiedTag: string;
+      aetTag: string;
+      penTag: string;
+      openMatch: string;
+      tbd: string;
+      penaltiesLabel: string;
+      extraTimeLabel: string;
+    };
+    groups: {
+      heading: string;
+      colClub: string;
+      colPlayed: string;
+      colWdl: string;
+      colGd: string;
+      colPts: string;
+      empty: string;
+    };
+    stats: {
+      heading: string;
+      subheading: string;
+      topScorers: string;
+      topAssisters: string;
+      topRated: string;
+      colPlayer: string;
+      colClub: string;
+      colMatches: string;
+      colMinutes: string;
+      colGoals: string;
+      colAssists: string;
+      colRating: string;
+      empty: string;
+    };
+    match: {
+      cupBadge: string;
+      extraTimeNote: string;
+      penaltiesNote: string;
+      qualifiedPrefix: string;
+      backToCup: string;
+      statsUnavailableNote: string;
+    };
+    unavailable: {
+      title: string;
+      body: string;
+    };
+  };
 }
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -984,6 +1063,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       standings: "الترتيب",
       teams: "الأندية",
       matches: "المباريات",
+      cups: "الكؤوس",
       players: "اللاعبون",
       compare: "المقارنة",
       dashboard: "الترتيب",
@@ -999,6 +1079,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         placeholder: "ابحث عن نادٍ أو لاعب أو جولة (بالعربية أو الإنجليزية)...",
         close: "إغلاق",
         clubsGroup: "الأندية",
+        cupsGroup: "الكؤوس",
         playersGroup: "اللاعبون",
         matchesGroup: "المباريات",
         noResults: "لا توجد نتائج مطابقة.",
@@ -1956,6 +2037,83 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         empty: "لا توجد بيانات كافية لتشكيل أفضل 11 لاعباً.",
       },
     },
+    cups: {
+      eyebrow: "البطولات القطرية · موسم 2026-2027",
+      title: "كؤوس الاتحاد القطري لكرة القدم",
+      subtitle: "نتائج وأدوار خروج المغلوب في كأس قطر وكأس الأمير لموسم 2026-2027.",
+      isolationNote: "بيانات الكؤوس معزولة تماماً عن ترتيب دوري نجوم قطر وعن توقعات الموسم وإحصاءات الدوري.",
+      breadcrumbRoot: "الكؤوس",
+      openCup: "عرض البطولة",
+      backToCups: "كل الكؤوس",
+      statusLabels: {
+        upcoming: "قادمة",
+        in_progress: "جارية",
+        completed: "مكتملة",
+      },
+      formatLabels: {
+        league: "دوري",
+        knockout: "خروج المغلوب",
+        group_and_knockout: "مجموعات وخروج المغلوب",
+      },
+      meta: {
+        status: "الحالة",
+        matchesPlayed: "المباريات المكتملة",
+        clubsParticipating: "الأندية المشاركة",
+        currentStage: "الدور الحالي",
+        nextKickoff: "المباراة القادمة",
+        winner: "البطل",
+        runnerUp: "الوصيف",
+        format: "النظام",
+      },
+      bracket: {
+        heading: "مسار الأدوار الإقصائية",
+        subheading: "المباريات مرتبة زمنياً حسب الدور مع إبراز النادي المتأهل.",
+        empty: "لا توجد مباريات مسجلة في هذه البطولة حالياً.",
+        qualifiedTag: "تأهل",
+        aetTag: "و.إ",
+        penTag: "ترجيح",
+        openMatch: "بطاقة المباراة",
+        tbd: "غير محدد",
+        penaltiesLabel: "ركلات الترجيح",
+        extraTimeLabel: "بعد الوقت الإضافي",
+      },
+      groups: {
+        heading: "ترتيب المجموعات",
+        colClub: "النادي",
+        colPlayed: "لعب",
+        colWdl: "ف-ت-خ",
+        colGd: "فارق",
+        colPts: "نقاط",
+        empty: "لا توجد مجموعات مسجلة حالياً.",
+      },
+      stats: {
+        heading: "أرقام البطولة الفردية",
+        subheading: "إحصاءات خاصة بهذه الكأس فقط دون دمج مع الدوري.",
+        topScorers: "الهدافون",
+        topAssisters: "صناع الأهداف",
+        topRated: "أعلى التقييمات",
+        colPlayer: "اللاعب",
+        colClub: "النادي",
+        colMatches: "م",
+        colMinutes: "د",
+        colGoals: "أهداف",
+        colAssists: "تمريرات",
+        colRating: "التقييم",
+        empty: "غير متاح",
+      },
+      match: {
+        cupBadge: "مباراة كأس",
+        extraTimeNote: "انتهت بعد الوقت الإضافي",
+        penaltiesNote: "ركلات الترجيح",
+        qualifiedPrefix: "المتأهل:",
+        backToCup: "العودة إلى البطولة",
+        statsUnavailableNote: "بعض الإحصاءات التفصيلية أو التشكيلات غير متاحة من المصدر لهذه المباراة.",
+      },
+      unavailable: {
+        title: "بيانات البطولة غير متاحة",
+        body: "لم يتم تسجيل مباريات لهذه البطولة بعد في موسم 2026-2027.",
+      },
+    },
   },
 
   en: {
@@ -1969,6 +2127,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       standings: "Standings",
       teams: "Teams",
       matches: "Matches",
+      cups: "Cups",
       players: "Players",
       compare: "Compare",
       dashboard: "Standings",
@@ -1984,6 +2143,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         placeholder: "Search clubs, players, or rounds (Arabic or English)...",
         close: "Close",
         clubsGroup: "Clubs",
+        cupsGroup: "Cups",
         playersGroup: "Players",
         matchesGroup: "Matches",
         noResults: "No matching clubs, players, or fixtures.",
@@ -2941,6 +3101,83 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         empty: "Not enough qualified players to build a full Best XI.",
       },
     },
+    cups: {
+      eyebrow: "Qatari Competitions · 2026-2027 Season",
+      title: "QFA Cup Competitions",
+      subtitle: "Knockout brackets and match records for the Qatar Cup and Amir Cup in 2026-2027.",
+      isolationNote: "Cup data is strictly isolated from Qatar Stars League standings, season projections, and league player rankings.",
+      breadcrumbRoot: "Cups",
+      openCup: "Open competition",
+      backToCups: "All cups",
+      statusLabels: {
+        upcoming: "Upcoming",
+        in_progress: "In progress",
+        completed: "Completed",
+      },
+      formatLabels: {
+        league: "League",
+        knockout: "Knockout",
+        group_and_knockout: "Groups & Knockout",
+      },
+      meta: {
+        status: "Status",
+        matchesPlayed: "Matches finished",
+        clubsParticipating: "Clubs",
+        currentStage: "Current stage",
+        nextKickoff: "Next kickoff",
+        winner: "Winner",
+        runnerUp: "Runner-up",
+        format: "Format",
+      },
+      bracket: {
+        heading: "Knockout Bracket",
+        subheading: "Fixtures ordered by stage with advancing clubs highlighted.",
+        empty: "No fixtures recorded for this competition yet.",
+        qualifiedTag: "Q",
+        aetTag: "AET",
+        penTag: "PEN",
+        openMatch: "Match card",
+        tbd: "TBD",
+        penaltiesLabel: "Penalties",
+        extraTimeLabel: "After extra time",
+      },
+      groups: {
+        heading: "Group Tables",
+        colClub: "Club",
+        colPlayed: "P",
+        colWdl: "W-D-L",
+        colGd: "GD",
+        colPts: "Pts",
+        empty: "No group standings recorded yet.",
+      },
+      stats: {
+        heading: "Cup Individual Leaders",
+        subheading: "Statistics counted strictly within this cup competition.",
+        topScorers: "Top Scorers",
+        topAssisters: "Top Assisters",
+        topRated: "Top Rated",
+        colPlayer: "Player",
+        colClub: "Club",
+        colMatches: "M",
+        colMinutes: "Min",
+        colGoals: "G",
+        colAssists: "A",
+        colRating: "Rating",
+        empty: "N/A",
+      },
+      match: {
+        cupBadge: "Cup Match",
+        extraTimeNote: "Decided after extra time",
+        penaltiesNote: "Penalty shootout",
+        qualifiedPrefix: "Qualified:",
+        backToCup: "Back to cup",
+        statsUnavailableNote: "Some detailed match stats or lineups were not published by the data feed for this fixture.",
+      },
+      unavailable: {
+        title: "Cup data unavailable",
+        body: "No matches have been recorded for this competition in the 2026-2027 season yet.",
+      },
+    },
   },
 
   fr: {
@@ -2954,6 +3191,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       standings: "Classement",
       teams: "Équipes",
       matches: "Matchs",
+      cups: "Coupes",
       players: "Joueurs",
       compare: "Comparateur",
       dashboard: "Classement",
@@ -2969,6 +3207,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         placeholder: "Rechercher un club, un joueur ou une journée (arabe ou latin)...",
         close: "Fermer",
         clubsGroup: "Clubs",
+        cupsGroup: "Coupes",
         playersGroup: "Joueurs",
         matchesGroup: "Matchs",
         noResults: "Aucun club, joueur ou match correspondant.",
@@ -3924,6 +4163,83 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         localQatLabel: "Locaux QAT",
         qualifiedNote: "Joueurs qualifiés : 180 min minimum · Classés par note moyenne",
         empty: "Données insuffisantes pour établir un XI complet.",
+      },
+    },
+    cups: {
+      eyebrow: "Compétitions qatariennes · Saison 2026-2027",
+      title: "Coupes QFA",
+      subtitle: "Tableaux à élimination directe et fiches de matchs pour la Coupe du Qatar et la Coupe de l'Émir 2026-2027.",
+      isolationNote: "Les données de coupe sont isolées du classement de Qatar Stars League, des projections et des percentiles du championnat.",
+      breadcrumbRoot: "Coupes",
+      openCup: "Ouvrir la coupe",
+      backToCups: "Toutes les coupes",
+      statusLabels: {
+        upcoming: "À venir",
+        in_progress: "En cours",
+        completed: "Terminée",
+      },
+      formatLabels: {
+        league: "Championnat",
+        knockout: "Élimination directe",
+        group_and_knockout: "Groupes et élimination",
+      },
+      meta: {
+        status: "Statut",
+        matchesPlayed: "Matchs joués",
+        clubsParticipating: "Clubs",
+        currentStage: "Tour en cours",
+        nextKickoff: "Prochain coup d'envoi",
+        winner: "Vainqueur",
+        runnerUp: "Finaliste",
+        format: "Format",
+      },
+      bracket: {
+        heading: "Tableau à élimination directe",
+        subheading: "Rencontres ordonnées par tour avec mise en avant du club qualifié.",
+        empty: "Aucune rencontre enregistrée pour cette coupe.",
+        qualifiedTag: "Q",
+        aetTag: "a.p.",
+        penTag: "t.a.b.",
+        openMatch: "Fiche match",
+        tbd: "À définir",
+        penaltiesLabel: "Tirs au but",
+        extraTimeLabel: "Après prolongation",
+      },
+      groups: {
+        heading: "Classements de groupes",
+        colClub: "Club",
+        colPlayed: "J",
+        colWdl: "V-N-D",
+        colGd: "Diff",
+        colPts: "Pts",
+        empty: "Aucun groupe enregistré.",
+      },
+      stats: {
+        heading: "Classements individuels de la coupe",
+        subheading: "Statistiques calculées uniquement sur les matchs de cette coupe.",
+        topScorers: "Meilleurs buteurs",
+        topAssisters: "Meilleurs passeurs",
+        topRated: "Meilleures notes",
+        colPlayer: "Joueur",
+        colClub: "Club",
+        colMatches: "M",
+        colMinutes: "Min",
+        colGoals: "B",
+        colAssists: "P",
+        colRating: "Note",
+        empty: "N/A",
+      },
+      match: {
+        cupBadge: "Match de coupe",
+        extraTimeNote: "Décidé après prolongation",
+        penaltiesNote: "Tirs au but",
+        qualifiedPrefix: "Qualifié :",
+        backToCup: "Retour à la coupe",
+        statsUnavailableNote: "Certaines statistiques détaillées ou compositions ne sont pas fournies pour cette rencontre.",
+      },
+      unavailable: {
+        title: "Données de coupe non disponibles",
+        body: "Aucun match n'est encore enregistré pour cette compétition sur la saison 2026-2027.",
       },
     },
   },

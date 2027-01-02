@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Optional
 
-from pipeline.schemas import MatchInput
+from pipeline.schemas import CompetitionFormat, MatchInput
 
 
 class IngestionError(RuntimeError):
@@ -18,7 +18,7 @@ class SourceBlockedError(IngestionError):
 
 
 class TournamentNotFoundError(IngestionError):
-    """Raised when QSL or the requested season cannot be auto-discovered."""
+    """Raised when a competition or the requested season cannot be auto-discovered."""
 
 
 @dataclass(frozen=True)
@@ -31,11 +31,13 @@ class SeasonContext:
     league_name: str
     available_rounds: list[int]
     current_round: Optional[int] = None
+    competition_id: str = "qsl"
+    competition_format: CompetitionFormat = "league"
 
 
 @dataclass
 class RoundSyncResult:
-    """Outcome of fetching and normalizing a single matchweek round."""
+    """Outcome of fetching and normalizing a single matchweek round or cup stage."""
 
     round_number: int
     matches: list[MatchInput]
@@ -45,7 +47,7 @@ class RoundSyncResult:
 
 
 class LeagueDataSource(ABC):
-    """Provider-agnostic adapter interface for fetching QSL matchweek data.
+    """Provider-agnostic adapter interface for fetching QSL and QFA cup match data.
 
     Designed so commercial or public feeds (Sofascore, 365Scores, Opta,
     SkillCorner, API-Football) can be swapped behind a single contract.
@@ -57,8 +59,12 @@ class LeagueDataSource(ABC):
         """Short identifier of the upstream data provider."""
 
     @abstractmethod
-    def discover_season(self, season_label: str = "2026-2027") -> SeasonContext:
-        """Automatically discover the QSL tournament ID, season ID, and available rounds."""
+    def discover_season(
+        self,
+        season_label: str = "2026-2027",
+        competition_id: str = "qsl",
+    ) -> SeasonContext:
+        """Automatically discover the tournament ID, season ID, and available rounds/stages."""
 
     @abstractmethod
     def fetch_round(

@@ -1027,7 +1027,11 @@ class TestLocalLogosAndFetcher:
             club = resolve_club(cid)
             assert club.logo_url == f"/logos/{cid}.png"
 
-        unknown = resolve_club("Al-Markhiya Sports Club")
+        d2_club = resolve_club("Al-Markhiya Sports Club")
+        assert d2_club.id == "al-markhiya"
+        assert d2_club.logo_url == "/logos/al-markhiya.png"
+
+        unknown = resolve_club("Unregistered Club FC")
         assert unknown.logo_url is None
 
     def test_fetch_logos_downloads_once_and_skips_on_rerun(self, tmp_path: Path) -> None:

@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import type {
   ClubsOutput,
+  CompetitionsIndexOutput,
+  CupOutput,
+  MatchCard,
   MatchesOutput,
   PlayersOutput,
   StandingsOutput,
@@ -65,4 +68,43 @@ export function loadPlayers(): PlayersOutput {
     players_count: 0,
     players: [],
   });
+}
+
+export function loadCompetitions(): CompetitionsIndexOutput {
+  return readJsonFile<CompetitionsIndexOutput>("competitions.json", {
+    season: "2026-2027",
+    generated_at: null,
+    competitions: [],
+  });
+}
+
+export function loadCup(slug: string): CupOutput | null {
+  const safeSlug = slug.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+  if (!safeSlug) {
+    return null;
+  }
+  const filePath = path.join(DATA_DIR, "cups", `${safeSlug}.json`);
+  if (!fs.existsSync(filePath)) {
+    return null;
+  }
+  const raw = fs.readFileSync(filePath, "utf-8");
+  return JSON.parse(raw) as CupOutput;
+}
+
+export function loadAllCups(): CupOutput[] {
+  const index = loadCompetitions();
+  const cups: CupOutput[] = [];
+  for (const entry of index.competitions) {
+    const cup = loadCup(entry.id);
+    if (cup) {
+      cups.push(cup);
+    }
+  }
+  return cups;
+}
+
+export function loadAllMatchesWithCups(): MatchCard[] {
+  const qslMatches = loadMatches().matches;
+  const cupMatches = loadAllCups().flatMap((cup) => cup.matches);
+  return [...qslMatches, ...cupMatches];
 }

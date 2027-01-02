@@ -82,9 +82,23 @@ function CompactQuotaRow({
   );
 }
 
-export function MatchLineups({ match }: { match: MatchCard }) {
+export function MatchLineups({
+  match,
+  qslClubIds,
+}: {
+  match: MatchCard;
+  qslClubIds?: string[];
+}) {
   const { locale, t } = useLanguage();
   const c = t.matchStudio.card;
+  const qslClubSet = qslClubIds ? new Set(qslClubIds) : null;
+  const canLinkClub = (clubId: string) =>
+    qslClubSet ? qslClubSet.has(clubId) : true;
+  const hasPenalties =
+    match.score.penalties_home !== null &&
+    match.score.penalties_home !== undefined &&
+    match.score.penalties_away !== null &&
+    match.score.penalties_away !== undefined;
   const homeName = getLocalizedText(match.home_team.name, locale);
   const awayName = getLocalizedText(match.away_team.name, locale);
   const homeShort = getLocalizedText(
@@ -180,12 +194,18 @@ export function MatchLineups({ match }: { match: MatchCard }) {
               decorative
             />
             <div className="min-w-0">
-              <Link
-                href={`/club/${match.home_team.id}/`}
-                className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-              >
-                {homeName}
-              </Link>
+              {canLinkClub(match.home_team.id) ? (
+                <Link
+                  href={`/club/${match.home_team.id}/`}
+                  className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                >
+                  {homeName}
+                </Link>
+              ) : (
+                <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
+                  {homeName}
+                </span>
+              )}
               <p className="mt-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
                 {c.homeTag}
                 {match.formation_home ? (
@@ -205,6 +225,20 @@ export function MatchLineups({ match }: { match: MatchCard }) {
               naLabel={t.common.na}
               className="text-2xl font-bold text-[var(--text-primary)]"
             />
+            {hasPenalties ? (
+              <div className="flex items-center gap-1 text-[0.6875rem] font-semibold text-[var(--accent-maroon)]">
+                <span>{t.cups.bracket.penTag}</span>
+                <ScorePair
+                  home={match.score.penalties_home ?? null}
+                  away={match.score.penalties_away ?? null}
+                  naLabel={t.common.na}
+                />
+              </div>
+            ) : match.score.went_to_extra_time ? (
+              <span className="font-mono text-[0.6875rem] font-semibold text-[var(--text-secondary)]">
+                {t.cups.bracket.aetTag}
+              </span>
+            ) : null}
             <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
               <span className="font-medium">{c.xg}</span>
               <ScorePair
@@ -222,12 +256,18 @@ export function MatchLineups({ match }: { match: MatchCard }) {
 
           <div className="flex min-w-0 items-center justify-end gap-2.5 text-end">
             <div className="min-w-0">
-              <Link
-                href={`/club/${match.away_team.id}/`}
-                className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-              >
-                {awayName}
-              </Link>
+              {canLinkClub(match.away_team.id) ? (
+                <Link
+                  href={`/club/${match.away_team.id}/`}
+                  className="block truncate text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                >
+                  {awayName}
+                </Link>
+              ) : (
+                <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
+                  {awayName}
+                </span>
+              )}
               <p className="mt-0.5 text-[0.6875rem] text-[var(--text-secondary)]">
                 {match.formation_away ? (
                   <>

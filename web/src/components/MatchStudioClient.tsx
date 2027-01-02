@@ -28,6 +28,7 @@ import type {
 export interface MatchNavOption {
   match_id: string;
   round_number: number;
+  stage_name?: LocalizedText | null;
   home_name: LocalizedText;
   away_name: LocalizedText;
   home_score?: number | null;
@@ -39,15 +40,41 @@ export function MatchStudioClient({
   match,
   allMatches,
   leagueAverages = null,
+  qslClubIds,
 }: {
   match: MatchCard | null;
   allMatches: MatchNavOption[];
   leagueAverages?: LeagueTacticalAverages | null;
+  qslClubIds?: string[];
 }) {
   const { locale, t } = useLanguage();
   const router = useRouter();
   const [viewMode, setViewMode] = useState<"read" | "export">("read");
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
+
+  const isCupMatch = Boolean(
+    match?.competition_id && match.competition_id !== "qsl",
+  );
+  const qslClubSet = qslClubIds ? new Set(qslClubIds) : null;
+  const canLinkClub = (clubId: string) =>
+    qslClubSet ? qslClubSet.has(clubId) : true;
+
+  const hasPenalties = Boolean(
+    match &&
+      match.score.penalties_home !== null &&
+      match.score.penalties_home !== undefined &&
+      match.score.penalties_away !== null &&
+      match.score.penalties_away !== undefined,
+  );
+  const wentToExtraTime = Boolean(match?.score.went_to_extra_time);
+  const qualifiedClub =
+    match && match.score.qualified_team_id
+      ? match.score.qualified_team_id === match.home_team.id
+        ? match.home_team
+        : match.score.qualified_team_id === match.away_team.id
+          ? match.away_team
+          : null
+      : null;
 
   const {
     preset,
@@ -99,12 +126,34 @@ export function MatchStudioClient({
           <span aria-hidden="true" className="text-[var(--border-strong)]">
             /
           </span>
-          <Link
-            href="/matches/"
-            className="underline-offset-4 hover:text-[#8A1538] hover:underline"
-          >
-            {t.nav.matches}
-          </Link>
+          {isCupMatch && match?.competition_id ? (
+            <>
+              <Link
+                href="/cups/"
+                className="underline-offset-4 hover:text-[#8A1538] hover:underline"
+              >
+                {t.nav.cups}
+              </Link>
+              <span aria-hidden="true" className="text-[var(--border-strong)]">
+                /
+              </span>
+              <Link
+                href={`/cups/${match.competition_id}/`}
+                className="underline-offset-4 hover:text-[#8A1538] hover:underline"
+              >
+                {match.competition_name
+                  ? getLocalizedText(match.competition_name, locale)
+                  : match.competition_id}
+              </Link>
+            </>
+          ) : (
+            <Link
+              href="/matches/"
+              className="underline-offset-4 hover:text-[#8A1538] hover:underline"
+            >
+              {t.nav.matches}
+            </Link>
+          )}
           <span aria-hidden="true" className="text-[var(--border-strong)]">
             /
           </span>
@@ -123,8 +172,10 @@ export function MatchStudioClient({
             >
               {allMatches.map((m) => (
                 <option key={m.match_id} value={m.match_id}>
-                  {t.matchStudio.roundShortPrefix}
-                  {m.round_number} · {getLocalizedText(m.home_name, locale)}{" "}
+                  {m.stage_name
+                    ? `${getLocalizedText(m.stage_name, locale)} · `
+                    : `${t.matchStudio.roundShortPrefix}${m.round_number} · `}
+                  {getLocalizedText(m.home_name, locale)}{" "}
                   {formatOptionScore(m)} {getLocalizedText(m.away_name, locale)}
                 </option>
               ))}
@@ -133,22 +184,37 @@ export function MatchStudioClient({
         ) : null}
       </div>
 
-      {/* Editorial title (clickable club names) + mode switch (Match view / Export PNG) */}
+      {/* Editorial title (clickable club names for QSL clubs) + mode switch */}
       <header className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-4 md:flex-row md:items-end md:justify-between">
-        <div className="min-w-0 space-y-1">
-          <p className="text-xs font-semibold text-[var(--accent-maroon)]">
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--accent-maroon)]">
             {match ? (
-              <>
-                {t.common.round} <BidiNum>{match.round_number}</BidiNum> ·{" "}
-                <BidiNum>{t.brand.seasonBadge}</BidiNum>
-              </>
+              isCupMatch ? (
+                <>
+                  <span className="rounded-[2px] border border-[var(--accent-maroon)] px-1.5 py-0.5 text-[0.6875rem]">
+                    {match.competition_name
+                      ? getLocalizedText(match.competition_name, locale)
+                      : t.cups.match.cupBadge}
+                  </span>
+                  {match.stage_name ? (
+                    <span>{getLocalizedText(match.stage_name, locale)}</span>
+                  ) : null}
+                  <span>·</span>
+                  <BidiNum>{t.brand.seasonBadge}</BidiNum>
+                </>
+              ) : (
+                <>
+                  {t.common.round} <BidiNum>{match.round_number}</BidiNum> ·{" "}
+                  <BidiNum>{t.brand.seasonBadge}</BidiNum>
+                </>
+              )
             ) : (
               <>
                 {t.matchStudio.breadcrumb} ·{" "}
                 <BidiNum>{t.brand.seasonBadge}</BidiNum>
               </>
             )}
-          </p>
+          </div>
 
           <h1
             className="font-editorial font-semibold text-[var(--text-primary)]"
@@ -159,45 +225,104 @@ export function MatchStudioClient({
           >
             {match ? (
               <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                <Link
-                  href={`/club/${match.home_team.id}/`}
-                  className="inline-flex items-center gap-2 underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-                >
-                  <ClubCrest
-                    club={match.home_team}
-                    locale={locale}
-                    size={28}
-                    framed={false}
-                    fallbackSide="home"
-                    decorative
-                  />
-                  <span>{getLocalizedText(match.home_team.name, locale)}</span>
-                </Link>
+                {canLinkClub(match.home_team.id) ? (
+                  <Link
+                    href={`/club/${match.home_team.id}/`}
+                    className="inline-flex items-center gap-2 underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                  >
+                    <ClubCrest
+                      club={match.home_team}
+                      locale={locale}
+                      size={28}
+                      framed={false}
+                      fallbackSide="home"
+                      decorative
+                    />
+                    <span>{getLocalizedText(match.home_team.name, locale)}</span>
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-2">
+                    <ClubCrest
+                      club={match.home_team}
+                      locale={locale}
+                      size={28}
+                      framed={false}
+                      fallbackSide="home"
+                      decorative
+                    />
+                    <span>{getLocalizedText(match.home_team.name, locale)}</span>
+                  </span>
+                )}
                 <ScorePair
                   home={match.score.home}
                   away={match.score.away}
                   naLabel={t.common.na}
                   className="font-semibold text-[var(--accent-maroon)]"
                 />
-                <Link
-                  href={`/club/${match.away_team.id}/`}
-                  className="inline-flex items-center gap-2 underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
-                >
-                  <span>{getLocalizedText(match.away_team.name, locale)}</span>
-                  <ClubCrest
-                    club={match.away_team}
-                    locale={locale}
-                    size={28}
-                    framed={false}
-                    fallbackSide="away"
-                    decorative
-                  />
-                </Link>
+                {canLinkClub(match.away_team.id) ? (
+                  <Link
+                    href={`/club/${match.away_team.id}/`}
+                    className="inline-flex items-center gap-2 underline decoration-[var(--border-strong)] decoration-1 underline-offset-4 transition-colors hover:text-[#8A1538] hover:decoration-[#8A1538]"
+                  >
+                    <span>{getLocalizedText(match.away_team.name, locale)}</span>
+                    <ClubCrest
+                      club={match.away_team}
+                      locale={locale}
+                      size={28}
+                      framed={false}
+                      fallbackSide="away"
+                      decorative
+                    />
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-2">
+                    <span>{getLocalizedText(match.away_team.name, locale)}</span>
+                    <ClubCrest
+                      club={match.away_team}
+                      locale={locale}
+                      size={28}
+                      framed={false}
+                      fallbackSide="away"
+                      decorative
+                    />
+                  </span>
+                )}
               </span>
             ) : (
               t.matchStudio.unavailable.title
             )}
           </h1>
+
+          {match && (wentToExtraTime || hasPenalties || qualifiedClub) ? (
+            <div
+              data-testid="cup-match-outcome-strip"
+              className="flex flex-wrap items-center gap-2 pt-0.5 text-xs"
+            >
+              {wentToExtraTime ? (
+                <span className="rounded-[2px] border border-[var(--accent-sand)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[0.6875rem] font-semibold text-[var(--text-primary)]">
+                  {t.cups.bracket.aetTag} · {t.cups.match.extraTimeNote}
+                </span>
+              ) : null}
+              {hasPenalties ? (
+                <span className="rounded-[2px] border border-[var(--accent-maroon)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[0.6875rem] font-semibold text-[var(--accent-maroon)]">
+                  {t.cups.bracket.penTag}{" "}
+                  <ScorePair
+                    home={match.score.penalties_home ?? null}
+                    away={match.score.penalties_away ?? null}
+                    naLabel={t.common.na}
+                  />
+                </span>
+              ) : null}
+              {qualifiedClub ? (
+                <span className="text-[var(--text-secondary)]">
+                  {t.cups.match.qualifiedPrefix}{" "}
+                  <strong className="font-semibold text-[var(--accent-maroon)]">
+                    {getLocalizedText(qualifiedClub.name, locale)}
+                  </strong>
+                </span>
+              ) : null}
+            </div>
+          ) : null}
 
           {match ? (
             <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
@@ -375,7 +500,7 @@ export function MatchStudioClient({
           ) : null}
 
           {/* Default Web Reading View: 7/5 layout fitting on 1280px screen */}
-          <MatchLineups match={match} />
+          <MatchLineups match={match} qslClubIds={qslClubIds} />
         </div>
       ) : (
         /* Separate PNG Export Studio (Social 1080×1350, Broadcast TV 1920×1080, Lineup 1080×1350) */

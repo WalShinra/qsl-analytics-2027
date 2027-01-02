@@ -582,18 +582,38 @@ export interface SearchIndexMatchItem {
   away_name: LocalizedText;
   score_home?: number | null;
   score_away?: number | null;
+  competition_id?: string;
+  competition_name?: LocalizedText | null;
+  stage_name?: LocalizedText | null;
+}
+
+export interface SearchIndexCupItem {
+  id: string;
+  name: LocalizedText;
+  short_name: LocalizedText;
+  status: CupStatus;
+  matches_finished: number;
+  matches_total: number;
 }
 
 export interface SearchIndexPayload {
   clubs: SearchIndexClubItem[];
   players: SearchIndexPlayerItem[];
   matches: SearchIndexMatchItem[];
+  cups?: SearchIndexCupItem[];
 }
+
+export type CompetitionFormat = "league" | "knockout" | "group_and_knockout";
+export type CupStatus = "upcoming" | "in_progress" | "completed";
 
 export interface MatchScore {
   home: number | null;
   away: number | null;
   winner: "home" | "away" | "draw" | null;
+  went_to_extra_time?: boolean;
+  penalties_home?: number | null;
+  penalties_away?: number | null;
+  qualified_team_id?: string | null;
 }
 
 export interface MatchXgStats {
@@ -627,7 +647,7 @@ export interface EnrichedGoalEvent {
   extra_minute: number | null;
   display_minute: string;
   interval: IntervalLabel;
-  half: 1 | 2 | null;
+  half: 1 | 2 | 3 | 4 | null;
   team_id: string;
   scorer_id: string | null;
   scorer_name: string | null;
@@ -719,7 +739,13 @@ export interface MatchLineups {
 
 export interface MatchCard {
   match_id: string;
+  competition_id?: string;
+  competition_name?: LocalizedText | null;
+  competition_format?: CompetitionFormat;
   round_number: number;
+  stage_code?: string | null;
+  stage_name?: LocalizedText | null;
+  group_name?: string | null;
   kickoff_utc: string;
   status: MatchStatus;
   stadium: LocalizedText | null;
@@ -744,4 +770,97 @@ export interface MatchesOutput {
   matches_count: number;
   xg_source?: AggregateXgSource | null;
   matches: MatchCard[];
+}
+
+export interface CompetitionIndexEntry {
+  id: string;
+  name: LocalizedText;
+  short_name: LocalizedText;
+  format: CompetitionFormat;
+  season: string;
+  status: CupStatus;
+  matches_total: number;
+  matches_finished: number;
+  matches_scheduled: number;
+  clubs_count: number;
+  current_stage_code: string | null;
+  current_stage_name: LocalizedText | null;
+  next_kickoff_utc: string | null;
+  winner: ClubRef | null;
+  runner_up: ClubRef | null;
+  data_path: string;
+}
+
+export interface CompetitionsIndexOutput {
+  season: string;
+  generated_at: string | null;
+  competitions: CompetitionIndexEntry[];
+}
+
+export interface CupStageBlock {
+  stage_code: string;
+  stage_name: LocalizedText;
+  stage_order: number;
+  matches: MatchCard[];
+}
+
+export interface CupGroupRow {
+  rank: number;
+  club: ClubRef;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goals_for: number;
+  goals_against: number;
+  goal_difference: number;
+  points: number;
+}
+
+export interface CupGroupTable {
+  group_name: string;
+  rows: CupGroupRow[];
+}
+
+export interface CupPlayerStatRow {
+  player_id: string;
+  name: string;
+  name_ar?: string | null;
+  photo_url?: string | null;
+  club_id: string;
+  club_name: LocalizedText;
+  club_short_name?: LocalizedText | null;
+  matches_played: number;
+  minutes_played: number;
+  goals: number;
+  assists: number;
+  avg_rating: number | null;
+}
+
+export interface CupLeaderboards {
+  top_scorers: CupPlayerStatRow[];
+  top_assisters: CupPlayerStatRow[];
+  top_rated: CupPlayerStatRow[];
+}
+
+export interface CupOutput {
+  competition_id: string;
+  name: LocalizedText;
+  short_name: LocalizedText;
+  format: CompetitionFormat;
+  season: string;
+  generated_at: string | null;
+  status: CupStatus;
+  matches_total: number;
+  matches_finished: number;
+  matches_scheduled: number;
+  matches_with_xg: number;
+  xg_source?: AggregateXgSource | null;
+  clubs_count: number;
+  winner: ClubRef | null;
+  runner_up: ClubRef | null;
+  stages: CupStageBlock[];
+  groups: CupGroupTable[];
+  matches: MatchCard[];
+  leaderboards: CupLeaderboards;
 }

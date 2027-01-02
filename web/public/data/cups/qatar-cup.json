@@ -1,0 +1,3232 @@
+{
+  "competition_id": "qatar-cup",
+  "name": {
+    "ar": "كأس قطر",
+    "en": "Qatar Cup",
+    "fr": "Coupe du Qatar"
+  },
+  "short_name": {
+    "ar": "كأس قطر",
+    "en": "Qatar Cup",
+    "fr": "Coupe du Qatar"
+  },
+  "format": "knockout",
+  "season": "2026-2027",
+  "generated_at": "2027-01-02T10:28:16.220764Z",
+  "status": "completed",
+  "matches_total": 3,
+  "matches_finished": 3,
+  "matches_scheduled": 0,
+  "matches_with_xg": 0,
+  "xg_source": null,
+  "clubs_count": 4,
+  "winner": {
+    "id": "al-sadd",
+    "name": {
+      "ar": "السد",
+      "en": "Al-Sadd",
+      "fr": "Al-Sadd"
+    },
+    "short_name": {
+      "ar": "السد",
+      "en": "SAD",
+      "fr": "SAD"
+    },
+    "primary_color": "#FFFFFF",
+    "secondary_color": "#18181B",
+    "logo_url": "/logos/al-sadd.png"
+  },
+  "runner_up": {
+    "id": "al-rayyan",
+    "name": {
+      "ar": "الريان",
+      "en": "Al-Rayyan",
+      "fr": "Al-Rayyan"
+    },
+    "short_name": {
+      "ar": "ريان",
+      "en": "RAY",
+      "fr": "RAY"
+    },
+    "primary_color": "#F40101",
+    "secondary_color": "#0A0A0A",
+    "logo_url": "/logos/al-rayyan.png"
+  },
+  "stages": [
+    {
+      "stage_code": "SF",
+      "stage_name": {
+        "ar": "نصف النهائي",
+        "en": "Semi-Finals",
+        "fr": "Demi-finales"
+      },
+      "stage_order": 50,
+      "matches": [
+        {
+          "match_id": "qatar-cup-2026-27-sf-al-sadd-al-gharafa",
+          "competition_id": "qatar-cup",
+          "competition_name": {
+            "ar": "كأس قطر",
+            "en": "Qatar Cup",
+            "fr": "Coupe du Qatar"
+          },
+          "competition_format": "knockout",
+          "round_number": 1,
+          "stage_code": "SF",
+          "stage_name": {
+            "ar": "نصف النهائي",
+            "en": "Semi-Finals",
+            "fr": "Demi-finales"
+          },
+          "group_name": null,
+          "kickoff_utc": "2026-09-01T14:00:00Z",
+          "status": "finished",
+          "stadium": {
+            "ar": "Khalifa International Stadium Doha",
+            "en": "Khalifa International Stadium Doha",
+            "fr": "Khalifa International Stadium Doha"
+          },
+          "home_team": {
+            "id": "al-sadd",
+            "name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "primary_color": "#FFFFFF",
+            "secondary_color": "#18181B",
+            "logo_url": "/logos/al-sadd.png"
+          },
+          "away_team": {
+            "id": "al-gharafa",
+            "name": {
+              "ar": "الغرافة",
+              "en": "Al-Gharafa",
+              "fr": "Al-Gharafa"
+            },
+            "short_name": {
+              "ar": "غرافة",
+              "en": "GHA",
+              "fr": "GHA"
+            },
+            "primary_color": "#E0CB05",
+            "secondary_color": "#1D4ED8",
+            "logo_url": "/logos/al-gharafa.png"
+          },
+          "score": {
+            "home": 2,
+            "away": 1,
+            "winner": "home",
+            "went_to_extra_time": false,
+            "penalties_home": null,
+            "penalties_away": null,
+            "qualified_team_id": "al-sadd"
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": "4-2-3-1",
+          "formation_away": "3-5-2",
+          "stats": {
+            "shots_home": 15,
+            "shots_away": 15,
+            "shots_on_target_home": 4,
+            "shots_on_target_away": 4,
+            "possession_home": 54.0,
+            "possession_away": 46.0,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": 5,
+            "corners_away": 5,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": 5,
+            "yellow_cards_away": 4,
+            "red_cards_home": 0,
+            "red_cards_away": 1,
+            "first_sub_minute_home": null,
+            "first_sub_minute_away": null
+          },
+          "goals": [
+            {
+              "minute": 14,
+              "extra_minute": null,
+              "display_minute": "14'",
+              "interval": "0-15",
+              "half": 1,
+              "team_id": "al-gharafa",
+              "scorer_id": "64870140",
+              "scorer_name": "Frank Magri",
+              "scorer_name_ar": "فرانك ماجري",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            },
+            {
+              "minute": 25,
+              "extra_minute": null,
+              "display_minute": "25'",
+              "interval": "16-30",
+              "half": 1,
+              "team_id": "al-sadd",
+              "scorer_id": "13803655",
+              "scorer_name": "Hashim Ali",
+              "scorer_name_ar": "هاشم علي",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            },
+            {
+              "minute": 43,
+              "extra_minute": null,
+              "display_minute": "43'",
+              "interval": "31-45+",
+              "half": 1,
+              "team_id": "al-sadd",
+              "scorer_id": "66391261",
+              "scorer_name": "Mohamed Al-Mannai",
+              "scorer_name_ar": "محمد مناعي",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            }
+          ],
+          "qfa_quota_match": {
+            "available": true,
+            "home": {
+              "foreign_players": 5,
+              "foreign_minutes": 450,
+              "talented_players": 0,
+              "talented_minutes": 0,
+              "local_players": 6,
+              "local_minutes": 540
+            },
+            "away": {
+              "foreign_players": 6,
+              "foreign_minutes": 540,
+              "talented_players": 0,
+              "talented_minutes": 0,
+              "local_players": 5,
+              "local_minutes": 450
+            }
+          },
+          "lineups": {
+            "available": true,
+            "home": {
+              "formation": "4-2-3-1",
+              "starters": [
+                {
+                  "player_id": "407381",
+                  "name": "Saad Al Sheeb",
+                  "name_ar": "سعد الشيب",
+                  "category": "local",
+                  "jersey_number": 1,
+                  "position_line": 1,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "681242",
+                  "name": "Tarek Salman",
+                  "name_ar": "طارق سلمان",
+                  "category": "local",
+                  "jersey_number": 5,
+                  "position_line": 2,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "3227437",
+                  "name": "Pedro Miguel",
+                  "name_ar": "بيدرو ميغيل كوريا",
+                  "category": "local",
+                  "jersey_number": 2,
+                  "position_line": 2,
+                  "field_side": 33,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "218677",
+                  "name": "Boualem Khoukhi",
+                  "name_ar": "بوعلام خوخي",
+                  "category": "local",
+                  "jersey_number": 16,
+                  "position_line": 2,
+                  "field_side": 66,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "2346710",
+                  "name": "Paulo Otávio",
+                  "name_ar": "باولو اوتافيو",
+                  "category": "foreign",
+                  "jersey_number": 6,
+                  "position_line": 2,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "71346953",
+                  "name": "Agustin Soria",
+                  "name_ar": "أوغستين سوريا",
+                  "category": "foreign",
+                  "jersey_number": 80,
+                  "position_line": 3,
+                  "field_side": 20,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "66391261",
+                  "name": "Mohamed Al-Mannai",
+                  "name_ar": "محمد مناعي",
+                  "category": "local",
+                  "jersey_number": 17,
+                  "position_line": 3,
+                  "field_side": 80,
+                  "rating": null,
+                  "goals": 1,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "56162394",
+                  "name": "Giovani",
+                  "name_ar": "جيوفاني",
+                  "category": "foreign",
+                  "jersey_number": 11,
+                  "position_line": 4,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "404218",
+                  "name": "Claudinho",
+                  "name_ar": "كلاودينهو",
+                  "category": "foreign",
+                  "jersey_number": 33,
+                  "position_line": 4,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "613844",
+                  "name": "Akram Afif",
+                  "name_ar": "أكرم عفيف",
+                  "category": "local",
+                  "jersey_number": 30,
+                  "position_line": 4,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "120007",
+                  "name": "Roberto Firmino",
+                  "name_ar": "روبيرتو فيرمينو",
+                  "category": "foreign",
+                  "jersey_number": 9,
+                  "position_line": 5,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                }
+              ]
+            },
+            "away": {
+              "formation": "3-5-2",
+              "starters": [
+                {
+                  "player_id": "50431467",
+                  "name": "Khalifa N'Diaye",
+                  "name_ar": "خليفة بابكر ندياي",
+                  "category": "local",
+                  "jersey_number": 1,
+                  "position_line": 1,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "67752387",
+                  "name": "Seydou Sano",
+                  "name_ar": "سيدو سانو",
+                  "category": "foreign",
+                  "jersey_number": 4,
+                  "position_line": 2,
+                  "field_side": 25,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "1765553",
+                  "name": "Dame Traore",
+                  "name_ar": "ديم تراوري",
+                  "category": "local",
+                  "jersey_number": 6,
+                  "position_line": 2,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "356709",
+                  "name": "Hyun-Soo Jang",
+                  "name_ar": "جانغ هيون سو",
+                  "category": "foreign",
+                  "jersey_number": 20,
+                  "position_line": 2,
+                  "field_side": 75,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "62966733",
+                  "name": "Saifeldeen Fadlalla",
+                  "name_ar": "سيف الدين فضل الله",
+                  "category": "local",
+                  "jersey_number": 23,
+                  "position_line": 3,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "445415",
+                  "name": "Ferjani Sassi",
+                  "name_ar": "فرجاني ساسي",
+                  "category": "foreign",
+                  "jersey_number": 13,
+                  "position_line": 3,
+                  "field_side": 25,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "46866788",
+                  "name": "Fabricio Diaz",
+                  "name_ar": "فابريسيو دياز",
+                  "category": "foreign",
+                  "jersey_number": 29,
+                  "position_line": 3,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "66528866",
+                  "name": "Ayoub Al-Oui",
+                  "name_ar": "أيوب العلوي",
+                  "category": "local",
+                  "jersey_number": 18,
+                  "position_line": 3,
+                  "field_side": 75,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "6152292",
+                  "name": "Amro Surag",
+                  "name_ar": "عمرو سراج",
+                  "category": "local",
+                  "jersey_number": 11,
+                  "position_line": 3,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "97262",
+                  "name": "Yacine Brahimi",
+                  "name_ar": "ياسين براهيمي",
+                  "category": "foreign",
+                  "jersey_number": 8,
+                  "position_line": 4,
+                  "field_side": 25,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "64870140",
+                  "name": "Frank Magri",
+                  "name_ar": "فرانك ماجري",
+                  "category": "foreign",
+                  "jersey_number": 9,
+                  "position_line": 4,
+                  "field_side": 75,
+                  "rating": null,
+                  "goals": 1,
+                  "assists": 0,
+                  "minutes_played": 90
+                }
+              ]
+            },
+            "best_rating_player_ids": []
+          }
+        },
+        {
+          "match_id": "qatar-cup-2026-27-sf-al-shamal-al-rayyan",
+          "competition_id": "qatar-cup",
+          "competition_name": {
+            "ar": "كأس قطر",
+            "en": "Qatar Cup",
+            "fr": "Coupe du Qatar"
+          },
+          "competition_format": "knockout",
+          "round_number": 1,
+          "stage_code": "SF",
+          "stage_name": {
+            "ar": "نصف النهائي",
+            "en": "Semi-Finals",
+            "fr": "Demi-finales"
+          },
+          "group_name": null,
+          "kickoff_utc": "2026-09-01T16:30:00Z",
+          "status": "finished",
+          "stadium": {
+            "ar": "استاد جاسم بن حمد",
+            "en": "Jassim bin Hamad Stadium",
+            "fr": "Stade Jassim bin Hamad"
+          },
+          "home_team": {
+            "id": "al-shamal",
+            "name": {
+              "ar": "الشمال",
+              "en": "Al-Shamal",
+              "fr": "Al-Shamal"
+            },
+            "short_name": {
+              "ar": "شمال",
+              "en": "SHM",
+              "fr": "SHM"
+            },
+            "primary_color": "#CC0000",
+            "secondary_color": "#FFFFFF",
+            "logo_url": "/logos/al-shamal.png"
+          },
+          "away_team": {
+            "id": "al-rayyan",
+            "name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "primary_color": "#F40101",
+            "secondary_color": "#0A0A0A",
+            "logo_url": "/logos/al-rayyan.png"
+          },
+          "score": {
+            "home": 3,
+            "away": 3,
+            "winner": "draw",
+            "went_to_extra_time": false,
+            "penalties_home": 4,
+            "penalties_away": 5,
+            "qualified_team_id": "al-rayyan"
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": "4-2-3-1",
+          "formation_away": "4-2-3-1",
+          "stats": {
+            "shots_home": 12,
+            "shots_away": 13,
+            "shots_on_target_home": 6,
+            "shots_on_target_away": 7,
+            "possession_home": 47.0,
+            "possession_away": 53.0,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": 1,
+            "corners_away": 3,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": 2,
+            "yellow_cards_away": 3,
+            "red_cards_home": 0,
+            "red_cards_away": 0,
+            "first_sub_minute_home": null,
+            "first_sub_minute_away": null
+          },
+          "goals": [
+            {
+              "minute": 24,
+              "extra_minute": null,
+              "display_minute": "24'",
+              "interval": "16-30",
+              "half": 1,
+              "team_id": "al-rayyan",
+              "scorer_id": "612126",
+              "scorer_name": "Roger Guedes",
+              "scorer_name_ar": "روجر غيديس",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            },
+            {
+              "minute": 27,
+              "extra_minute": null,
+              "display_minute": "27'",
+              "interval": "16-30",
+              "half": 1,
+              "team_id": "al-shamal",
+              "scorer_id": "376789",
+              "scorer_name": "Wesley Said",
+              "scorer_name_ar": "وسلي سعيد",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            },
+            {
+              "minute": 54,
+              "extra_minute": null,
+              "display_minute": "54'",
+              "interval": "46-60",
+              "half": 2,
+              "team_id": "al-shamal",
+              "scorer_id": "7630360",
+              "scorer_name": "Mohamed Ben Romdhane",
+              "scorer_name_ar": "محمد علي بن رمضان",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            },
+            {
+              "minute": 64,
+              "extra_minute": null,
+              "display_minute": "64'",
+              "interval": "61-75",
+              "half": 2,
+              "team_id": "al-shamal",
+              "scorer_id": "376789",
+              "scorer_name": "Wesley Said",
+              "scorer_name_ar": "وسلي سعيد",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            },
+            {
+              "minute": 74,
+              "extra_minute": null,
+              "display_minute": "74'",
+              "interval": "61-75",
+              "half": 2,
+              "team_id": "al-rayyan",
+              "scorer_id": "612126",
+              "scorer_name": "Roger Guedes",
+              "scorer_name_ar": "روجر غيديس",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": true
+            },
+            {
+              "minute": 90,
+              "extra_minute": 6,
+              "display_minute": "90+6'",
+              "interval": "76-90+",
+              "half": 2,
+              "team_id": "al-rayyan",
+              "scorer_id": "408653",
+              "scorer_name": "Julien De Sart",
+              "scorer_name_ar": "جوليان دي سرت",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            }
+          ],
+          "qfa_quota_match": {
+            "available": true,
+            "home": {
+              "foreign_players": 0,
+              "foreign_minutes": 0,
+              "talented_players": 0,
+              "talented_minutes": 0,
+              "local_players": 0,
+              "local_minutes": 0
+            },
+            "away": {
+              "foreign_players": 0,
+              "foreign_minutes": 0,
+              "talented_players": 0,
+              "talented_minutes": 0,
+              "local_players": 0,
+              "local_minutes": 0
+            }
+          },
+          "lineups": {
+            "available": true,
+            "home": {
+              "formation": "4-2-3-1",
+              "starters": [
+                {
+                  "player_id": "66406069",
+                  "name": "Babacar Seck",
+                  "name_ar": "بابكر سيك",
+                  "category": "foreign",
+                  "jersey_number": 95,
+                  "position_line": 1,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "472865",
+                  "name": "Musab Khoder",
+                  "name_ar": "مصعب خضر",
+                  "category": "local",
+                  "jersey_number": 6,
+                  "position_line": 2,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "349020",
+                  "name": "Pablo Marí",
+                  "name_ar": "بابلو ماري",
+                  "category": "foreign",
+                  "jersey_number": 4,
+                  "position_line": 2,
+                  "field_side": 33,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "541756",
+                  "name": "Jeison Murillo",
+                  "name_ar": "جيسون موريللو",
+                  "category": "foreign",
+                  "jersey_number": 24,
+                  "position_line": 2,
+                  "field_side": 66,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "6525780",
+                  "name": "Mouafak Awad",
+                  "name_ar": "موفق عوض",
+                  "category": "local",
+                  "jersey_number": 2,
+                  "position_line": 2,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "430067",
+                  "name": "Ali Asad",
+                  "name_ar": "علي أسد",
+                  "category": "local",
+                  "jersey_number": 8,
+                  "position_line": 3,
+                  "field_side": 20,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "7630360",
+                  "name": "Mohamed Ben Romdhane",
+                  "name_ar": "محمد علي بن رمضان",
+                  "category": "foreign",
+                  "jersey_number": 5,
+                  "position_line": 3,
+                  "field_side": 80,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "3161651",
+                  "name": "Álex Collado",
+                  "name_ar": "أليكس كويادو",
+                  "category": "foreign",
+                  "jersey_number": 10,
+                  "position_line": 4,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "70868419",
+                  "name": "Nassim Benaissa",
+                  "name_ar": "نسيم بنعيسى",
+                  "category": "foreign",
+                  "jersey_number": 28,
+                  "position_line": 4,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "65558299",
+                  "name": "Omar Mohamed",
+                  "name_ar": "محمد عمر",
+                  "category": "foreign",
+                  "jersey_number": 7,
+                  "position_line": 4,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "376789",
+                  "name": "Wesley Said",
+                  "name_ar": "وسلي سعيد",
+                  "category": "foreign",
+                  "jersey_number": 22,
+                  "position_line": 5,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                }
+              ]
+            },
+            "away": {
+              "formation": "4-2-3-1",
+              "starters": [
+                {
+                  "player_id": "50461093",
+                  "name": "Mahmoud Abunada",
+                  "name_ar": "محمود أبوندى",
+                  "category": "local",
+                  "jersey_number": 57,
+                  "position_line": 1,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "77166333",
+                  "name": "Daouda Diakité",
+                  "name_ar": "داوود سليمان",
+                  "category": "foreign",
+                  "jersey_number": 33,
+                  "position_line": 2,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "2713882",
+                  "name": "David Garcia",
+                  "name_ar": "دافيد جارسيا",
+                  "category": "foreign",
+                  "jersey_number": 5,
+                  "position_line": 2,
+                  "field_side": 33,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "54342292",
+                  "name": "André Amaro",
+                  "name_ar": "أندريه أمارو",
+                  "category": "foreign",
+                  "jersey_number": 13,
+                  "position_line": 2,
+                  "field_side": 66,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "50461094",
+                  "name": "Jassem Gaber",
+                  "name_ar": "جاسم جابر",
+                  "category": "local",
+                  "jersey_number": 8,
+                  "position_line": 2,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "71037298",
+                  "name": "Diogo Amaro",
+                  "name_ar": "ديوغو أمارو",
+                  "category": "foreign",
+                  "jersey_number": 31,
+                  "position_line": 3,
+                  "field_side": 20,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "3097248",
+                  "name": "Gregore",
+                  "name_ar": "جريجور سيلفا",
+                  "category": "foreign",
+                  "jersey_number": 40,
+                  "position_line": 3,
+                  "field_side": 80,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "612126",
+                  "name": "Roger Guedes",
+                  "name_ar": "روجر غيديس",
+                  "category": "foreign",
+                  "jersey_number": 10,
+                  "position_line": 4,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "50554203",
+                  "name": "Gabriel Pereira",
+                  "name_ar": "غابرييل بيريرا",
+                  "category": "foreign",
+                  "jersey_number": 11,
+                  "position_line": 4,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "64932188",
+                  "name": "Ahmed Al Ganehi",
+                  "name_ar": "أحمد الجانحي",
+                  "category": "local",
+                  "jersey_number": 22,
+                  "position_line": 4,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                },
+                {
+                  "player_id": "444665",
+                  "name": "Ahmed Alaaeldin",
+                  "name_ar": "أحمد علاء الدين",
+                  "category": "local",
+                  "jersey_number": 30,
+                  "position_line": 5,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 0
+                }
+              ]
+            },
+            "best_rating_player_ids": []
+          }
+        }
+      ]
+    },
+    {
+      "stage_code": "F",
+      "stage_name": {
+        "ar": "النهائي",
+        "en": "Final",
+        "fr": "Finale"
+      },
+      "stage_order": 60,
+      "matches": [
+        {
+          "match_id": "qatar-cup-2026-27-f-al-sadd-al-rayyan",
+          "competition_id": "qatar-cup",
+          "competition_name": {
+            "ar": "كأس قطر",
+            "en": "Qatar Cup",
+            "fr": "Coupe du Qatar"
+          },
+          "competition_format": "knockout",
+          "round_number": 2,
+          "stage_code": "F",
+          "stage_name": {
+            "ar": "النهائي",
+            "en": "Final",
+            "fr": "Finale"
+          },
+          "group_name": null,
+          "kickoff_utc": "2026-12-14T16:00:00Z",
+          "status": "finished",
+          "stadium": {
+            "ar": "Abdullah bin Nasser bin Khalifa Stadium",
+            "en": "Abdullah bin Nasser bin Khalifa Stadium",
+            "fr": "Abdullah bin Nasser bin Khalifa Stadium"
+          },
+          "home_team": {
+            "id": "al-sadd",
+            "name": {
+              "ar": "السد",
+              "en": "Al-Sadd",
+              "fr": "Al-Sadd"
+            },
+            "short_name": {
+              "ar": "السد",
+              "en": "SAD",
+              "fr": "SAD"
+            },
+            "primary_color": "#FFFFFF",
+            "secondary_color": "#18181B",
+            "logo_url": "/logos/al-sadd.png"
+          },
+          "away_team": {
+            "id": "al-rayyan",
+            "name": {
+              "ar": "الريان",
+              "en": "Al-Rayyan",
+              "fr": "Al-Rayyan"
+            },
+            "short_name": {
+              "ar": "ريان",
+              "en": "RAY",
+              "fr": "RAY"
+            },
+            "primary_color": "#F40101",
+            "secondary_color": "#0A0A0A",
+            "logo_url": "/logos/al-rayyan.png"
+          },
+          "score": {
+            "home": 2,
+            "away": 0,
+            "winner": "home",
+            "went_to_extra_time": false,
+            "penalties_home": null,
+            "penalties_away": null,
+            "qualified_team_id": "al-sadd"
+          },
+          "xg": {
+            "available": false,
+            "xg_source": null,
+            "home": null,
+            "away": null,
+            "diff_home": null,
+            "goals_minus_xg_home": null,
+            "goals_minus_xg_away": null
+          },
+          "expected_outcome": null,
+          "pre_match_prediction": null,
+          "formation_home": "4-2-3-1",
+          "formation_away": "3-4-2-1",
+          "stats": {
+            "shots_home": 6,
+            "shots_away": 17,
+            "shots_on_target_home": 4,
+            "shots_on_target_away": 5,
+            "possession_home": 41.0,
+            "possession_away": 59.0,
+            "big_chances_home": null,
+            "big_chances_away": null,
+            "big_chances_missed_home": null,
+            "big_chances_missed_away": null,
+            "shots_inside_box_home": null,
+            "shots_inside_box_away": null,
+            "shots_outside_box_home": null,
+            "shots_outside_box_away": null,
+            "passes_final_third_home": null,
+            "passes_final_third_away": null,
+            "key_passes_home": null,
+            "key_passes_away": null,
+            "passes_opp_half_home": null,
+            "passes_opp_half_away": null,
+            "final_third_recoveries_home": null,
+            "final_third_recoveries_away": null,
+            "field_tilt_home_pct": null,
+            "field_tilt_away_pct": null,
+            "corners_home": 2,
+            "corners_away": 6,
+            "fouls_home": null,
+            "fouls_away": null,
+            "yellow_cards_home": 5,
+            "yellow_cards_away": 4,
+            "red_cards_home": 0,
+            "red_cards_away": 0,
+            "first_sub_minute_home": 78,
+            "first_sub_minute_away": 46
+          },
+          "goals": [
+            {
+              "minute": 21,
+              "extra_minute": null,
+              "display_minute": "21'",
+              "interval": "16-30",
+              "half": 1,
+              "team_id": "al-sadd",
+              "scorer_id": "50461094",
+              "scorer_name": "Jassem Gaber",
+              "scorer_name_ar": "جاسم جابر",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": true,
+              "is_penalty": false
+            },
+            {
+              "minute": 45,
+              "extra_minute": 1,
+              "display_minute": "45+1'",
+              "interval": "31-45+",
+              "half": 1,
+              "team_id": "al-sadd",
+              "scorer_id": "8433790",
+              "scorer_name": "Yusuf Abdurisag",
+              "scorer_name_ar": "يوسف عبدالرزاق",
+              "assist_id": null,
+              "assist_name": null,
+              "assist_name_ar": null,
+              "is_own_goal": false,
+              "is_penalty": false
+            }
+          ],
+          "qfa_quota_match": {
+            "available": true,
+            "home": {
+              "foreign_players": 6,
+              "foreign_minutes": 451,
+              "talented_players": 0,
+              "talented_minutes": 0,
+              "local_players": 9,
+              "local_minutes": 539
+            },
+            "away": {
+              "foreign_players": 9,
+              "foreign_minutes": 630,
+              "talented_players": 1,
+              "talented_minutes": 6,
+              "local_players": 5,
+              "local_minutes": 354
+            }
+          },
+          "lineups": {
+            "available": true,
+            "home": {
+              "formation": "4-2-3-1",
+              "starters": [
+                {
+                  "player_id": "4645736",
+                  "name": "Meshaal Barsham",
+                  "name_ar": "مشعل برشم",
+                  "category": "local",
+                  "jersey_number": 22,
+                  "position_line": 1,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "2346710",
+                  "name": "Paulo Otávio",
+                  "name_ar": "باولو اوتافيو",
+                  "category": "foreign",
+                  "jersey_number": 6,
+                  "position_line": 2,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "218677",
+                  "name": "Boualem Khoukhi",
+                  "name_ar": "بوعلام خوخي",
+                  "category": "local",
+                  "jersey_number": 16,
+                  "position_line": 2,
+                  "field_side": 33,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "67865822",
+                  "name": "Abdessamed Bounacer",
+                  "name_ar": "عبد الصمد بوناصر",
+                  "category": "foreign",
+                  "jersey_number": 81,
+                  "position_line": 2,
+                  "field_side": 66,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "681242",
+                  "name": "Tarek Salman",
+                  "name_ar": "طارق سلمان",
+                  "category": "local",
+                  "jersey_number": 5,
+                  "position_line": 2,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 77
+                },
+                {
+                  "player_id": "173983",
+                  "name": "Guilherme",
+                  "name_ar": "غيليرمي دوس سانتوس",
+                  "category": "local",
+                  "jersey_number": 8,
+                  "position_line": 3,
+                  "field_side": 20,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "15496954",
+                  "name": "Mohamed Camara",
+                  "name_ar": "محمد كامارا",
+                  "category": "foreign",
+                  "jersey_number": 4,
+                  "position_line": 3,
+                  "field_side": 80,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 84
+                },
+                {
+                  "player_id": "404218",
+                  "name": "Claudinho",
+                  "name_ar": "كلاودينهو",
+                  "category": "foreign",
+                  "jersey_number": 33,
+                  "position_line": 4,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "6568127",
+                  "name": "Mohammed Waad",
+                  "name_ar": "محمد وعد",
+                  "category": "local",
+                  "jersey_number": 7,
+                  "position_line": 4,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "8433790",
+                  "name": "Yusuf Abdurisag",
+                  "name_ar": "يوسف عبدالرزاق",
+                  "category": "local",
+                  "jersey_number": 12,
+                  "position_line": 4,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 1,
+                  "assists": 0,
+                  "minutes_played": 77
+                },
+                {
+                  "player_id": "120007",
+                  "name": "Roberto Firmino",
+                  "name_ar": "روبيرتو فيرمينو",
+                  "category": "foreign",
+                  "jersey_number": 9,
+                  "position_line": 5,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 84
+                }
+              ]
+            },
+            "away": {
+              "formation": "3-4-2-1",
+              "starters": [
+                {
+                  "player_id": "50461093",
+                  "name": "Mahmoud Abunada",
+                  "name_ar": "محمود أبوندى",
+                  "category": "local",
+                  "jersey_number": 57,
+                  "position_line": 1,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "54342292",
+                  "name": "André Amaro",
+                  "name_ar": "أندريه أمارو",
+                  "category": "foreign",
+                  "jersey_number": 13,
+                  "position_line": 2,
+                  "field_side": 25,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 45
+                },
+                {
+                  "player_id": "8433792",
+                  "name": "Ahmed Al Minhali",
+                  "name_ar": "أحمد المنهالي",
+                  "category": "local",
+                  "jersey_number": 12,
+                  "position_line": 2,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "2713882",
+                  "name": "David Garcia",
+                  "name_ar": "دافيد جارسيا",
+                  "category": "foreign",
+                  "jersey_number": 5,
+                  "position_line": 2,
+                  "field_side": 75,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "50554203",
+                  "name": "Gabriel Pereira",
+                  "name_ar": "غابرييل بيريرا",
+                  "category": "foreign",
+                  "jersey_number": 11,
+                  "position_line": 3,
+                  "field_side": 0,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "71037298",
+                  "name": "Diogo Amaro",
+                  "name_ar": "ديوغو أمارو",
+                  "category": "foreign",
+                  "jersey_number": 31,
+                  "position_line": 3,
+                  "field_side": 33,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "3097248",
+                  "name": "Gregore",
+                  "name_ar": "جريجور سيلفا",
+                  "category": "foreign",
+                  "jersey_number": 40,
+                  "position_line": 3,
+                  "field_side": 66,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 84
+                },
+                {
+                  "player_id": "50461094",
+                  "name": "Jassem Gaber",
+                  "name_ar": "جاسم جابر",
+                  "category": "local",
+                  "jersey_number": 8,
+                  "position_line": 3,
+                  "field_side": 100,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 84
+                },
+                {
+                  "player_id": "612126",
+                  "name": "Roger Guedes",
+                  "name_ar": "روجر غيديس",
+                  "category": "foreign",
+                  "jersey_number": 10,
+                  "position_line": 4,
+                  "field_side": 20,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                },
+                {
+                  "player_id": "64932188",
+                  "name": "Ahmed Al Ganehi",
+                  "name_ar": "أحمد الجانحي",
+                  "category": "local",
+                  "jersey_number": 22,
+                  "position_line": 4,
+                  "field_side": 80,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 45
+                },
+                {
+                  "player_id": "317938",
+                  "name": "Aleksandar Mitrović",
+                  "name_ar": "الكسندر ميتروفيتش",
+                  "category": "foreign",
+                  "jersey_number": 9,
+                  "position_line": 5,
+                  "field_side": 50,
+                  "rating": null,
+                  "goals": 0,
+                  "assists": 0,
+                  "minutes_played": 90
+                }
+              ]
+            },
+            "best_rating_player_ids": []
+          }
+        }
+      ]
+    }
+  ],
+  "groups": [],
+  "matches": [
+    {
+      "match_id": "qatar-cup-2026-27-sf-al-sadd-al-gharafa",
+      "competition_id": "qatar-cup",
+      "competition_name": {
+        "ar": "كأس قطر",
+        "en": "Qatar Cup",
+        "fr": "Coupe du Qatar"
+      },
+      "competition_format": "knockout",
+      "round_number": 1,
+      "stage_code": "SF",
+      "stage_name": {
+        "ar": "نصف النهائي",
+        "en": "Semi-Finals",
+        "fr": "Demi-finales"
+      },
+      "group_name": null,
+      "kickoff_utc": "2026-09-01T14:00:00Z",
+      "status": "finished",
+      "stadium": {
+        "ar": "Khalifa International Stadium Doha",
+        "en": "Khalifa International Stadium Doha",
+        "fr": "Khalifa International Stadium Doha"
+      },
+      "home_team": {
+        "id": "al-sadd",
+        "name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "primary_color": "#FFFFFF",
+        "secondary_color": "#18181B",
+        "logo_url": "/logos/al-sadd.png"
+      },
+      "away_team": {
+        "id": "al-gharafa",
+        "name": {
+          "ar": "الغرافة",
+          "en": "Al-Gharafa",
+          "fr": "Al-Gharafa"
+        },
+        "short_name": {
+          "ar": "غرافة",
+          "en": "GHA",
+          "fr": "GHA"
+        },
+        "primary_color": "#E0CB05",
+        "secondary_color": "#1D4ED8",
+        "logo_url": "/logos/al-gharafa.png"
+      },
+      "score": {
+        "home": 2,
+        "away": 1,
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": "al-sadd"
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": "4-2-3-1",
+      "formation_away": "3-5-2",
+      "stats": {
+        "shots_home": 15,
+        "shots_away": 15,
+        "shots_on_target_home": 4,
+        "shots_on_target_away": 4,
+        "possession_home": 54.0,
+        "possession_away": 46.0,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": 5,
+        "corners_away": 5,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": 5,
+        "yellow_cards_away": 4,
+        "red_cards_home": 0,
+        "red_cards_away": 1,
+        "first_sub_minute_home": null,
+        "first_sub_minute_away": null
+      },
+      "goals": [
+        {
+          "minute": 14,
+          "extra_minute": null,
+          "display_minute": "14'",
+          "interval": "0-15",
+          "half": 1,
+          "team_id": "al-gharafa",
+          "scorer_id": "64870140",
+          "scorer_name": "Frank Magri",
+          "scorer_name_ar": "فرانك ماجري",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 25,
+          "extra_minute": null,
+          "display_minute": "25'",
+          "interval": "16-30",
+          "half": 1,
+          "team_id": "al-sadd",
+          "scorer_id": "13803655",
+          "scorer_name": "Hashim Ali",
+          "scorer_name_ar": "هاشم علي",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 43,
+          "extra_minute": null,
+          "display_minute": "43'",
+          "interval": "31-45+",
+          "half": 1,
+          "team_id": "al-sadd",
+          "scorer_id": "66391261",
+          "scorer_name": "Mohamed Al-Mannai",
+          "scorer_name_ar": "محمد مناعي",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "qfa_quota_match": {
+        "available": true,
+        "home": {
+          "foreign_players": 5,
+          "foreign_minutes": 450,
+          "talented_players": 0,
+          "talented_minutes": 0,
+          "local_players": 6,
+          "local_minutes": 540
+        },
+        "away": {
+          "foreign_players": 6,
+          "foreign_minutes": 540,
+          "talented_players": 0,
+          "talented_minutes": 0,
+          "local_players": 5,
+          "local_minutes": 450
+        }
+      },
+      "lineups": {
+        "available": true,
+        "home": {
+          "formation": "4-2-3-1",
+          "starters": [
+            {
+              "player_id": "407381",
+              "name": "Saad Al Sheeb",
+              "name_ar": "سعد الشيب",
+              "category": "local",
+              "jersey_number": 1,
+              "position_line": 1,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "681242",
+              "name": "Tarek Salman",
+              "name_ar": "طارق سلمان",
+              "category": "local",
+              "jersey_number": 5,
+              "position_line": 2,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "3227437",
+              "name": "Pedro Miguel",
+              "name_ar": "بيدرو ميغيل كوريا",
+              "category": "local",
+              "jersey_number": 2,
+              "position_line": 2,
+              "field_side": 33,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "218677",
+              "name": "Boualem Khoukhi",
+              "name_ar": "بوعلام خوخي",
+              "category": "local",
+              "jersey_number": 16,
+              "position_line": 2,
+              "field_side": 66,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "2346710",
+              "name": "Paulo Otávio",
+              "name_ar": "باولو اوتافيو",
+              "category": "foreign",
+              "jersey_number": 6,
+              "position_line": 2,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "71346953",
+              "name": "Agustin Soria",
+              "name_ar": "أوغستين سوريا",
+              "category": "foreign",
+              "jersey_number": 80,
+              "position_line": 3,
+              "field_side": 20,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "66391261",
+              "name": "Mohamed Al-Mannai",
+              "name_ar": "محمد مناعي",
+              "category": "local",
+              "jersey_number": 17,
+              "position_line": 3,
+              "field_side": 80,
+              "rating": null,
+              "goals": 1,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "56162394",
+              "name": "Giovani",
+              "name_ar": "جيوفاني",
+              "category": "foreign",
+              "jersey_number": 11,
+              "position_line": 4,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "404218",
+              "name": "Claudinho",
+              "name_ar": "كلاودينهو",
+              "category": "foreign",
+              "jersey_number": 33,
+              "position_line": 4,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "613844",
+              "name": "Akram Afif",
+              "name_ar": "أكرم عفيف",
+              "category": "local",
+              "jersey_number": 30,
+              "position_line": 4,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "120007",
+              "name": "Roberto Firmino",
+              "name_ar": "روبيرتو فيرمينو",
+              "category": "foreign",
+              "jersey_number": 9,
+              "position_line": 5,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            }
+          ]
+        },
+        "away": {
+          "formation": "3-5-2",
+          "starters": [
+            {
+              "player_id": "50431467",
+              "name": "Khalifa N'Diaye",
+              "name_ar": "خليفة بابكر ندياي",
+              "category": "local",
+              "jersey_number": 1,
+              "position_line": 1,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "67752387",
+              "name": "Seydou Sano",
+              "name_ar": "سيدو سانو",
+              "category": "foreign",
+              "jersey_number": 4,
+              "position_line": 2,
+              "field_side": 25,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "1765553",
+              "name": "Dame Traore",
+              "name_ar": "ديم تراوري",
+              "category": "local",
+              "jersey_number": 6,
+              "position_line": 2,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "356709",
+              "name": "Hyun-Soo Jang",
+              "name_ar": "جانغ هيون سو",
+              "category": "foreign",
+              "jersey_number": 20,
+              "position_line": 2,
+              "field_side": 75,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "62966733",
+              "name": "Saifeldeen Fadlalla",
+              "name_ar": "سيف الدين فضل الله",
+              "category": "local",
+              "jersey_number": 23,
+              "position_line": 3,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "445415",
+              "name": "Ferjani Sassi",
+              "name_ar": "فرجاني ساسي",
+              "category": "foreign",
+              "jersey_number": 13,
+              "position_line": 3,
+              "field_side": 25,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "46866788",
+              "name": "Fabricio Diaz",
+              "name_ar": "فابريسيو دياز",
+              "category": "foreign",
+              "jersey_number": 29,
+              "position_line": 3,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "66528866",
+              "name": "Ayoub Al-Oui",
+              "name_ar": "أيوب العلوي",
+              "category": "local",
+              "jersey_number": 18,
+              "position_line": 3,
+              "field_side": 75,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "6152292",
+              "name": "Amro Surag",
+              "name_ar": "عمرو سراج",
+              "category": "local",
+              "jersey_number": 11,
+              "position_line": 3,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "97262",
+              "name": "Yacine Brahimi",
+              "name_ar": "ياسين براهيمي",
+              "category": "foreign",
+              "jersey_number": 8,
+              "position_line": 4,
+              "field_side": 25,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "64870140",
+              "name": "Frank Magri",
+              "name_ar": "فرانك ماجري",
+              "category": "foreign",
+              "jersey_number": 9,
+              "position_line": 4,
+              "field_side": 75,
+              "rating": null,
+              "goals": 1,
+              "assists": 0,
+              "minutes_played": 90
+            }
+          ]
+        },
+        "best_rating_player_ids": []
+      }
+    },
+    {
+      "match_id": "qatar-cup-2026-27-sf-al-shamal-al-rayyan",
+      "competition_id": "qatar-cup",
+      "competition_name": {
+        "ar": "كأس قطر",
+        "en": "Qatar Cup",
+        "fr": "Coupe du Qatar"
+      },
+      "competition_format": "knockout",
+      "round_number": 1,
+      "stage_code": "SF",
+      "stage_name": {
+        "ar": "نصف النهائي",
+        "en": "Semi-Finals",
+        "fr": "Demi-finales"
+      },
+      "group_name": null,
+      "kickoff_utc": "2026-09-01T16:30:00Z",
+      "status": "finished",
+      "stadium": {
+        "ar": "استاد جاسم بن حمد",
+        "en": "Jassim bin Hamad Stadium",
+        "fr": "Stade Jassim bin Hamad"
+      },
+      "home_team": {
+        "id": "al-shamal",
+        "name": {
+          "ar": "الشمال",
+          "en": "Al-Shamal",
+          "fr": "Al-Shamal"
+        },
+        "short_name": {
+          "ar": "شمال",
+          "en": "SHM",
+          "fr": "SHM"
+        },
+        "primary_color": "#CC0000",
+        "secondary_color": "#FFFFFF",
+        "logo_url": "/logos/al-shamal.png"
+      },
+      "away_team": {
+        "id": "al-rayyan",
+        "name": {
+          "ar": "الريان",
+          "en": "Al-Rayyan",
+          "fr": "Al-Rayyan"
+        },
+        "short_name": {
+          "ar": "ريان",
+          "en": "RAY",
+          "fr": "RAY"
+        },
+        "primary_color": "#F40101",
+        "secondary_color": "#0A0A0A",
+        "logo_url": "/logos/al-rayyan.png"
+      },
+      "score": {
+        "home": 3,
+        "away": 3,
+        "winner": "draw",
+        "went_to_extra_time": false,
+        "penalties_home": 4,
+        "penalties_away": 5,
+        "qualified_team_id": "al-rayyan"
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": "4-2-3-1",
+      "formation_away": "4-2-3-1",
+      "stats": {
+        "shots_home": 12,
+        "shots_away": 13,
+        "shots_on_target_home": 6,
+        "shots_on_target_away": 7,
+        "possession_home": 47.0,
+        "possession_away": 53.0,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": 1,
+        "corners_away": 3,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": 2,
+        "yellow_cards_away": 3,
+        "red_cards_home": 0,
+        "red_cards_away": 0,
+        "first_sub_minute_home": null,
+        "first_sub_minute_away": null
+      },
+      "goals": [
+        {
+          "minute": 24,
+          "extra_minute": null,
+          "display_minute": "24'",
+          "interval": "16-30",
+          "half": 1,
+          "team_id": "al-rayyan",
+          "scorer_id": "612126",
+          "scorer_name": "Roger Guedes",
+          "scorer_name_ar": "روجر غيديس",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 27,
+          "extra_minute": null,
+          "display_minute": "27'",
+          "interval": "16-30",
+          "half": 1,
+          "team_id": "al-shamal",
+          "scorer_id": "376789",
+          "scorer_name": "Wesley Said",
+          "scorer_name_ar": "وسلي سعيد",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 54,
+          "extra_minute": null,
+          "display_minute": "54'",
+          "interval": "46-60",
+          "half": 2,
+          "team_id": "al-shamal",
+          "scorer_id": "7630360",
+          "scorer_name": "Mohamed Ben Romdhane",
+          "scorer_name_ar": "محمد علي بن رمضان",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 64,
+          "extra_minute": null,
+          "display_minute": "64'",
+          "interval": "61-75",
+          "half": 2,
+          "team_id": "al-shamal",
+          "scorer_id": "376789",
+          "scorer_name": "Wesley Said",
+          "scorer_name_ar": "وسلي سعيد",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        },
+        {
+          "minute": 74,
+          "extra_minute": null,
+          "display_minute": "74'",
+          "interval": "61-75",
+          "half": 2,
+          "team_id": "al-rayyan",
+          "scorer_id": "612126",
+          "scorer_name": "Roger Guedes",
+          "scorer_name_ar": "روجر غيديس",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": true
+        },
+        {
+          "minute": 90,
+          "extra_minute": 6,
+          "display_minute": "90+6'",
+          "interval": "76-90+",
+          "half": 2,
+          "team_id": "al-rayyan",
+          "scorer_id": "408653",
+          "scorer_name": "Julien De Sart",
+          "scorer_name_ar": "جوليان دي سرت",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "qfa_quota_match": {
+        "available": true,
+        "home": {
+          "foreign_players": 0,
+          "foreign_minutes": 0,
+          "talented_players": 0,
+          "talented_minutes": 0,
+          "local_players": 0,
+          "local_minutes": 0
+        },
+        "away": {
+          "foreign_players": 0,
+          "foreign_minutes": 0,
+          "talented_players": 0,
+          "talented_minutes": 0,
+          "local_players": 0,
+          "local_minutes": 0
+        }
+      },
+      "lineups": {
+        "available": true,
+        "home": {
+          "formation": "4-2-3-1",
+          "starters": [
+            {
+              "player_id": "66406069",
+              "name": "Babacar Seck",
+              "name_ar": "بابكر سيك",
+              "category": "foreign",
+              "jersey_number": 95,
+              "position_line": 1,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "472865",
+              "name": "Musab Khoder",
+              "name_ar": "مصعب خضر",
+              "category": "local",
+              "jersey_number": 6,
+              "position_line": 2,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "349020",
+              "name": "Pablo Marí",
+              "name_ar": "بابلو ماري",
+              "category": "foreign",
+              "jersey_number": 4,
+              "position_line": 2,
+              "field_side": 33,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "541756",
+              "name": "Jeison Murillo",
+              "name_ar": "جيسون موريللو",
+              "category": "foreign",
+              "jersey_number": 24,
+              "position_line": 2,
+              "field_side": 66,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "6525780",
+              "name": "Mouafak Awad",
+              "name_ar": "موفق عوض",
+              "category": "local",
+              "jersey_number": 2,
+              "position_line": 2,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "430067",
+              "name": "Ali Asad",
+              "name_ar": "علي أسد",
+              "category": "local",
+              "jersey_number": 8,
+              "position_line": 3,
+              "field_side": 20,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "7630360",
+              "name": "Mohamed Ben Romdhane",
+              "name_ar": "محمد علي بن رمضان",
+              "category": "foreign",
+              "jersey_number": 5,
+              "position_line": 3,
+              "field_side": 80,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "3161651",
+              "name": "Álex Collado",
+              "name_ar": "أليكس كويادو",
+              "category": "foreign",
+              "jersey_number": 10,
+              "position_line": 4,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "70868419",
+              "name": "Nassim Benaissa",
+              "name_ar": "نسيم بنعيسى",
+              "category": "foreign",
+              "jersey_number": 28,
+              "position_line": 4,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "65558299",
+              "name": "Omar Mohamed",
+              "name_ar": "محمد عمر",
+              "category": "foreign",
+              "jersey_number": 7,
+              "position_line": 4,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "376789",
+              "name": "Wesley Said",
+              "name_ar": "وسلي سعيد",
+              "category": "foreign",
+              "jersey_number": 22,
+              "position_line": 5,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            }
+          ]
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "starters": [
+            {
+              "player_id": "50461093",
+              "name": "Mahmoud Abunada",
+              "name_ar": "محمود أبوندى",
+              "category": "local",
+              "jersey_number": 57,
+              "position_line": 1,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "77166333",
+              "name": "Daouda Diakité",
+              "name_ar": "داوود سليمان",
+              "category": "foreign",
+              "jersey_number": 33,
+              "position_line": 2,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "2713882",
+              "name": "David Garcia",
+              "name_ar": "دافيد جارسيا",
+              "category": "foreign",
+              "jersey_number": 5,
+              "position_line": 2,
+              "field_side": 33,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "54342292",
+              "name": "André Amaro",
+              "name_ar": "أندريه أمارو",
+              "category": "foreign",
+              "jersey_number": 13,
+              "position_line": 2,
+              "field_side": 66,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "50461094",
+              "name": "Jassem Gaber",
+              "name_ar": "جاسم جابر",
+              "category": "local",
+              "jersey_number": 8,
+              "position_line": 2,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "71037298",
+              "name": "Diogo Amaro",
+              "name_ar": "ديوغو أمارو",
+              "category": "foreign",
+              "jersey_number": 31,
+              "position_line": 3,
+              "field_side": 20,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "3097248",
+              "name": "Gregore",
+              "name_ar": "جريجور سيلفا",
+              "category": "foreign",
+              "jersey_number": 40,
+              "position_line": 3,
+              "field_side": 80,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "612126",
+              "name": "Roger Guedes",
+              "name_ar": "روجر غيديس",
+              "category": "foreign",
+              "jersey_number": 10,
+              "position_line": 4,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "50554203",
+              "name": "Gabriel Pereira",
+              "name_ar": "غابرييل بيريرا",
+              "category": "foreign",
+              "jersey_number": 11,
+              "position_line": 4,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "64932188",
+              "name": "Ahmed Al Ganehi",
+              "name_ar": "أحمد الجانحي",
+              "category": "local",
+              "jersey_number": 22,
+              "position_line": 4,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            },
+            {
+              "player_id": "444665",
+              "name": "Ahmed Alaaeldin",
+              "name_ar": "أحمد علاء الدين",
+              "category": "local",
+              "jersey_number": 30,
+              "position_line": 5,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 0
+            }
+          ]
+        },
+        "best_rating_player_ids": []
+      }
+    },
+    {
+      "match_id": "qatar-cup-2026-27-f-al-sadd-al-rayyan",
+      "competition_id": "qatar-cup",
+      "competition_name": {
+        "ar": "كأس قطر",
+        "en": "Qatar Cup",
+        "fr": "Coupe du Qatar"
+      },
+      "competition_format": "knockout",
+      "round_number": 2,
+      "stage_code": "F",
+      "stage_name": {
+        "ar": "النهائي",
+        "en": "Final",
+        "fr": "Finale"
+      },
+      "group_name": null,
+      "kickoff_utc": "2026-12-14T16:00:00Z",
+      "status": "finished",
+      "stadium": {
+        "ar": "Abdullah bin Nasser bin Khalifa Stadium",
+        "en": "Abdullah bin Nasser bin Khalifa Stadium",
+        "fr": "Abdullah bin Nasser bin Khalifa Stadium"
+      },
+      "home_team": {
+        "id": "al-sadd",
+        "name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "primary_color": "#FFFFFF",
+        "secondary_color": "#18181B",
+        "logo_url": "/logos/al-sadd.png"
+      },
+      "away_team": {
+        "id": "al-rayyan",
+        "name": {
+          "ar": "الريان",
+          "en": "Al-Rayyan",
+          "fr": "Al-Rayyan"
+        },
+        "short_name": {
+          "ar": "ريان",
+          "en": "RAY",
+          "fr": "RAY"
+        },
+        "primary_color": "#F40101",
+        "secondary_color": "#0A0A0A",
+        "logo_url": "/logos/al-rayyan.png"
+      },
+      "score": {
+        "home": 2,
+        "away": 0,
+        "winner": "home",
+        "went_to_extra_time": false,
+        "penalties_home": null,
+        "penalties_away": null,
+        "qualified_team_id": "al-sadd"
+      },
+      "xg": {
+        "available": false,
+        "xg_source": null,
+        "home": null,
+        "away": null,
+        "diff_home": null,
+        "goals_minus_xg_home": null,
+        "goals_minus_xg_away": null
+      },
+      "expected_outcome": null,
+      "pre_match_prediction": null,
+      "formation_home": "4-2-3-1",
+      "formation_away": "3-4-2-1",
+      "stats": {
+        "shots_home": 6,
+        "shots_away": 17,
+        "shots_on_target_home": 4,
+        "shots_on_target_away": 5,
+        "possession_home": 41.0,
+        "possession_away": 59.0,
+        "big_chances_home": null,
+        "big_chances_away": null,
+        "big_chances_missed_home": null,
+        "big_chances_missed_away": null,
+        "shots_inside_box_home": null,
+        "shots_inside_box_away": null,
+        "shots_outside_box_home": null,
+        "shots_outside_box_away": null,
+        "passes_final_third_home": null,
+        "passes_final_third_away": null,
+        "key_passes_home": null,
+        "key_passes_away": null,
+        "passes_opp_half_home": null,
+        "passes_opp_half_away": null,
+        "final_third_recoveries_home": null,
+        "final_third_recoveries_away": null,
+        "field_tilt_home_pct": null,
+        "field_tilt_away_pct": null,
+        "corners_home": 2,
+        "corners_away": 6,
+        "fouls_home": null,
+        "fouls_away": null,
+        "yellow_cards_home": 5,
+        "yellow_cards_away": 4,
+        "red_cards_home": 0,
+        "red_cards_away": 0,
+        "first_sub_minute_home": 78,
+        "first_sub_minute_away": 46
+      },
+      "goals": [
+        {
+          "minute": 21,
+          "extra_minute": null,
+          "display_minute": "21'",
+          "interval": "16-30",
+          "half": 1,
+          "team_id": "al-sadd",
+          "scorer_id": "50461094",
+          "scorer_name": "Jassem Gaber",
+          "scorer_name_ar": "جاسم جابر",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": true,
+          "is_penalty": false
+        },
+        {
+          "minute": 45,
+          "extra_minute": 1,
+          "display_minute": "45+1'",
+          "interval": "31-45+",
+          "half": 1,
+          "team_id": "al-sadd",
+          "scorer_id": "8433790",
+          "scorer_name": "Yusuf Abdurisag",
+          "scorer_name_ar": "يوسف عبدالرزاق",
+          "assist_id": null,
+          "assist_name": null,
+          "assist_name_ar": null,
+          "is_own_goal": false,
+          "is_penalty": false
+        }
+      ],
+      "qfa_quota_match": {
+        "available": true,
+        "home": {
+          "foreign_players": 6,
+          "foreign_minutes": 451,
+          "talented_players": 0,
+          "talented_minutes": 0,
+          "local_players": 9,
+          "local_minutes": 539
+        },
+        "away": {
+          "foreign_players": 9,
+          "foreign_minutes": 630,
+          "talented_players": 1,
+          "talented_minutes": 6,
+          "local_players": 5,
+          "local_minutes": 354
+        }
+      },
+      "lineups": {
+        "available": true,
+        "home": {
+          "formation": "4-2-3-1",
+          "starters": [
+            {
+              "player_id": "4645736",
+              "name": "Meshaal Barsham",
+              "name_ar": "مشعل برشم",
+              "category": "local",
+              "jersey_number": 22,
+              "position_line": 1,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "2346710",
+              "name": "Paulo Otávio",
+              "name_ar": "باولو اوتافيو",
+              "category": "foreign",
+              "jersey_number": 6,
+              "position_line": 2,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "218677",
+              "name": "Boualem Khoukhi",
+              "name_ar": "بوعلام خوخي",
+              "category": "local",
+              "jersey_number": 16,
+              "position_line": 2,
+              "field_side": 33,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "67865822",
+              "name": "Abdessamed Bounacer",
+              "name_ar": "عبد الصمد بوناصر",
+              "category": "foreign",
+              "jersey_number": 81,
+              "position_line": 2,
+              "field_side": 66,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "681242",
+              "name": "Tarek Salman",
+              "name_ar": "طارق سلمان",
+              "category": "local",
+              "jersey_number": 5,
+              "position_line": 2,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 77
+            },
+            {
+              "player_id": "173983",
+              "name": "Guilherme",
+              "name_ar": "غيليرمي دوس سانتوس",
+              "category": "local",
+              "jersey_number": 8,
+              "position_line": 3,
+              "field_side": 20,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "15496954",
+              "name": "Mohamed Camara",
+              "name_ar": "محمد كامارا",
+              "category": "foreign",
+              "jersey_number": 4,
+              "position_line": 3,
+              "field_side": 80,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 84
+            },
+            {
+              "player_id": "404218",
+              "name": "Claudinho",
+              "name_ar": "كلاودينهو",
+              "category": "foreign",
+              "jersey_number": 33,
+              "position_line": 4,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "6568127",
+              "name": "Mohammed Waad",
+              "name_ar": "محمد وعد",
+              "category": "local",
+              "jersey_number": 7,
+              "position_line": 4,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "8433790",
+              "name": "Yusuf Abdurisag",
+              "name_ar": "يوسف عبدالرزاق",
+              "category": "local",
+              "jersey_number": 12,
+              "position_line": 4,
+              "field_side": 100,
+              "rating": null,
+              "goals": 1,
+              "assists": 0,
+              "minutes_played": 77
+            },
+            {
+              "player_id": "120007",
+              "name": "Roberto Firmino",
+              "name_ar": "روبيرتو فيرمينو",
+              "category": "foreign",
+              "jersey_number": 9,
+              "position_line": 5,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 84
+            }
+          ]
+        },
+        "away": {
+          "formation": "3-4-2-1",
+          "starters": [
+            {
+              "player_id": "50461093",
+              "name": "Mahmoud Abunada",
+              "name_ar": "محمود أبوندى",
+              "category": "local",
+              "jersey_number": 57,
+              "position_line": 1,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "54342292",
+              "name": "André Amaro",
+              "name_ar": "أندريه أمارو",
+              "category": "foreign",
+              "jersey_number": 13,
+              "position_line": 2,
+              "field_side": 25,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 45
+            },
+            {
+              "player_id": "8433792",
+              "name": "Ahmed Al Minhali",
+              "name_ar": "أحمد المنهالي",
+              "category": "local",
+              "jersey_number": 12,
+              "position_line": 2,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "2713882",
+              "name": "David Garcia",
+              "name_ar": "دافيد جارسيا",
+              "category": "foreign",
+              "jersey_number": 5,
+              "position_line": 2,
+              "field_side": 75,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "50554203",
+              "name": "Gabriel Pereira",
+              "name_ar": "غابرييل بيريرا",
+              "category": "foreign",
+              "jersey_number": 11,
+              "position_line": 3,
+              "field_side": 0,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "71037298",
+              "name": "Diogo Amaro",
+              "name_ar": "ديوغو أمارو",
+              "category": "foreign",
+              "jersey_number": 31,
+              "position_line": 3,
+              "field_side": 33,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "3097248",
+              "name": "Gregore",
+              "name_ar": "جريجور سيلفا",
+              "category": "foreign",
+              "jersey_number": 40,
+              "position_line": 3,
+              "field_side": 66,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 84
+            },
+            {
+              "player_id": "50461094",
+              "name": "Jassem Gaber",
+              "name_ar": "جاسم جابر",
+              "category": "local",
+              "jersey_number": 8,
+              "position_line": 3,
+              "field_side": 100,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 84
+            },
+            {
+              "player_id": "612126",
+              "name": "Roger Guedes",
+              "name_ar": "روجر غيديس",
+              "category": "foreign",
+              "jersey_number": 10,
+              "position_line": 4,
+              "field_side": 20,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            },
+            {
+              "player_id": "64932188",
+              "name": "Ahmed Al Ganehi",
+              "name_ar": "أحمد الجانحي",
+              "category": "local",
+              "jersey_number": 22,
+              "position_line": 4,
+              "field_side": 80,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 45
+            },
+            {
+              "player_id": "317938",
+              "name": "Aleksandar Mitrović",
+              "name_ar": "الكسندر ميتروفيتش",
+              "category": "foreign",
+              "jersey_number": 9,
+              "position_line": 5,
+              "field_side": 50,
+              "rating": null,
+              "goals": 0,
+              "assists": 0,
+              "minutes_played": 90
+            }
+          ]
+        },
+        "best_rating_player_ids": []
+      }
+    }
+  ],
+  "leaderboards": {
+    "top_scorers": [
+      {
+        "player_id": "376789",
+        "name": "Wesley Said",
+        "name_ar": "وسلي سعيد",
+        "photo_url": "/players/376789.png",
+        "club_id": "al-shamal",
+        "club_name": {
+          "ar": "الشمال",
+          "en": "Al-Shamal",
+          "fr": "Al-Shamal"
+        },
+        "club_short_name": {
+          "ar": "شمال",
+          "en": "SHM",
+          "fr": "SHM"
+        },
+        "matches_played": 1,
+        "minutes_played": 0,
+        "goals": 2,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "612126",
+        "name": "Roger Guedes",
+        "name_ar": "روجر غيديس",
+        "photo_url": "/players/612126.png",
+        "club_id": "al-rayyan",
+        "club_name": {
+          "ar": "الريان",
+          "en": "Al-Rayyan",
+          "fr": "Al-Rayyan"
+        },
+        "club_short_name": {
+          "ar": "ريان",
+          "en": "RAY",
+          "fr": "RAY"
+        },
+        "matches_played": 2,
+        "minutes_played": 90,
+        "goals": 2,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "7630360",
+        "name": "Mohamed Ben Romdhane",
+        "name_ar": "محمد علي بن رمضان",
+        "photo_url": "/players/7630360.png",
+        "club_id": "al-shamal",
+        "club_name": {
+          "ar": "الشمال",
+          "en": "Al-Shamal",
+          "fr": "Al-Shamal"
+        },
+        "club_short_name": {
+          "ar": "شمال",
+          "en": "SHM",
+          "fr": "SHM"
+        },
+        "matches_played": 1,
+        "minutes_played": 0,
+        "goals": 1,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "408653",
+        "name": "Julien De Sart",
+        "name_ar": "جوليان دي سرت",
+        "photo_url": "/players/408653.png",
+        "club_id": "al-rayyan",
+        "club_name": {
+          "ar": "الريان",
+          "en": "Al-Rayyan",
+          "fr": "Al-Rayyan"
+        },
+        "club_short_name": {
+          "ar": "ريان",
+          "en": "RAY",
+          "fr": "RAY"
+        },
+        "matches_played": 2,
+        "minutes_played": 6,
+        "goals": 1,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "13803655",
+        "name": "Hashim Ali",
+        "name_ar": "هاشم علي",
+        "photo_url": "/players/13803655.png",
+        "club_id": "al-sadd",
+        "club_name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "club_short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "matches_played": 2,
+        "minutes_played": 13,
+        "goals": 1,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "8433790",
+        "name": "Yusuf Abdurisag",
+        "name_ar": "يوسف عبدالرزاق",
+        "photo_url": "/players/8433790.png",
+        "club_id": "al-sadd",
+        "club_name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "club_short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "matches_played": 1,
+        "minutes_played": 77,
+        "goals": 1,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "64870140",
+        "name": "Frank Magri",
+        "name_ar": "فرانك ماجري",
+        "photo_url": "/players/64870140.png",
+        "club_id": "al-gharafa",
+        "club_name": {
+          "ar": "الغرافة",
+          "en": "Al-Gharafa",
+          "fr": "Al-Gharafa"
+        },
+        "club_short_name": {
+          "ar": "غرافة",
+          "en": "GHA",
+          "fr": "GHA"
+        },
+        "matches_played": 1,
+        "minutes_played": 90,
+        "goals": 1,
+        "assists": 0,
+        "avg_rating": null
+      },
+      {
+        "player_id": "66391261",
+        "name": "Mohamed Al-Mannai",
+        "name_ar": "محمد مناعي",
+        "photo_url": "/players/66391261.png",
+        "club_id": "al-sadd",
+        "club_name": {
+          "ar": "السد",
+          "en": "Al-Sadd",
+          "fr": "Al-Sadd"
+        },
+        "club_short_name": {
+          "ar": "السد",
+          "en": "SAD",
+          "fr": "SAD"
+        },
+        "matches_played": 1,
+        "minutes_played": 90,
+        "goals": 1,
+        "assists": 0,
+        "avg_rating": null
+      }
+    ],
+    "top_assisters": [],
+    "top_rated": []
+  }
+}

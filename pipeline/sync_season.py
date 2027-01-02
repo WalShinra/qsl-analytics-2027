@@ -11,6 +11,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import logging
 import os
@@ -33,6 +34,10 @@ from pipeline.ingestion.base import (  # noqa: E402
     SeasonContext,
     SourceBlockedError,
 )
+from pipeline.ingestion.competition_registry import (  # noqa: E402
+    ACTIVE_CUP_IDS,
+    get_competition,
+)
 from pipeline.ingestion.qsl_collector import (  # noqa: E402
     DEFAULT_QFA_OVERRIDES_PATH,
     Scores365QSLCollector,
@@ -47,6 +52,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class SyncReport:
     source_used: str
+    competition_id: str = "qsl"
     rounds_synced: list[int] = field(default_factory=list)
     total_matches: int = 0
     finished_matches: int = 0
@@ -65,8 +71,9 @@ class SyncReport:
     analytics_outputs: dict[str, Path] = field(default_factory=dict)
 
 
-def _round_path(raw_dir: Path, round_number: int) -> Path:
-    return raw_dir / f"round_{round_number:02d}.json"
+def _round_path(raw_dir: Path, round_number: int, *, competition_id: str = "qsl") -> Path:
+    prefix = "round" if competition_id == "qsl" else "stage"
+    return raw_dir / f"{prefix}_{round_number:02d}.json"
 
 
 def is_finished_match_complete(match: MatchInput) -> bool:
@@ -91,16 +98,17 @@ def load_existing_round(
     raw_dir: Path,
     round_number: int,
     *,
+    competition_id: str = "qsl",
     refresh_recent_hours: float = 0.0,
     now: Optional[datetime] = None,
 ) -> tuple[dict[str, MatchInput], dict[str, MatchInput]]:
-    """Load an existing round file and split into all matches vs cache-ready finished matches.
+    """Load an existing round/stage file and split into all matches vs cache-ready finished matches.
 
     A finished match is excluded from the cache (and therefore re-fetched) when:
     - its lineups or core team stats are missing (late provider publication), or
     - ``refresh_recent_hours > 0`` and ``kickoff_utc`` falls within the recent window.
     """
-    path = _round_path(raw_dir, round_number)
+    path = _round_path(raw_dir, round_number, competition_id=competition_id)
     if not path.exists():
         return {}, {}
     round_file = RoundFile.model_validate_json(path.read_text(encoding="utf-8"))
@@ -194,14 +202,21 @@ def preserve_existing_xg(
     return updated, preserved_count, notes
 
 
-def write_round_atomic(raw_dir: Path, round_file: RoundFile) -> Path:
-    """Validate and atomically write ``data/raw/round_XX.json`` in UTF-8."""
+def write_round_atomic(
+    raw_dir: Path,
+    round_file: RoundFile,
+    *,
+    competition_id: Optional[str] = None,
+) -> Path:
+    """Validate and atomically write ``round_XX.json`` or ``stage_XX.json`` in UTF-8."""
+    comp_id = competition_id or round_file.competition_id or "qsl"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    target = _round_path(raw_dir, round_file.round_number)
+    target = _round_path(raw_dir, round_file.round_number, competition_id=comp_id)
     payload = json.dumps(round_file.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
 
+    prefix = "round" if comp_id == "qsl" else "stage"
     fd, tmp_name = tempfile.mkstemp(
-        prefix=f".round_{round_file.round_number:02d}_",
+        prefix=f".{prefix}_{round_file.round_number:02d}_",
         suffix=".tmp",
         dir=str(raw_dir),
     )
@@ -244,12 +259,28 @@ def select_target_rounds(
     return list(season.available_rounds)
 
 
+def _call_discover_season(
+    source: LeagueDataSource,
+    *,
+    season_label: str,
+    competition_id: str,
+) -> SeasonContext:
+    sig = inspect.signature(source.discover_season)
+    if "competition_id" in sig.parameters:
+        return source.discover_season(
+            season_label=season_label,
+            competition_id=competition_id,
+        )
+    return source.discover_season(season_label=season_label)
+
+
 def sync_with_source(
     source: LeagueDataSource,
     *,
     raw_dir: Path = DEFAULT_RAW_DIR,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     season_label: str = "2026-2027",
+    competition_id: str = "qsl",
     round_number: Optional[int] = None,
     latest: bool = False,
     include_upcoming: bool = False,
@@ -259,8 +290,14 @@ def sync_with_source(
     run_build: bool = True,
     season: Optional[SeasonContext] = None,
 ) -> SyncReport:
-    """Run synchronization for the selected rounds using a concrete ``LeagueDataSource``."""
-    resolved_season = season or source.discover_season(season_label=season_label)
+    """Run synchronization for the selected rounds/stages using a concrete ``LeagueDataSource``."""
+    comp_entry = get_competition(competition_id)
+    target_raw_dir = comp_entry.resolve_raw_dir(raw_dir)
+    resolved_season = season or _call_discover_season(
+        source,
+        season_label=season_label,
+        competition_id=competition_id,
+    )
     target_rounds = select_target_rounds(
         resolved_season,
         round_number=round_number,
@@ -268,11 +305,12 @@ def sync_with_source(
         include_upcoming=include_upcoming,
     )
 
-    report = SyncReport(source_used=source.source_name)
+    report = SyncReport(source_used=source.source_name, competition_id=competition_id)
     for rnd in target_rounds:
         existing_by_id, existing_finished = load_existing_round(
-            raw_dir,
+            target_raw_dir,
             rnd,
+            competition_id=competition_id,
             refresh_recent_hours=refresh_recent_hours,
             now=now,
         )
@@ -298,8 +336,9 @@ def sync_with_source(
         report.warnings.extend(xg_notes)
 
         if existing_by_id and not merged_matches:
+            file_label = _round_path(target_raw_dir, rnd, competition_id=competition_id).name
             report.warnings.append(
-                f"Round {rnd}: provider returned 0 matches while local round_{rnd:02d}.json "
+                f"Round {rnd}: provider returned 0 matches while local {file_label} "
                 f"has {len(existing_by_id)} match(es); keeping existing file untouched."
             )
             continue
@@ -310,11 +349,17 @@ def sync_with_source(
             {
                 "season": resolved_season.season_label,
                 "league": resolved_season.league_name,
+                "competition_id": resolved_season.competition_id,
+                "competition_format": resolved_season.competition_format,
                 "round_number": rnd,
                 "matches": [m.model_dump(mode="python") for m in merged_matches],
             }
         )
-        written_path = write_round_atomic(raw_dir, round_file)
+        written_path = write_round_atomic(
+            target_raw_dir,
+            round_file,
+            competition_id=competition_id,
+        )
         report.written_raw_files.append(written_path)
         report.rounds_synced.append(rnd)
         report.fetched_matches += result.fetched_matches
@@ -362,7 +407,7 @@ def _build_default_factories(
 
 def _print_summary(report: SyncReport) -> None:
     rounds_str = ", ".join(str(r) for r in report.rounds_synced) if report.rounds_synced else "none"
-    print("=== QSL 2026-2027 Ingestion Summary ===")
+    print(f"=== {report.competition_id.upper()} 2026-2027 Ingestion Summary ===")
     print(f"Source used          : {report.source_used}")
     print(f"Rounds synchronized  : {len(report.rounds_synced)} ({rounds_str})")
     print(
@@ -392,6 +437,58 @@ def _print_summary(report: SyncReport) -> None:
             print(f"  - {err}")
 
 
+def _sync_single_competition(
+    competition_id: str,
+    *,
+    factories: list[tuple[str, Callable[[], LeagueDataSource]]],
+    raw_dir: Path,
+    output_dir: Path,
+    season_label: str,
+    round_number: Optional[int],
+    latest: bool,
+    include_upcoming: bool,
+    force: bool,
+    refresh_recent_hours: float,
+    run_build: bool,
+) -> tuple[Optional[SyncReport], Optional[Exception]]:
+    fallback_warnings: list[str] = []
+    last_error: Optional[Exception] = None
+
+    for idx, (name, factory) in enumerate(factories):
+        is_last = idx == len(factories) - 1
+        try:
+            with factory() as collector:
+                report = sync_with_source(
+                    collector,
+                    raw_dir=raw_dir,
+                    output_dir=output_dir,
+                    season_label=season_label,
+                    competition_id=competition_id,
+                    round_number=round_number,
+                    latest=latest,
+                    include_upcoming=include_upcoming,
+                    force=force,
+                    refresh_recent_hours=refresh_recent_hours,
+                    run_build=run_build,
+                )
+            if fallback_warnings:
+                report.warnings = fallback_warnings + report.warnings
+            return report, None
+        except (SourceBlockedError, IngestionError) as exc:
+            last_error = exc
+            if not is_last:
+                msg = (
+                    f"[{competition_id}] Provider '{name}' unavailable ({exc}); "
+                    f"falling back to '{factories[idx + 1][0]}'."
+                )
+                logger.warning(msg)
+                fallback_warnings.append(msg)
+                continue
+            return None, exc
+
+    return None, last_error
+
+
 def main(
     argv: Optional[Sequence[str]] = None,
     *,
@@ -399,26 +496,32 @@ def main(
 ) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Automatically fetch Qatar Stars League 2026-2027 matchweeks, "
-            "validate with Pydantic, write data/raw/round_XX.json, and rebuild web/public/data/*.json."
+            "Automatically fetch Qatar Stars League and QFA cup 2026-2027 matches, "
+            "validate with Pydantic, write raw JSONs, and rebuild web/public/data/*.json."
         )
     )
     mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument(
         "--all",
         action="store_true",
-        help="Sync all available rounds up to the latest finished/active round (default).",
+        help="Sync all available rounds/stages up to the latest finished/active stage (default).",
     )
     mode_group.add_argument(
         "--round",
         type=int,
         dest="round_number",
-        help="Sync only the specified matchweek round number.",
+        help="Sync only the specified matchweek round or stage number.",
     )
     mode_group.add_argument(
         "--latest",
         action="store_true",
-        help="Sync only the latest finished/current matchweek round.",
+        help="Sync only the latest finished/current round or stage.",
+    )
+    parser.add_argument(
+        "--competition",
+        choices=("qsl", "qatar-cup", "amir-cup", "qsl-cup", "all"),
+        default="qsl",
+        help="Target competition to sync (default: qsl). Use 'all' for QSL + active QFA cups.",
     )
     parser.add_argument(
         "--force",
@@ -440,7 +543,7 @@ def main(
         "--raw-dir",
         type=Path,
         default=DEFAULT_RAW_DIR,
-        help=f"Destination directory for round_XX.json files (default: {DEFAULT_RAW_DIR}).",
+        help=f"Base destination directory for raw JSON files (default: {DEFAULT_RAW_DIR}).",
     )
     parser.add_argument(
         "--output-dir",
@@ -457,7 +560,7 @@ def main(
     parser.add_argument(
         "--include-upcoming",
         action="store_true",
-        help="Also synchronize scheduled future rounds for pre-match previews and Monte Carlo forecasts.",
+        help="Also synchronize scheduled future rounds/stages for pre-match previews and brackets.",
     )
     parser.add_argument(
         "--refresh-recent-hours",
@@ -496,42 +599,40 @@ def main(
         else _build_default_factories(args.source, args.overrides, headed=args.headed)
     )
 
-    fallback_warnings: list[str] = []
-    last_error: Optional[Exception] = None
+    target_competitions = (
+        ["qsl", *ACTIVE_CUP_IDS] if args.competition == "all" else [args.competition]
+    )
+    is_multi = len(target_competitions) > 1
 
-    for idx, (name, factory) in enumerate(factories):
-        is_last = idx == len(factories) - 1
-        try:
-            with factory() as collector:
-                report = sync_with_source(
-                    collector,
-                    raw_dir=args.raw_dir,
-                    output_dir=args.output_dir,
-                    season_label=args.season,
-                    round_number=args.round_number,
-                    latest=args.latest,
-                    include_upcoming=args.include_upcoming,
-                    force=args.force,
-                    refresh_recent_hours=max(0.0, args.refresh_recent_hours),
-                    run_build=not args.no_build,
+    for comp_id in target_competitions:
+        report, err = _sync_single_competition(
+            comp_id,
+            factories=factories,
+            raw_dir=args.raw_dir,
+            output_dir=args.output_dir,
+            season_label=args.season,
+            round_number=args.round_number,
+            latest=args.latest,
+            include_upcoming=args.include_upcoming,
+            force=args.force,
+            refresh_recent_hours=max(0.0, args.refresh_recent_hours),
+            run_build=(not args.no_build and not is_multi),
+        )
+        if err is not None or report is None:
+            if is_multi and comp_id != "qsl":
+                logger.warning(
+                    "Cup '%s' sync skipped due to provider error: %s", comp_id, err
                 )
-            if fallback_warnings:
-                report.warnings = fallback_warnings + report.warnings
-            _print_summary(report)
-            return 0
-        except (SourceBlockedError, IngestionError) as exc:
-            last_error = exc
-            if not is_last:
-                msg = f"Provider '{name}' unavailable ({exc}); falling back to '{factories[idx + 1][0]}'."
-                logger.warning(msg)
-                fallback_warnings.append(msg)
                 continue
-            print(f"Error: provider '{name}' failed: {exc}", file=sys.stderr)
+            print(f"Error syncing '{comp_id}': {err}", file=sys.stderr)
             return 1
+        _print_summary(report)
 
-    if last_error is not None:
-        print(f"Error: {last_error}", file=sys.stderr)
-    return 1
+    if is_multi and not args.no_build:
+        outputs = build_all(raw_dir=args.raw_dir, output_dir=args.output_dir)
+        print("Analytics JSON built : " + ", ".join(str(p) for p in outputs.values()))
+
+    return 0
 
 
 if __name__ == "__main__":

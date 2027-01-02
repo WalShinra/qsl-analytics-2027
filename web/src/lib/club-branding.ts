@@ -121,6 +121,34 @@ const KNOWN_QSL_CLUBS: Record<string, ClubBrandTheme> = {
     textOnPrimary: "#FFFFFF",
     monogram: { ar: "معيذر", en: "MUA", fr: "MUA" },
   },
+  al_kharaitiyat: {
+    primary: "#1D4ED8",
+    secondary: "#FFFFFF",
+    accent: "#93C5FD",
+    textOnPrimary: "#FFFFFF",
+    monogram: { ar: "خريطيات", en: "KHT", fr: "KHT" },
+  },
+  mesaimeer: {
+    primary: "#B45309",
+    secondary: "#FFFFFF",
+    accent: "#FCD34D",
+    textOnPrimary: "#FFFFFF",
+    monogram: { ar: "مسيمير", en: "MES", fr: "MES" },
+  },
+  al_bidda: {
+    primary: "#334155",
+    secondary: "#F8FAFC",
+    accent: "#CBD5E1",
+    textOnPrimary: "#FFFFFF",
+    monogram: { ar: "البدع", en: "BID", fr: "BID" },
+  },
+  al_waab: {
+    primary: "#0F766E",
+    secondary: "#FFFFFF",
+    accent: "#5EEAD4",
+    textOnPrimary: "#FFFFFF",
+    monogram: { ar: "الوعب", en: "WAB", fr: "WAB" },
+  },
 };
 
 const FALLBACK_PALETTE: Array<{ primary: string; secondary: string; accent: string }> = [
